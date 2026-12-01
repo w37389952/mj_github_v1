@@ -7,5 +7,14 @@
     "completionTokens": 4056,
     "budget": 40000,
     "stopped": null
+  },
+  {
+    "at": "2026-12-01T13:45:00+00:00",
+    "model": "HCX-005",
+    "calls": 13,
+    "promptTokens": 28396,
+    "completionTokens": 4342,
+    "budget": 40000,
+    "stopped": null
   }
 ]
