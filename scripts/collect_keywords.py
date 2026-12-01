@@ -61,6 +61,27 @@ THEMES = [
 ]
 
 
+# 철마다 더 재는 말(2026-12-01). 12월엔 '연남동 카페 크리스마스'처럼 연말 말을
+# 붙인 조합과 연말 주제어를 함께 잰다. 밤마다 재므로 12월 초와 말의 차이가
+# git 기록에 남는다. 이 묶음은 KEYWORD_LIMIT과 따로 센다(SEASON_LIMIT).
+# NAVER API HUB 검색·데이터랩은 2026-12 현재 한시 무료라 크레딧이 들지 않는다.
+SEASONS = {
+    12: {
+        "modifiers": ["크리스마스", "연말", "데이트"],
+        "themes": [
+            "크리스마스 케이크", "크리스마스 카페", "크리스마스 데이트", "크리스마스 마켓",
+            "연말 모임", "연말 데이트", "송년회", "송년회 장소", "연말 파티",
+            "트리 카페", "뱅쇼", "붕어빵", "딸기 디저트", "케이크 예약",
+            "홀케이크", "따뜻한 음료", "눈 오는 날",
+        ],
+    },
+}
+
+
+def season_now():
+    return SEASONS.get(date.today().month, {"modifiers": [], "themes": []})
+
+
 # 관심도는 요청 안에서의 상대값이라, 매번 같이 넣는 기준이 있어야 여러 번
 # 나눠 부른 결과를 견줄 수 있다. 검색량이 큰 편이고 오르내림이 적은 말로 고른다.
 ANCHOR = "성수동 카페"
@@ -187,6 +208,25 @@ def main():
                 entries[query] = total
                 time.sleep(0.05)
 
+    season = season_now()
+    season_limit = int(os.environ.get("SEASON_LIMIT", "1200"))
+    season_asked = 0
+    for area in AREAS:
+        for kind in TYPES:
+            for mod in season["modifiers"]:
+                if season_asked >= season_limit:
+                    break
+                query = f"{area} {kind} {mod}"
+                total = naver.total_count("blog", query)
+                season_asked += 1
+                if total is None:
+                    continue
+                entries[query] = total
+                time.sleep(0.05)
+    if season["modifiers"]:
+        print(f"철 검색어 {season_asked}개를 더 쟀습니다 ({', '.join(season['modifiers'])})")
+    asked += season_asked
+
     if not entries:
         print("문서 수를 하나도 받지 못했습니다.", file=sys.stderr)
         sys.exit(1)
@@ -195,8 +235,9 @@ def main():
     print(f"관심도를 잰 검색어 {len(demand)}개 (기준: {ANCHOR} = 100)")
 
     # 주제어는 지역과 무관하게 '요즘 무엇이 뜨나'를 본다.
-    theme_demand, theme_hot, theme_trend = collect_demand(THEMES)
-    theme_week = collect_weekly(THEMES)
+    themes_all = THEMES + [t for t in season["themes"] if t not in THEMES]
+    theme_demand, theme_hot, theme_trend = collect_demand(themes_all)
+    theme_week = collect_weekly(themes_all)
     themes = sorted(
         ({"word": w,
           "demand": theme_demand[w],

@@ -1,0 +1,60 @@
+name: 메이트 글 분석 (손으로 돌림)
+
+# 네이버 클라우드 무료 크레딧(2026-12-31 만료)으로 하이퍼클로바X를 불러
+# 메이트 블로그 글을 뜯어본다. 일정으로 돌지 않는다 — 돈이 드는 일이라
+# Actions 화면에서 'Run workflow'를 눌렀을 때만 돈다.
+on:
+  workflow_dispatch:
+    inputs:
+      token_budget:
+        description: "이번 회차에 쓸 토큰 상한 (입력+출력). 시험은 40000"
+        default: "40000"
+      posts_per_blog:
+        description: "블로그마다 읽을 최근 글 수"
+        default: "3"
+      use_clova:
+        description: "하이퍼클로바X를 부를까 (0이면 무료 단계만)"
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mate-analyze
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 분석
+        env:
+          CLOVA_STUDIO_KEY: ${{ secrets.CLOVA_STUDIO_KEY }}
+          MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
+          TOKEN_BUDGET: ${{ inputs.token_budget }}
+          POSTS_PER_BLOG: ${{ inputs.posts_per_blog }}
+          USE_CLOVA: ${{ inputs.use_clova }}
+        run: python scripts/mate_analyze.py
+
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add analysis/mate/
+          if git diff --staged --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "메이트 분석: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
