@@ -1,0 +1,936 @@
+{
+  "generatedAt": "2026-12-01T13:19:09+00:00",
+  "model": "HCX-005",
+  "note": "메이트 블로그와 내 블로그 최근 글의 생김새·분석. 남의 글 본문은 담지 않는다.",
+  "posts": [
+    {
+      "blog": "whizzing",
+      "mine": false,
+      "title": "레고랜드 주차 & 수영장 워터플레이 예약 준비물 이용 후기",
+      "logNo": "224498813254",
+      "category": "강원도",
+      "date": "Mon, 30 Nov 2026 21:42:42 +0900",
+      "shape": {
+        "titleLen": 32,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1535,
+        "lines": 89,
+        "photos": 21,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 3,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 2,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 0,
+        "info": {
+          "주소": true,
+          "영업시간": false,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": true,
+          "메뉴": false,
+          "화장실": true,
+          "좌석": false
+        },
+        "prices": 3
+      },
+      "analysis": {
+        "답하는질문": [
+          "레고랜드 주차 방법",
+          "레고랜드 수영장 워터플레이 예약 방법",
+          "레고랜드 수영장 준비물",
+          "레고랜드 호텔 셔틀버스 운행 시간"
+        ],
+        "인용될만한문단": "레고랜드 주차장에서 부터 레고랜드 입구까지는 약 600m 도보 8분이 소요된다.",
+        "정보정리": "주차는 최초 60분 무료이며 이후 10분당 500원, 일일 최대 12,000원입니다. 호텔 투숙객은 별도의 주차장을 이용할 수 있으며 내비게이션 사용 시 주의가 필요합니다.",
+        "제목공식": "레고랜드 관련 주차, 수영장, 예약, 준비물 및 이용 후기를 포함한 종합적인 안내를 제공합니다.",
+        "도입부": "레고랜드 호텔에 갈 때 가장 먼저 챙겨야 할 주차 정보부터 아이들이 가장 좋아하는 수영장 이용 꿀팁까지 한 눈에 보기 쉽게 정리했습니다.",
+        "철정보": "겨울 시즌에 맞춰 따뜻한 온수의 수영장과 자쿠지를 강조하며, 계절적 특성을 반영한 내용을 담고 있습니다.",
+        "따라할점": "여행지 또는 관광 명소에 대한 상세한 가이드 제공, 독자가 필요로 하는 핵심 정보를 명확히 전달, 사진과 함께 시각적으로 매력적인 콘텐츠 구성"
+      }
+    },
+    {
+      "blog": "whizzing",
+      "mine": false,
+      "title": "명동닭갈비골목 맛집 춘천본가 숯불닭갈비 아이랑 간장닭갈비 주차팁 포함",
+      "logNo": "224495147376",
+      "category": "강원도",
+      "date": "Fri, 27 Nov 2026 22:31:13 +0900",
+      "shape": {
+        "titleLen": 38,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1381,
+        "lines": 89,
+        "photos": 24,
+        "videos": 1,
+        "maps": 2,
+        "tables": 0,
+        "quotes": 3,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 0,
+        "info": {
+          "주소": false,
+          "영업시간": false,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": false
+        },
+        "prices": 2
+      },
+      "analysis": {
+        "답하는질문": [
+          "명동닭갈비골목 아이랑 갈 식당 추천",
+          "춘천본가 숯불닭갈비 주차 정보",
+          "춘천 명동 간장닭갈비 맛집 후기"
+        ],
+        "인용될만한문단": "춘천 여행 중 보물 같은 맛집을 만났다. 명동닭갈비골목에 있는 춘천본가 숯불닭갈비이다.",
+        "정보정리": {
+          "주소": "강원특별자치도 춘천시 금강로62번길 13",
+          "주차": "브라운5번가 주차장 이용 가능, 식사 후 1시간 무료 주차 지원"
+        },
+        "제목공식": "식당 이름+메뉴+대상(아이)+추가 정보(주차)",
+        "도입부": "춘천 여행 중 보물 같은 맛집을 만났다. 명동닭갈비골목에 있는 춘천본가 숯불닭갈비이다.",
+        "철정보": "겨울 시즌임을 암시하는 추운 날씨 언급",
+        "따라할점": [
+          "사진을 여러 장 첨부하여 시각적으로 매력 있게 구성하기",
+          "음식뿐만 아니라 주변 볼거리, 주차 팁 등 유용한 정보 제공하기"
+        ]
+      }
+    },
+    {
+      "blog": "whizzing",
+      "mine": false,
+      "title": "애슐리퀸즈 양평점 런치 가격 할인 메뉴 주차 100% 완벽정리",
+      "logNo": "224493764207",
+      "category": "서울",
+      "date": "Thu, 26 Nov 2026 22:59:33 +0900",
+      "shape": {
+        "titleLen": 34,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1089,
+        "lines": 72,
+        "photos": 32,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 4,
+        "headings": 0,
+        "dividers": 0,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 0,
+        "info": {
+          "주소": true,
+          "영업시간": false,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": true,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 6
+      },
+      "analysis": {
+        "답하는질문": [
+          "애슐리퀸즈 양평점 런치 가격은?",
+          "애슐리퀸즈 양평점 주차 정보",
+          "애슐리퀸즈 양평점 메뉴 추천",
+          "애슐리퀸즈 양평점 할인 방법",
+          "애슐리퀸즈 양평점 위치"
+        ],
+        "인용될만한문단": "애슐리퀸즈 양평점의 런치 가격 및 할인, 주차, 메뉴를 상세히 설명하고 있으며, 주소와 영업시간 등의 기본 정보도 포함하고 있어 유용합니다.",
+        "정보정리": "가격: 성인 19,900원 / 초등학생 12,900원 / 미취학 아동 7,900원. 주차: 평일 2시간, 주말 3시간 무료 주차 가능. 주소: 서울특별시 영등포구 선유로 138 롯데마트 양평점 2층",
+        "제목공식": "애슐리퀸즈 양평점과 관련된 주요 정보들을 강조하여 제목에 명시함",
+        "도입부": "연말 점심 회식을 위해 방문한 경험을 바탕으로 글 시작",
+        "철정보": "연말이라는 특정 시기를 언급하며 해당 시기에 방문하기 좋은 장소임을 암시",
+        "따라할점": "방문 목적과 첫 인상 등을 구체적으로 서술하여 독자의 흥미 유발. 다양한 메뉴와 음식 사진으로 시각적 즐거움 제공"
+      }
+    },
+    {
+      "blog": "kimkm-1990",
+      "mine": false,
+      "title": "통밀식빵 프렌치토스트 만드는 법｜간단한 아이 아침 메뉴",
+      "logNo": "224498471081",
+      "category": "요리 레시피",
+      "date": "Tue, 01 Dec 2026 20:00:00 +0900",
+      "shape": {
+        "titleLen": 30,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1792,
+        "lines": 93,
+        "photos": 6,
+        "videos": 0,
+        "maps": 0,
+        "tables": 0,
+        "quotes": 3,
+        "headings": 0,
+        "dividers": 0,
+        "linkCards": 6,
+        "stickers": 0,
+        "questions": 1,
+        "checkLines": 0,
+        "info": {
+          "주소": false,
+          "영업시간": false,
+          "휴무": false,
+          "주차": false,
+          "가격": false,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": false
+        },
+        "prices": 0
+      },
+      "analysis": {
+        "답하는질문": [
+          "통밀식빵으로 프렌치토스트 만드는 법",
+          "아이 아침 메뉴 추천",
+          "간단한 아침 메뉴 레시피"
+        ],
+        "인용될만한문단": "통밀식빵 2장에 계란 1개를 쓴다. 계란 풀고 우유도 계란과 같은 양만큼 부어 섞어준다.",
+        "정보정리": "사용된 재료 및 상품 정보(통밀식빵, 기버터 등) 링크 포함",
+        "제목공식": "메인 요리 이름 + 만드는 법 / 간단한 아이 아침 메뉴",
+        "도입부": "아침에 밥 대신 빵 먹고 싶은 날엔 프렌치토스트를 자주 해 먹는다.",
+        "철정보": "특정 계절 또는 행사와 직접 연결되는 정보는 없음; 일반적인 아침 메뉴 소개",
+        "따라할점": [
+          "재료를 간단히 소개하며 시작하기",
+          "조리 과정을 단계별로 설명하기",
+          "완성된 요리의 사진 첨부하기"
+        ]
+      }
+    },
+    {
+      "blog": "kimkm-1990",
+      "mine": false,
+      "title": "네이버 메이트 푸드 선정 후기, 블로그 엠블럼부터 활동 지원금 30만 원 신청까지",
+      "logNo": "224499554306",
+      "category": "일상",
+      "date": "Tue, 01 Dec 2026 12:20:28 +0900",
+      "shape": {
+        "titleLen": 45,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1111,
+        "lines": 78,
+        "photos": 8,
+        "videos": 0,
+        "maps": 0,
+        "tables": 0,
+        "quotes": 3,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 0,
+        "info": {
+          "주소": false,
+          "영업시간": false,
+          "휴무": false,
+          "주차": false,
+          "가격": false,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": false,
+          "화장실": false,
+          "좌석": false
+        },
+        "prices": 0
+      },
+      "analysis": {
+        "답하는질문": [
+          "네이버 메이트란 뭐예요?",
+          "네이버 메이트 엠블럼 다는 법",
+          "네이버 메이트 혜택 알려주세요"
+        ],
+        "인용될만한문단": "네이버 메이트 선정되면 특전이 있다ㅎㅎ 검색결과와 AI 브리핑에 엠블럼 표시가 된다고 한다.",
+        "정보정리": "",
+        "제목공식": "네이버 메이트 선정 후기 + 푸드 선정 + 활동 지원금 신청 방법",
+        "도입부": "우헤헤헤ㅔ헤ㅔ헿 12월 네이버 메이트 선정됐다🎉 산타 할아버지가 미리 선물 주신 것 같네ㅋㅋㅋ",
+        "철정보": "12월에 선정된 이야기이므로 크리스마스 시즌과 연관이 있음.",
+        "따라할점": [
+          "꾸밈없는 진솔한 태도로 독자와 소통하기",
+          "자신의 강점을 살려 꾸준하게 포스팅 하기"
+        ]
+      }
+    },
+    {
+      "blog": "kimkm-1990",
+      "mine": false,
+      "title": "가평 아이랑 밥집 시골밥상닭갈비 가평본점｜화덕닭갈비와 고등어구이 후기",
+      "logNo": "224499402542",
+      "category": "맛집 리뷰",
+      "date": "Tue, 01 Dec 2026 10:30:50 +0900",
+      "shape": {
+        "titleLen": 38,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1267,
+        "lines": 84,
+        "photos": 10,
+        "videos": 0,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 1,
+        "headings": 0,
+        "dividers": 3,
+        "linkCards": 1,
+        "stickers": 1,
+        "questions": 0,
+        "checkLines": 4,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 5
+      },
+      "analysis": {
+        "답하는질문": [
+          "가평 아이랑 식당 추천",
+          "가평 맛집 화덕닭갈비",
+          "가평 아이들과 식사하기 좋은 곳"
+        ],
+        "인용될만한문단": "바니힐 키즈풀빌라에서 차로 30분 정도 걸렸다. 자라섬을 지나 서울 방향으로 가다 보면 큰길 옆에 있고, 가평역에서는 차로 5분 정도 거리다.",
+        "정보정리": {
+          "주소": "경기 가평군 가평읍 경춘로 1793 시골밥상",
+          "영업시간": "매일 09:00 - 21:00, 라스트오더 20:30",
+          "가격": "화덕닭갈비 17,000원, 시골밥상(고등어구이) 14,000원",
+          "주차": "여유 있음"
+        },
+        "제목공식": "지역명 + 아이랑 + 음식 종류/음식 이름",
+        "도입부": "가평 바니힐 키즈풀빌라에서 하루 신나게 잘 놀고 이제 집에 갈 시간! 집에 가려면 서울 방향으로 나가서 고속도로를 타야 해서 가는 길에 밥집을 찾기로 했다.",
+        "철정보": "없음",
+        "따라할점": [
+          "가족 단위 방문객을 위한 메뉴 설명과 사진 포함",
+          "식당 위치 및 접근성 정보 제공",
+          "방문 전 예약 또는 주문 팁 공유"
+        ]
+      }
+    },
+    {
+      "blog": "junglks",
+      "mine": false,
+      "title": "부산 민락더마켓 맛집 2026 주차장 총정리",
+      "logNo": "224499968446",
+      "category": "명소코스",
+      "date": "Tue, 01 Dec 2026 17:10:10 +0900",
+      "shape": {
+        "titleLen": 24,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 2693,
+        "lines": 241,
+        "photos": 36,
+        "videos": 0,
+        "maps": 1,
+        "tables": 3,
+        "quotes": 5,
+        "headings": 0,
+        "dividers": 3,
+        "linkCards": 2,
+        "stickers": 2,
+        "questions": 5,
+        "checkLines": 21,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": false,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 5
+      },
+      "analysis": {
+        "답하는질문": [
+          "부산 민락더마켓 주차장은 어디에 있나요?",
+          "민락더마켓 주차 비용과 할인 방법은 뭔가요?",
+          "부산 민락더마켓에 방문하기 좋은 시간은 언제인가요?"
+        ],
+        "인용될만한문단": "광안대교가 통창으로 보여요. 평일 오전엔 사람이 거의 없어요. 상점 이용하면 주차 등록이 돼요.",
+        "정보정리": {
+          "주소": "부산광역시 수영구 민락수변로17번길 56",
+          "영업시간": "매일 오전 10시부터 자정까지",
+          "주차": {
+            "위치": "민락더마켓 건물 1층",
+            "요금": "1시간에 4,000원, 15분당 1,000원",
+            "할인": "상점 이용 시 방문처당 1시간 등록, 최대 3시간까지 가능"
+          }
+        },
+        "제목공식": "부산 [장소명] [키워드] 총정리",
+        "도입부": "얼마 전 딸내미와 함께 부산 여행을 다녀왔습니다. 어디를 갈까 고민하던 중 아는 언니의 추천으로 민락더마켓에 가게 되었습니다.",
+        "철정보": "2026년 11월 20일 실제 방문 후 작성된 후기입니다.",
+        "따라할점": [
+          "독자의 흥미를 끄는 개인적 경험담 서술",
+          "다양한 정보(위치, 주차, 영업시간 등) 제공",
+          "직접 찍은 사진 활용하여 현장감 전달"
+        ]
+      }
+    },
+    {
+      "blog": "junglks",
+      "mine": false,
+      "title": "마곡코엑스맛집 스시도쿠! 초밥을 막 퍼 줌",
+      "logNo": "224497275646",
+      "category": "미식코스",
+      "date": "Mon, 30 Nov 2026 16:50:00 +0900",
+      "shape": {
+        "titleLen": 23,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 2608,
+        "lines": 241,
+        "photos": 34,
+        "videos": 0,
+        "maps": 1,
+        "tables": 4,
+        "quotes": 6,
+        "headings": 0,
+        "dividers": 2,
+        "linkCards": 1,
+        "stickers": 1,
+        "questions": 5,
+        "checkLines": 24,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": true,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 4
+      },
+      "analysis": {
+        "답하는질문": [
+          "마곡 코엑스 맛집 추천",
+          "마곡에서 초밥 먹을 만한 곳",
+          "아이와 함께 갈 마곡 식당"
+        ],
+        "인용될만한문단": "스시도쿠는 당일제조를 원칙으로 하여 생선에서 비린내가 전혀 나지 않으며, 밥알이 알알이 살아있어 맛이 좋습니다.",
+        "정보정리": {
+          "주소": "서울특별시 강서구 마곡중앙로 143 르웨스트시티 본동 지하2층 222호",
+          "영업시간": "11시~21시",
+          "주차": "2시간 무료",
+          "가격": "본품 스시 정식 19,900원, 명품 스시 특정식 25,900원, 연어 스시 정식 26,900원",
+          "웨이팅": "주말 오후 5시경 방문했을 때는 웨이팅 없었음"
+        },
+        "제목공식": "마곡코엑스맛집 + 스시도쿠! + 초밥을 막 퍼줌",
+        "도입부": "마곡 코엑스에 아이랑 가족끼리 전시회를 보러 갔다가 아이가 좋아하는 초밥을 먹으러 가기로 했습니다.",
+        "철정보": "2026년 11월 28일 실제 방문 후 작성",
+        "따라할점": [
+          "사진을 많이 첨부하여 글의 분위기를 생생하게 전달하기",
+          "방문 팁을 상세히 제공하여 독자의 편의 돕기"
+        ]
+      }
+    },
+    {
+      "blog": "junglks",
+      "mine": false,
+      "title": "경기도 자연휴양림 겨울에 가야 진짜인 곳 추천 BEST3",
+      "logNo": "224496840580",
+      "category": "숙박코스",
+      "date": "Sun, 29 Nov 2026 16:50:00 +0900",
+      "shape": {
+        "titleLen": 31,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 2949,
+        "lines": 215,
+        "photos": 46,
+        "videos": 0,
+        "maps": 1,
+        "tables": 5,
+        "quotes": 6,
+        "headings": 0,
+        "dividers": 7,
+        "linkCards": 2,
+        "stickers": 1,
+        "questions": 2,
+        "checkLines": 28,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": true,
+          "주차": true,
+          "가격": true,
+          "웨이팅": true,
+          "예약": true,
+          "메뉴": false,
+          "화장실": true,
+          "좌석": true
+        },
+        "prices": 8
+      },
+      "analysis": {
+        "답하는 질문": [
+          "경기도 자연휴양림 추천 목록",
+          "겨울에 갈만한 경기도 자연휴양림 BEST3",
+          "경기도 대가족 여행 숙소 추천"
+        ],
+        "인용될만한 문단": "경기도 자연휴양림 3곳을 3위부터 소개할게요.",
+        "정보 정리": {
+          "운악산 자연휴양림": {
+            "주소": "경기 포천시 화현면 화동로 184",
+            "주차": "숙박객 무료",
+            "입장료": "어른 1,000원 (숙박객 면제)",
+            "이용 시간": "09:00~18:00 / 입실 15:00, 퇴실 11:00",
+            "휴무": "매주 화요일"
+          },
+          "강씨봉 자연휴양림": {
+            "주소": "경기 가평군 북면 논남기길 520",
+            "주차": "휴양림 내 주차장 이용 가능",
+            "입장료": "어른 1,000원, 청소년·군인 600원, 어린이 300원",
+            "이용 시간": "동절기(11~3월) 07:00~18:00"
+          },
+          "동두천 자연휴양림": {
+            "주소": "경기 동두천시 탑동가산로 1",
+            "주차": "숙박객 무료",
+            "입장료": "성인 2,000원, 어린이 1,000원",
+            "이용 시간": "09:00~18:00 / 입실 15:00, 퇴실 11:00",
+            "휴무": "매주 월요일 (7~8월 성수기는 무휴)"
+          }
+        },
+        "제목 공식": "경기도 자연휴양림 겨울에 가야 진짜인 곳 추천 BEST3",
+        "도입부": "자연휴양림은 기본 인원이 넉넉하고 가격도 비교가 안 되게 저렴해요. 그런데 여름 계곡으로만 알던 경기도 휴양림이 겨울에 가니까 완전히 다른 얼굴이더라고요.",
+        "철 정보": "겨울 시즌에 맞춘 경기도 자연휴양림 소개 글입니다.",
+        "따라할 점": [
+          "여행 장소별 상세 정보 제공 (주소, 주차, 입장료, 이용 시간, 휴무일 등)",
+          "각 장소의 특색과 장점을 명확히 설명하여 독자의 흥미 유발",
+          "사진 자료 활용하여 시각적 매력 높임"
+        ]
+      }
+    },
+    {
+      "blog": "djdy1616",
+      "mine": false,
+      "title": "2차로 추천하는 고려대 술집, 누룽지통닭백숙/분식 세트 맛집 <비테라스>",
+      "logNo": "224483087961",
+      "category": "식당/카페/가게",
+      "date": "Tue, 01 Dec 2026 21:00:00 +0900",
+      "shape": {
+        "titleLen": 40,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 682,
+        "lines": 40,
+        "photos": 5,
+        "videos": 0,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 1,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 1,
+        "checkLines": 0,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": true,
+          "메뉴": true,
+          "화장실": true,
+          "좌석": true
+        },
+        "prices": 8
+      },
+      "analysis": {
+        "raw": "{\"답하는질문\": [\"고려대 근처 2차 술집 추천\", \"안암역 인근 분위기 좋은 술집\", \"고려대 비테라스 메뉴 가격\", \"성북구 고려대로 술집 영업시간\", \"안주 맛있는 고려대 술집\"], \"인용될만한문단\": \"사실 몇 번이나 이미 왔었기에 뭐를 파는지와 뭐를 먹을지는 정해진 채 입장.\", \"정보정리\": {\"주소\": \"서울 성북구 고려대로 26길 63 1층\", \"영업시간\": \"10:00~03:00\", \"전화번호\": \"070-7773-7734\", \"화장실여부\": \"남/녀 화장실 구분\", \"주차여부\": \"주차불가(인근 유료주차장 이용)\", \"메뉴\": [{\"메뉴명\": \"누룽지통닭백숙\", \"가격\": \"18000원\"}, {\"메뉴명\": \"풀토핑떡볶이\", \"가격\": \"15000원\"}]}, \"제목공식\": \"<추천하는 장소> <특징적인 부분>\", \"도입부\": \"오랜만에 친구들이랑 만취 파티를 해서 1차를 즐기고 2차로 어딜 갈지 둘러보다가 방문한 <비테라스>.\", \"철정보\": \"\", \"따라할점\": [\"상세하고 친절한 위치 정보 제공\", \"운영 시간 및 연락처 명시\", \"대표 메뉴와 가격 안내\"]"
+      }
+    },
+    {
+      "blog": "djdy1616",
+      "mine": false,
+      "title": "고려대학교 안암오거리 고기맛집, 구워주는 단체 회식 맛집 <제주고깃집>",
+      "logNo": "224482066923",
+      "category": "식당/카페/가게",
+      "date": "Tue, 01 Dec 2026 19:00:00 +0900",
+      "shape": {
+        "titleLen": 39,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 783,
+        "lines": 45,
+        "photos": 6,
+        "videos": 0,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 1,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 0,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": true,
+          "메뉴": true,
+          "화장실": true,
+          "좌석": true
+        },
+        "prices": 6
+      },
+      "analysis": {
+        "답하는질문": [
+          "고려대 근처 고기 맛집 추천",
+          "안암오거리 회식 장소",
+          "안암역 인근 단체 모임 식당"
+        ],
+        "인용될만한문단": "고수의 손놀림으로 겉바속촉으로 구워진 고기가 너무나도 맛있는 편이라 소주를 부르는 곳이다.",
+        "정보정리": {
+          "주소": "서울 성북구 안암로 69-1 (*안암역 3번 출구 438m)",
+          "영업시간": "16:00~23:00",
+          "가격": "제주 생오겹살, 생목살 17,000원, 제주 생가브리살, 생항정살 18,000원, 뒷고기, 덜미살 14,000원, 벌집껍데기 11,000원",
+          "주차": "주차불가(인근 공영주차장 이용)"
+        },
+        "제목공식": "고려대학교 안암오거리 고기맛집 + 구워주는 단체 회식 맛집 + 식당 이름",
+        "도입부": "회식으로 종종 방문했었던 안암오거리의 고깃집 제주도 스타일에 멜젓이 나오는 <제주고깃집> 고려대학교 학생들은",
+        "철정보": "",
+        "따라할점": [
+          "식당 위치와 영업시간을 명확히 기재하여 정보 전달력 높이기",
+          "음식 사진과 함께 메뉴 설명하여 시각적 효과 더하기",
+          "방문 목적(회식, 모임 등)에 따른 추천 이유 제시하기"
+        ]
+      }
+    },
+    {
+      "blog": "djdy1616",
+      "mine": false,
+      "title": "[일본 편의점 음료] 미에로화이바랑 똑같은 <오츠카제약 파이브미니>",
+      "logNo": "224493055748",
+      "category": "일본",
+      "date": "Tue, 01 Dec 2026 15:00:00 +0900",
+      "shape": {
+        "titleLen": 37,
+        "titleBar": false,
+        "titleEmoji": false,
+        "titleBracket": true,
+        "titleQuestion": false,
+        "chars": 363,
+        "lines": 21,
+        "photos": 4,
+        "videos": 0,
+        "maps": 0,
+        "tables": 0,
+        "quotes": 0,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 2,
+        "checkLines": 0,
+        "info": {
+          "주소": false,
+          "영업시간": false,
+          "휴무": false,
+          "주차": false,
+          "가격": false,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": false,
+          "화장실": false,
+          "좌석": false
+        },
+        "prices": 0
+      },
+      "analysis": {
+        "답하는질문": [
+          "일본 편의점 식이섬유 음료 추천",
+          "파이브미니 성분 및 칼로리 정보",
+          "일본여행 중 마시기 좋은 건강 음료",
+          "오츠카제약 파이브미니 한국 미에로화이바 비교",
+          "일본 편의점 가격 저렴한 음료"
+        ],
+        "인용될만한문단": "일본 편의점에서 구매 가능한 오츠카제약의 파이브미니 제품은 한국의 미에로화이바와 비슷한 맛과 성분을 가지고 있으며, 100ml당 50kcal의 저칼로리 음료입니다.",
+        "정보정리": "",
+        "제목공식": "제품명인 '오츠카제약 파이브미니'와 한국에서 유명한 '미에로화이바'와의 유사성을 강조하여 제목을 구성함",
+        "도입부": "일본 편의점에서 보고 궁금해서 사본 일본 미에로화이바 같은 제품 오츠카제약 파이브미니 입니다.",
+        "철정보": "특정 계절이나 행사와 관련된 정보는 없음",
+        "따라할점": [
+          "해외에서 접한 익숙한 제품의 현지 버전 소개",
+          "제품의 성분과 칼로리 등 상세한 영양 정보 제공",
+          "현지 제품을 체험하면서 느낀 장점과 특징을 공유"
+        ]
+      }
+    },
+    {
+      "blog": "haranalice",
+      "mine": true,
+      "title": "망원동 카페 루인ㅣ 감각적인 가구가 돋보이는 미니멀 감성 카페",
+      "logNo": "224498428710",
+      "category": "마포구[홍대ㆍ연남ㆍ망원]",
+      "date": "Tue, 01 Dec 2026 07:30:00 +0900",
+      "shape": {
+        "titleLen": 34,
+        "titleBar": true,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1219,
+        "lines": 75,
+        "photos": 18,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 2,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 4,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 4
+      }
+    },
+    {
+      "blog": "haranalice",
+      "mine": true,
+      "title": "망원동 카페 푸르르ㅣ 가을 감성 즐길 수 있는 반려동물 동반 카페",
+      "logNo": "224494179661",
+      "category": "마포구[홍대ㆍ연남ㆍ망원]",
+      "date": "Mon, 30 Nov 2026 07:00:00 +0900",
+      "shape": {
+        "titleLen": 36,
+        "titleBar": true,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1354,
+        "lines": 91,
+        "photos": 16,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 2,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 3,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 2
+      }
+    },
+    {
+      "blog": "haranalice",
+      "mine": true,
+      "title": "홍제역 카페 버터와나이프ㅣ 화사하고 조용한 분위기의 토스트 맛집 카페",
+      "logNo": "224494189609",
+      "category": "서대문구[연희ㆍ신촌]/은평구",
+      "date": "Sun, 29 Nov 2026 07:30:00 +0900",
+      "shape": {
+        "titleLen": 38,
+        "titleBar": true,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1861,
+        "lines": 116,
+        "photos": 28,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 2,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 4,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": true,
+          "주차": false,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": true,
+          "좌석": true
+        },
+        "prices": 3
+      }
+    },
+    {
+      "blog": "haranalice",
+      "mine": true,
+      "title": "문래동 펍 러프ㅣ 다양한 수제맥주가 준비된 스탠딩 맥주 바",
+      "logNo": "224494183400",
+      "category": "영등포/강서/양천/구로/관악",
+      "date": "Sat, 28 Nov 2026 08:00:00 +0900",
+      "shape": {
+        "titleLen": 32,
+        "titleBar": true,
+        "titleEmoji": false,
+        "titleBracket": false,
+        "titleQuestion": false,
+        "chars": 1265,
+        "lines": 83,
+        "photos": 18,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 2,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 4,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": false,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": true,
+          "좌석": false
+        },
+        "prices": 4
+      }
+    },
+    {
+      "blog": "haranalice",
+      "mine": true,
+      "title": "홍대 카페 푸토(futo)︎ㅣ 아늑한 감성의 프렌치토스트 맛집",
+      "logNo": "224493961149",
+      "category": "마포구[홍대ㆍ연남ㆍ망원]",
+      "date": "Fri, 27 Nov 2026 07:20:00 +0900",
+      "shape": {
+        "titleLen": 34,
+        "titleBar": true,
+        "titleEmoji": false,
+        "titleBracket": true,
+        "titleQuestion": false,
+        "chars": 1219,
+        "lines": 82,
+        "photos": 28,
+        "videos": 1,
+        "maps": 1,
+        "tables": 0,
+        "quotes": 2,
+        "headings": 0,
+        "dividers": 1,
+        "linkCards": 0,
+        "stickers": 0,
+        "questions": 0,
+        "checkLines": 2,
+        "info": {
+          "주소": true,
+          "영업시간": true,
+          "휴무": true,
+          "주차": true,
+          "가격": true,
+          "웨이팅": false,
+          "예약": false,
+          "메뉴": true,
+          "화장실": false,
+          "좌석": true
+        },
+        "prices": 3
+      }
+    }
+  ]
+}
