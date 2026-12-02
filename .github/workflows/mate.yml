@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       token_budget:
-        description: "이번 회차에 쓸 토큰 상한 (입력+출력). 시험은 40000"
-        default: "40000"
+        description: "이번 회차에 쓸 토큰 상한 (입력+출력). 1차는 250000"
+        default: "250000"
       posts_per_blog:
         description: "블로그마다 읽을 최근 글 수"
         default: "3"

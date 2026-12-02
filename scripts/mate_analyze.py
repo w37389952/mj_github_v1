@@ -37,12 +37,17 @@ OUT = ROOT / "analysis" / "mate"
 STOP_AFTER = date(2026, 12, 28)
 
 BLOGS_FILE = OUT / "blogs.txt"
+# 사용자가 직접 골라 저장한 글(블로그아이디/글번호). 최근 글보다 먼저 읽는다.
+PICKS_FILE = OUT / "picks.txt"
 # 워크플로는 저장소 변수가 없으면 빈 문자열을 넘긴다. 빈 값은 '안 정함'으로 본다.
 _env = lambda k, d: (os.environ.get(k) or "").strip() or d
 MY_BLOG = _env("MY_BLOG_IDS", "haranalice").split(",")[0].strip()
 POSTS_PER_BLOG = int(_env("POSTS_PER_BLOG", "3"))
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "40000"))
 USE_CLOVA = _env("USE_CLOVA", "1") == "1"
+# 끝에 하이퍼클로바X로 모아 정리하는 단계. 2026-12-01 시험에서 뻔한 말만 나와
+# 기본은 끈다. 모아 정리하는 것은 글마다 뽑은 결과를 보고 따로 한다.
+SUMMARY = _env("SUMMARY", "0") == "1"
 MODEL = _env("CLOVA_MODEL", "HCX-005")
 CLOVA_KEY = os.environ.get("CLOVA_STUDIO_KEY", "").strip()
 CLOVA_URL = f"https://clovastudio.stream.ntruss.com/v3/chat-completions/{MODEL}"
@@ -230,6 +235,31 @@ def main():
         sys.exit(1)
 
     posts = []
+    picks = []
+    if PICKS_FILE.exists():
+        for line in PICKS_FILE.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*([A-Za-z0-9_-]+)/(\d{9,})", line)
+            if m:
+                picks.append((m.group(1), m.group(2)))
+    for blog_id, log_no in picks:
+        try:
+            html = page_of(blog_id, log_no)
+        except Exception as exc:
+            print(f"  {blog_id}/{log_no} 실패: {exc}", file=sys.stderr)
+            continue
+        title = re.search(r'<meta property="og:title" content="([^"]*)"', html)
+        title = htmllib.unescape(title.group(1)) if title else ""
+        text = text_of(html)
+        if len(text) < 300:
+            continue
+        posts.append({"blog": blog_id, "mine": False, "picked": True, "title": title,
+                      "logNo": log_no, "category": "", "date": "",
+                      "shape": shape(title, html, text), "_text": text})
+        time.sleep(0.6)
+    if picks:
+        print(f"  고른 글: {len(posts)}편")
+    seen = {(p["blog"], p["logNo"]) for p in posts}
+
     for blog_id in blogs + [MY_BLOG]:
         mine = blog_id == MY_BLOG
         try:
@@ -238,6 +268,8 @@ def main():
             print(f"  {blog_id} RSS 실패: {exc}", file=sys.stderr)
             continue
         for item in items:
+            if (blog_id, item["logNo"]) in seen:
+                continue
             try:
                 html = page_of(blog_id, item["logNo"])
             except Exception as exc:
@@ -281,7 +313,7 @@ def main():
             time.sleep(1.0)
 
     summary = None
-    if clova_on and stopped != "오류":
+    if clova_on and SUMMARY and stopped != "오류":
         done = [{"blog": p["blog"], "title": p["title"], "shape": p["shape"], "analysis": p.get("analysis")}
                 for p in posts if not p["mine"] and p.get("analysis")]
         mine = [{"title": p["title"], "shape": p["shape"]} for p in posts if p["mine"]]
