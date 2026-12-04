@@ -1,0 +1,23 @@
+[
+  {
+    "at": "2026-12-04T18:53:49+00:00",
+    "model": "HCX-005",
+    "images": 61,
+    "promptTokens": 110934,
+    "completionTokens": 4490,
+    "wonGuess": 161.1,
+    "perImage": 1819,
+    "budget": 120000,
+    "errors": 0,
+    "mode": "dataUriPrefixed",
+    "stoppedByError": false,
+    "lastError": null,
+    "probe": [
+      {
+        "mode": "dataUriPrefixed",
+        "ok": true,
+        "error": null
+      }
+    ]
+  }
+]

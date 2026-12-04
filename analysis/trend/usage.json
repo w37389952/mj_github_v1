@@ -1,0 +1,11 @@
+[
+  {
+    "at": "2026-12-04T18:55:32+00:00",
+    "model": "HCX-005",
+    "calls": 12,
+    "promptTokens": 45763,
+    "completionTokens": 3708,
+    "wonGuess": 75.7,
+    "budget": 400000
+  }
+]
