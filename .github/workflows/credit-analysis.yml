@@ -15,6 +15,9 @@ on:
       token_budget:
         description: "썸네일 분석 토큰 상한 (입력+출력)"
         default: "120000"
+      strip_n:
+        description: "통합검색 사진 줄에서 글마다 앞 몇 장을 읽을까 (1이면 대표 사진만)"
+        default: "4"
       trend:
         description: "요즘 뜨는 메뉴·컨셉 리포트도 돌릴까 (1이면 돌림)"
         default: "1"
@@ -47,6 +50,7 @@ jobs:
           MAX_IMAGES: ${{ inputs.max_images }}
           KEYWORD_LIMIT: ${{ inputs.keyword_limit }}
           TOKEN_BUDGET: ${{ inputs.token_budget }}
+          STRIP_N: ${{ inputs.strip_n }}
         run: python scripts/thumbs.py
 
       - name: 요즘 뜨는 메뉴·컨셉
