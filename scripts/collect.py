@@ -13,6 +13,14 @@
   간판 교체 : 인허가는 그 전이지만 최근 WINDOW_DAYS 안에 기록이 수정된 곳
               (기존 허가를 넘겨받아 상호만 바뀌는 경우가 여기 들어온다)
 
+두 번째 출처 (2026-12-04부터)
+  행안부 전국 인허가 API(scripts/national.py)에서 최근 90일 인허가를 따로 받아 합친다.
+  서울시 일반음식점 목록이 11/6~11/23분을 통째로 빠뜨린 일이 있어서다. 한쪽에만 있는
+  가게도 넣고, 열흘 넘게 늦게 처음 보인 가게에는 'recovered'(되찾음)를 붙인다.
+  끝나면 health.py가 날짜 빈칸·멈춤·못 받은 페이지를 살펴 data/health.json에 남기고,
+  문제가 있으면 alert.py가 알린다. 수집이 실패하면 retry.yml이 6시간 뒤 한 번만 다시 돌리고,
+  그래도 안 되면 다음 날 밤 수집이 밀린 날까지 한 번에 채운다.
+
 인증키 없이 돌려보려면 SEOUL_API_KEY=sample — 단, 요청당 5건까지만 응답한다.
 """
 
@@ -133,10 +141,22 @@ def fetch(service, start, end, attempts=6):
             delay = min(delay * 2, 60)
 
 
+# 끝까지 못 받은 페이지. 건강 점검(health.py)이 읽어 경고를 띄우고 다시 돌린다.
+UNRESOLVED_PAGES = []
+
+# 건너뛴 페이지를 다시 받기 전에 기다릴 초. 잠깐 끊긴 것은 대개 1~2분이면 풀린다.
+RETRY_WAITS = (20, 90)
+
+
 def fetch_all(service):
     """전체 행을 페이지 단위로 흘려보낸다.
 
     일반음식점은 53만 행이라 한꺼번에 메모리에 올리지 않는다.
+
+    예전에는 실패한 페이지를 건너뛰고 끝냈다. 그 1,000건 안에 새 가게가 있었다면
+    그날은 조용히 빠졌다. 이제는 끝에 가서 건너뛴 페이지를 두 번 더 받아 보고,
+    그래도 못 받은 것은 UNRESOLVED_PAGES에 남긴다. 남은 것이 있으면 건강 점검이
+    경고를 띄우고, 다음 밤 수집 때 다시 받는다.
     """
     total, rows = fetch(service, 1, PAGE)
     print(f"  {service}: 전체 {total:,}건", file=sys.stderr)
@@ -145,17 +165,17 @@ def fetch_all(service):
         print("  (샘플키 — 5건만 수집합니다)", file=sys.stderr)
         return
 
-    skipped = 0
+    skipped = []
     start = PAGE + 1
     while start <= total:
         end = min(start + PAGE - 1, total)
         try:
             _, page = fetch(service, start, end)
         except Exception as exc:
-            skipped += 1
-            print(f"    !! {start}~{end} 건너뜀 ({skipped}/{MAX_SKIPPED_PAGES}): {exc}",
+            skipped.append((start, end))
+            print(f"    !! {start}~{end} 건너뜀 ({len(skipped)}/{MAX_SKIPPED_PAGES}): {exc}",
                   file=sys.stderr)
-            if skipped > MAX_SKIPPED_PAGES:
+            if len(skipped) > MAX_SKIPPED_PAGES:
                 raise RuntimeError(
                     f"건너뛴 페이지가 {MAX_SKIPPED_PAGES}개를 넘었습니다. "
                     "일시적 장애가 아닐 수 있으니 중단합니다."
@@ -170,8 +190,28 @@ def fetch_all(service):
             print(f"    ... {start:,}/{total:,}", file=sys.stderr)
         time.sleep(0.05)
 
+    for wait in RETRY_WAITS:
+        if not skipped:
+            break
+        print(f"  {service}: 건너뛴 {len(skipped)}개 페이지를 {wait}초 뒤 다시 받습니다.",
+              file=sys.stderr)
+        time.sleep(wait)
+        left = []
+        for s, e in skipped:
+            try:
+                _, page = fetch(service, s, e)
+            except Exception as exc:
+                left.append((s, e))
+                print(f"    !! {s}~{e} 또 실패: {exc}", file=sys.stderr)
+                continue
+            yield from page
+        skipped = left
+
+    for s, e in skipped:
+        UNRESOLVED_PAGES.append({"service": service, "start": s, "end": e})
     if skipped:
-        print(f"  {service}: {skipped}개 페이지를 건너뛰었습니다.", file=sys.stderr)
+        print(f"  {service}: 끝내 못 받은 페이지 {len(skipped)}개 — 경고로 남깁니다.",
+              file=sys.stderr)
 
 
 def clean(value):
@@ -296,7 +336,7 @@ TRACKED = {
 }
 
 
-def stamp_history(items, seen, today):
+def stamp_history(items, seen, today, mark_recovered=False):
     """처음 등장한 날짜, 마지막으로 달라진 날짜, 바뀐 항목을 표시한다.
 
     상호가 바뀌었다는 것은 대개 그 자리에 다른 가게가 들어왔다는 뜻이라
@@ -319,6 +359,17 @@ def stamp_history(items, seen, today):
         # 날짜가 비어 있으면 견줄 수 없으니 예전처럼 오늘로 본다.
         fresh = bool(seen) and (not fallback or fallback >= stale)
         item["firstSeen"] = (before or {}).get("first") or (today if fresh else fallback)
+
+        # 열흘 넘게 지난 신고가 이제야 처음 보이면 그동안 놓쳤던 곳이다. 원본이 비었다가
+        # 채워졌거나, 서울시 목록엔 없고 전국 목록에만 있던 곳이다. firstSeen을 신고일로
+        # 두면 NEW에도 '끼어듦'에도 안 잡혀 아무도 모르고 지나간다(2026-11 일반음식점
+        # 600곳이 그랬다). 그래서 '되찾음' 표시를 따로 달아 화면에서 모아 보게 한다.
+        if (before or {}).get("recovered"):
+            item["recovered"] = before["recovered"]
+        elif (mark_recovered and before is None and seen
+              and item["licenseDate"] and item["licenseDate"] < stale):
+            item["recovered"] = {"on": today,
+                                 "why": "national" if item.get("src") == "n" else "late"}
 
         changes = []
         if before:
@@ -417,6 +468,94 @@ def check_coords(items):
         print(f"  좌표를 그대로 써도 됩니다(가게 앞뒤 정도 차이).")
 
 
+def _same_shop_key(item):
+    """관리번호가 서로 다르게 적혀도 같은 가게인지 가리는 열쇠."""
+    name = "".join(ch for ch in item.get("name", "") if ch.isalnum()).lower()
+    return (name, item.get("licenseDate", ""), item.get("district", ""))
+
+
+def merge_national(opened, cutoff, counts):
+    """전국 API에서 최근 인허가를 받아 서울시 목록과 합친다.
+
+    서울시 목록에 이미 있으면 '양쪽에 있음(sn)'으로 표시만 하고, 없으면 새로 넣는다
+    (전국에만 있음: n). 키가 없거나 API가 막히면 서울시 목록만으로 간다 — 이때는
+    건강 점검이 경고로 알린다. 돌려주는 값은 health.json에 남길 출처 상태다.
+    """
+    try:
+        import national
+    except Exception as exc:                # pragma: no cover
+        return {"enabled": False, "error": f"모듈을 읽지 못함: {exc}"}
+    if not national.enabled():
+        print("전국 API 인증키(DATA_GO_KR_KEY)가 없어 서울시 목록만 씁니다.", file=sys.stderr)
+        return {"enabled": False}
+
+    by_id = {p["id"]: p for p in opened if p.get("id")}
+    by_key = {_same_shop_key(p): p for p in opened}
+    stats = {"enabled": True, "services": {}, "matchedById": 0, "matchedByName": 0,
+             "added": 0, "errors": []}
+
+    for category in SERVICES:
+        if category not in national.SERVICES:
+            continue
+        print(f"전국 API 수집 중: {category}", file=sys.stderr)
+        try:
+            for row in national.fetch_since(category, cutoff, stats["services"]):
+                if not national.is_open(row):
+                    continue
+                item = national.normalize(row, category, _district_of_address, geo)
+                if not item["licenseDate"] or item["licenseDate"] < cutoff.isoformat():
+                    continue
+                if UPTAE_FILTER and item["bizType"] not in UPTAE_FILTER:
+                    continue
+                if DISTRICTS and item["district"] not in DISTRICTS:
+                    continue
+                if is_excluded(item["name"]) or item["bizType"] in EXCLUDE_UPTAE:
+                    continue
+                tally_national(counts, item)
+                mine = by_id.get(item["id"]) if item["id"] else None
+                if mine is not None:
+                    stats["matchedById"] += 1
+                else:
+                    mine = by_key.get(_same_shop_key(item))
+                    if mine is not None:
+                        stats["matchedByName"] += 1
+                if mine is not None:
+                    if mine.get("src") == "s":
+                        mine["src"] = "sn"
+                    continue
+                item["src"] = "n"
+                opened.append(item)
+                if item["id"]:
+                    by_id[item["id"]] = item
+                by_key[_same_shop_key(item)] = item
+                stats["added"] += 1
+        except national.SourceError as exc:
+            # 키가 틀렸거나 활용신청이 안 된 API다. 나머지 영업 종류도 같은 키라
+            # 대개 같이 막히지만, API마다 신청을 따로 하므로 계속 시도해 본다.
+            stats["errors"].append({"category": category, "error": str(exc)[:300]})
+            print(f"  전국 API {category}: {exc}", file=sys.stderr)
+        except Exception as exc:
+            stats["errors"].append({"category": category, "error": str(exc)[:300]})
+            print(f"  전국 API {category} 실패: {exc}", file=sys.stderr)
+
+    print(f"전국 API: 관리번호로 맞춘 곳 {stats['matchedById']:,} · 이름으로 맞춘 곳 "
+          f"{stats['matchedByName']:,} · 서울시 목록에 없어 더한 곳 {stats['added']:,}",
+          file=sys.stderr)
+    return stats
+
+
+def tally_national(counts, item):
+    by_day = counts["national"].setdefault(item["category"], {})
+    by_day[item["licenseDate"]] = by_day.get(item["licenseDate"], 0) + 1
+
+
+def _district_of_address(address):
+    for part in (address or "").split():
+        if part.endswith("구") and len(part) >= 2:
+            return part
+    return ""
+
+
 def dedupe(items):
     """관리번호가 같은 건은 한 번만 남긴다."""
     seen_ids = set()
@@ -438,6 +577,7 @@ def snapshot(items):
             "modifiedDate": p.get("modifiedDate"),
             # 찾아본 결과를 남긴다. 빈 dict는 '없었다'는 뜻이라 다시 안 부른다.
             **({"naver": p["naver"]} if "naver" in p else {}),
+            **({"recovered": p["recovered"]} if p.get("recovered") else {}),
             **{f: p.get(f) for f in TRACKED},
         }
         for p in items
@@ -459,17 +599,27 @@ def main():
     cutoff = today - timedelta(days=WINDOW_DAYS)
     opened, changed = [], []
     excluded = 0
+    # 버린 까닭별로 센다. 거름망이 잘못 걸러도 숫자로 드러나게 하려는 것이다.
+    dropped = {"영업 아님": 0, "인허가일 없음": 0, "인허가일 깨짐": 0, "다른 지역": 0}
+    # 출처별·영업 종류별·인허가일별 개수. 건강 점검이 날짜 빈칸을 찾는 데 쓴다.
+    counts = {"seoul": {}, "national": {}}
+
+    def tally(source, item):
+        by_day = counts[source].setdefault(item["category"], {})
+        by_day[item["licenseDate"]] = by_day.get(item["licenseDate"], 0) + 1
 
     for category, service in SERVICES.items():
         print(f"수집 중: {category}", file=sys.stderr)
         for row in fetch_all(service):
             if clean(row.get("TRDSTATEGBN")) != TRDSTATE_OPEN:
+                dropped["영업 아님"] += 1
                 continue
             if UPTAE_FILTER and clean(row.get("UPTAENM")) not in UPTAE_FILTER:
                 continue
 
             approved = parse_date(row.get("APVPERMYMD"))
             if approved is None:
+                dropped["인허가일 깨짐" if clean(row.get("APVPERMYMD")) else "인허가일 없음"] += 1
                 continue
             modified = parse_date(row.get("LASTMODTS"))
 
@@ -482,10 +632,14 @@ def main():
 
             item = normalize(row, category)
             if DISTRICTS and item["district"] not in DISTRICTS:
+                dropped["다른 지역"] += 1
                 continue
             if is_excluded(item["name"]) or item["bizType"] in EXCLUDE_UPTAE:
                 excluded += 1
                 continue
+            item["src"] = "s"
+            if bucket is opened:
+                tally("seoul", item)
             bucket.append(item)
 
     # 원본이 같은 관리번호를 두 번 주는 경우가 있다(푸드트럭에서 특히 잦다).
@@ -493,13 +647,15 @@ def main():
     opened = dedupe(opened)
     changed = dedupe(changed)
 
+    national_stats = merge_national(opened, cutoff, counts)
+
     opened.sort(key=lambda p: (p["licenseDate"], p["name"]), reverse=True)
     changed.sort(key=lambda p: (p["modifiedDate"], p["name"]), reverse=True)
 
     DATA_DIR.mkdir(exist_ok=True)
     seen_opened = load_seen(DATA_DIR / "seen.json")
     seen_changed = load_seen(DATA_DIR / "seen-changed.json")
-    stamp_history(opened, seen_opened, today.isoformat())
+    stamp_history(opened, seen_opened, today.isoformat(), mark_recovered=True)
     stamp_history(changed, seen_changed, today.isoformat())
 
     # 네이버 지역 검색으로 공식 링크를 채운다. 목록이 최신순이라 앞쪽부터
@@ -549,6 +705,24 @@ def main():
     print(f"  신규 오픈: {len(opened):,}곳")
     print(f"  간판 교체: {len(changed):,}곳")
     print(f"  체인 제외: {excluded:,}곳")
+    print(f"  버린 까닭: {dropped}")
+    recovered_now = sum(1 for p in opened if (p.get("recovered") or {}).get("on") == today.isoformat())
+    if recovered_now:
+        print(f"  오늘 되찾은 곳(열흘 넘게 늦게 처음 보인 곳): {recovered_now:,}곳")
+
+    # 날짜 빈칸·멈춤·못 받은 페이지를 살펴 data/health.json에 남긴다.
+    # 여기서 넘어져도 그날 자료는 지킨다.
+    try:
+        import health
+        report = health.check(
+            today=today, cutoff=cutoff, opened=opened, counts=counts,
+            unresolved_pages=UNRESOLVED_PAGES, national=national_stats,
+            dropped=dropped, excluded=excluded,
+        )
+        write_json(DATA_DIR / "health.json", report)
+        health.print_report(report)
+    except Exception as exc:                # pragma: no cover
+        print(f"건강 점검 중 넘어졌습니다(수집 결과는 그대로 둡니다): {exc}", file=sys.stderr)
 
 
 if __name__ == "__main__":
