@@ -355,20 +355,23 @@ def main():
         it.update({k: v for k, v in info[key].items()})
         it["visitors"] = vis[it["blogId"]]
 
-    # 사진 읽기. 시험 회차(사진 수십 장)에도 칸마다 고르게 들어가도록 묶음을 돌아가며 뽑는다.
+    # 사진 읽기. 방문자가 몰리는 통합검색이 기준이다(사용자 요청, 2026-12-04).
+    # 통합검색 1~3위를 한 바퀴에 두 장씩 가장 먼저 뽑고, 나머지 묶음은 견줄 거리로 한 장씩 섞는다.
+    # 사진 수십 장짜리 시험 회차에도 묶음마다 몇 장씩은 들어간다.
     queues = [
-        [it for it in items if it["surface"] == "tab" and it["rank"] <= 3],
-        [it for it in items if it["surface"] == "all" and it["rank"] <= 3],
-        [it for it in items if it["surface"] == "mate"],
-        [it for it in items if it["surface"] == "mine"],
-        [it for it in items if it["surface"] == "tab" and it["rank"] > 3],
-        [it for it in items if it["surface"] == "all" and it["rank"] > 3],
+        ([it for it in items if it["surface"] == "all" and it["rank"] <= 3], 2),
+        ([it for it in items if it["surface"] == "all" and it["rank"] > 3], 1),
+        ([it for it in items if it["surface"] == "mine"], 1),
+        ([it for it in items if it["surface"] == "mate"], 1),
+        ([it for it in items if it["surface"] == "tab" and it["rank"] <= 3], 1),
+        ([it for it in items if it["surface"] == "tab" and it["rank"] > 3], 1),
     ]
     order = []
-    while any(queues):
-        for q in queues:
-            if q:
-                order.append(q.pop(0))
+    while any(q for q, _ in queues):
+        for q, weight in queues:
+            for _ in range(weight):
+                if q:
+                    order.append(q.pop(0))
     labels, shown, stop = {}, 0, False
     for it in order:
         url = it.get("thumb")
