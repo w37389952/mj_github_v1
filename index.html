@@ -19,6 +19,8 @@
     --badge-rest-ink: #3f6b34;
     --badge-general: #e9e7f5;
     --badge-general-ink: #4f4691;
+    --warn: #a24b0c;
+    --warn-soft: #fcefe2;
     --radius: 14px;
   }
   @media (prefers-color-scheme: dark) {
@@ -35,6 +37,8 @@
       --badge-rest-ink: #a4cf97;
       --badge-general: #2e2b42;
       --badge-general-ink: #b3aae6;
+      --warn: #f2a65e;
+      --warn-soft: #3a2614;
     }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -267,6 +271,17 @@
     background: var(--accent-soft); color: var(--accent);
     border: 1px solid var(--accent); text-decoration: none;
   }
+  /* 원본이 비었다가 나중에 되찾은 곳. 놓쳤던 곳이라 눈에 띄게 둔다. */
+  .badge.recovered {
+    background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn);
+  }
+  /* 수집 경고. 서비스를 내기 전이라도 자료에 빈칸이 있으면 숨기지 않고 알린다. */
+  .health-note {
+    background: var(--warn-soft); border: 1px solid var(--warn); color: var(--ink);
+    border-radius: 12px; padding: 10px 12px; font-size: 13.5px;
+  }
+  .health-note b { color: var(--warn); }
+  .health-note ul { margin: 6px 0 0; padding-left: 18px; }
   /* 상호가 바뀐 것은 그 자리에 다른 가게가 들어왔다는 뜻이라 가장 중요하다. */
   .badge.change.strong {
     background: var(--accent); color: var(--bg); border-color: var(--accent);
@@ -424,6 +439,10 @@
   <div class="tab-hint added-note" id="addedNote" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
   <!-- '다 봤어요'를 잘못 눌렀을 때 되돌리는 길. 안내 기간(30일) 안에만 보인다. -->
   <button type="button" class="seen-btn" id="reopenAdded" hidden></button>
+  <!-- 밤 수집에서 빈칸·멈춤을 찾으면 뜨는 경고. 내용은 data/health.json을 보고 그린다. -->
+  <div class="tab-hint health-note" id="healthNote" hidden></div>
+  <!-- 원본이 비었다가 나중에 되찾은 가게 안내. '그동안 놓친 곳' 안내와 같은 꼴이다. -->
+  <div class="tab-hint added-note" id="recoveredNote" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
   <div class="tab-hint" id="blogNote" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <button type="button" class="stats-toggle" id="onlyStrong" style="margin:0"></button>
     <span id="blogWhy"></span>
@@ -466,6 +485,8 @@
         <option value="제과점영업">제과점(빵집)</option>
         <option value="즉석판매제조가공업">즉석판매제조가공(로스팅·수제청·디저트·반찬 등)</option>
         <option value="small">면적이 작게 적힌 곳 (10㎡ 미만 · 다시 보기)</option>
+        <option value="recovered">놓쳤다가 되찾은 곳 (원본 빈칸 메움)</option>
+        <option value="gapdays">자료가 비었던 날 신고한 곳 (빈 수집날)</option>
       </select>
       <select id="monthFilter" class="field"><option value="">전체 기간</option></select>
       <button type="button" class="multi-btn" id="rangeToggle">기간검색 <span class="caret">▾</span></button>
@@ -550,7 +571,9 @@ const TABS = {
 let activeTab = "opened";
 // 간판 교체 탭에서 '바뀐 내용 아는 것만' 볼지. 탭을 옮기면 풀린다.
 let onlyKnownChanges = false;
-let onlyFresh = false;               // NEW 붙은 것(지난번 본 뒤로 들어온 것)만
+let onlyFresh = false;
+let recoveredBatch = "";             // '되찾은 곳' 안내에서 고른 날(그날 되찾은 것만)
+let HEALTH = null;                   // data/health.json — 밤 수집의 빈칸·멈춤 점검 결과               // NEW 붙은 것(지난번 본 뒤로 들어온 것)만
 let onlyMapped = false;              // 신고 뒤 지도에 막 올라온 것만
 
 /* 블로그 검색은 '연남동 신상카페'처럼 지명과 신상 낌새를 함께 보낸다.
@@ -605,6 +628,8 @@ const ADDITIONS = [
 ];
 const ADDITION_DAYS = 30;
 const ADDITION_SEEN_KEY = "seoul-radar:additionsSeen";
+// '되찾은 곳' 안내에서 '다 봤어요'를 누른 날들. 새로 되찾은 날이 생기면 안내가 다시 뜬다.
+const RECOVERED_SEEN_KEY = "seoul-radar:recoveredSeen";
 
 function isOpeningNews(p) {
   const title = p.title || "";
@@ -1771,6 +1796,7 @@ function matches(place, f, t) {
      이런 가게를 놓친다. 그래서 신고일과 상관없이 '새로 들어온 것'만 볼 수 있게 한다. */
   if (onlyFresh && !isUnseenLate(place)) return false;
   if (onlyMapped && !place.mapSeen) return false;
+  if (recoveredBatch && (place.recovered || {}).on !== recoveredBatch) return false;
   if (t.kind === "blog") return matchesPost(place, f);
   // 무엇이 바뀌었는지 아는 것만 보겠다고 했으면 그것만 남긴다.
   if (onlyKnownChanges && activeTab === "changed"
@@ -1787,6 +1813,10 @@ function matches(place, f, t) {
     if (f.category === "both" ? place.sources.length < 2 : !place.sources.includes(f.category)) return false;
   } else if (f.category === "small") {
     if (!isSmallArea(place)) return false;
+  } else if (f.category === "recovered") {
+    if (!place.recovered) return false;
+  } else if (f.category === "gapdays") {
+    if (!gapOf(place)) return false;
   } else if (f.category && place.category !== f.category) return false;
   if (f.month && !day.startsWith(f.month)) return false;
   if (f.from && day < f.from) return false;
@@ -1937,6 +1967,7 @@ function render() {
             ${p.bizType ? `<span class="badge plain biz-badge"></span>` : ""}
             <span class="badge plain district-badge"></span>
             ${lateBadge(t, p)}
+            ${recoveredBadge(p)}
             ${p.mapSeen ? `<a class="badge mapped" target="_blank" rel="noopener" title="신고 뒤 지도에 새로 올라온 날입니다. 문을 열었다는 신호예요.">📍 지도 등록 ${Number(p.mapSeen.slice(5, 7))}/${Number(p.mapSeen.slice(8, 10))}</a>` : ""}
             ${isPopupBooth(p) ? `<span class="badge change" title="상호에 '한시적'이 붙은 곳입니다. 백화점·행사장에서 며칠만 여는 부스라 신상 가게와는 다릅니다.">행사 부스</span>` : ""}
           </div>
@@ -2061,6 +2092,101 @@ function drawAddedNote(add, places) {
     seenThisVisit.add(add.key);
     store(ADDITION_SEEN_KEY, JSON.stringify(seenAdditions()));
     if (filtering) clearFilter();
+    resetPaging();
+    refreshForTab();
+  }, true));
+}
+
+/* ---------- 원본 빈칸과 되찾은 가게 (2026-12-04) ----------
+   서울시 일반음식점 자료가 11/6~11/23분을 통째로 빠뜨린 채 다시 실렸다. 밤 수집이
+   이제 두 출처(서울시·행안부 전국)를 합치고, 열흘 넘게 늦게 처음 보인 가게에는
+   recovered = {on: 되찾은 날, why}를 붙인다. 신고일 자리에 섞여 들어가므로
+   '그동안 놓친 곳' 안내와 같은 꼴의 안내로 따로 모아 보게 한다.
+   빈 날짜 자체는 data/health.json의 problems(kind: gap)에 있다. */
+
+const SOURCE_NAME = { seoul: "서울시 자료", national: "전국 자료" };
+
+/** 이 가게가 '자료가 비었던 날'에 신고한 곳이면 그 빈칸 정보, 아니면 null. */
+function gapOf(p) {
+  const gaps = (HEALTH && HEALTH.problems || []).filter(g => g.kind === "gap");
+  return gaps.find(g => g.category === p.category && p.licenseDate >= g.from && p.licenseDate <= g.to) || null;
+}
+
+function recoveredBadge(p) {
+  const r = p.recovered;
+  if (!r || !r.on) return "";
+  const why = r.why === "national"
+    ? `서울시 자료에는 없고 전국 자료에만 있던 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`
+    : `신고하고 열흘 넘게 지나서야 자료에 올라온 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`;
+  return `<span class="badge recovered" title="${why}">🔁 놓쳤다가 되찾음 ${fmtShort(r.on)}</span>`;
+}
+
+function seenRecovered() {
+  try { return JSON.parse(localStorage.getItem(RECOVERED_SEEN_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+
+function drawHealthNote(show) {
+  const box = $("healthNote");
+  const open = (HEALTH && HEALTH.problems || []).filter(p => p.level === "open");
+  box.hidden = !show || !HEALTH || HEALTH.status !== "alert" || !open.length;
+  if (box.hidden) return;
+  box.innerHTML = "";
+  const head = document.createElement("div");
+  head.innerHTML = `<b>⚠ 자료에 빈칸이 있어요</b> (${fmtShort(HEALTH.checkedAt)} 밤 점검)`
+    + (HEALTH.rerun ? " — 몇 시간마다 다시 받는 중이에요." : "");
+  const ul = document.createElement("ul");
+  open.slice(0, 4).forEach(p => {
+    const li = document.createElement("li");
+    li.textContent = p.message;
+    ul.append(li);
+  });
+  box.append(head, ul);
+}
+
+function drawRecoveredNote(places) {
+  const box = $("recoveredNote");
+  const batches = {};
+  places.forEach(p => { if (p.recovered && p.recovered.on) batches[p.recovered.on] = (batches[p.recovered.on] || 0) + 1; });
+  const seen = seenRecovered();
+  const fresh = Object.keys(batches).filter(d => !seen.includes(d)).sort().reverse();
+  box.hidden = !fresh.length && !recoveredBatch;
+  if (box.hidden) return;
+  box.innerHTML = "";
+  const button = (text, onClick, ghost) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = ghost ? "chip ghost" : "chip";
+    b.textContent = text;
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const gaps = (HEALTH && HEALTH.problems || []).filter(g => g.kind === "gap");
+  const where = [...new Set(gaps.map(g => `${g.category} ${fmtShort(g.from)}${g.from === g.to ? "" : "~" + fmtShort(g.to)}`
+    + (g.level === "open" ? "(아직 빔)" : `(${SOURCE_NAME[g.source] || ""} 빔 → 메움)`)))];
+  const msg = document.createElement("span");
+  msg.textContent = "📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 신고일 자리에 섞여 있어요."
+    + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "") + " 되찾은 곳만 골라 보기:";
+  msg.style.flex = "1 1 100%";
+  box.append(msg);
+  const list = recoveredBatch && !fresh.includes(recoveredBatch) ? [recoveredBatch, ...fresh] : fresh;
+  list.forEach(day => {
+    box.append(button(`${fmtShort(day)}에 되찾은 곳 ${batches[day] || 0}곳`, () => {
+      recoveredBatch = day;
+      $("categoryFilter").value = "";
+      $("monthFilter").value = "";
+      $("fromDate").value = "";
+      $("toDate").value = "";
+      resetPaging();
+      refreshForTab();
+    }, recoveredBatch && recoveredBatch !== day));
+  });
+  if (recoveredBatch) {
+    box.append(button("← 전체 보기", () => { recoveredBatch = ""; resetPaging(); refreshForTab(); }, true));
+  }
+  box.append(button("✓ 다 봤어요 · 안내 닫기", () => {
+    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, ...Object.keys(batches)])]));
+    recoveredBatch = "";
     resetPaging();
     refreshForTab();
   }, true));
@@ -2233,6 +2359,10 @@ function refreshForTab() {
      있어서, 우리가 두 번 보고 견줘야 무엇이 달라졌는지 알 수 있다.
      값을 남기기 시작한 것이 2026-07-21이라 그 전에 바뀐 것은 알 길이 없다.
      지금은 몇 건 안 되므로 3,500장 사이에서 찾을 수가 없다. 그래서 따로 센다. */
+  // 수집 경고와 '되찾은 곳' 안내는 신규 오픈 탭에만 띄운다.
+  drawHealthNote(activeTab === "opened");
+  drawRecoveredNote(activeTab === "opened" ? places : []);
+
   // 새 목록을 막 더했을 때만 '그동안 놓친 곳' 안내를 띄운다(ADDITIONS 참고).
   const addition = activeTab === "opened" ? activeAddition() : null;
   $("addedNote").hidden = !addition;
@@ -2478,6 +2608,7 @@ async function openTab(key) {
   onlyFresh = false;
   onlyMapped = false;
   onlyStrongNew = false;
+  recoveredBatch = "";
   const t = tab();
   if (!t.places) {
     if (t.kind === "map") t.places = await loadMapPlaces(t.files);
@@ -2583,6 +2714,7 @@ function init(data) {
     $("toDate").value = "";
     onlyFresh = false;
     onlyMapped = false;
+    recoveredBatch = "";
     drawFreshBtn((tab().places || []).filter(isUnseenLate).length);
     selected.district.clear();
     selected.bizType.clear();
@@ -2620,7 +2752,7 @@ let syncTimer = null;
 
 function syncKeys() {
   return [...Object.values(TABS).flatMap(t => [t.baselineKey, t.lastDayKey, t.lateSeenKey].filter(Boolean)),
-          FIRST_VISIT_KEY, ADDITION_SEEN_KEY, HIDDEN_KEY];
+          FIRST_VISIT_KEY, ADDITION_SEEN_KEY, RECOVERED_SEEN_KEY, HIDDEN_KEY];
 }
 
 function syncStamps() {
@@ -2731,7 +2863,9 @@ if (sb) {
 drawSyncBar();
 
 syncStart()
-  .then(() => fetch("data/latest.json"))
+  // 점검 결과가 없어도(예전 자료) 목록은 그대로 뜬다.
+  .then(() => fetch("data/health.json").then(r => (r.ok ? r.json() : null)).catch(() => null))
+  .then(h => { HEALTH = h; return fetch("data/latest.json"); })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(init)
   .catch(() => {

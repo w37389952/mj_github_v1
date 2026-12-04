@@ -15,6 +15,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write      # 수집에 문제가 생기면 이슈로 알린다(scripts/alert.py)
 
 # concurrency를 여기(워크플로 전체)에 두면 한 시간짜리 수집이 도는 내내
 # 'pages' 자리를 잡고 있어, 화면만 고친 배포가 그 뒤에 줄을 서게 된다.
@@ -23,6 +24,10 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    # 경고태세(watch.yml)가 다시 돌린 수집과 밤 수집이 겹치면 뒤엣것이 기다린다.
+    concurrency:
+      group: collect-data
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
@@ -33,6 +38,8 @@ jobs:
       - name: 수집
         env:
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+          # 두 번째 출처(행안부 전국 인허가). 없으면 서울시 자료만 쓰고 경고로 알린다.
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           WINDOW_DAYS: ${{ vars.WINDOW_DAYS || '90' }}
           DISTRICTS: ${{ vars.DISTRICTS }}
           UPTAE: ${{ vars.UPTAE }}
@@ -98,6 +105,13 @@ jobs:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
         run: python scripts/collect_kakao.py || echo "카카오맵 수집을 건너뜁니다."
 
+      - name: 문제 알림
+        # 건강 점검(data/health.json)에 빈칸·멈춤이 있으면 이슈로 알린다. 실패해도 계속한다.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: python scripts/alert.py || echo "알림을 건너뜁니다."
+
       - name: 결과 커밋
         run: |
           git config user.name "github-actions[bot]"
@@ -115,6 +129,15 @@ jobs:
             sleep 5
           done
           echo "커밋 푸시에 실패했지만 배포는 계속합니다."
+
+      - name: 수집 실패 알림
+        # 앞 단계가 넘어지면 이슈로 알린다. 경고태세(watch.yml)가 곧 다시 돌린다.
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/alert.py failed
 
       - uses: actions/configure-pages@v5
 
