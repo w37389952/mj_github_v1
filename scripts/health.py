@@ -11,7 +11,8 @@
 
 출처마다(서울시·전국) 따로 보고, 합친 목록으로도 본다.
   - 한 출처만 비고 합친 목록은 멀쩡하면 '메움(fixed)' — 사용자에게 알리기만 한다.
-  - 합친 목록도 비면 '열림(open)' — 경고를 띄우고 수집을 다시 돌린다(watch.yml).
+  - 합친 목록도 비면 '열림(open)' — 경고를 띄운다. 다음 밤 수집 때 다시 본다.
+    막힌 문제(멈춤·출처·페이지)가 사흘째 그대로면 alert.py가 장기 문제로 따로 알린다.
 
 원본은 신고 이틀 뒤에 실리고 주말이 끼면 더 늦다. 그래서 최근 LAG_DAYS일은 보지 않는다.
 """
@@ -22,7 +23,6 @@ from datetime import date, timedelta
 LAG_DAYS = 5         # 이보다 최근 날짜는 아직 덜 들어왔을 수 있어 보지 않는다
 LOW_RATIO = 0.3      # 평소의 이 비율도 안 되면 빈칸이다
 MIN_BASE = 3         # 평소 하루 이보다 적은 영업 종류는 날짜 단위로 보지 않는다
-RECENT_DAYS = 14     # 이보다 최근 빈칸만 다시 수집해 볼 가치가 있다
 
 SOURCE_LABEL = {"union": "합친 목록", "seoul": "서울시 자료", "national": "전국 자료"}
 CATEGORY_LABEL = {
@@ -180,7 +180,7 @@ def check(today, cutoff, opened, counts, unresolved_pages, national, dropped, ex
             "level": "open", "kind": "pages", "source": "seoul",
             "pages": unresolved_pages,
             "message": (f"서울시 자료에서 끝내 못 받은 묶음이 {len(unresolved_pages)}개 있어요"
-                        f"(한 묶음 1,000건). 그 안의 새 가게가 빠졌을 수 있어 다시 받을게요."),
+                        f"(한 묶음 1,000건). 그 안의 새 가게가 빠졌을 수 있어요. 다음 밤 수집 때 다시 받아요."),
         })
 
     if nat_on:
@@ -196,7 +196,7 @@ def check(today, cutoff, opened, counts, unresolved_pages, national, dropped, ex
             problems.append({
                 "level": "open", "kind": "source", "source": "national",
                 "failed": [{"category": c, **f} for c, f in failed][:30],
-                "message": f"전국 자료에서 못 받은 자치구 묶음이 {len(failed)}개 있어요. 다시 받을게요.",
+                "message": f"전국 자료에서 못 받은 자치구 묶음이 {len(failed)}개 있어요. 다음 밤 수집 때 다시 받아요.",
             })
 
     recovered = {}
@@ -207,15 +207,11 @@ def check(today, cutoff, opened, counts, unresolved_pages, national, dropped, ex
 
     open_ = [p for p in problems if p["level"] == "open"]
     status = "alert" if open_ else ("warn" if problems else "ok")
-    recent = (today - timedelta(days=RECENT_DAYS)).isoformat()
-    rerun = any(p["kind"] in ("pages", "source", "freeze") or p.get("to", "") >= recent
-                for p in open_)
 
     return {
         "checkedAt": today.isoformat(),
         "checkedThrough": last.isoformat(),
         "status": status,
-        "rerun": rerun,
         "problems": sorted(problems, key=lambda p: (p["level"] != "open", p.get("from", ""))),
         "nationalEnabled": nat_on,
         "national": national,
@@ -235,5 +231,3 @@ def print_report(report):
         print("  전국 자료가 꺼져 있어 서울시 자료만으로 봤어요.")
     for p in report["problems"]:
         print(f"  [{p['level']}] {p['message']}")
-    if report["rerun"]:
-        print("  → 경고태세: 몇 시간 뒤 수집을 다시 돌립니다(watch.yml).")

@@ -282,6 +282,8 @@
   }
   .health-note b { color: var(--warn); }
   .health-note ul { margin: 6px 0 0; padding-left: 18px; }
+  .health-note .notice-long { padding: 6px 0 4px; }
+  .health-note .notice-long + div { margin-top: 8px; border-top: 1px dashed var(--line, #ddd); padding-top: 8px; }
   /* 상호가 바뀐 것은 그 자리에 다른 가게가 들어왔다는 뜻이라 가장 중요하다. */
   .badge.change.strong {
     background: var(--accent); color: var(--bg); border-color: var(--accent);
@@ -573,6 +575,7 @@ let activeTab = "opened";
 let onlyKnownChanges = false;
 let onlyFresh = false;
 let recoveredBatch = "";             // '되찾은 곳' 안내에서 고른 날(그날 되찾은 것만)
+let NOTICE = null;                   // data/notice.json — 장기 문제 알림(켜져 있을 때만 active)
 let HEALTH = null;                   // data/health.json — 밤 수집의 빈칸·멈춤 점검 결과               // NEW 붙은 것(지난번 본 뒤로 들어온 것)만
 let onlyMapped = false;              // 신고 뒤 지도에 막 올라온 것만
 
@@ -2129,12 +2132,26 @@ function seenRecovered() {
 function drawHealthNote(show) {
   const box = $("healthNote");
   const open = (HEALTH && HEALTH.problems || []).filter(p => p.level === "open");
-  box.hidden = !show || !HEALTH || HEALTH.status !== "alert" || !open.length;
+  const gaps = show && HEALTH && HEALTH.status === "alert" && open.length;
+  // 장기 문제(이틀 넘게 수집 실패, 사흘째 안 풀리는 문제)는 어느 탭에서든 맨 위에 띄운다.
+  const longTerm = NOTICE && NOTICE.active;
+  box.hidden = !gaps && !longTerm;
   if (box.hidden) return;
   box.innerHTML = "";
+  if (longTerm) {
+    const lt = document.createElement("div");
+    lt.className = "notice-long";
+    const b = document.createElement("b");
+    b.textContent = "🚨 " + (NOTICE.title || "수집에 오래가는 문제가 있어요");
+    const m = document.createElement("div");
+    m.textContent = NOTICE.message || "";
+    lt.append(b, m);
+    box.append(lt);
+    if (!gaps) return;
+  }
   const head = document.createElement("div");
   head.innerHTML = `<b>⚠ 자료에 빈칸이 있어요</b> (${fmtShort(HEALTH.checkedAt)} 밤 점검)`
-    + (HEALTH.rerun ? " — 몇 시간마다 다시 받는 중이에요." : "");
+    + " — 다음 밤 수집 때 다시 확인해요.";
   const ul = document.createElement("ul");
   open.slice(0, 4).forEach(p => {
     const li = document.createElement("li");
@@ -2864,7 +2881,8 @@ drawSyncBar();
 
 syncStart()
   // 점검 결과가 없어도(예전 자료) 목록은 그대로 뜬다.
-  .then(() => fetch("data/health.json").then(r => (r.ok ? r.json() : null)).catch(() => null))
+  .then(() => fetch("data/notice.json", { cache: "no-store" }).then(r => (r.ok ? r.json() : null)).catch(() => null))
+  .then(n => { NOTICE = n; return fetch("data/health.json").then(r => (r.ok ? r.json() : null)).catch(() => null); })
   .then(h => { HEALTH = h; return fetch("data/latest.json"); })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(init)
