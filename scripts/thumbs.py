@@ -49,6 +49,9 @@ TOP_N = int(_env("TOP_N", "10"))                      # 검색어마다 몇 위�
 MATE_POSTS = int(_env("MATE_POSTS", "10"))            # 메이트 블로그마다 최근 글 몇 편
 MY_POSTS = int(_env("MY_POSTS", "40"))                # 내 글 몇 편
 MAX_IMAGES = int(_env("MAX_IMAGES", "50"))            # 이번 회차에 HCX에 보여 줄 사진 수 상한
+# 통합검색은 글마다 사진 한 장이 아니라 사진 줄(대표 사진 + 본문 1~9번째, 10장)을 보여 준다
+# (2026-12-04 확인). 폰 화면에 먼저 보이는 앞 몇 장을 읽는다. 1이면 대표 사진만 읽는다.
+STRIP_N = max(1, int(_env("STRIP_N", "4")))
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "100000"))
 NO_CLOVA = _env("NO_CLOVA", "0") == "1"
 SHEET = _env("SHEET", "0") == "1"
@@ -114,6 +117,12 @@ def rss(blog_id, limit):
     return out
 
 
+def photo_key(url):
+    """같은 사진이 크기·주소만 바뀌어 여러 번 나와도 하나로 본다."""
+    m = re.search(r"(MDAx[^/?#&]+)", urllib.parse.unquote(url or ""))
+    return m.group(1) if m else (url or "").split("?")[0]
+
+
 def post_info(blog_id, log_no):
     """대표 사진·제목·사진 수·글자 수. 본문은 저장하지 않는다."""
     try:
@@ -126,8 +135,19 @@ def post_info(blog_id, log_no):
     text = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style).*?</\1>", " ", body.group(1))) if body else ""
     photos = len(re.findall(r'class="se-component se-image\b', html)) + \
         len(re.findall(r'class="se-component se-imageStrip\b', html))
+    thumb = og.group(1).replace("&amp;", "&") if og else ""
+    # 통합검색 사진 줄과 같은 순서: 대표 사진, 그다음 본문 사진을 위에서부터(대표 사진은 한 번만).
+    pics, seen = [], ({photo_key(thumb)} if thumb else set())
+    for u in re.findall(r'https://(?:mblogthumb-phinf|postfiles|blogfiles)\.pstatic\.net/[^"\s]+',
+                        body.group(1) if body else ""):
+        u = u.replace("&amp;", "&")
+        k = photo_key(u)
+        if k not in seen:
+            seen.add(k)
+            pics.append(u)
     return {
-        "thumb": og.group(1).replace("&amp;", "&") if og else "",
+        "_strip": ([thumb] if thumb else []) + pics[:9],
+        "thumb": thumb,
         "title": (title.group(1) if title else "").replace("&amp;", "&").replace("&#39;", "'"),
         "photos": photos,
         "chars": len(re.sub(r"\s", "", text)),
@@ -267,6 +287,31 @@ def tally(items):
     return {"n": len(labeled), **out}
 
 
+FOOD = ("음식", "음료", "디저트")
+
+
+def strip_tally(items):
+    """통합검색 사진 줄의 앞 STRIP_N장. 자리마다 종류를 세고, 앞 몇 장 중 먹을 것 사진이 몇 장인지 본다."""
+    by_pos, food = {}, []
+    for it in items:
+        labs = {1: it.get("labels")}
+        labs.update({int(k): v for k, v in (it.get("stripLabels") or {}).items()})
+        for pos, lab in labs.items():
+            if lab:
+                v = str(lab.get("종류", "")).split("(")[0].strip() or "?"
+                c = by_pos.setdefault(str(pos), {})
+                c[v] = c.get(v, 0) + 1
+        row = [labs.get(p) for p in range(1, STRIP_N + 1)]
+        if all(row):
+            food.append(sum(1 for lab in row if str(lab.get("종류", "")).startswith(FOOD)))
+    return {
+        "글수": len(food),
+        f"앞{STRIP_N}장중먹을것평균": round(statistics.mean(food), 2) if food else None,
+        "먹을것0장인글": sum(1 for n in food if n == 0),
+        "자리별종류": {k: dict(sorted(v.items(), key=lambda kv: -kv[1])) for k, v in sorted(by_pos.items())},
+    }
+
+
 def groups(items):
     g = {}
 
@@ -274,6 +319,8 @@ def groups(items):
         sel = [it for it in items if cond(it)]
         if sel:
             g[name] = tally(sel)
+            if STRIP_N > 1:
+                g[name]["사진줄"] = strip_tally(sel)
 
     add("블로그탭 1~3위", lambda it: it["surface"] == "tab" and it["rank"] <= 3)
     add("블로그탭 4~10위", lambda it: it["surface"] == "tab" and it["rank"] > 3)
@@ -355,46 +402,57 @@ def main():
         it.update({k: v for k, v in info[key].items()})
         it["visitors"] = vis[it["blogId"]]
 
-    # 사진 읽기. 시험 회차(사진 수십 장)에도 칸마다 고르게 들어가도록 묶음을 돌아가며 뽑는다.
+    # 사진 읽기. 방문자가 몰리는 통합검색이 기준이다(사용자 요청, 2026-12-04).
+    # 통합검색 1~3위를 한 바퀴에 두 장씩 가장 먼저 뽑고, 나머지 묶음은 견줄 거리로 한 장씩 섞는다.
+    # 사진 수십 장짜리 시험 회차에도 묶음마다 몇 장씩은 들어간다.
     queues = [
-        [it for it in items if it["surface"] == "tab" and it["rank"] <= 3],
-        [it for it in items if it["surface"] == "all" and it["rank"] <= 3],
-        [it for it in items if it["surface"] == "mate"],
-        [it for it in items if it["surface"] == "mine"],
-        [it for it in items if it["surface"] == "tab" and it["rank"] > 3],
-        [it for it in items if it["surface"] == "all" and it["rank"] > 3],
+        ([it for it in items if it["surface"] == "all" and it["rank"] <= 3], 2),
+        ([it for it in items if it["surface"] == "all" and it["rank"] > 3], 1),
+        ([it for it in items if it["surface"] == "mine"], 1),
+        ([it for it in items if it["surface"] == "mate"], 1),
+        ([it for it in items if it["surface"] == "tab" and it["rank"] <= 3], 1),
+        ([it for it in items if it["surface"] == "tab" and it["rank"] > 3], 1),
     ]
     order = []
-    while any(queues):
-        for q in queues:
-            if q:
-                order.append(q.pop(0))
+    while any(q for q, _ in queues):
+        for q, weight in queues:
+            for _ in range(weight):
+                if q:
+                    order.append(q.pop(0))
+    # 자리 순서로 읽는다. 먼저 모든 글의 대표 사진(1번)을, 그다음 2번 사진을 … 장수 상한에
+    # 걸려도 글마다 고르게 들어간다.
     labels, shown, stop = {}, 0, False
-    for it in order:
-        url = it.get("thumb")
-        if not url:
-            continue
-        if url in labels:
-            it["labels"] = labels[url]
-            continue
-        want_label = shown < MAX_IMAGES and not stop
-        if not want_label and not SHEET:
-            continue
-        data = image_bytes(url)
-        if not data:
-            continue
-        if SHEET:
-            it["_img"] = data
-        if want_label and not NO_CLOVA:
-            got = clova_image(data)
-            if got is None and SPENT["prompt"] + SPENT["completion"] + 1600 > TOKEN_BUDGET:
-                print("토큰 상한에 닿아 사진 읽기를 멈춥니다.")
-                stop = True
+    for pos in range(STRIP_N):
+        for it in order:
+            strip = it.get("_strip") or ([it["thumb"]] if it.get("thumb") else [])
+            if pos >= len(strip):
                 continue
-            shown += 1
-            if got:
+            url = strip[pos]
+            got = labels.get(url)
+            if got is None:
+                want_label = shown < MAX_IMAGES and not stop and not NO_CLOVA
+                if not want_label and not (SHEET and pos == 0):
+                    continue
+                data = image_bytes(url)
+                if not data:
+                    continue
+                if SHEET and pos == 0:
+                    it["_img"] = data
+                if not want_label:
+                    continue
+                got = clova_image(data)
+                if got is None and SPENT["prompt"] + SPENT["completion"] + 1600 > TOKEN_BUDGET:
+                    print("토큰 상한에 닿아 사진 읽기를 멈춥니다.")
+                    stop = True
+                    continue
+                shown += 1
+                if not got:
+                    continue
                 labels[url] = got
+            if pos == 0:
                 it["labels"] = got
+            else:
+                it.setdefault("stripLabels", {})[str(pos + 1)] = got
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if SHEET:

@@ -42,6 +42,8 @@ jobs:
         run: python scripts/alert.py precheck || echo "확인을 건너뜁니다."
 
       - name: 수집
+        # 전국 자료를 더한 뒤 2시간 안팎 걸린다(2026-12-04). 이보다 길면 무언가 막힌 것이다.
+        timeout-minutes: 200
         env:
           SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
           # 두 번째 출처(행안부 전국 인허가). 없으면 서울시 자료만 쓰고 경고로 알린다.
@@ -69,6 +71,9 @@ jobs:
           python scripts/collect_blog.py
 
       - name: 키워드 경쟁도 수집
+        # 아래 세 단계는 있으면 좋은 것이다. 늘어지면 끊고 커밋·배포로 넘어간다.
+        timeout-minutes: 90
+        continue-on-error: true
         env:
           NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
           NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
@@ -98,18 +103,15 @@ jobs:
 
       - name: 순위 추적
         # 검색 결과만 긁으므로 인증키가 필요 없다. 실패해도 배포는 계속한다.
+        timeout-minutes: 30
+        continue-on-error: true
         run: python scripts/track_ranks.py || echo "순위 추적을 건너뜁니다."
 
       - name: 네이버 '새로 오픈' 칸
         # 검색 결과 화면을 읽으므로 키가 필요 없다. 막힌 날은 파일을 안 건드린다.
+        timeout-minutes: 45
+        continue-on-error: true
         run: python scripts/collect_naver_new.py || echo "네이버 새로 오픈 수집을 건너뜁니다."
-
-      - name: 카카오맵 새 가게
-        # 신고 업종과 상관없이 카카오맵에 새로 올라온 가게를 어제와 견줘 찾는다.
-        # 키가 없으면 스크립트가 알아서 건너뛰고, 실패해도 배포는 계속한다.
-        env:
-          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
-        run: python scripts/collect_kakao.py || echo "카카오맵 수집을 건너뜁니다."
 
       - name: 문제 알림
         # 건강 점검(data/health.json)을 보고 이슈에 기록하고, 막힌 문제가 사흘째면
@@ -124,7 +126,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
           git diff --staged --quiet || git commit -m "데이터 갱신: $(date -u +%Y-%m-%d)"
-          # 수집에 30분이 걸리므로 그 사이 main이 움직였을 수 있다. 현황판 비상등은
+          # 수집에 몇 시간이 걸리므로 그 사이 main이 움직였을 수 있다. 현황판 비상등은
           # 새로 받은 main 위에 얹는다(다른 창이 그 사이 현황판을 고쳤을 수 있다).
           for i in 1 2 3; do
             if git pull --rebase --autostash origin main; then
@@ -176,6 +178,60 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
+  kakao:
+    # 카카오맵 훑기는 2시간 반~3시간 반 걸린다. 수집 job 안에 두면 전국 자료를 더한 뒤
+    # GitHub 한 job 한도(6시간)를 넘겨, 그날 받은 것이 커밋 전에 통째로 사라진다
+    # (2026-12-04 다시 돌린 수집이 이 한도에 걸릴 뻔했다). 그래서 따로 나란히 돌린다.
+    # 이 job이 넘어져도 수집 전체를 실패로 치지 않는다(05:30 재시도가 전부를 다시 돌리지 않게).
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    continue-on-error: true
+    concurrency:
+      group: collect-kakao
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 카카오맵 새 가게
+        # 신고 업종과 상관없이 카카오맵에 새로 올라온 가게를 어제와 견줘 찾는다.
+        # 키가 없으면 스크립트가 알아서 건너뛴다.
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+        run: python scripts/collect_kakao.py || echo "카카오맵 수집을 건너뜁니다."
+
+      - name: 결과 커밋하고 배포 부르기
+        # 수집 job이 먼저 배포했을 수 있으므로, 카카오 결과를 올린 뒤 사이트 배포를 한 번 더 부른다.
+        # GITHUB_TOKEN으로 한 push는 deploy.yml을 저절로 부르지 않는다.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/kakao-seen.json data/kakao-new.json
+          if git diff --staged --quiet; then
+            echo "카카오 결과가 바뀌지 않았습니다."
+            exit 0
+          fi
+          git commit -m "카카오맵 갱신: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push; then
+                gh workflow run deploy.yml || echo "사이트 배포를 부르지 못했습니다."
+                exit 0
+              fi
+            else
+              git rebase --abort || true
+            fi
+            echo "push 실패 — 재시도 $i"
+            sleep 5
+          done
+          echo "카카오 결과를 올리지 못했습니다."
+          exit 1
 
   deploy:
     needs: collect
