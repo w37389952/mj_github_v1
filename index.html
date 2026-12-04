@@ -574,7 +574,7 @@ let activeTab = "opened";
 // 간판 교체 탭에서 '바뀐 내용 아는 것만' 볼지. 탭을 옮기면 풀린다.
 let onlyKnownChanges = false;
 let onlyFresh = false;
-const NATIONAL_ONLY = "national-only";  // recoveredBatch에 넣으면 '전국 자료에만 있는 곳'만 본다
+const NATIONAL_ONLY = "national-only";  // recoveredBatch에 넣으면 전국 자료에만 있는 곳(되찾은 곳 빼고)만 본다
 let recoveredBatch = "";             // '되찾은 곳' 안내에서 고른 날(그날 되찾은 것만)
 let NOTICE = null;                   // data/notice.json — 장기 문제 알림(켜져 있을 때만 active)
 let HEALTH = null;                   // data/health.json — 밤 수집의 빈칸·멈춤 점검 결과               // NEW 붙은 것(지난번 본 뒤로 들어온 것)만
@@ -1800,7 +1800,7 @@ function matches(place, f, t) {
      이런 가게를 놓친다. 그래서 신고일과 상관없이 '새로 들어온 것'만 볼 수 있게 한다. */
   if (onlyFresh && !isUnseenLate(place)) return false;
   if (onlyMapped && !place.mapSeen) return false;
-  if (recoveredBatch === NATIONAL_ONLY) { if (place.src !== "n") return false; }
+  if (recoveredBatch === NATIONAL_ONLY) { if (!isNationalOnly(place)) return false; }
   else if (recoveredBatch && (place.recovered || {}).on !== recoveredBatch) return false;
   if (t.kind === "blog") return matchesPost(place, f);
   // 무엇이 바뀌었는지 아는 것만 보겠다고 했으면 그것만 남긴다.
@@ -2118,9 +2118,16 @@ function gapOf(p) {
   return gaps.find(g => g.category === p.category && p.licenseDate >= g.from && p.licenseDate <= g.to) || null;
 }
 
+/** 서울시 자료엔 없고 전국 자료에만 있는데 '되찾은 곳'에는 들지 않은 가게.
+    되찾은 곳도 거의 다 전국 자료에서 왔으므로, 이걸 빼지 않으면 두 보기에 같은 가게가
+    겹쳐 나와 이미 본 것을 또 보게 된다(2026-12-05 사용자 요청). */
+function isNationalOnly(p) {
+  return p.src === "n" && !(p.recovered && p.recovered.on);
+}
+
 function recoveredBadge(p) {
   const r = p.recovered;
-  if ((!r || !r.on) && p.src === "n") {
+  if (isNationalOnly(p)) {
     return `<span class="badge recovered" title="서울시 자료에는 (아직) 없고 행안부 전국 자료에만 있는 곳이에요.">📋 전국 자료에만 있음</span>`;
   }
   if (!r || !r.on) return "";
@@ -2173,8 +2180,8 @@ function drawRecoveredNote(places) {
   places.forEach(p => { if (p.recovered && p.recovered.on) batches[p.recovered.on] = (batches[p.recovered.on] || 0) + 1; });
   const seen = seenRecovered();
   const fresh = Object.keys(batches).filter(d => !seen.includes(d)).sort().reverse();
-  // 빈 날이 아니어도 서울시 자료엔 없고 전국 자료에만 있는 곳. 처음 보는 가게가 있을 때만 띄운다.
-  const nationalOnly = places.filter(p => p.src === "n");
+  // 서울시 자료엔 없고 전국 자료에만 있는 곳 중 위 '되찾은 곳'에 안 든 것. 처음 보는 가게가 있을 때만 띄운다.
+  const nationalOnly = places.filter(isNationalOnly);
   const freshNational = nationalOnly.some(p => !seen.includes("n:" + p.id));
   box.hidden = !fresh.length && !freshNational && !recoveredBatch;
   if (box.hidden) return;
@@ -2212,7 +2219,7 @@ function drawRecoveredNote(places) {
     }, recoveredBatch && recoveredBatch !== day));
   });
   if (nationalOnly.length) {
-    box.append(button(`서울시 자료엔 없고 전국 자료에만 있는 곳 ${nationalOnly.length}곳`, () => {
+    box.append(button(`전국 자료에만 있는 곳 ${nationalOnly.length}곳 (되찾은 곳과 안 겹침)`, () => {
       recoveredBatch = NATIONAL_ONLY;
       $("categoryFilter").value = "";
       $("monthFilter").value = "";
