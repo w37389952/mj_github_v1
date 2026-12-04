@@ -201,7 +201,7 @@ def image_bytes(url):
 # ── 하이퍼클로바X ────────────────────────────────────────────────────
 
 SPENT = {"prompt": 0, "completion": 0, "calls": 0, "errors": 0,
-         "streak": 0, "fatal": False, "lastError": None, "mode": "dataUri"}
+         "streak": 0, "fatal": False, "lastError": None, "mode": "dataUriPrefixed", "probe": []}
 IMAGE_GUESS = 1200      # 사진 한 장 입력 토큰 어림(공식 예시 843). 첫 응답부터 실제 값으로 바꾼다.
 
 SYSTEM = """너는 네이버 블로그 썸네일(글의 대표 사진)을 분류한다. 사진에 보이는 것만 근거로 삼는다.
@@ -223,10 +223,56 @@ ASK = """이 사진은 서울 카페·맛집 블로그 글의 썸네일이다. �
 }"""
 
 
+CLOVA_OPENAI_URL = "https://clovastudio.stream.ntruss.com/v1/openai/chat/completions"
+
+# 사진을 넘기는 방식. 12/5 실제로 부르니 dataUri에 base64만 넣으면 40001(Invalid parameter),
+# imageUrl에 '?type=w773' 주소를 넣으면 40063(Invalid image url)이 났다. 시험(probe)에서 아래 차례로
+# 한 장씩 해 보고, 처음 된 방식으로 그 회차를 돈다. 실패한 시도는 돈이 들지 않는다(400).
+PROBE_MODES = ("dataUriPrefixed", "openai", "imageUrlPlain", "imageUrl", "dataUri")
+URL_MODES = ("imageUrl", "imageUrlPlain")
+
+
+def plain_url(url):
+    """확장자로 끝나는 사진 주소(물음표 뒤를 뗀다). postfiles는 네이버 밖에서 부르면(Referer 없이)
+    막혀서, 같은 경로를 주는 mblogthumb로 바꾼다."""
+    return url.split("?")[0].replace("://postfiles.pstatic.net/", "://mblogthumb-phinf.pstatic.net/")
+
+
 def web_url(url):
-    """HCX에 주소로 넘길 때 쓰는 사진 주소. 네이버가 줄여 주는 크기(가로 773)로 받게 한다."""
-    # postfiles는 네이버 밖에서 부르면(Referer 없이) 막혀서, 같은 경로를 주는 mblogthumb로 바꾼다.
-    return url.split("?")[0].replace("://postfiles.pstatic.net/", "://mblogthumb-phinf.pstatic.net/") + "?type=w773"
+    """네이버가 줄여 주는 크기(가로 773)로 받는 사진 주소."""
+    return plain_url(url) + "?type=w773"
+
+
+def clova_request(data, url, mode):
+    """방식별 (주소, 요청 본문)."""
+    b64 = base64.b64encode(data).decode()
+    if mode == "openai":
+        return CLOVA_OPENAI_URL, {
+            "model": MODEL,
+            "messages": [
+                {"role": "system", "content": SYSTEM},
+                {"role": "user", "content": [
+                    {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}},
+                    {"type": "text", "text": ASK},
+                ]},
+            ],
+            "max_tokens": 300, "temperature": 0.1, "top_p": 0.8,
+        }
+    if mode == "imageUrl":
+        image = {"type": "image_url", "imageUrl": {"url": web_url(url)}}
+    elif mode == "imageUrlPlain":
+        image = {"type": "image_url", "imageUrl": {"url": plain_url(url)}}
+    elif mode == "dataUriPrefixed":
+        image = {"type": "image_url", "dataUri": {"data": "data:image/jpeg;base64," + b64}}
+    else:
+        image = {"type": "image_url", "dataUri": {"data": b64}}
+    return CLOVA_URL, {
+        "messages": [
+            {"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
+            {"role": "user", "content": [image, {"type": "text", "text": ASK}]},
+        ],
+        "maxTokens": 300, "temperature": 0.1, "topP": 0.8,
+    }
 
 
 def clova_image(data, url=None, mode=None):
@@ -241,18 +287,13 @@ def clova_image(data, url=None, mode=None):
     if used + per + 400 > TOKEN_BUDGET:
         return None
     mode = mode or SPENT["mode"]
-    image = ({"type": "image_url", "imageUrl": {"url": web_url(url)}} if mode == "imageUrl" and url
-             else {"type": "image_url", "dataUri": {"data": base64.b64encode(data).decode()}})
-    body = json.dumps({
-        "messages": [
-            {"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
-            {"role": "user", "content": [image, {"type": "text", "text": ASK}]},
-        ],
-        "maxTokens": 300, "temperature": 0.1, "topP": 0.8,
-    }).encode()
+    if mode in URL_MODES and not url:
+        return None
+    endpoint, payload = clova_request(data, url, mode)
+    body = json.dumps(payload).encode()
     got = None
     for attempt in range(3):
-        req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
+        req = urllib.request.Request(endpoint, data=body, method="POST", headers={
             "Authorization": f"Bearer {CLOVA_KEY}",
             "Content-Type": "application/json",
             "X-NCP-CLOVASTUDIO-REQUEST-ID": uuid.uuid4().hex,
@@ -280,12 +321,20 @@ def clova_image(data, url=None, mode=None):
         if SPENT["streak"] >= 5:                     # 다섯 장 연달아 실패하면 사진 읽기를 접는다
             SPENT["fatal"] = True
         return None
-    result = got.get("result") or {}
-    usage = result.get("usage") or {}
-    SPENT["prompt"] += int(usage.get("promptTokens") or 0)
-    SPENT["completion"] += int(usage.get("completionTokens") or 0)
+    if "choices" in got:            # 오픈AI 호환 응답
+        usage = got.get("usage") or {}
+        SPENT["prompt"] += int(usage.get("prompt_tokens") or 0)
+        SPENT["completion"] += int(usage.get("completion_tokens") or 0)
+        content = (((got.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+    else:
+        result = got.get("result") or {}
+        usage = result.get("usage") or {}
+        SPENT["prompt"] += int(usage.get("promptTokens") or 0)
+        SPENT["completion"] += int(usage.get("completionTokens") or 0)
+        content = (result.get("message") or {}).get("content") or ""
     SPENT["calls"] += 1
-    content = (result.get("message") or {}).get("content") or ""
+    if isinstance(content, list):   # 혹시 조각 목록으로 오면 글자만 잇는다
+        content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
     m = re.search(r"\{.*\}", content, re.S)
     try:
         return json.loads(m.group(0)) if m else None
@@ -397,11 +446,13 @@ def probe():
         data = image_bytes(thumb) if thumb else b""
         if not data:
             continue
-        for mode in ("dataUri", "imageUrl"):
-            SPENT["streak"], SPENT["fatal"] = 0, False
+        for mode in PROBE_MODES:
+            SPENT["streak"], SPENT["fatal"], SPENT["lastError"] = 0, False, None
             before = SPENT["calls"]
             clova_image(data, thumb, mode)
-            if SPENT["calls"] > before:
+            ok = SPENT["calls"] > before
+            SPENT["probe"].append({"mode": mode, "ok": ok, "error": None if ok else SPENT["lastError"]})
+            if ok:
                 SPENT["mode"] = mode
                 print(f"사진 읽기 시험 통과 ({mode})")
                 return True
@@ -422,7 +473,7 @@ def write_usage(now):
                 "completionTokens": SPENT["completion"], "wonGuess": round(won, 1),
                 "perImage": round(SPENT["prompt"] / SPENT["calls"]) if SPENT["calls"] else None,
                 "budget": TOKEN_BUDGET, "errors": SPENT["errors"], "mode": SPENT["mode"],
-                "stoppedByError": SPENT["fatal"], "lastError": SPENT["lastError"]})
+                "stoppedByError": SPENT["fatal"], "lastError": SPENT["lastError"], "probe": SPENT["probe"]})
     if not NO_CLOVA:
         log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return won
