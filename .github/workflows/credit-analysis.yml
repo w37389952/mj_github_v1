@@ -64,7 +64,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add analysis/thumbs/ analysis/trend/ 2>/dev/null || true
+          # 폴더를 하나씩 더한다. 한 줄에 같이 쓰면 없는 폴더(trend를 건너뛴 날) 때문에
+          # 다른 폴더까지 통째로 안 더해진다(12/5 실패 기록이 안 남은 까닭).
+          for d in analysis/thumbs analysis/trend; do [ -d "$d" ] && git add "$d"; done
           git diff --staged --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "크레딧 분석: $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do
