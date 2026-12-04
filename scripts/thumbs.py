@@ -200,7 +200,8 @@ def image_bytes(url):
 
 # ── 하이퍼클로바X ────────────────────────────────────────────────────
 
-SPENT = {"prompt": 0, "completion": 0, "calls": 0, "errors": 0}
+SPENT = {"prompt": 0, "completion": 0, "calls": 0, "errors": 0,
+         "streak": 0, "fatal": False, "lastError": None, "mode": "dataUri"}
 IMAGE_GUESS = 1200      # 사진 한 장 입력 토큰 어림(공식 예시 843). 첫 응답부터 실제 값으로 바꾼다.
 
 SYSTEM = """너는 네이버 블로그 썸네일(글의 대표 사진)을 분류한다. 사진에 보이는 것만 근거로 삼는다.
@@ -222,40 +223,62 @@ ASK = """이 사진은 서울 카페·맛집 블로그 글의 썸네일이다. �
 }"""
 
 
-def clova_image(data):
-    if NO_CLOVA or not CLOVA_KEY or date.today() > STOP_AFTER:
+def web_url(url):
+    """HCX에 주소로 넘길 때 쓰는 사진 주소. 네이버가 줄여 주는 크기(가로 773)로 받게 한다."""
+    # postfiles는 네이버 밖에서 부르면(Referer 없이) 막혀서, 같은 경로를 주는 mblogthumb로 바꾼다.
+    return url.split("?")[0].replace("://postfiles.pstatic.net/", "://mblogthumb-phinf.pstatic.net/") + "?type=w773"
+
+
+def clova_image(data, url=None, mode=None):
+    """사진 한 장을 읽힌다. 실패해도 멈추지 않고 None을 돌려주고, 까닭은 SPENT["lastError"]에 남긴다.
+    12/4 첫 회차가 50분 모은 뒤 사진 읽기에서 예외로 끝나 아무것도 못 남겼다(로그는 로그인해야 보여
+    까닭을 몰랐다). 그래서 오류 문구를 usage.json에 남기고, 몇 번 연달아 실패하면 SPENT["fatal"]로
+    사진 읽기만 접는다."""
+    if NO_CLOVA or not CLOVA_KEY or date.today() > STOP_AFTER or SPENT["fatal"]:
         return None
     used = SPENT["prompt"] + SPENT["completion"]
     per = (SPENT["prompt"] // SPENT["calls"]) if SPENT["calls"] else IMAGE_GUESS
     if used + per + 400 > TOKEN_BUDGET:
         return None
+    mode = mode or SPENT["mode"]
+    image = ({"type": "image_url", "imageUrl": {"url": web_url(url)}} if mode == "imageUrl" and url
+             else {"type": "image_url", "dataUri": {"data": base64.b64encode(data).decode()}})
     body = json.dumps({
         "messages": [
             {"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
-            {"role": "user", "content": [
-                {"type": "image_url", "dataUri": {"data": base64.b64encode(data).decode()}},
-                {"type": "text", "text": ASK},
-            ]},
+            {"role": "user", "content": [image, {"type": "text", "text": ASK}]},
         ],
         "maxTokens": 300, "temperature": 0.1, "topP": 0.8,
     }).encode()
-    req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
-        "Authorization": f"Bearer {CLOVA_KEY}",
-        "Content-Type": "application/json",
-        "X-NCP-CLOVASTUDIO-REQUEST-ID": uuid.uuid4().hex,
-    })
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            got = json.loads(r.read().decode())
-    except urllib.error.HTTPError as exc:
-        SPENT["errors"] += 1
-        print(f"  HCX 오류 {exc.code}: {exc.read().decode('utf-8', 'replace')[:200]}", file=sys.stderr)
-        if exc.code in (401, 403) or SPENT["errors"] >= 5:
-            raise
-        return None
-    except Exception as exc:
-        SPENT["errors"] += 1
-        print(f"  HCX 연결 오류: {exc}", file=sys.stderr)
+    got = None
+    for attempt in range(3):
+        req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
+            "Authorization": f"Bearer {CLOVA_KEY}",
+            "Content-Type": "application/json",
+            "X-NCP-CLOVASTUDIO-REQUEST-ID": uuid.uuid4().hex,
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                got = json.loads(r.read().decode())
+            SPENT["streak"] = 0
+            break
+        except urllib.error.HTTPError as exc:
+            msg = exc.read().decode("utf-8", "replace")[:300]
+            SPENT["errors"] += 1
+            SPENT["lastError"] = f"{exc.code} {msg}"
+            print(f"  HCX 오류 {exc.code}: {msg[:200]}", file=sys.stderr)
+            if exc.code == 429 and attempt < 2:      # 잠깐 몰렸다. 쉬었다 같은 사진을 다시.
+                time.sleep(20 * (attempt + 1))
+                continue
+            if exc.code in (401, 403):
+                SPENT["fatal"] = True
+        except Exception as exc:
+            SPENT["errors"] += 1
+            SPENT["lastError"] = f"연결 {exc}"[:300]
+            print(f"  HCX 연결 오류: {exc}", file=sys.stderr)
+        SPENT["streak"] += 1
+        if SPENT["streak"] >= 5:                     # 다섯 장 연달아 실패하면 사진 읽기를 접는다
+            SPENT["fatal"] = True
         return None
     result = got.get("result") or {}
     usage = result.get("usage") or {}
@@ -366,9 +389,53 @@ def keywords():
     return [w for w in words if w][:KEYWORD_LIMIT]
 
 
+def probe():
+    """사진 읽기가 되는지 내 글 대표 사진 한 장으로 먼저 본다(1원 안팎). 파일로 보내기(dataUri)가
+    안 되면 주소로 보내기(imageUrl)를 해 보고, 둘 다 안 되면 50분 모으기 전에 멈춘다."""
+    for bid, log in rss(MY_BLOG, 3):
+        thumb = (post_info(bid, log) or {}).get("thumb")
+        data = image_bytes(thumb) if thumb else b""
+        if not data:
+            continue
+        for mode in ("dataUri", "imageUrl"):
+            SPENT["streak"], SPENT["fatal"] = 0, False
+            before = SPENT["calls"]
+            clova_image(data, thumb, mode)
+            if SPENT["calls"] > before:
+                SPENT["mode"] = mode
+                print(f"사진 읽기 시험 통과 ({mode})")
+                return True
+            if str(SPENT["lastError"] or "").startswith(("401", "403")):
+                break
+        SPENT["fatal"] = True
+        return False
+    print("시험할 사진을 못 받아 시험 없이 갑니다.")
+    return True
+
+
+def write_usage(now):
+    """쓴 토큰을 회차마다 쌓는다. 실패한 회차도 까닭(lastError)과 함께 남긴다."""
+    log_path = OUT / "usage.json"
+    log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
+    won = SPENT["prompt"] * 1.25 / 1000 + SPENT["completion"] * 5 / 1000
+    log.append({"at": now, "model": MODEL, "images": SPENT["calls"], "promptTokens": SPENT["prompt"],
+                "completionTokens": SPENT["completion"], "wonGuess": round(won, 1),
+                "perImage": round(SPENT["prompt"] / SPENT["calls"]) if SPENT["calls"] else None,
+                "budget": TOKEN_BUDGET, "errors": SPENT["errors"], "mode": SPENT["mode"],
+                "stoppedByError": SPENT["fatal"], "lastError": SPENT["lastError"]})
+    if not NO_CLOVA:
+        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return won
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     items = []
+    # 사진 읽기가 되는지 먼저 한 장으로 본다. 안 되면 50분 모으기 전에 까닭을 남기고 멈춘다.
+    if not NO_CLOVA and CLOVA_KEY and date.today() <= STOP_AFTER and not probe():
+        write_usage(datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        print(f"사진 읽기가 안 됩니다: {SPENT['lastError']}", file=sys.stderr)
+        sys.exit(1)
 
     words = keywords()
     print(f"검색어 {len(words)}개 × 블로그탭·통합검색 상위 {TOP_N}위")
@@ -440,7 +507,11 @@ def main():
                     it["_img"] = data
                 if not want_label:
                     continue
-                got = clova_image(data)
+                got = clova_image(data, url)
+                if SPENT["fatal"]:
+                    print(f"사진 읽기가 연달아 실패해 멈춥니다: {SPENT['lastError']}", file=sys.stderr)
+                    stop = True
+                    continue
                 if got is None and SPENT["prompt"] + SPENT["completion"] + 1600 > TOKEN_BUDGET:
                     print("토큰 상한에 닿아 사진 읽기를 멈춥니다.")
                     stop = True
@@ -471,16 +542,10 @@ def main():
     (OUT / "results.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    log_path = OUT / "usage.json"
-    log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
-    won = SPENT["prompt"] * 1.25 / 1000 + SPENT["completion"] * 5 / 1000
-    log.append({"at": now, "model": MODEL, "images": SPENT["calls"], "promptTokens": SPENT["prompt"],
-                "completionTokens": SPENT["completion"], "wonGuess": round(won, 1),
-                "perImage": round(SPENT["prompt"] / SPENT["calls"]) if SPENT["calls"] else None,
-                "budget": TOKEN_BUDGET, "errors": SPENT["errors"]})
-    if not NO_CLOVA:
-        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    won = write_usage(now)
     print(f"사진 {SPENT['calls']}장 읽음 · 입력 {SPENT['prompt']:,} + 출력 {SPENT['completion']:,}토큰 · 약 {won:,.0f}원(어림)")
+    if SPENT["fatal"]:
+        sys.exit(1)      # 결과는 남겼다. 실행은 빨갛게 보이게 한다.
 
 
 if __name__ == "__main__":
