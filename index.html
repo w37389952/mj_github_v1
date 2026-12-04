@@ -487,7 +487,7 @@
         <option value="제과점영업">제과점(빵집)</option>
         <option value="즉석판매제조가공업">즉석판매제조가공(로스팅·수제청·디저트·반찬 등)</option>
         <option value="small">면적이 작게 적힌 곳 (10㎡ 미만 · 다시 보기)</option>
-        <option value="recovered">놓쳤다가 되찾은 곳 (원본 빈칸 메움)</option>
+        <option value="recovered">놓쳤다가 되찾은 곳 · 전국 자료에만 있는 곳</option>
         <option value="gapdays">자료가 비었던 날 신고한 곳 (빈 수집날)</option>
       </select>
       <select id="monthFilter" class="field"><option value="">전체 기간</option></select>
@@ -574,6 +574,7 @@ let activeTab = "opened";
 // 간판 교체 탭에서 '바뀐 내용 아는 것만' 볼지. 탭을 옮기면 풀린다.
 let onlyKnownChanges = false;
 let onlyFresh = false;
+const NATIONAL_ONLY = "national-only";  // recoveredBatch에 넣으면 '전국 자료에만 있는 곳'만 본다
 let recoveredBatch = "";             // '되찾은 곳' 안내에서 고른 날(그날 되찾은 것만)
 let NOTICE = null;                   // data/notice.json — 장기 문제 알림(켜져 있을 때만 active)
 let HEALTH = null;                   // data/health.json — 밤 수집의 빈칸·멈춤 점검 결과               // NEW 붙은 것(지난번 본 뒤로 들어온 것)만
@@ -1799,7 +1800,8 @@ function matches(place, f, t) {
      이런 가게를 놓친다. 그래서 신고일과 상관없이 '새로 들어온 것'만 볼 수 있게 한다. */
   if (onlyFresh && !isUnseenLate(place)) return false;
   if (onlyMapped && !place.mapSeen) return false;
-  if (recoveredBatch && (place.recovered || {}).on !== recoveredBatch) return false;
+  if (recoveredBatch === NATIONAL_ONLY) { if (place.src !== "n") return false; }
+  else if (recoveredBatch && (place.recovered || {}).on !== recoveredBatch) return false;
   if (t.kind === "blog") return matchesPost(place, f);
   // 무엇이 바뀌었는지 아는 것만 보겠다고 했으면 그것만 남긴다.
   if (onlyKnownChanges && activeTab === "changed"
@@ -1817,7 +1819,8 @@ function matches(place, f, t) {
   } else if (f.category === "small") {
     if (!isSmallArea(place)) return false;
   } else if (f.category === "recovered") {
-    if (!place.recovered) return false;
+    // 서울시 자료가 비었던 날 되찾은 곳 + 빈 날이 아니어도 서울시 자료엔 없고 전국 자료에만 있는 곳
+    if (!place.recovered && place.src !== "n") return false;
   } else if (f.category === "gapdays") {
     if (!gapOf(place)) return false;
   } else if (f.category && place.category !== f.category) return false;
@@ -2117,6 +2120,9 @@ function gapOf(p) {
 
 function recoveredBadge(p) {
   const r = p.recovered;
+  if ((!r || !r.on) && p.src === "n") {
+    return `<span class="badge recovered" title="서울시 자료에는 (아직) 없고 행안부 전국 자료에만 있는 곳이에요.">📋 전국 자료에만 있음</span>`;
+  }
   if (!r || !r.on) return "";
   const why = r.why === "national"
     ? `서울시 자료에는 없고 전국 자료에만 있던 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`
@@ -2167,7 +2173,10 @@ function drawRecoveredNote(places) {
   places.forEach(p => { if (p.recovered && p.recovered.on) batches[p.recovered.on] = (batches[p.recovered.on] || 0) + 1; });
   const seen = seenRecovered();
   const fresh = Object.keys(batches).filter(d => !seen.includes(d)).sort().reverse();
-  box.hidden = !fresh.length && !recoveredBatch;
+  // 빈 날이 아니어도 서울시 자료엔 없고 전국 자료에만 있는 곳. 처음 보는 가게가 있을 때만 띄운다.
+  const nationalOnly = places.filter(p => p.src === "n");
+  const freshNational = nationalOnly.some(p => !seen.includes("n:" + p.id));
+  box.hidden = !fresh.length && !freshNational && !recoveredBatch;
   if (box.hidden) return;
   box.innerHTML = "";
   const button = (text, onClick, ghost) => {
@@ -2182,11 +2191,15 @@ function drawRecoveredNote(places) {
   const where = [...new Set(gaps.map(g => `${g.category} ${fmtShort(g.from)}${g.from === g.to ? "" : "~" + fmtShort(g.to)}`
     + (g.level === "open" ? "(아직 빔)" : `(${SOURCE_NAME[g.source] || ""} 빔 → 메움)`)))];
   const msg = document.createElement("span");
-  msg.textContent = "📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 신고일 자리에 섞여 있어요."
-    + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "") + " 되찾은 곳만 골라 보기:";
+  msg.textContent = (Object.keys(batches).length
+    ? "📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 신고일 자리에 섞여 있어요."
+      + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "")
+    : "📌 서울시 자료엔 없고 전국 자료에만 있는 가게가 있어요. 아래 목록의 신고일 자리에 섞여 있어요.")
+    + " 골라 보기:";
   msg.style.flex = "1 1 100%";
   box.append(msg);
-  const list = recoveredBatch && !fresh.includes(recoveredBatch) ? [recoveredBatch, ...fresh] : fresh;
+  const list = recoveredBatch && recoveredBatch !== NATIONAL_ONLY && !fresh.includes(recoveredBatch)
+    ? [recoveredBatch, ...fresh] : fresh;
   list.forEach(day => {
     box.append(button(`${fmtShort(day)}에 되찾은 곳 ${batches[day] || 0}곳`, () => {
       recoveredBatch = day;
@@ -2198,11 +2211,23 @@ function drawRecoveredNote(places) {
       refreshForTab();
     }, recoveredBatch && recoveredBatch !== day));
   });
+  if (nationalOnly.length) {
+    box.append(button(`서울시 자료엔 없고 전국 자료에만 있는 곳 ${nationalOnly.length}곳`, () => {
+      recoveredBatch = NATIONAL_ONLY;
+      $("categoryFilter").value = "";
+      $("monthFilter").value = "";
+      $("fromDate").value = "";
+      $("toDate").value = "";
+      resetPaging();
+      refreshForTab();
+    }, recoveredBatch && recoveredBatch !== NATIONAL_ONLY));
+  }
   if (recoveredBatch) {
     box.append(button("← 전체 보기", () => { recoveredBatch = ""; resetPaging(); refreshForTab(); }, true));
   }
   box.append(button("✓ 다 봤어요 · 안내 닫기", () => {
-    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, ...Object.keys(batches)])]));
+    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, ...Object.keys(batches),
+      ...nationalOnly.map(p => "n:" + p.id)])]));
     recoveredBatch = "";
     resetPaging();
     refreshForTab();

@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       token_budget:
-        description: "이번 회차에 쓸 토큰 상한 (입력+출력). 1차는 250000"
-        default: "250000"
+        description: "이번 회차에 쓸 토큰 상한 (입력+출력). 1차 250000, 2차(300편) 1000000"
+        default: "1000000"
       posts_per_blog:
-        description: "블로그마다 읽을 최근 글 수"
-        default: "3"
+        description: "블로그마다 읽을 최근 글 수 (2차는 16 → 18곳 × 16 + 고른 글 ≈ 300편)"
+        default: "16"
       use_clova:
         description: "하이퍼클로바X를 부를까 (0이면 무료 단계만)"
         default: "1"
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120   # 2차는 300편 안팎이라 길게 둔다
     steps:
       - uses: actions/checkout@v4
 

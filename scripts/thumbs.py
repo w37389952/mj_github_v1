@@ -1,0 +1,429 @@
+"""검색 상위 글의 썸네일을 하이퍼클로바X(HCX-005, 사진을 읽는 모델)로 뜯어본다 (2026-12).
+
+물음: 블로그탭·통합검색 위쪽에 뜨는 글은 첫 사진(썸네일)을 어떻게 고르나.
+      방문자가 많은 블로그, 메이트, 내 글은 무엇이 다른가.
+
+순서
+  1) 모으기 (무료)  검색어마다 블로그탭·통합검색 상위 글을 순서대로 모은다.
+                    메이트 블로그와 내 블로그의 최근 글도 같은 잣대로 모은다.
+  2) 살 붙이기 (무료) 글마다 대표 사진(og:image)·사진 수·글자 수를, 블로그마다
+                    최근 닷새 방문자 수(공개한 곳만)를 붙인다.
+  3) 사진 읽기 (크레딧) 썸네일을 한 장씩 HCX-005에 보여 종류·글자·밝기·구도를 매긴다.
+  4) 모으기 정리 (무료) 칸별로 센다. 상위 1~3위와 4~10위, 방문자 많은 블로그, 메이트, 내 글.
+
+돈 지키기 (mate_analyze.py와 같은 선)
+  - TOKEN_BUDGET(입력+출력 합)에 닿을 것 같으면 부르지 않는다. MAX_IMAGES로 장수도 막는다.
+  - 2026-12-28이 지나면 부르지 않는다(크레딧은 12/31에 끝나고, 그 뒤는 바로 요금이다).
+  - 쓴 토큰은 analysis/thumbs/usage.json에 회차마다 쌓는다. 실제 잔액은 콘솔 캡처로 맞춘다.
+
+저장소가 공개라 남의 사진은 저장하지 않는다. 글 주소와 매긴 칸, 센 값만 남긴다.
+
+  python scripts/thumbs.py                 Actions에서 돌 때
+  NO_CLOVA=1 SHEET=1 python scripts/thumbs.py   크레딧 없이 모으기만 하고 사진 모음판을 만든다(PC 시험용)
+"""
+
+import base64
+import json
+import os
+import random
+import re
+import statistics
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "analysis" / "thumbs"
+MATE_BLOGS = ROOT / "analysis" / "mate" / "blogs.txt"
+STOP_AFTER = date(2026, 12, 28)
+
+_env = lambda k, d: (os.environ.get(k) or "").strip() or d
+MY_BLOG = _env("MY_BLOG_IDS", "haranalice").split(",")[0].strip()
+KEYWORD_LIMIT = int(_env("KEYWORD_LIMIT", "60"))     # 검색어 몇 개까지
+TOP_N = int(_env("TOP_N", "10"))                      # 검색어마다 몇 위까지
+MATE_POSTS = int(_env("MATE_POSTS", "10"))            # 메이트 블로그마다 최근 글 몇 편
+MY_POSTS = int(_env("MY_POSTS", "40"))                # 내 글 몇 편
+MAX_IMAGES = int(_env("MAX_IMAGES", "50"))            # 이번 회차에 HCX에 보여 줄 사진 수 상한
+TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "100000"))
+NO_CLOVA = _env("NO_CLOVA", "0") == "1"
+SHEET = _env("SHEET", "0") == "1"
+MODEL = "HCX-005"
+CLOVA_KEY = os.environ.get("CLOVA_STUDIO_KEY", "").strip()
+CLOVA_URL = f"https://clovastudio.stream.ntruss.com/v3/chat-completions/{MODEL}"
+
+UA_PC = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+         "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+UA_M = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+        "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1")
+POST_RE = re.compile(r"https://(?:m\.)?blog\.naver\.com/([A-Za-z0-9_\-]+)/(\d{9,})")
+
+
+# ── 받기 ─────────────────────────────────────────────────────────────
+
+def get(url, ua=UA_PC, referer=None, raw=False, timeout=25):
+    headers = {"User-Agent": ua, "Accept-Language": "ko-KR,ko;q=0.9"}
+    if referer:
+        headers["Referer"] = referer
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
+        body = r.read()
+    return body if raw else body.decode("utf-8", "replace")
+
+
+def pause(lo=2.0, hi=4.5):
+    time.sleep(random.uniform(lo, hi))
+
+
+def search(query, surface):
+    """검색 결과에 나온 블로그 글을 위에서부터 순서대로. 빈 화면이면 쉬었다 다시."""
+    q = urllib.parse.quote(query)
+    url = (f"https://search.naver.com/search.naver?query={q}" if surface == "all"
+           else f"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_jum&query={q}")
+    for attempt in range(3):
+        try:
+            html = get(url).replace("\\u002F", "/").replace("\\u002f", "/")
+        except Exception:
+            html = ""
+        seen = []
+        for m in POST_RE.finditer(html):
+            key = (m.group(1), m.group(2))
+            if key not in seen:
+                seen.append(key)
+        if seen:
+            return seen[:TOP_N]
+        time.sleep(6 * (attempt + 1))
+    return []
+
+
+def rss(blog_id, limit):
+    try:
+        xml = get(f"https://rss.blog.naver.com/{blog_id}.xml", ua=UA_M)
+    except Exception:
+        return []
+    out = []
+    for link in re.findall(r"<link>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</link>", xml):
+        m = re.search(rf"{re.escape(blog_id)}/(\d{{9,}})", link)
+        if m and (blog_id, m.group(1)) not in out:
+            out.append((blog_id, m.group(1)))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def post_info(blog_id, log_no):
+    """대표 사진·제목·사진 수·글자 수. 본문은 저장하지 않는다."""
+    try:
+        html = get(f"https://m.blog.naver.com/{blog_id}/{log_no}", ua=UA_M)
+    except Exception:
+        return None
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', html)
+    title = re.search(r'<meta property="og:title" content="([^"]*)"', html)
+    body = re.search(r"(?s)se-main-container(.*)", html)
+    text = re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style).*?</\1>", " ", body.group(1))) if body else ""
+    photos = len(re.findall(r'class="se-component se-image\b', html)) + \
+        len(re.findall(r'class="se-component se-imageStrip\b', html))
+    return {
+        "thumb": og.group(1).replace("&amp;", "&") if og else "",
+        "title": (title.group(1) if title else "").replace("&amp;", "&").replace("&#39;", "'"),
+        "photos": photos,
+        "chars": len(re.sub(r"\s", "", text)),
+    }
+
+
+def visitors(blog_id):
+    """최근 닷새 방문자 수의 가운데값. 블로그가 숨겼으면 None."""
+    try:
+        xml = get(f"https://blog.naver.com/NVisitorgp4Ajax.naver?blogId={blog_id}")
+    except Exception:
+        return None
+    nums = [int(n) for _, n in re.findall(r'<visitorcnt id="(\d+)" cnt="(\d+)"', xml)]
+    # 오늘 칸은 아직 덜 찼으니 뺀다.
+    return int(statistics.median(nums[:-1])) if len(nums) >= 2 else None
+
+
+def shrink(data, side=768):
+    """긴 쪽을 768px로 줄인 JPEG. 원본이 수 MB인 글이 있어 토큰·용량을 아낀다(HCX 한도 2240px)."""
+    try:
+        from io import BytesIO
+        from PIL import Image
+        im = Image.open(BytesIO(data))
+        im = im.convert("RGB")
+        w, h = im.size
+        if max(w, h) / max(1, min(w, h)) > 5:      # HCX는 1:5보다 길쭉한 사진을 안 받는다
+            return b""
+        im.thumbnail((side, side))
+        out = BytesIO()
+        im.save(out, "JPEG", quality=85)
+        return out.getvalue()
+    except ImportError:
+        return data if len(data) < 2_000_000 else b""
+    except Exception:
+        return b""
+
+
+def image_bytes(url):
+    """썸네일을 받아 HCX에 맞게 줄인다."""
+    base = url.split("?")[0]
+    for u in (base + "?type=w773", url):
+        try:
+            data = get(u, referer="https://blog.naver.com/", raw=True)
+            if len(data) > 500:
+                return shrink(data)
+        except Exception:
+            continue
+    return b""
+
+
+# ── 하이퍼클로바X ────────────────────────────────────────────────────
+
+SPENT = {"prompt": 0, "completion": 0, "calls": 0, "errors": 0}
+IMAGE_GUESS = 1200      # 사진 한 장 입력 토큰 어림(공식 예시 843). 첫 응답부터 실제 값으로 바꾼다.
+
+SYSTEM = """너는 네이버 블로그 썸네일(글의 대표 사진)을 분류한다. 사진에 보이는 것만 근거로 삼는다.
+JSON 하나만 내놓는다. 다른 말은 붙이지 않는다."""
+
+ASK = """이 사진은 서울 카페·맛집 블로그 글의 썸네일이다. 아래 꼴로만 답하라.
+{
+  "종류": "외관 | 내부전경 | 좌석·창가 | 음식 | 음료 | 디저트·빵 | 메뉴판·가격 | 사람 | 풍경·거리 | 글자카드 | 여러장모음 | 기타 중 하나",
+  "글자": "없음 | 조금(가게이름 정도) | 많음(제목·설명 문구)",
+  "글자내용": "사진 위에 얹은 글자가 있으면 그대로 짧게, 없으면 빈칸",
+  "모음": "한장 | 여러장(2~4칸 콜라주)",
+  "거리": "멀리(공간 전체) | 중간 | 가까이(음식·음료 클로즈업)",
+  "각도": "정면 | 위에서 내려다봄 | 비스듬히",
+  "밝기": "밝음 | 보통 | 어두움",
+  "색감": "따뜻함 | 차가움 | 중간",
+  "사람": "없음 | 손만 | 사람 있음",
+  "계절감": "크리스마스·연말 장식, 단풍, 눈 같은 철 느낌이 있으면 짧게, 없으면 빈칸",
+  "한줄": "이 썸네일이 무엇을 보여 주는지 15자 안팎"
+}"""
+
+
+def clova_image(data):
+    if NO_CLOVA or not CLOVA_KEY or date.today() > STOP_AFTER:
+        return None
+    used = SPENT["prompt"] + SPENT["completion"]
+    per = (SPENT["prompt"] // SPENT["calls"]) if SPENT["calls"] else IMAGE_GUESS
+    if used + per + 400 > TOKEN_BUDGET:
+        return None
+    body = json.dumps({
+        "messages": [
+            {"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
+            {"role": "user", "content": [
+                {"type": "image_url", "dataUri": {"data": base64.b64encode(data).decode()}},
+                {"type": "text", "text": ASK},
+            ]},
+        ],
+        "maxTokens": 300, "temperature": 0.1, "topP": 0.8,
+    }).encode()
+    req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
+        "Authorization": f"Bearer {CLOVA_KEY}",
+        "Content-Type": "application/json",
+        "X-NCP-CLOVASTUDIO-REQUEST-ID": uuid.uuid4().hex,
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            got = json.loads(r.read().decode())
+    except urllib.error.HTTPError as exc:
+        SPENT["errors"] += 1
+        print(f"  HCX 오류 {exc.code}: {exc.read().decode('utf-8', 'replace')[:200]}", file=sys.stderr)
+        if exc.code in (401, 403) or SPENT["errors"] >= 5:
+            raise
+        return None
+    except Exception as exc:
+        SPENT["errors"] += 1
+        print(f"  HCX 연결 오류: {exc}", file=sys.stderr)
+        return None
+    result = got.get("result") or {}
+    usage = result.get("usage") or {}
+    SPENT["prompt"] += int(usage.get("promptTokens") or 0)
+    SPENT["completion"] += int(usage.get("completionTokens") or 0)
+    SPENT["calls"] += 1
+    content = (result.get("message") or {}).get("content") or ""
+    m = re.search(r"\{.*\}", content, re.S)
+    try:
+        return json.loads(m.group(0)) if m else None
+    except json.JSONDecodeError:
+        return {"한줄": content[:60]}
+
+
+# ── 정리 ────────────────────────────────────────────────────────────
+
+FIELDS = ("종류", "글자", "모음", "거리", "각도", "밝기", "색감", "사람")
+
+
+def tally(items):
+    out = {}
+    labeled = [it for it in items if it.get("labels")]
+    for f in FIELDS:
+        c = {}
+        for it in labeled:
+            v = str(it["labels"].get(f, "")).split("(")[0].strip() or "?"
+            c[v] = c.get(v, 0) + 1
+        out[f] = dict(sorted(c.items(), key=lambda kv: -kv[1]))
+    return {"n": len(labeled), **out}
+
+
+def groups(items):
+    g = {}
+
+    def add(name, cond):
+        sel = [it for it in items if cond(it)]
+        if sel:
+            g[name] = tally(sel)
+
+    add("블로그탭 1~3위", lambda it: it["surface"] == "tab" and it["rank"] <= 3)
+    add("블로그탭 4~10위", lambda it: it["surface"] == "tab" and it["rank"] > 3)
+    add("통합검색 1~3위", lambda it: it["surface"] == "all" and it["rank"] <= 3)
+    add("통합검색 4~10위", lambda it: it["surface"] == "all" and it["rank"] > 3)
+    vis = sorted(v for v in (it.get("visitors") for it in items if it["surface"] in ("tab", "all")) if v)
+    if vis:
+        hi = vis[int(len(vis) * 0.75)]
+        add(f"방문자 많은 블로그(하루 {hi:,}명 이상)", lambda it: it["surface"] in ("tab", "all")
+            and (it.get("visitors") or 0) >= hi)
+    add("메이트", lambda it: it["surface"] == "mate")
+    add("내 글", lambda it: it["surface"] == "mine")
+    return g
+
+
+def contact_sheet(items, path, per_row=6, size=180):
+    """PC 시험용: 썸네일을 한 장에 모은다. 저장소에는 올리지 않는다."""
+    from io import BytesIO
+    from PIL import Image, ImageDraw
+    cells = [it for it in items if it.get("_img")]
+    if not cells:
+        return
+    rows = (len(cells) + per_row - 1) // per_row
+    sheet = Image.new("RGB", (per_row * size, rows * (size + 18)), "white")
+    draw = ImageDraw.Draw(sheet)
+    for i, it in enumerate(cells):
+        try:
+            im = Image.open(BytesIO(it["_img"])).convert("RGB")
+            im.thumbnail((size, size))
+        except Exception:
+            continue
+        x, y = (i % per_row) * size, (i // per_row) * (size + 18)
+        sheet.paste(im, (x, y))
+        tag = f"{it['surface']}{it['rank']} v{it.get('visitors') or '-'}"
+        draw.text((x + 2, y + size + 2), tag, fill="black")
+    sheet.save(path, quality=80)
+    print(f"사진 모음판: {path}")
+
+
+def keywords():
+    f = OUT / "keywords.txt"
+    words = [l.split("#")[0].strip() for l in f.read_text(encoding="utf-8").splitlines()] if f.exists() else []
+    return [w for w in words if w][:KEYWORD_LIMIT]
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    items = []
+
+    words = keywords()
+    print(f"검색어 {len(words)}개 × 블로그탭·통합검색 상위 {TOP_N}위")
+    for word in words:
+        for surface in ("tab", "all"):
+            for rank, (bid, log) in enumerate(search(word, surface), 1):
+                items.append({"surface": surface, "keyword": word, "rank": rank, "blogId": bid, "logNo": log})
+            pause()
+
+    mates = []
+    if MATE_BLOGS.exists():
+        mates = [l.split("#")[0].strip() for l in MATE_BLOGS.read_text(encoding="utf-8").splitlines()]
+        mates = [m for m in mates if m]
+    for bid in mates:
+        for rank, (b, log) in enumerate(rss(bid, MATE_POSTS), 1):
+            items.append({"surface": "mate", "keyword": "", "rank": rank, "blogId": b, "logNo": log})
+    for rank, (b, log) in enumerate(rss(MY_BLOG, MY_POSTS), 1):
+        items.append({"surface": "mine", "keyword": "", "rank": rank, "blogId": b, "logNo": log})
+    print(f"모은 글 {len(items)}편 (메이트 {len(mates)}곳, 내 글 포함)")
+
+    # 같은 글은 한 번만 받는다.
+    info, vis = {}, {}
+    for it in items:
+        key = (it["blogId"], it["logNo"])
+        if key not in info:
+            info[key] = post_info(*key) or {}
+            time.sleep(random.uniform(0.6, 1.4))
+        if it["blogId"] not in vis:
+            vis[it["blogId"]] = visitors(it["blogId"])
+            time.sleep(random.uniform(0.3, 0.8))
+        it.update({k: v for k, v in info[key].items()})
+        it["visitors"] = vis[it["blogId"]]
+
+    # 사진 읽기. 시험 회차(사진 수십 장)에도 칸마다 고르게 들어가도록 묶음을 돌아가며 뽑는다.
+    queues = [
+        [it for it in items if it["surface"] == "tab" and it["rank"] <= 3],
+        [it for it in items if it["surface"] == "all" and it["rank"] <= 3],
+        [it for it in items if it["surface"] == "mate"],
+        [it for it in items if it["surface"] == "mine"],
+        [it for it in items if it["surface"] == "tab" and it["rank"] > 3],
+        [it for it in items if it["surface"] == "all" and it["rank"] > 3],
+    ]
+    order = []
+    while any(queues):
+        for q in queues:
+            if q:
+                order.append(q.pop(0))
+    labels, shown, stop = {}, 0, False
+    for it in order:
+        url = it.get("thumb")
+        if not url:
+            continue
+        if url in labels:
+            it["labels"] = labels[url]
+            continue
+        want_label = shown < MAX_IMAGES and not stop
+        if not want_label and not SHEET:
+            continue
+        data = image_bytes(url)
+        if not data:
+            continue
+        if SHEET:
+            it["_img"] = data
+        if want_label and not NO_CLOVA:
+            got = clova_image(data)
+            if got is None and SPENT["prompt"] + SPENT["completion"] + 1600 > TOKEN_BUDGET:
+                print("토큰 상한에 닿아 사진 읽기를 멈춥니다.")
+                stop = True
+                continue
+            shown += 1
+            if got:
+                labels[url] = got
+                it["labels"] = got
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if SHEET:
+        for surface in ("tab", "all", "mate", "mine"):
+            sel = [it for it in items if it["surface"] == surface and it.get("_img")]
+            contact_sheet(sel[:60], OUT / f"_sheet_{surface}.jpg")
+
+    keep = [{k: v for k, v in it.items() if not k.startswith("_")} for it in items]
+    summary = {
+        "generatedAt": now, "model": MODEL, "keywords": words,
+        "posts": len(keep), "labeled": sum(1 for it in keep if it.get("labels")),
+        "groups": groups(keep),
+        "photosMedian": {s: statistics.median([it["photos"] for it in keep if it["surface"] == s and it.get("photos")] or [0])
+                         for s in ("tab", "all", "mate", "mine")},
+    }
+    (OUT / "results.json").write_text(json.dumps(keep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    log_path = OUT / "usage.json"
+    log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
+    won = SPENT["prompt"] * 1.25 / 1000 + SPENT["completion"] * 5 / 1000
+    log.append({"at": now, "model": MODEL, "images": SPENT["calls"], "promptTokens": SPENT["prompt"],
+                "completionTokens": SPENT["completion"], "wonGuess": round(won, 1),
+                "perImage": round(SPENT["prompt"] / SPENT["calls"]) if SPENT["calls"] else None,
+                "budget": TOKEN_BUDGET, "errors": SPENT["errors"]})
+    if not NO_CLOVA:
+        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"사진 {SPENT['calls']}장 읽음 · 입력 {SPENT['prompt']:,} + 출력 {SPENT['completion']:,}토큰 · 약 {won:,.0f}원(어림)")
+
+
+if __name__ == "__main__":
+    main()
