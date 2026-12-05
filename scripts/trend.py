@@ -23,19 +23,21 @@ OUT = ROOT / "analysis" / "trend"
 STOP_AFTER = date(2026, 12, 28)
 _env = lambda k, d: (os.environ.get(k) or "").strip() or d
 TOKEN_BUDGET = int(_env("TREND_TOKEN_BUDGET", "400000"))
-BATCH = 40
+BATCH = 30
 MODEL = "HCX-005"
 CLOVA_KEY = os.environ.get("CLOVA_STUDIO_KEY", "").strip()
 CLOVA_URL = f"https://clovastudio.stream.ntruss.com/v3/chat-completions/{MODEL}"
-SPENT = {"prompt": 0, "completion": 0, "calls": 0}
+SPENT = {"prompt": 0, "completion": 0, "calls": 0, "budgetStop": False, "failed": 0}
 
 SYSTEM = """너는 서울 카페·맛집 블로그 글 목록에서 메뉴와 컨셉을 뽑는다.
 글 제목과 요약에 실제로 나온 말만 쓴다. 가게 이름, 동네 이름, '맛집·카페·신상·오픈' 같은 흔한 말은 빼라.
+음식·음료·카페·식당·술집과 관계없는 글(미용, 숙박, 상담, 병원 등)은 건너뛴다.
 JSON 하나만 내놓는다."""
 
 ASK = """아래 글마다 번호를 붙였다. 전체에서 나온 메뉴(예: 소금빵, 말차라떼, 마라탕)와
-컨셉(예: 반려견 동반, 루프탑, 통창뷰, LP바, 팝업)을 뽑아 이 꼴로만 답하라.
-{"메뉴": {"말": 나온 글 수, ...}, "컨셉": {"말": 나온 글 수, ...}}
+컨셉(예: 반려견 동반, 루프탑, 통창뷰, LP바, 팝업)을 뽑아, 말마다 그 말이 나온 글 번호를 모두 적어
+이 꼴로만 답하라.
+{"메뉴": {"말": [글 번호, ...], ...}, "컨셉": {"말": [글 번호, ...], ...}}
 
 """
 
@@ -43,11 +45,12 @@ ASK = """아래 글마다 번호를 붙였다. 전체에서 나온 메뉴(예: �
 def clova(text):
     if not CLOVA_KEY or date.today() > STOP_AFTER:
         return None
-    if SPENT["prompt"] + SPENT["completion"] + len(text) // 2 + 800 > TOKEN_BUDGET:
+    if SPENT["prompt"] + SPENT["completion"] + len(text) // 2 + 1500 > TOKEN_BUDGET:
+        SPENT["budgetStop"] = True
         return None
     body = json.dumps({
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": ASK + text}],
-        "maxTokens": 800, "temperature": 0.1,
+        "maxTokens": 1500, "temperature": 0.1,
     }).encode()
     req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
         "Authorization": f"Bearer {CLOVA_KEY}", "Content-Type": "application/json",
@@ -78,22 +81,46 @@ def main():
     posts = json.loads((ROOT / "data" / "blog.json").read_text(encoding="utf-8")).get("posts", [])
     kw = json.loads((ROOT / "data" / "keywords.json").read_text(encoding="utf-8"))
     themes = {t["word"]: t for t in kw.get("themes", [])}
-    menus, concepts = {}, {}
+    # 12/5 첫 회차는 '나온 글 수'를 물었더니 모델이 글 번호(38, 37 …)를 수처럼 적어 순위가 엉터리였고,
+    # 답 하나를 못 읽자 그 자리에서 멈춰 1,826편 중 480편만 봤다. 이제 글 번호 목록을 받아 직접 세고,
+    # 못 읽은 묶음은 건너뛴다(세 번 연달아 못 읽으면 멈춘다).
+    menus, concepts, forms = {}, {}, {}
+    batches, streak = 0, 0
     for i in range(0, len(posts), BATCH):
         chunk = posts[i:i + BATCH]
         text = "\n".join(f"{n + 1}. {p.get('title', '')} — {p.get('description', '')[:120]}"
                          for n, p in enumerate(chunk))
         got = clova(text)
         if got is None:
-            if SPENT["calls"]:
-                print("토큰 상한이나 오류로 멈춥니다.")
-            break
+            if SPENT["budgetStop"] or not CLOVA_KEY or date.today() > STOP_AFTER:
+                print("토큰 상한이나 기한으로 멈춥니다.")
+                break
+            SPENT["failed"] += 1
+            streak += 1
+            if streak >= 3:
+                print("세 묶음 연달아 못 읽어 멈춥니다.")
+                break
+            continue
+        streak = 0
+        batches += 1
         for src, dst in ((got.get("메뉴") or {}, menus), (got.get("컨셉") or {}, concepts)):
-            for word, n in src.items():
-                try:
-                    dst[word] = dst.get(word, 0) + int(n)
-                except (TypeError, ValueError):
-                    dst[word] = dst.get(word, 0) + 1
+            if not isinstance(src, dict):
+                continue
+            for word, nums in src.items():
+                word = str(word).strip()
+                if not word:
+                    continue
+                key = re.sub(r"\s+", "", word)        # '머랭롤 케이크'와 '머랭롤케이크'는 같은 말
+                forms.setdefault(key, word)
+                if isinstance(nums, list):
+                    # 묶음마다 번호가 1부터라 전체 번호(i + n)로 바꿔 같은 글을 한 번만 센다
+                    ids = {i + int(str(n).strip()) for n in nums
+                           if str(n).strip().isdigit() and 1 <= int(str(n).strip()) <= len(chunk)}
+                else:
+                    ids = {f"{i}:{word}"}             # 번호 없이 수만 적었으면 한 편으로만 센다
+                dst.setdefault(key, set()).update(ids)
+    menus = {forms[k]: len(v) for k, v in menus.items() if v}
+    concepts = {forms[k]: len(v) for k, v in concepts.items() if v}
 
     def top(d):
         rows = []
@@ -103,7 +130,8 @@ def main():
         return rows
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    summary = {"generatedAt": now, "posts": len(posts), "model": MODEL,
+    summary = {"generatedAt": now, "posts": len(posts), "postsRead": min(len(posts), batches * BATCH),
+               "model": MODEL,
                "note": "posts는 신상 글 몇 편에 나왔는지, demand는 검색 관심도(성수동 카페=100), trend는 석 달 새 몇 배인지",
                "menus": top(menus), "concepts": top(concepts)}
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -111,7 +139,8 @@ def main():
     log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else []
     won = SPENT["prompt"] * 1.25 / 1000 + SPENT["completion"] * 5 / 1000
     log.append({"at": now, "model": MODEL, "calls": SPENT["calls"], "promptTokens": SPENT["prompt"],
-                "completionTokens": SPENT["completion"], "wonGuess": round(won, 1), "budget": TOKEN_BUDGET})
+                "completionTokens": SPENT["completion"], "wonGuess": round(won, 1), "budget": TOKEN_BUDGET,
+                "batches": batches, "failedBatches": SPENT["failed"]})
     log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"글 {len(posts)}편 · HCX {SPENT['calls']}회 · 약 {won:,.0f}원(어림)")
 
