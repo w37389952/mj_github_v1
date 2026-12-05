@@ -1,0 +1,20 @@
+[
+  {
+    "at": "2026-12-05T20:49:38+00:00",
+    "model": "HCX-005",
+    "mode": "v3",
+    "calls": 70,
+    "promptTokens": 164761,
+    "completionTokens": 88963,
+    "wonGuess": 650.8,
+    "budget": 800000,
+    "budgetStop": false,
+    "failedBatches": 0,
+    "lastError": "429 {\"status\":{\"code\":\"42901\",\"message\":\"Too many requests: rate exceeded. Check response headers for current limits and retry information.\"},\"result\":null}",
+    "unparsedSamples": [],
+    "searches": 1090,
+    "blindSearches": 0,
+    "searchStopped": false,
+    "minutes": 139
+  }
+]

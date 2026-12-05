@@ -1,0 +1,3974 @@
+{
+  "generatedAt": "2026-12-05T20:49:38+00:00",
+  "model": "HCX-005",
+  "note": "shownPct는 그 글의 이름 든 검색어로, broadShownPct는 이름 뺀 넓은 검색어로 통합검색을 열었을 때 이 블로그가 후기 칸 10위 안·AI 브리핑·주제 묶음·인플루언서·함께 찾는 질문 중 어딘가에 보인 비율. broadTop3Pct는 넓은 검색어에서 후기 칸 1~3위이거나 AI 브리핑에 인용된 비율. aiPagePct는 넓은 검색어 화면에 AI 브리핑이 뜬 비율. demand는 넓은 검색어의 관심도(성수동 카페=100).",
+  "base": "found",
+  "groupNames": {
+    "found": "카페·맛집 메이트",
+    "mate": "MJ가 고른 메이트",
+    "mine": "내 블로그",
+    "winner": "검색 1~3위에 자주 나온 블로그"
+  },
+  "counts": {
+    "found": 420,
+    "mate": 144,
+    "mine": 25,
+    "winner": 300,
+    "checked": 568
+  },
+  "found": {
+    "주제": [
+      {
+        "value": "식당",
+        "posts": 155,
+        "share": 39,
+        "checked": 155,
+        "shownPct": 66,
+        "broadChecked": 154,
+        "broadShownPct": 29,
+        "broadTop3Pct": 15,
+        "aiCitedPct": 4,
+        "aiPagePct": 9,
+        "demandMedian": 18.9
+      },
+      {
+        "value": "카페",
+        "posts": 41,
+        "share": 10,
+        "checked": 41,
+        "shownPct": 73,
+        "broadChecked": 41,
+        "broadShownPct": 20,
+        "broadTop3Pct": 12,
+        "aiCitedPct": 0,
+        "aiPagePct": 7,
+        "demandMedian": 24.6
+      },
+      {
+        "value": "편의점·마트 상품",
+        "posts": 33,
+        "share": 8,
+        "checked": 33,
+        "shownPct": 52,
+        "broadChecked": 33,
+        "broadShownPct": 6,
+        "broadTop3Pct": 6,
+        "aiCitedPct": 15,
+        "aiPagePct": 55,
+        "demandMedian": 14.9
+      },
+      {
+        "value": "생활 정보",
+        "posts": 32,
+        "share": 8,
+        "checked": 32,
+        "shownPct": 41,
+        "broadChecked": 32,
+        "broadShownPct": 12,
+        "broadTop3Pct": 6,
+        "aiCitedPct": 3,
+        "aiPagePct": 47,
+        "demandMedian": 7.0
+      },
+      {
+        "value": "일상·기타",
+        "posts": 24,
+        "share": 6,
+        "checked": 24,
+        "shownPct": 29,
+        "broadChecked": 24,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 67,
+        "demandMedian": 3.2
+      },
+      {
+        "value": "해외 여행",
+        "posts": 18,
+        "share": 5,
+        "checked": 18,
+        "shownPct": 78,
+        "broadChecked": 18,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 22,
+        "aiPagePct": 22,
+        "demandMedian": 16.7
+      },
+      {
+        "value": "국내 여행·나들이",
+        "posts": 17,
+        "share": 4,
+        "checked": 17,
+        "shownPct": 65,
+        "broadChecked": 16,
+        "broadShownPct": 31,
+        "broadTop3Pct": 25,
+        "aiCitedPct": 6,
+        "aiPagePct": 31,
+        "demandMedian": 11.0
+      },
+      {
+        "value": "술집",
+        "posts": 16,
+        "share": 4,
+        "checked": 16,
+        "shownPct": 75,
+        "broadChecked": 16,
+        "broadShownPct": 44,
+        "broadTop3Pct": 31,
+        "aiCitedPct": 0,
+        "aiPagePct": 12,
+        "demandMedian": 11.2
+      },
+      {
+        "value": "뷰티·건강",
+        "posts": 14,
+        "share": 4,
+        "checked": 14,
+        "shownPct": 50,
+        "broadChecked": 14,
+        "broadShownPct": 14,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 21,
+        "demandMedian": 2.2
+      },
+      {
+        "value": "프랜차이즈·신메뉴",
+        "posts": 12,
+        "share": 3,
+        "checked": 12,
+        "shownPct": 17,
+        "broadChecked": 12,
+        "broadShownPct": 17,
+        "broadTop3Pct": 17,
+        "aiCitedPct": 8,
+        "aiPagePct": 58,
+        "demandMedian": 4.8
+      },
+      {
+        "value": "선물·쇼핑",
+        "posts": 11,
+        "share": 3,
+        "checked": 11,
+        "shownPct": 64,
+        "broadChecked": 11,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 9,
+        "demandMedian": 1.8
+      },
+      {
+        "value": "행사·전시·팝업",
+        "posts": 7,
+        "share": 2,
+        "checked": 7,
+        "shownPct": 0,
+        "broadChecked": 7,
+        "broadShownPct": 29,
+        "broadTop3Pct": 29,
+        "aiCitedPct": 29,
+        "aiPagePct": 100,
+        "demandMedian": 22.8
+      },
+      {
+        "value": "숙소",
+        "posts": 5,
+        "share": 1,
+        "checked": 5,
+        "shownPct": 80,
+        "broadChecked": 5,
+        "broadShownPct": 40,
+        "broadTop3Pct": 20,
+        "aiCitedPct": 0,
+        "aiPagePct": 60,
+        "demandMedian": 51.8
+      },
+      {
+        "value": "빵·디저트",
+        "posts": 5,
+        "share": 1,
+        "checked": 5,
+        "shownPct": 80,
+        "broadChecked": 5,
+        "broadShownPct": 40,
+        "broadTop3Pct": 40,
+        "aiCitedPct": 0,
+        "aiPagePct": 20,
+        "demandMedian": 3.9
+      },
+      {
+        "value": "반려동물",
+        "posts": 4,
+        "share": 1,
+        "checked": 4,
+        "shownPct": 50,
+        "broadChecked": 4,
+        "broadShownPct": 25,
+        "broadTop3Pct": 25,
+        "aiCitedPct": 0,
+        "aiPagePct": 50,
+        "demandMedian": 9.3
+      },
+      {
+        "value": "자동차·전자",
+        "posts": 3,
+        "share": 1,
+        "checked": 3,
+        "shownPct": 67,
+        "broadChecked": 3,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 67,
+        "demandMedian": 15.6
+      },
+      {
+        "value": "육아·임신",
+        "posts": 2,
+        "share": 1,
+        "checked": 2,
+        "shownPct": 50,
+        "broadChecked": 2,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 50,
+        "demandMedian": 25.5
+      }
+    ],
+    "글꼴": [
+      {
+        "value": "가게 후기",
+        "posts": 185,
+        "share": 46,
+        "checked": 185,
+        "shownPct": 69,
+        "broadChecked": 184,
+        "broadShownPct": 21,
+        "broadTop3Pct": 11,
+        "aiCitedPct": 1,
+        "aiPagePct": 5,
+        "demandMedian": 26.3
+      },
+      {
+        "value": "신상품 리뷰",
+        "posts": 68,
+        "share": 17,
+        "checked": 68,
+        "shownPct": 56,
+        "broadChecked": 68,
+        "broadShownPct": 21,
+        "broadTop3Pct": 13,
+        "aiCitedPct": 7,
+        "aiPagePct": 43,
+        "demandMedian": 9.5
+      },
+      {
+        "value": "정보 총정리",
+        "posts": 60,
+        "share": 15,
+        "checked": 60,
+        "shownPct": 48,
+        "broadChecked": 59,
+        "broadShownPct": 17,
+        "broadTop3Pct": 12,
+        "aiCitedPct": 18,
+        "aiPagePct": 47,
+        "demandMedian": 6.5
+      },
+      {
+        "value": "추천 모음",
+        "posts": 31,
+        "share": 8,
+        "checked": 31,
+        "shownPct": 52,
+        "broadChecked": 31,
+        "broadShownPct": 29,
+        "broadTop3Pct": 16,
+        "aiCitedPct": 3,
+        "aiPagePct": 32,
+        "demandMedian": 5.0
+      },
+      {
+        "value": "방법·꿀팁",
+        "posts": 26,
+        "share": 7,
+        "checked": 26,
+        "shownPct": 42,
+        "broadChecked": 26,
+        "broadShownPct": 19,
+        "broadTop3Pct": 12,
+        "aiCitedPct": 4,
+        "aiPagePct": 50,
+        "demandMedian": 12.1
+      },
+      {
+        "value": "일기",
+        "posts": 14,
+        "share": 4,
+        "checked": 14,
+        "shownPct": 50,
+        "broadChecked": 14,
+        "broadShownPct": 14,
+        "broadTop3Pct": 14,
+        "aiCitedPct": 0,
+        "aiPagePct": 71,
+        "demandMedian": 9.0
+      },
+      {
+        "value": "비교",
+        "posts": 11,
+        "share": 3,
+        "checked": 11,
+        "shownPct": 36,
+        "broadChecked": 11,
+        "broadShownPct": 18,
+        "broadTop3Pct": 18,
+        "aiCitedPct": 0,
+        "aiPagePct": 36,
+        "demandMedian": 21.4
+      },
+      {
+        "value": "코스·일정",
+        "posts": 4,
+        "share": 1,
+        "checked": 4,
+        "shownPct": 50,
+        "broadChecked": 4,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": 22.2
+      }
+    ],
+    "누구랑": [
+      {
+        "value": "없음",
+        "posts": 330,
+        "share": 83,
+        "checked": 330,
+        "shownPct": 59,
+        "broadChecked": 329,
+        "broadShownPct": 19,
+        "broadTop3Pct": 11,
+        "aiCitedPct": 5,
+        "aiPagePct": 28,
+        "demandMedian": 14.3
+      },
+      {
+        "value": "혼자",
+        "posts": 25,
+        "share": 6,
+        "checked": 25,
+        "shownPct": 48,
+        "broadChecked": 24,
+        "broadShownPct": 12,
+        "broadTop3Pct": 8,
+        "aiCitedPct": 4,
+        "aiPagePct": 17,
+        "demandMedian": 24.6
+      },
+      {
+        "value": "아이·가족",
+        "posts": 23,
+        "share": 6,
+        "checked": 23,
+        "shownPct": 61,
+        "broadChecked": 23,
+        "broadShownPct": 35,
+        "broadTop3Pct": 22,
+        "aiCitedPct": 0,
+        "aiPagePct": 13,
+        "demandMedian": 13.9
+      },
+      {
+        "value": "연인",
+        "posts": 12,
+        "share": 3,
+        "checked": 12,
+        "shownPct": 58,
+        "broadChecked": 12,
+        "broadShownPct": 17,
+        "broadTop3Pct": 8,
+        "aiCitedPct": 17,
+        "aiPagePct": 25,
+        "demandMedian": 30.0
+      },
+      {
+        "value": "모임·회식",
+        "posts": 8,
+        "share": 2,
+        "checked": 8,
+        "shownPct": 75,
+        "broadChecked": 8,
+        "broadShownPct": 38,
+        "broadTop3Pct": 38,
+        "aiCitedPct": 12,
+        "aiPagePct": 12,
+        "demandMedian": 15.5
+      },
+      {
+        "value": "반려견",
+        "posts": 1,
+        "share": 0,
+        "checked": 1,
+        "shownPct": 0,
+        "broadChecked": 1,
+        "broadShownPct": 100,
+        "broadTop3Pct": 100,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": 9.0
+      }
+    ],
+    "지역": [
+      {
+        "value": "없음",
+        "posts": 156,
+        "share": 39,
+        "checked": 156,
+        "shownPct": 64,
+        "broadChecked": 155,
+        "broadShownPct": 21,
+        "broadTop3Pct": 15,
+        "aiCitedPct": 4,
+        "aiPagePct": 27,
+        "demandMedian": 15.2
+      },
+      {
+        "value": "서울",
+        "posts": 148,
+        "share": 37,
+        "checked": 148,
+        "shownPct": 52,
+        "broadChecked": 147,
+        "broadShownPct": 16,
+        "broadTop3Pct": 7,
+        "aiCitedPct": 3,
+        "aiPagePct": 31,
+        "demandMedian": 8.5
+      },
+      {
+        "value": "경기·인천",
+        "posts": 74,
+        "share": 19,
+        "checked": 74,
+        "shownPct": 58,
+        "broadChecked": 74,
+        "broadShownPct": 32,
+        "broadTop3Pct": 20,
+        "aiCitedPct": 8,
+        "aiPagePct": 16,
+        "demandMedian": 19.4
+      },
+      {
+        "value": "해외",
+        "posts": 21,
+        "share": 5,
+        "checked": 21,
+        "shownPct": 71,
+        "broadChecked": 21,
+        "broadShownPct": 5,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 19,
+        "aiPagePct": 24,
+        "demandMedian": 34.5
+      }
+    ],
+    "시기": [
+      {
+        "value": "늘 찾음",
+        "posts": 202,
+        "share": 51,
+        "checked": 202,
+        "shownPct": 65,
+        "broadChecked": 201,
+        "broadShownPct": 22,
+        "broadTop3Pct": 13,
+        "aiCitedPct": 4,
+        "aiPagePct": 21,
+        "demandMedian": 15.2
+      },
+      {
+        "value": "계절",
+        "posts": 187,
+        "share": 47,
+        "checked": 187,
+        "shownPct": 55,
+        "broadChecked": 186,
+        "broadShownPct": 19,
+        "broadTop3Pct": 11,
+        "aiCitedPct": 6,
+        "aiPagePct": 31,
+        "demandMedian": 13.4
+      },
+      {
+        "value": "기간 한정",
+        "posts": 10,
+        "share": 3,
+        "checked": 10,
+        "shownPct": 20,
+        "broadChecked": 10,
+        "broadShownPct": 20,
+        "broadTop3Pct": 20,
+        "aiCitedPct": 10,
+        "aiPagePct": 40,
+        "demandMedian": 4.9
+      }
+    ]
+  },
+  "mate": {
+    "주제": [
+      {
+        "value": "식당",
+        "posts": 59,
+        "share": 41,
+        "checked": 59,
+        "shownPct": 80,
+        "broadChecked": 59,
+        "broadShownPct": 32,
+        "broadTop3Pct": 32,
+        "aiCitedPct": 5,
+        "aiPagePct": 5,
+        "demandMedian": 28.1
+      },
+      {
+        "value": "국내 여행·나들이",
+        "posts": 24,
+        "share": 17,
+        "checked": 24,
+        "shownPct": 83,
+        "broadChecked": 24,
+        "broadShownPct": 25,
+        "broadTop3Pct": 21,
+        "aiCitedPct": 4,
+        "aiPagePct": 17,
+        "demandMedian": 16.8
+      },
+      {
+        "value": "숙소",
+        "posts": 7,
+        "share": 5,
+        "checked": 7,
+        "shownPct": 43,
+        "broadChecked": 7,
+        "broadShownPct": 29,
+        "broadTop3Pct": 29,
+        "aiCitedPct": 0,
+        "aiPagePct": 29,
+        "demandMedian": null
+      },
+      {
+        "value": "프랜차이즈·신메뉴",
+        "posts": 6,
+        "share": 4,
+        "checked": 6,
+        "shownPct": 33,
+        "broadChecked": 6,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 67,
+        "demandMedian": null
+      },
+      {
+        "value": "해외 여행",
+        "posts": 6,
+        "share": 4,
+        "checked": 6,
+        "shownPct": 67,
+        "broadChecked": 6,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 17,
+        "aiPagePct": 17,
+        "demandMedian": 124.4
+      },
+      {
+        "value": "카페",
+        "posts": 6,
+        "share": 4,
+        "checked": 6,
+        "shownPct": 100,
+        "broadChecked": 6,
+        "broadShownPct": 67,
+        "broadTop3Pct": 67,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": 324.5
+      },
+      {
+        "value": "빵·디저트",
+        "posts": 5,
+        "share": 3,
+        "checked": 5,
+        "shownPct": 100,
+        "broadChecked": 5,
+        "broadShownPct": 100,
+        "broadTop3Pct": 100,
+        "aiCitedPct": 0,
+        "aiPagePct": 20,
+        "demandMedian": 24.6
+      },
+      {
+        "value": "생활 정보",
+        "posts": 5,
+        "share": 3,
+        "checked": 5,
+        "shownPct": 80,
+        "broadChecked": 5,
+        "broadShownPct": 60,
+        "broadTop3Pct": 20,
+        "aiCitedPct": 20,
+        "aiPagePct": 60,
+        "demandMedian": 6.2
+      },
+      {
+        "value": "선물·쇼핑",
+        "posts": 5,
+        "share": 3,
+        "checked": 5,
+        "shownPct": 40,
+        "broadChecked": 5,
+        "broadShownPct": 20,
+        "broadTop3Pct": 20,
+        "aiCitedPct": 0,
+        "aiPagePct": 20,
+        "demandMedian": 75.1
+      },
+      {
+        "value": "술집",
+        "posts": 5,
+        "share": 3,
+        "checked": 5,
+        "shownPct": 60,
+        "broadChecked": 5,
+        "broadShownPct": 40,
+        "broadTop3Pct": 40,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "편의점·마트 상품",
+        "posts": 5,
+        "share": 3,
+        "checked": 5,
+        "shownPct": 100,
+        "broadChecked": 5,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 20,
+        "aiPagePct": 80,
+        "demandMedian": null
+      },
+      {
+        "value": "뷰티·건강",
+        "posts": 4,
+        "share": 3,
+        "checked": 4,
+        "shownPct": 25,
+        "broadChecked": 4,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 75,
+        "demandMedian": 22.5
+      },
+      {
+        "value": "반려동물",
+        "posts": 2,
+        "share": 1,
+        "checked": 2,
+        "shownPct": 100,
+        "broadChecked": 2,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      },
+      {
+        "value": "일상·기타",
+        "posts": 2,
+        "share": 1,
+        "checked": 2,
+        "shownPct": 50,
+        "broadChecked": 2,
+        "broadShownPct": 50,
+        "broadTop3Pct": 50,
+        "aiCitedPct": 0,
+        "aiPagePct": 50,
+        "demandMedian": null
+      },
+      {
+        "value": "육아·임신",
+        "posts": 1,
+        "share": 1,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 100,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      },
+      {
+        "value": "자동차·전자",
+        "posts": 1,
+        "share": 1,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      },
+      {
+        "value": "행사·전시·팝업",
+        "posts": 1,
+        "share": 1,
+        "checked": 1,
+        "shownPct": 0,
+        "broadChecked": 1,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      }
+    ],
+    "글꼴": [
+      {
+        "value": "가게 후기",
+        "posts": 58,
+        "share": 40,
+        "checked": 58,
+        "shownPct": 86,
+        "broadChecked": 58,
+        "broadShownPct": 38,
+        "broadTop3Pct": 36,
+        "aiCitedPct": 3,
+        "aiPagePct": 3,
+        "demandMedian": 76.2
+      },
+      {
+        "value": "정보 총정리",
+        "posts": 35,
+        "share": 24,
+        "checked": 35,
+        "shownPct": 63,
+        "broadChecked": 35,
+        "broadShownPct": 23,
+        "broadTop3Pct": 20,
+        "aiCitedPct": 11,
+        "aiPagePct": 34,
+        "demandMedian": 31.2
+      },
+      {
+        "value": "신상품 리뷰",
+        "posts": 21,
+        "share": 15,
+        "checked": 21,
+        "shownPct": 67,
+        "broadChecked": 21,
+        "broadShownPct": 19,
+        "broadTop3Pct": 19,
+        "aiCitedPct": 5,
+        "aiPagePct": 48,
+        "demandMedian": 24.4
+      },
+      {
+        "value": "방법·꿀팁",
+        "posts": 13,
+        "share": 9,
+        "checked": 13,
+        "shownPct": 69,
+        "broadChecked": 13,
+        "broadShownPct": 8,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 54,
+        "demandMedian": 6.2
+      },
+      {
+        "value": "추천 모음",
+        "posts": 9,
+        "share": 6,
+        "checked": 9,
+        "shownPct": 56,
+        "broadChecked": 9,
+        "broadShownPct": 44,
+        "broadTop3Pct": 33,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "비교",
+        "posts": 4,
+        "share": 3,
+        "checked": 4,
+        "shownPct": 75,
+        "broadChecked": 4,
+        "broadShownPct": 25,
+        "broadTop3Pct": 25,
+        "aiCitedPct": 0,
+        "aiPagePct": 25,
+        "demandMedian": null
+      },
+      {
+        "value": "일기",
+        "posts": 3,
+        "share": 2,
+        "checked": 3,
+        "shownPct": 100,
+        "broadChecked": 3,
+        "broadShownPct": 100,
+        "broadTop3Pct": 100,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "코스·일정",
+        "posts": 1,
+        "share": 1,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 100,
+        "broadTop3Pct": 100,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      }
+    ],
+    "누구랑": [
+      {
+        "value": "없음",
+        "posts": 105,
+        "share": 73,
+        "checked": 105,
+        "shownPct": 75,
+        "broadChecked": 105,
+        "broadShownPct": 31,
+        "broadTop3Pct": 29,
+        "aiCitedPct": 6,
+        "aiPagePct": 25,
+        "demandMedian": 27.1
+      },
+      {
+        "value": "아이·가족",
+        "posts": 22,
+        "share": 15,
+        "checked": 22,
+        "shownPct": 64,
+        "broadChecked": 22,
+        "broadShownPct": 23,
+        "broadTop3Pct": 18,
+        "aiCitedPct": 0,
+        "aiPagePct": 18,
+        "demandMedian": 21.5
+      },
+      {
+        "value": "혼자",
+        "posts": 7,
+        "share": 5,
+        "checked": 7,
+        "shownPct": 100,
+        "broadChecked": 7,
+        "broadShownPct": 29,
+        "broadTop3Pct": 29,
+        "aiCitedPct": 0,
+        "aiPagePct": 14,
+        "demandMedian": null
+      },
+      {
+        "value": "연인",
+        "posts": 5,
+        "share": 3,
+        "checked": 5,
+        "shownPct": 80,
+        "broadChecked": 5,
+        "broadShownPct": 60,
+        "broadTop3Pct": 60,
+        "aiCitedPct": 20,
+        "aiPagePct": 20,
+        "demandMedian": null
+      },
+      {
+        "value": "모임·회식",
+        "posts": 4,
+        "share": 3,
+        "checked": 4,
+        "shownPct": 50,
+        "broadChecked": 4,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "반려견",
+        "posts": 1,
+        "share": 1,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 100,
+        "broadTop3Pct": 100,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      }
+    ],
+    "지역": [
+      {
+        "value": "없음",
+        "posts": 53,
+        "share": 37,
+        "checked": 53,
+        "shownPct": 75,
+        "broadChecked": 53,
+        "broadShownPct": 40,
+        "broadTop3Pct": 34,
+        "aiCitedPct": 4,
+        "aiPagePct": 30,
+        "demandMedian": 17.2
+      },
+      {
+        "value": "서울",
+        "posts": 51,
+        "share": 35,
+        "checked": 51,
+        "shownPct": 73,
+        "broadChecked": 51,
+        "broadShownPct": 27,
+        "broadTop3Pct": 27,
+        "aiCitedPct": 6,
+        "aiPagePct": 20,
+        "demandMedian": 115.0
+      },
+      {
+        "value": "경기·인천",
+        "posts": 27,
+        "share": 19,
+        "checked": 27,
+        "shownPct": 74,
+        "broadChecked": 27,
+        "broadShownPct": 30,
+        "broadTop3Pct": 26,
+        "aiCitedPct": 0,
+        "aiPagePct": 11,
+        "demandMedian": 50.5
+      },
+      {
+        "value": "해외",
+        "posts": 13,
+        "share": 9,
+        "checked": 13,
+        "shownPct": 77,
+        "broadChecked": 13,
+        "broadShownPct": 8,
+        "broadTop3Pct": 8,
+        "aiCitedPct": 15,
+        "aiPagePct": 23,
+        "demandMedian": 124.4
+      }
+    ],
+    "시기": [
+      {
+        "value": "계절",
+        "posts": 93,
+        "share": 65,
+        "checked": 93,
+        "shownPct": 73,
+        "broadChecked": 93,
+        "broadShownPct": 32,
+        "broadTop3Pct": 30,
+        "aiCitedPct": 4,
+        "aiPagePct": 22,
+        "demandMedian": 23.6
+      },
+      {
+        "value": "늘 찾음",
+        "posts": 45,
+        "share": 31,
+        "checked": 45,
+        "shownPct": 84,
+        "broadChecked": 45,
+        "broadShownPct": 31,
+        "broadTop3Pct": 27,
+        "aiCitedPct": 7,
+        "aiPagePct": 16,
+        "demandMedian": 87.5
+      },
+      {
+        "value": "기간 한정",
+        "posts": 6,
+        "share": 4,
+        "checked": 6,
+        "shownPct": 17,
+        "broadChecked": 6,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 83,
+        "demandMedian": null
+      }
+    ]
+  },
+  "mine": {
+    "주제": [
+      {
+        "value": "카페",
+        "posts": 17,
+        "share": 68,
+        "checked": 17,
+        "shownPct": 82,
+        "broadChecked": 17,
+        "broadShownPct": 65,
+        "broadTop3Pct": 24,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": 324.5
+      },
+      {
+        "value": "식당",
+        "posts": 4,
+        "share": 16,
+        "checked": 4,
+        "shownPct": 100,
+        "broadChecked": 4,
+        "broadShownPct": 50,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "술집",
+        "posts": 3,
+        "share": 12,
+        "checked": 3,
+        "shownPct": 67,
+        "broadChecked": 3,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 33,
+        "demandMedian": null
+      },
+      {
+        "value": "국내 여행·나들이",
+        "posts": 1,
+        "share": 4,
+        "checked": 1,
+        "shownPct": 0,
+        "broadChecked": 1,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      }
+    ],
+    "글꼴": [
+      {
+        "value": "가게 후기",
+        "posts": 18,
+        "share": 72,
+        "checked": 18,
+        "shownPct": 83,
+        "broadChecked": 18,
+        "broadShownPct": 61,
+        "broadTop3Pct": 22,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": 324.5
+      },
+      {
+        "value": "정보 총정리",
+        "posts": 3,
+        "share": 12,
+        "checked": 3,
+        "shownPct": 67,
+        "broadChecked": 3,
+        "broadShownPct": 33,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 33,
+        "demandMedian": null
+      },
+      {
+        "value": "비교",
+        "posts": 2,
+        "share": 8,
+        "checked": 2,
+        "shownPct": 50,
+        "broadChecked": 2,
+        "broadShownPct": 50,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "추천 모음",
+        "posts": 2,
+        "share": 8,
+        "checked": 2,
+        "shownPct": 100,
+        "broadChecked": 2,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 50,
+        "demandMedian": null
+      }
+    ],
+    "누구랑": [
+      {
+        "value": "없음",
+        "posts": 18,
+        "share": 72,
+        "checked": 18,
+        "shownPct": 78,
+        "broadChecked": 18,
+        "broadShownPct": 56,
+        "broadTop3Pct": 22,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": 324.5
+      },
+      {
+        "value": "혼자",
+        "posts": 4,
+        "share": 16,
+        "checked": 4,
+        "shownPct": 75,
+        "broadChecked": 4,
+        "broadShownPct": 50,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 25,
+        "demandMedian": null
+      },
+      {
+        "value": "연인",
+        "posts": 1,
+        "share": 4,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      },
+      {
+        "value": "반려견",
+        "posts": 1,
+        "share": 4,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      },
+      {
+        "value": "모임·회식",
+        "posts": 1,
+        "share": 4,
+        "checked": 1,
+        "shownPct": 100,
+        "broadChecked": 1,
+        "broadShownPct": 100,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": null
+      }
+    ],
+    "지역": [
+      {
+        "value": "서울",
+        "posts": 24,
+        "share": 96,
+        "checked": 24,
+        "shownPct": 83,
+        "broadChecked": 24,
+        "broadShownPct": 54,
+        "broadTop3Pct": 17,
+        "aiCitedPct": 0,
+        "aiPagePct": 4,
+        "demandMedian": 324.5
+      },
+      {
+        "value": "경기·인천",
+        "posts": 1,
+        "share": 4,
+        "checked": 1,
+        "shownPct": 0,
+        "broadChecked": 1,
+        "broadShownPct": 0,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 100,
+        "demandMedian": null
+      }
+    ],
+    "시기": [
+      {
+        "value": "늘 찾음",
+        "posts": 17,
+        "share": 68,
+        "checked": 17,
+        "shownPct": 82,
+        "broadChecked": 17,
+        "broadShownPct": 65,
+        "broadTop3Pct": 24,
+        "aiCitedPct": 0,
+        "aiPagePct": 0,
+        "demandMedian": 324.5
+      },
+      {
+        "value": "계절",
+        "posts": 8,
+        "share": 32,
+        "checked": 8,
+        "shownPct": 75,
+        "broadChecked": 8,
+        "broadShownPct": 25,
+        "broadTop3Pct": 0,
+        "aiCitedPct": 0,
+        "aiPagePct": 25,
+        "demandMedian": null
+      }
+    ]
+  },
+  "winner": {
+    "주제": [
+      {
+        "value": "식당",
+        "posts": 117,
+        "share": 40,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 283.1
+      },
+      {
+        "value": "카페",
+        "posts": 40,
+        "share": 14,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 39.4
+      },
+      {
+        "value": "국내 여행·나들이",
+        "posts": 31,
+        "share": 10,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "생활 정보",
+        "posts": 27,
+        "share": 9,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "행사·전시·팝업",
+        "posts": 14,
+        "share": 5,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "편의점·마트 상품",
+        "posts": 13,
+        "share": 4,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 15.4
+      },
+      {
+        "value": "선물·쇼핑",
+        "posts": 13,
+        "share": 4,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 7.0
+      },
+      {
+        "value": "술집",
+        "posts": 9,
+        "share": 3,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "뷰티·건강",
+        "posts": 7,
+        "share": 2,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "숙소",
+        "posts": 7,
+        "share": 2,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "일상·기타",
+        "posts": 7,
+        "share": 2,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "프랜차이즈·신메뉴",
+        "posts": 4,
+        "share": 1,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "반려동물",
+        "posts": 3,
+        "share": 1,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "해외 여행",
+        "posts": 2,
+        "share": 1,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "빵·디저트",
+        "posts": 2,
+        "share": 1,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      }
+    ],
+    "글꼴": [
+      {
+        "value": "정보 총정리",
+        "posts": 104,
+        "share": 35,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 45.1
+      },
+      {
+        "value": "가게 후기",
+        "posts": 86,
+        "share": 29,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 151.8
+      },
+      {
+        "value": "추천 모음",
+        "posts": 38,
+        "share": 13,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 419.5
+      },
+      {
+        "value": "신상품 리뷰",
+        "posts": 35,
+        "share": 12,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 7.0
+      },
+      {
+        "value": "방법·꿀팁",
+        "posts": 16,
+        "share": 5,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 419.5
+      },
+      {
+        "value": "비교",
+        "posts": 10,
+        "share": 3,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "코스·일정",
+        "posts": 5,
+        "share": 2,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "일기",
+        "posts": 2,
+        "share": 1,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      }
+    ],
+    "누구랑": [
+      {
+        "value": "없음",
+        "posts": 225,
+        "share": 76,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 39.4
+      },
+      {
+        "value": "혼자",
+        "posts": 24,
+        "share": 8,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 419.5
+      },
+      {
+        "value": "연인",
+        "posts": 22,
+        "share": 7,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 283.1
+      },
+      {
+        "value": "모임·회식",
+        "posts": 14,
+        "share": 5,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "아이·가족",
+        "posts": 11,
+        "share": 4,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      }
+    ],
+    "지역": [
+      {
+        "value": "없음",
+        "posts": 137,
+        "share": 46,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 27.5
+      },
+      {
+        "value": "서울",
+        "posts": 95,
+        "share": 32,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 42.2
+      },
+      {
+        "value": "경기·인천",
+        "posts": 53,
+        "share": 18,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": 419.5
+      },
+      {
+        "value": "해외",
+        "posts": 7,
+        "share": 2,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      },
+      {
+        "value": "그 밖의 국내",
+        "posts": 4,
+        "share": 1,
+        "checked": 0,
+        "shownPct": null,
+        "broadChecked": 0,
+        "broadShownPct": null,
+        "broadTop3Pct": null,
+        "aiCitedPct": null,
+        "aiPagePct": null,
+        "demandMedian": null
+      }
+    ]
+  },
+  "mateSub": [
+    {
+      "value": "네이버 메이트",
+      "posts": 3,
+      "share": 1,
+      "checked": 3,
+      "shownPct": 0,
+      "broadChecked": 3,
+      "broadShownPct": 0,
+      "broadTop3Pct": 0,
+      "aiCitedPct": 0,
+      "aiPagePct": 67,
+      "demandMedian": 0.1
+    },
+    {
+      "value": "청주 율량동 맛집",
+      "posts": 2,
+      "share": 1,
+      "checked": 2,
+      "shownPct": 50,
+      "broadChecked": 2,
+      "broadShownPct": 50,
+      "broadTop3Pct": 50,
+      "aiCitedPct": 0,
+      "aiPagePct": 0,
+      "demandMedian": 3.9
+    },
+    {
+      "value": "대전 빵축제 팝업",
+      "posts": 2,
+      "share": 1,
+      "checked": 2,
+      "shownPct": 0,
+      "broadChecked": 2,
+      "broadShownPct": 0,
+      "broadTop3Pct": 0,
+      "aiCitedPct": 0,
+      "aiPagePct": 50,
+      "demandMedian": 0.4
+    },
+    {
+      "value": "다이소 기초템",
+      "posts": 2,
+      "share": 1,
+      "checked": 2,
+      "shownPct": 50,
+      "broadChecked": 2,
+      "broadShownPct": 0,
+      "broadTop3Pct": 0,
+      "aiCitedPct": 0,
+      "aiPagePct": 0,
+      "demandMedian": 8.8
+    },
+    {
+      "value": "롯데마트 통큰데이",
+      "posts": 2,
+      "share": 1,
+      "checked": 2,
+      "shownPct": 0,
+      "broadChecked": 2,
+      "broadShownPct": 0,
+      "broadTop3Pct": 0,
+      "aiCitedPct": 0,
+      "aiPagePct": 0,
+      "demandMedian": 45.1
+    },
+    {
+      "value": "네이버 메이트 선정",
+      "posts": 2,
+      "share": 1,
+      "checked": 2,
+      "shownPct": 50,
+      "broadChecked": 2,
+      "broadShownPct": 0,
+      "broadTop3Pct": 0,
+      "aiCitedPct": 0,
+      "aiPagePct": 100,
+      "demandMedian": 0.1
+    },
+    {
+      "value": "네이버 메이트 선정 후기",
+      "posts": 2,
+      "share": 1,
+      "checked": 2,
+      "shownPct": 50,
+      "broadChecked": 2,
+      "broadShownPct": 0,
+      "broadTop3Pct": 0,
+      "aiCitedPct": 0,
+      "aiPagePct": 100,
+      "demandMedian": 0.3
+    }
+  ],
+  "blogs": [
+    {
+      "blog": "klas2400",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 67
+        },
+        {
+          "topic": "카페",
+          "share": 33
+        }
+      ],
+      "sub": [
+        "청주 율량동 맛집",
+        "전주 한옥마을 카페",
+        "전주 한옥마을 맛집"
+      ],
+      "shownPct": 92,
+      "broadShownPct": 33,
+      "visitors": 692
+    },
+    {
+      "blog": "beautifulandnormal",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "술집",
+          "share": 33
+        }
+      ],
+      "sub": [
+        "영등포 카페",
+        "낙성대 디저트 배달",
+        "영등포구청 소고기 맛집"
+      ],
+      "shownPct": 92,
+      "broadShownPct": 55,
+      "visitors": 636
+    },
+    {
+      "blog": "clover9272",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "국내 여행·나들이",
+          "share": 33
+        }
+      ],
+      "sub": [
+        "부안 카페 추천",
+        "광주 아이폰 수리",
+        "격포 횟집 추천"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 36,
+      "visitors": 841
+    },
+    {
+      "blog": "eastssunrise",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 58
+        },
+        {
+          "topic": "카페",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "청량리 샤브샤브",
+        "경동시장 호떡",
+        "네이버 메이트"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 42,
+      "visitors": 1848
+    },
+    {
+      "blog": "somsomlog_",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 58
+        },
+        {
+          "topic": "행사·전시·팝업",
+          "share": 8
+        }
+      ],
+      "sub": [
+        "더현대 크리스마스 빌리지",
+        "김장김치 양념",
+        "아웃백스테이크 랍스터"
+      ],
+      "shownPct": 25,
+      "broadShownPct": 17,
+      "visitors": 643
+    },
+    {
+      "blog": "migong-",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "카페",
+          "share": 33
+        },
+        {
+          "topic": "행사·전시·팝업",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "경주 황리단길 쿠키 팝업",
+        "생활의 달인 빵집 팝업",
+        "판교 현백 팝업 정리"
+      ],
+      "shownPct": 25,
+      "broadShownPct": 17,
+      "visitors": 1829
+    },
+    {
+      "blog": "bhw0302",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "광교 양갈비 맛집",
+        "노브랜드 티백 후기",
+        "정지영커피로스터즈 장안문점"
+      ],
+      "shownPct": 67,
+      "broadShownPct": 25,
+      "visitors": 552
+    },
+    {
+      "blog": "jinjinjw",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 33
+        },
+        {
+          "topic": "카페",
+          "share": 33
+        }
+      ],
+      "sub": [
+        "강릉 중앙시장",
+        "에버랜드 간식",
+        "갓잇"
+      ],
+      "shownPct": 58,
+      "broadShownPct": 17,
+      "visitors": 1005
+    },
+    {
+      "blog": "ruddylee",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "프랜차이즈·신메뉴",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "이자카야",
+        "대전 빵축제 팝업",
+        "스시츠카무"
+      ],
+      "shownPct": 42,
+      "broadShownPct": 17,
+      "visitors": 546
+    },
+    {
+      "blog": "yjheo309",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "아워홈 남산왕돈까스",
+        "동탄 쭈꾸미 맛집",
+        "강릉 카페 기억해"
+      ],
+      "shownPct": 83,
+      "broadShownPct": 33,
+      "visitors": 1784
+    },
+    {
+      "blog": "kittyys",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "생활 정보",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "대구 서문시장 맛집",
+        "네이버 메이트 푸드",
+        "선크림 추천"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 25,
+      "visitors": 2123
+    },
+    {
+      "blog": "hs2hs21127",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "빵·디저트",
+          "share": 8
+        }
+      ],
+      "sub": [
+        "거제 시장 떡볶이",
+        "보문각",
+        "화이트리에 식빵"
+      ],
+      "shownPct": 33,
+      "broadShownPct": 8,
+      "visitors": 820
+    },
+    {
+      "blog": "litdaffodil",
+      "group": "found",
+      "posts": 7,
+      "topics": [
+        {
+          "topic": "편의점·마트 상품",
+          "share": 29
+        },
+        {
+          "topic": "뷰티·건강",
+          "share": 29
+        }
+      ],
+      "sub": [
+        "다이소 기초템",
+        "다이소 물티슈",
+        "부산 남포동 고기집"
+      ],
+      "shownPct": 57,
+      "broadShownPct": 14,
+      "visitors": 404
+    },
+    {
+      "blog": "seokd1005",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 33
+        },
+        {
+          "topic": "해외 여행",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "경량패딩 추천",
+        "순천 호수공원 카페",
+        "순천 상사 맛집"
+      ],
+      "shownPct": 58,
+      "broadShownPct": 17,
+      "visitors": 924
+    },
+    {
+      "blog": "yuhandme",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 67
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "수원 게장 맛집",
+        "수원 스타필드 팝업",
+        "수원 만석공원 돈까스"
+      ],
+      "shownPct": 42,
+      "broadShownPct": 25,
+      "visitors": 696
+    },
+    {
+      "blog": "hjdo2000",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "해물파전",
+        "강릉 초장집",
+        "강릉 정화식당"
+      ],
+      "shownPct": 42,
+      "broadShownPct": 8,
+      "visitors": null
+    },
+    {
+      "blog": "yoojha92",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "선물·쇼핑",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "시청역 히츠마부시",
+        "유치원과 어린이집 비교",
+        "남대문시장 아동복 콘"
+      ],
+      "shownPct": 33,
+      "broadShownPct": 17,
+      "visitors": 1488
+    },
+    {
+      "blog": "taek36_",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 83
+        },
+        {
+          "topic": "일상·기타",
+          "share": 8
+        }
+      ],
+      "sub": [
+        "인사동 야장 소고기집",
+        "종각역 갈비 맛집",
+        "회기역 곱창 맛집"
+      ],
+      "shownPct": 58,
+      "broadShownPct": 25,
+      "visitors": 466
+    },
+    {
+      "blog": "l_s_stellae",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "생활 정보",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "gs25 죽",
+        "샐러디 메뉴",
+        "롯데리아 메뉴"
+      ],
+      "shownPct": 83,
+      "broadShownPct": 17,
+      "visitors": 1528
+    },
+    {
+      "blog": "tellingstorys",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "해외 여행",
+          "share": 67
+        },
+        {
+          "topic": "식당",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "후쿠오카 돈키호테",
+        "이시가키 마트",
+        "세부 기념품샵"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 17,
+      "visitors": 508
+    },
+    {
+      "blog": "onyalix",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 58
+        },
+        {
+          "topic": "카페",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "부산 서면 돈까스",
+        "연산옥 샤브칼국수",
+        "벌떼집"
+      ],
+      "shownPct": 42,
+      "broadShownPct": 17,
+      "visitors": 662
+    },
+    {
+      "blog": "dbstns92",
+      "group": "found",
+      "posts": 5,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 60
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 20
+        }
+      ],
+      "sub": [
+        "용이네 뒷고기",
+        "연어다움",
+        "롯데마트 통큰데이"
+      ],
+      "shownPct": 80,
+      "broadShownPct": 20,
+      "visitors": 767
+    },
+    {
+      "blog": "wwwseulcom",
+      "group": "found",
+      "posts": 6,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "트레이더스 디저트",
+        "홍대 베이커리",
+        "치이카와 굿즈"
+      ],
+      "shownPct": 83,
+      "broadShownPct": 17,
+      "visitors": 12213
+    },
+    {
+      "blog": "sillysillylove_",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 58
+        },
+        {
+          "topic": "선물·쇼핑",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "경량 패딩 추천",
+        "작전동 방어 맛집",
+        "닭발 맛집"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 0,
+      "visitors": 282
+    },
+    {
+      "blog": "4julove",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "일상·기타",
+          "share": 33
+        },
+        {
+          "topic": "카페",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "울산 풀빌라",
+        "명동 미디어아트",
+        "해운대 불빛축제"
+      ],
+      "shownPct": 42,
+      "broadShownPct": 33,
+      "visitors": 2447
+    },
+    {
+      "blog": "gamjavibe",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 33
+        },
+        {
+          "topic": "선물·쇼핑",
+          "share": 8
+        }
+      ],
+      "sub": [
+        "에어팟 케이스",
+        "친환경 테이크아웃컵",
+        "부산 소고기 맛집"
+      ],
+      "shownPct": 92,
+      "broadShownPct": 8,
+      "visitors": 3923
+    },
+    {
+      "blog": "lovevim33",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "편의점·마트 상품",
+          "share": 25
+        },
+        {
+          "topic": "생활 정보",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "CU 쿠키샌드",
+        "마곡 크리스마스 행사",
+        "스타벅스 헬로키티 리유저블컵"
+      ],
+      "shownPct": 50,
+      "broadShownPct": 8,
+      "visitors": 3885
+    },
+    {
+      "blog": "yumiland",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "해외 여행",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "발산역 디저트 카페 바이웨이베이커스",
+        "마곡역 돈까스 백소정",
+        "11월 일상 기록"
+      ],
+      "shownPct": 25,
+      "broadShownPct": 0,
+      "visitors": 419
+    },
+    {
+      "blog": "summerthecat",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "생활 정보",
+          "share": 25
+        },
+        {
+          "topic": "식당",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "부천 브런치 카페",
+        "리핀 탈취제",
+        "교동 단백국밥"
+      ],
+      "shownPct": 67,
+      "broadShownPct": 17,
+      "visitors": 675
+    },
+    {
+      "blog": "nam4444444",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "생활 정보",
+          "share": 67
+        },
+        {
+          "topic": "국내 여행·나들이",
+          "share": 8
+        }
+      ],
+      "sub": [
+        "강릉 푸딩",
+        "BHC 뿌링클",
+        "토마토 주스"
+      ],
+      "shownPct": 50,
+      "broadShownPct": 8,
+      "visitors": 543
+    },
+    {
+      "blog": "jasmin-7",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "대전 빵지순례",
+        "삼전동 맛집",
+        "던킨도너츠 이벤트"
+      ],
+      "shownPct": 33,
+      "broadShownPct": 0,
+      "visitors": 388
+    },
+    {
+      "blog": "apexism",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "술집",
+          "share": 25
+        },
+        {
+          "topic": "국내 여행·나들이",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "CU 와인",
+        "전통주 청명주",
+        "서귀포 카페"
+      ],
+      "shownPct": 83,
+      "broadShownPct": 58,
+      "visitors": 4712
+    },
+    {
+      "blog": "dlsk1012",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 33
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 17
+        }
+      ],
+      "sub": [
+        "안동 찜닭",
+        "막창 맛집",
+        "출산준비물"
+      ],
+      "shownPct": 67,
+      "broadShownPct": 42,
+      "visitors": 2444
+    },
+    {
+      "blog": "flexhyun2726",
+      "group": "found",
+      "posts": 9,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 33
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 22
+        }
+      ],
+      "sub": [
+        "포항 과메기 택배",
+        "보온 도시락통",
+        "봉곡동 삼겹살"
+      ],
+      "shownPct": 78,
+      "broadShownPct": 22,
+      "visitors": 1429
+    },
+    {
+      "blog": "jiae_jiyo",
+      "group": "found",
+      "posts": 12,
+      "topics": [
+        {
+          "topic": "일상·기타",
+          "share": 58
+        },
+        {
+          "topic": "카페",
+          "share": 33
+        }
+      ],
+      "sub": [
+        "이삭토스트 추천",
+        "신세계 강남 카페",
+        "파르나스몰 무신사킥스"
+      ],
+      "shownPct": 33,
+      "broadShownPct": 0,
+      "visitors": 634
+    },
+    {
+      "blog": "whizzing",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "숙소",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "잠실 롯데월드타워 맛집",
+        "김포 크리스마스 카페",
+        "목동 뷔페"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 50,
+      "visitors": 1160
+    },
+    {
+      "blog": "kimkm-1990",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "선물·쇼핑",
+          "share": 25
+        },
+        {
+          "topic": "식당",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "나트랑 호텔 후기",
+        "용인 장난감 할인매장",
+        "신세계 상품권 현금화"
+      ],
+      "shownPct": 62,
+      "broadShownPct": 38,
+      "visitors": 2284
+    },
+    {
+      "blog": "junglks",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "국내 여행·나들이",
+          "share": 50
+        },
+        {
+          "topic": "식당",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "육회",
+        "부산 헌책방 골목",
+        "겨울 찜질방"
+      ],
+      "shownPct": 62,
+      "broadShownPct": 25,
+      "visitors": 1450
+    },
+    {
+      "blog": "djdy1616",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "편의점·마트 상품",
+          "share": 38
+        },
+        {
+          "topic": "식당",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "전통주 페어링",
+        "일본 탄산 음료",
+        "공차 신메뉴"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 12,
+      "visitors": 5107
+    },
+    {
+      "blog": "gorgeoouus",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "술집",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "청춘키친",
+        "올림프 베이커리 구독 서비스",
+        "서울호떡"
+      ],
+      "shownPct": 50,
+      "broadShownPct": 12,
+      "visitors": 977
+    },
+    {
+      "blog": "rakuraku1",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 75
+        },
+        {
+          "topic": "숙소",
+          "share": 12
+        }
+      ],
+      "sub": [
+        "고돈상회",
+        "휘우커피",
+        "노모어피자"
+      ],
+      "shownPct": 62,
+      "broadShownPct": 25,
+      "visitors": 1807
+    },
+    {
+      "blog": "yase90",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 38
+        },
+        {
+          "topic": "술집",
+          "share": 12
+        }
+      ],
+      "sub": [
+        "방이동 카페",
+        "나트랑 쇼핑몰",
+        "전통시장 맛집"
+      ],
+      "shownPct": 88,
+      "broadShownPct": 38,
+      "visitors": 1833
+    },
+    {
+      "blog": "1023cdh",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "해외 여행",
+          "share": 38
+        },
+        {
+          "topic": "식당",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "삿포로에서 오타루 가는 법",
+        "삿포로 유니클로",
+        "삿포로 아이스크림"
+      ],
+      "shownPct": 62,
+      "broadShownPct": 0,
+      "visitors": 3222
+    },
+    {
+      "blog": "go_moong",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "빵·디저트",
+          "share": 50
+        },
+        {
+          "topic": "프랜차이즈·신메뉴",
+          "share": 50
+        }
+      ],
+      "sub": [
+        "빵지순례",
+        "스타벅스 프리퀀시",
+        "스타벅스 헬로키티 MD"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 50,
+      "visitors": 1405
+    },
+    {
+      "blog": "kyoonsun7",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "카페",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "냉동만두 추천",
+        "제주 기념품",
+        "군자역 카페"
+      ],
+      "shownPct": 100,
+      "broadShownPct": 38,
+      "visitors": 1942
+    },
+    {
+      "blog": "naho_holic",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 38
+        },
+        {
+          "topic": "숙소",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "용산 아이파크몰 맛집",
+        "대전 양꼬치 무한리필",
+        "유치원 크리스마스 선물"
+      ],
+      "shownPct": 38,
+      "broadShownPct": 0,
+      "visitors": 806
+    },
+    {
+      "blog": "ibelieve__v",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "국내 여행·나들이",
+          "share": 100
+        }
+      ],
+      "sub": [
+        "아이랑 실내 체험",
+        "단풍 명소",
+        "12월 제주도 여행"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 12,
+      "visitors": 222
+    },
+    {
+      "blog": "kangbj123",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "자동차·전자",
+          "share": 12
+        }
+      ],
+      "sub": [
+        "영종도 하늘 도시 맛집",
+        "캐스퍼 와이퍼 교체",
+        "영종도 하늘 도시 카페"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 50,
+      "visitors": 668
+    },
+    {
+      "blog": "dizzy0201",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 50
+        },
+        {
+          "topic": "카페",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "웨딩홀 하객 후기",
+        "냉동만두 추천",
+        "압구정 신사 카페"
+      ],
+      "shownPct": 100,
+      "broadShownPct": 62,
+      "visitors": 2378
+    },
+    {
+      "blog": "zuny9017",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 100
+        }
+      ],
+      "sub": [
+        "대천해수욕장 아침 식사",
+        "인천 구월동 짬뽕",
+        "인천 생선구이 맛집"
+      ],
+      "shownPct": 100,
+      "broadShownPct": 50,
+      "visitors": 903
+    },
+    {
+      "blog": "rivertour",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 100
+        }
+      ],
+      "sub": [
+        "의정부 빵집",
+        "화정역 맛집",
+        "홍대 국밥"
+      ],
+      "shownPct": 88,
+      "broadShownPct": 25,
+      "visitors": 2364
+    },
+    {
+      "blog": "ekdzhd7777",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "국내 여행·나들이",
+          "share": 75
+        },
+        {
+          "topic": "뷰티·건강",
+          "share": 12
+        }
+      ],
+      "sub": [
+        "속초 LP카페",
+        "속초 맛집",
+        "해방촌 신흥시장"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 38,
+      "visitors": 1218
+    },
+    {
+      "blog": "morningapple6",
+      "group": "mate",
+      "posts": 8,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 38
+        },
+        {
+          "topic": "행사·전시·팝업",
+          "share": 12
+        }
+      ],
+      "sub": [
+        "크리스마스 트리 팝업",
+        "을지로 오마카세",
+        "딸기 파블로바 롤케익"
+      ],
+      "shownPct": 75,
+      "broadShownPct": 25,
+      "visitors": 1598
+    },
+    {
+      "blog": "내 블로그",
+      "group": "mine",
+      "posts": 25,
+      "topics": [
+        {
+          "topic": "카페",
+          "share": 68
+        },
+        {
+          "topic": "식당",
+          "share": 16
+        }
+      ],
+      "sub": [
+        "연남동 카페",
+        "인도네시아 음식",
+        "꽃집 카페"
+      ],
+      "shownPct": 80,
+      "broadShownPct": 52,
+      "visitors": null
+    },
+    {
+      "blog": "daisoblog",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "선물·쇼핑",
+          "share": 45
+        },
+        {
+          "topic": "뷰티·건강",
+          "share": 20
+        }
+      ],
+      "sub": [
+        "다이소 크리스마스 용품",
+        "다이소 신상품",
+        "다이소 포장용품"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 14324
+    },
+    {
+      "blog": "jejudo_official",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "생활 정보",
+          "share": 35
+        },
+        {
+          "topic": "국내 여행·나들이",
+          "share": 30
+        }
+      ],
+      "sub": [
+        "제주 정책",
+        "함덕해수욕장 근처 맛집",
+        "청소년 문화예술 캠프"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": null
+    },
+    {
+      "blog": "mukjachaeyummy",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 75
+        },
+        {
+          "topic": "술집",
+          "share": 10
+        }
+      ],
+      "sub": [
+        "돼지갈비",
+        "대게",
+        "부산 배달 맛집"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 7334
+    },
+    {
+      "blog": "cloudgunz",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 40
+        },
+        {
+          "topic": "행사·전시·팝업",
+          "share": 20
+        }
+      ],
+      "sub": [
+        "부천 송내 횟집",
+        "제주 코리코카페 겨울 메뉴",
+        "노브랜드 쿠키 만들기 키트"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 6317
+    },
+    {
+      "blog": "seouldatepop",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "국내 여행·나들이",
+          "share": 35
+        },
+        {
+          "topic": "식당",
+          "share": 30
+        }
+      ],
+      "sub": [
+        "서울 호텔 딸기 뷔페",
+        "시청역 놀거리",
+        "성수 팝업스토어"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": null
+    },
+    {
+      "blog": "sin961027",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "국내 여행·나들이",
+          "share": 65
+        },
+        {
+          "topic": "식당",
+          "share": 20
+        }
+      ],
+      "sub": [
+        "청주 실내 가볼만한곳",
+        "대전 실내 가볼만한곳",
+        "속초 홍게 맛집"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 6701
+    },
+    {
+      "blog": "oskin671022",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 45
+        },
+        {
+          "topic": "편의점·마트 상품",
+          "share": 20
+        }
+      ],
+      "sub": [
+        "뚜쥬르 빵지순례",
+        "을지다방",
+        "코스트코 방어회"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 4060
+    },
+    {
+      "blog": "sgm04257",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 35
+        },
+        {
+          "topic": "행사·전시·팝업",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "롯데월드몰 팝업",
+        "UGG 팝업스토어",
+        "노량진 카페"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 4460
+    },
+    {
+      "blog": "alswl0224",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 55
+        },
+        {
+          "topic": "술집",
+          "share": 15
+        }
+      ],
+      "sub": [
+        "일본 싱글몰트 위스키",
+        "슈톨렌",
+        "BBQ 신메뉴"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 19593
+    },
+    {
+      "blog": "influencer_search",
+      "group": "winner",
+      "posts": 17,
+      "topics": [
+        {
+          "topic": "생활 정보",
+          "share": 71
+        },
+        {
+          "topic": "일상·기타",
+          "share": 29
+        }
+      ],
+      "sub": [
+        "네이버TV 서비스 종료",
+        "키워드챌린지 부적합 콘텐츠 정책",
+        "인플루언서 광고 보상 혜택"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": null
+    },
+    {
+      "blog": "meejolee",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 85
+        },
+        {
+          "topic": "국내 여행·나들이",
+          "share": 10
+        }
+      ],
+      "sub": [
+        "양평 1박 3식 찜질방",
+        "홍성 남당항 해산물 한 상",
+        "홍성 광천 토굴 새우젓"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 19730
+    },
+    {
+      "blog": "mina9488",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "카페",
+          "share": 75
+        },
+        {
+          "topic": "식당",
+          "share": 20
+        }
+      ],
+      "sub": [
+        "행궁동 감성 카페",
+        "광명 대형카페",
+        "딸기 파블로바 머랭 롤케이크"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 1652
+    },
+    {
+      "blog": "tiamoyo",
+      "group": "winner",
+      "posts": 19,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 42
+        },
+        {
+          "topic": "카페",
+          "share": 32
+        }
+      ],
+      "sub": [
+        "도쿄 호텔",
+        "버거킹",
+        "도쿄 스타벅스"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 3061
+    },
+    {
+      "blog": "sjh920519",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 85
+        },
+        {
+          "topic": "반려동물",
+          "share": 5
+        }
+      ],
+      "sub": [
+        "전주 칼국수",
+        "여수 고양이 분양",
+        "유니클로 감사제"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 3820
+    },
+    {
+      "blog": "104204303",
+      "group": "winner",
+      "posts": 20,
+      "topics": [
+        {
+          "topic": "식당",
+          "share": 45
+        },
+        {
+          "topic": "카페",
+          "share": 25
+        }
+      ],
+      "sub": [
+        "명동 떡볶이",
+        "bbq 신메뉴",
+        "공차 신메뉴"
+      ],
+      "shownPct": null,
+      "broadShownPct": null,
+      "visitors": 8578
+    }
+  ],
+  "mateHits": [
+    {
+      "query": "동명동 술집",
+      "narrow": "온우 동명동",
+      "topic": "식당",
+      "sub": "동명동 이자카야 추천",
+      "form": "일기",
+      "blog": "clover9272",
+      "seen": {
+        "review": 1
+      },
+      "demand": 185.4
+    },
+    {
+      "query": "수원 스타필드 팝업",
+      "narrow": "수원 스타필드 12월 팝업",
+      "topic": "행사·전시·팝업",
+      "sub": "수원 스타필드 팝업",
+      "form": "정보 총정리",
+      "blog": "yuhandme",
+      "seen": {
+        "ai_briefing": 2
+      },
+      "demand": 164.6
+    },
+    {
+      "query": "공차 메뉴 추천",
+      "narrow": "공차 망고 주스",
+      "topic": "술집",
+      "sub": "공차 음료 추천",
+      "form": "정보 총정리",
+      "blog": "gamjavibe",
+      "seen": {
+        "review": 2
+      },
+      "demand": 154.3
+    },
+    {
+      "query": "도미노피자 메뉴",
+      "narrow": "무슈스 피자",
+      "topic": "프랜차이즈·신메뉴",
+      "sub": "도미노피자 신메뉴",
+      "form": "신상품 리뷰",
+      "blog": "apexism",
+      "seen": {
+        "review": 2
+      },
+      "demand": 153.9
+    },
+    {
+      "query": "편의점 와인 추천",
+      "narrow": "뮤즈 마일스 데이비스 후기",
+      "topic": "편의점·마트 상품",
+      "sub": "CU 와인",
+      "form": "신상품 리뷰",
+      "blog": "apexism",
+      "seen": {
+        "review": 1
+      },
+      "demand": 33.9
+    },
+    {
+      "query": "대구 회전 초밥",
+      "narrow": "범물동 초밥",
+      "topic": "식당",
+      "sub": "미카도 스시",
+      "form": "가게 후기",
+      "blog": "kittyys",
+      "seen": {
+        "review": 1
+      },
+      "demand": 33.1
+    },
+    {
+      "query": "부안 격포 맛집",
+      "narrow": "부안 격포 회센터",
+      "topic": "국내 여행·나들이",
+      "sub": "격포 횟집 추천",
+      "form": "가게 후기",
+      "blog": "clover9272",
+      "seen": {
+        "review": 3
+      },
+      "demand": 17.3
+    },
+    {
+      "query": "병점 술집",
+      "narrow": "병점역 치킨집",
+      "topic": "술집",
+      "sub": "병점 누구나 홀딱 반한 닭",
+      "form": "가게 후기",
+      "blog": "yjheo309",
+      "seen": {
+        "review": 1
+      },
+      "demand": 16.7
+    },
+    {
+      "query": "청주 고깃집",
+      "narrow": "끼룩",
+      "topic": "식당",
+      "sub": "청주 성안길 고깃집",
+      "form": "가게 후기",
+      "blog": "klas2400",
+      "seen": {
+        "review": 1
+      },
+      "demand": 15.2
+    },
+    {
+      "query": "편의점 삼각김밥",
+      "narrow": "씨유 삼각김밥",
+      "topic": "편의점·마트 상품",
+      "sub": "CU삼각김밥",
+      "form": "신상품 리뷰",
+      "blog": "l_s_stellae",
+      "seen": {
+        "ai_briefing": 2,
+        "review": 2
+      },
+      "demand": 13.7
+    },
+    {
+      "query": "강릉 한식 맛집",
+      "narrow": "강릉 현지인 맛집",
+      "topic": "식당",
+      "sub": "강릉불고기 초당점",
+      "form": "가게 후기",
+      "blog": "yjheo309",
+      "seen": {
+        "review": 2
+      },
+      "demand": 11.7
+    },
+    {
+      "query": "광명 일직동 맛집",
+      "narrow": "광명 아구찜 맛집",
+      "topic": "식당",
+      "sub": "광명 아구찜",
+      "form": "가게 후기",
+      "blog": "eastssunrise",
+      "seen": {
+        "review": 1
+      },
+      "demand": 9.8
+    },
+    {
+      "query": "청주 브런치 맛집",
+      "narrow": "보네르현",
+      "topic": "식당",
+      "sub": "청주 브런치 맛집",
+      "form": "가게 후기",
+      "blog": "klas2400",
+      "seen": {
+        "review": 2
+      },
+      "demand": 9.0
+    },
+    {
+      "query": "온라인 반려동물 추모관",
+      "narrow": "반려동물 추모 서비스",
+      "topic": "반려동물",
+      "sub": "추모관 별꾹 산책",
+      "form": "일기",
+      "blog": "lovevim33",
+      "seen": {
+        "review": 3
+      },
+      "demand": 9.0
+    },
+    {
+      "query": "청주 감자탕 맛집",
+      "narrow": "왕뚜배기감자탕",
+      "topic": "식당",
+      "sub": "청주 로컬 맛집",
+      "form": "가게 후기",
+      "blog": "klas2400",
+      "seen": {
+        "review": 1
+      },
+      "demand": 8.0
+    },
+    {
+      "query": "청주 샤브샤브 맛집",
+      "narrow": "편백사부",
+      "topic": "식당",
+      "sub": "청주 율량동 맛집",
+      "form": "가게 후기",
+      "blog": "klas2400",
+      "seen": {
+        "review": 1
+      },
+      "demand": 7.1
+    },
+    {
+      "query": "광명 하안동 맛집",
+      "narrow": "타이반쩜 광명점 메뉴",
+      "topic": "식당",
+      "sub": "광명 태국음식",
+      "form": "가게 후기",
+      "blog": "eastssunrise",
+      "seen": {
+        "review": 1
+      },
+      "demand": 6.2
+    },
+    {
+      "query": "구디역 술집",
+      "narrow": "운치 구로디지털단지본점",
+      "topic": "술집",
+      "sub": "구로디지털단지 이자카야",
+      "form": "정보 총정리",
+      "blog": "beautifulandnormal",
+      "seen": {
+        "review": 1
+      },
+      "demand": 5.4
+    },
+    {
+      "query": "판교 카페 추천",
+      "narrow": "가배청담 메뉴",
+      "topic": "카페",
+      "sub": "판교 아브뉴프랑 카페",
+      "form": "신상품 리뷰",
+      "blog": "4julove",
+      "seen": {
+        "review": 2
+      },
+      "demand": 4.9
+    },
+    {
+      "query": "대림역 카페",
+      "narrow": "차백도 대림점",
+      "topic": "카페",
+      "sub": "대림역 카페 추천",
+      "form": "신상품 리뷰",
+      "blog": "beautifulandnormal",
+      "seen": {
+        "review": 2
+      },
+      "demand": 4.6
+    },
+    {
+      "query": "부산 연말 모임 장소",
+      "narrow": "해운대 파스타",
+      "topic": "식당",
+      "sub": "파스타 클럽",
+      "form": "추천 모음",
+      "blog": "hs2hs21127",
+      "seen": {
+        "review": 2
+      },
+      "demand": 4.3
+    },
+    {
+      "query": "제주도 호텔 뷔페",
+      "narrow": "그랜드조선 제주 뷔페",
+      "topic": "숙소",
+      "sub": "제주도호텔",
+      "form": "가게 후기",
+      "blog": "apexism",
+      "seen": {
+        "review": 1
+      },
+      "demand": 4.0
+    },
+    {
+      "query": "종로 닭매운탕",
+      "narrow": "종로 맛집 오죽이네",
+      "topic": "식당",
+      "sub": "오죽이네",
+      "form": "가게 후기",
+      "blog": "onyalix",
+      "seen": {
+        "review": 2
+      },
+      "demand": 3.9
+    },
+    {
+      "query": "에버랜드 간식 추천",
+      "narrow": "아마존스낵 치즈핫도그",
+      "topic": "국내 여행·나들이",
+      "sub": "에버랜드 간식",
+      "form": "가게 후기",
+      "blog": "jinjinjw",
+      "seen": {
+        "review": 1,
+        "image": 11
+      },
+      "demand": 3.4
+    },
+    {
+      "query": "수원 행궁동 양식",
+      "narrow": "행궁동 파스타 맛집",
+      "topic": "식당",
+      "sub": "양식",
+      "form": "가게 후기",
+      "blog": "bhw0302",
+      "seen": {
+        "review": 3
+      },
+      "demand": 1.9
+    },
+    {
+      "query": "애플사이더",
+      "narrow": "댄싱사이더 와쥬블루",
+      "topic": "술집",
+      "sub": "애플사이더",
+      "form": "가게 후기",
+      "blog": "apexism",
+      "seen": {
+        "review": 2
+      },
+      "demand": 1.8
+    },
+    {
+      "query": "회기역 치킨",
+      "narrow": "홍고추마요 치킨",
+      "topic": "식당",
+      "sub": "푸라닭 신메뉴",
+      "form": "신상품 리뷰",
+      "blog": "eastssunrise",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.9
+    },
+    {
+      "query": "충주 야식",
+      "narrow": "충주 오뎅언니",
+      "topic": "식당",
+      "sub": "오뎅바",
+      "form": "가게 후기",
+      "blog": "bhw0302",
+      "seen": {
+        "review": 2
+      },
+      "demand": 0.9
+    },
+    {
+      "query": "청주 전통주",
+      "narrow": "양조학당 녘",
+      "topic": "술집",
+      "sub": "전통주 청주",
+      "form": "신상품 리뷰",
+      "blog": "apexism",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.9
+    },
+    {
+      "query": "분당 빵지순례",
+      "narrow": "서판교 빵집 추천",
+      "topic": "빵·디저트",
+      "sub": "잼앤브레드",
+      "form": "추천 모음",
+      "blog": "4julove",
+      "seen": {
+        "fuq": 1,
+        "review": 1,
+        "image": 3
+      },
+      "demand": 0.6
+    },
+    {
+      "query": "신림역 보드게임카페",
+      "narrow": "레드버튼 신림점",
+      "topic": "카페",
+      "sub": "보드게임 카페 추천",
+      "form": "방법·꿀팁",
+      "blog": "beautifulandnormal",
+      "seen": {
+        "review": 2,
+        "image": 14
+      },
+      "demand": 0.5
+    },
+    {
+      "query": "영주 택지 식당",
+      "narrow": "아차",
+      "topic": "식당",
+      "sub": "영주 택지 맛집",
+      "form": "정보 총정리",
+      "blog": "dlsk1012",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.5
+    },
+    {
+      "query": "안산 순대 맛집",
+      "narrow": "안산 초지역 맛집 팔천순대",
+      "topic": "식당",
+      "sub": "팔천순대",
+      "form": "가게 후기",
+      "blog": "wwwseulcom",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.3
+    },
+    {
+      "query": "겨울 내장산",
+      "narrow": "내장산 케이블카 운행",
+      "topic": "국내 여행·나들이",
+      "sub": "첫 눈 내장산",
+      "form": "정보 총정리",
+      "blog": "clover9272",
+      "seen": {
+        "review": 2,
+        "ai_briefing": 4
+      },
+      "demand": 0.2
+    },
+    {
+      "query": "광명 아브뉴프랑 카페",
+      "narrow": "이학순베이커리 광명역점 주차",
+      "topic": "카페",
+      "sub": "광명 빵집",
+      "form": "신상품 리뷰",
+      "blog": "eastssunrise",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "판교 팝업스토어",
+      "narrow": "판교 현백 팝업",
+      "topic": "행사·전시·팝업",
+      "sub": "판교 현백 팝업 정리",
+      "form": "정보 총정리",
+      "blog": "migong-",
+      "seen": {
+        "review": 17,
+        "ai_briefing": 2
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "책상용 손난로",
+      "narrow": "인더스 키보드 손난로",
+      "topic": "생활 정보",
+      "sub": "손난로",
+      "form": "신상품 리뷰",
+      "blog": "bhw0302",
+      "seen": {
+        "review": 3
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "부산 커넥트현대 카페",
+      "narrow": "스페이스예",
+      "topic": "카페",
+      "sub": "범일동 24시간 카페",
+      "form": "가게 후기",
+      "blog": "litdaffodil",
+      "seen": {
+        "review": 2
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "송파구 한식집",
+      "narrow": "늘복집",
+      "topic": "식당",
+      "sub": "오금역 맛집",
+      "form": "추천 모음",
+      "blog": "l_s_stellae",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "판교 빵집 추천",
+      "narrow": "데조로의 집 슈톨렌 예약",
+      "topic": "빵·디저트",
+      "sub": "슈톨렌 판매",
+      "form": "방법·꿀팁",
+      "blog": "4julove",
+      "seen": {
+        "review": 1,
+        "image": 3
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "경북도청 카페 추천",
+      "narrow": "카페 온",
+      "topic": "국내 여행·나들이",
+      "sub": "경북 도청 카페",
+      "form": "비교",
+      "blog": "dlsk1012",
+      "seen": {
+        "review": 1
+      },
+      "demand": 0.1
+    },
+    {
+      "query": "보령 읍내 맛집",
+      "narrow": "피자파티 웨이팅",
+      "topic": "식당",
+      "sub": "보령 피자돈가스",
+      "form": "가게 후기",
+      "blog": "clover9272",
+      "seen": {
+        "review": 1
+      },
+      "demand": null
+    },
+    {
+      "query": "청량리 시장 치킨 거리",
+      "narrow": "남원통닭 포장 방법",
+      "topic": "식당",
+      "sub": "경동시장 치킨",
+      "form": "추천 모음",
+      "blog": "eastssunrise",
+      "seen": {
+        "review": 1
+      },
+      "demand": null
+    },
+    {
+      "query": "종로 치맥 맛집",
+      "narrow": "종각 치맥",
+      "topic": "식당",
+      "sub": "BBQ 치킨",
+      "form": "가게 후기",
+      "blog": "jinjinjw",
+      "seen": {
+        "review": 1
+      },
+      "demand": null
+    },
+    {
+      "query": "모바일 상품권 등록",
+      "narrow": "카카오톡 배민등록",
+      "topic": "생활 정보",
+      "sub": "배민 상품권 등록",
+      "form": "방법·꿀팁",
+      "blog": "yjheo309",
+      "seen": {
+        "review": 1,
+        "image": 9
+      },
+      "demand": null
+    },
+    {
+      "query": "대구 복어 요리",
+      "narrow": "남구 복어 찜",
+      "topic": "식당",
+      "sub": "비산 복어 뚝배기",
+      "form": "가게 후기",
+      "blog": "kittyys",
+      "seen": {
+        "review": 1
+      },
+      "demand": null
+    },
+    {
+      "query": "순천 송년모임 장소",
+      "narrow": "쌍교숯불갈비 순천점",
+      "topic": "식당",
+      "sub": "순천 연향동 맛집",
+      "form": "정보 총정리",
+      "blog": "seokd1005",
+      "seen": {
+        "ai_briefing": 8,
+        "review": 6
+      },
+      "demand": null
+    },
+    {
+      "query": "강화도 배달 음식",
+      "narrow": "BHC 메뉴 추천",
+      "topic": "프랜차이즈·신메뉴",
+      "sub": "BHC 뿌링클",
+      "form": "비교",
+      "blog": "nam4444444",
+      "seen": {
+        "review": 2
+      },
+      "demand": null
+    },
+    {
+      "query": "경북도청 회식 장소",
+      "narrow": "우야지막창",
+      "topic": "식당",
+      "sub": "막창 맛집",
+      "form": "추천 모음",
+      "blog": "dlsk1012",
+      "seen": {
+        "review": 1,
+        "ai_briefing": 1
+      },
+      "demand": null
+    }
+  ]
+}
