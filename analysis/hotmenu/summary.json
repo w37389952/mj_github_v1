@@ -1,0 +1,3591 @@
+{
+ "generatedAt": "2026-12-05T18:57:33+00:00",
+ "anchor": "성수동 카페",
+ "demandSource": "api",
+ "postsPeriod": {
+  "from": "2026-11-21",
+  "to": "2026-12-05"
+ },
+ "candidates": 133,
+ "measured": 132,
+ "searched": 60,
+ "blind": 0,
+ "minutes": 10.2,
+ "items": [
+  {
+   "menu": "과메기",
+   "query": "과메기 맛집",
+   "demand": 4687.9,
+   "hot": 2.51,
+   "week": 0.87,
+   "trend": 44.49,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 6,
+   "median": 359,
+   "ai": false,
+   "posts": 0,
+   "examples": [
+    {
+     "title": "천호애견동반카페 로우앵글클럽 라떼와 과메기김밥이 맛있는 강동....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/vi_jan_te/224505460898"
+    },
+    {
+     "title": "[포토덤프] 연말엔 파티파티쟈냐~ 모여모여 다모여(트리,과메기,청....",
+     "area": "",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/mint_gongju/224498174456"
+    },
+    {
+     "title": "서울 잠실 석촌역 과메기맛집 꼬치까지 맛있는 수상한꼬치&포차",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/helloyoujin_/224505565770"
+    }
+   ],
+   "score": 61.97,
+   "pick": true
+  },
+  {
+   "menu": "붕어빵",
+   "query": "붕어빵 맛집",
+   "demand": 934.5,
+   "hot": 1.78,
+   "week": 1.1,
+   "trend": 10.98,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 6,
+   "median": 1014,
+   "ai": false,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "상봉역 붕어빵 맛집｜중랑구 잉어빵 파는 곳 추천",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/mtt_jtt/224505631043"
+    },
+    {
+     "title": "[왕십리/간식창고] 행당역 붕어빵 웨이팅 맛집 | 내돈내산 솔직 후기",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/dahong4023/224505549862"
+    }
+   ],
+   "score": 61.14,
+   "pick": true
+  },
+  {
+   "menu": "사우나",
+   "query": "사우나 맛집",
+   "demand": 1409.9,
+   "hot": 1.12,
+   "week": 1.12,
+   "trend": 1.29,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 3,
+   "median": 308,
+   "ai": false,
+   "posts": 14,
+   "examples": [
+    {
+     "title": "한강 나이트 사우나 예약방법, 운영시간, 즐길거리, 준비물 및 관람....",
+     "area": "청담동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/doit1126/224504531452"
+    },
+    {
+     "title": "[서울 행사] 한강 나이트 사우나 2026, 뚝섬 핀란드식 야외 사우나 사....",
+     "area": "청담동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/dr3140/224504577754"
+    },
+    {
+     "title": "신사 시수하우스 1인 프라이빗 사우나 가격 코스 예약방법 발렛",
+     "area": "가로수길",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/llllsoul07/224503638789"
+    }
+   ],
+   "score": 56.32,
+   "pick": true
+  },
+  {
+   "menu": "돈까스",
+   "query": "돈까스 맛집",
+   "demand": 1321.9,
+   "hot": 0.84,
+   "week": 1.0,
+   "trend": 0.78,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 387,
+   "ai": false,
+   "posts": 12,
+   "examples": [
+    {
+     "title": "돈까스 현악기 줄처럼 탱글한 면발의 반란, 합정 냉우동 신흥강자 ....",
+     "area": "합정동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hahahahaman_/224504013386"
+    },
+    {
+     "title": "합정역 맛집 코시 붓가케 우동 돈까스 가성비 밥집 핫플",
+     "area": "상수동",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/sweet9294/224502272734"
+    },
+    {
+     "title": "광화문 돈까스 맛집 추천 | 하루 15개 한정 상등심카츠, 돈까스제빵....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/hee---hee/224504895019"
+    }
+   ],
+   "score": 54.54,
+   "pick": true
+  },
+  {
+   "menu": "삼겹살",
+   "query": "삼겹살 맛집",
+   "demand": 1509.7,
+   "hot": 0.9,
+   "week": 0.94,
+   "trend": 0.84,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 351,
+   "ai": false,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "동대문 삼겹살 맛집 육즙관리소 더룸 을지로, 숙성 흑돼지 모듬구이....",
+     "area": "을지로",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/josee0105/224504674707"
+    },
+    {
+     "title": "서울 경기 이색 스크린골프 좋은곳 5곳, 야외 삼겹살부터 흑백요리....",
+     "area": "청담동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/kfs113/224504208201"
+    },
+    {
+     "title": "신촌 겨울 실내 데이트 숲속한방랜드 가마골, 찜질방  삼겹살 맛집 ....",
+     "area": "신촌",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/rlaqha1231/224504603276"
+    }
+   ],
+   "score": 54.22,
+   "pick": true
+  },
+  {
+   "menu": "피자",
+   "query": "피자 맛집",
+   "demand": 1150.8,
+   "hot": 0.91,
+   "week": 0.97,
+   "trend": 0.78,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 2,
+   "known": 3,
+   "median": 248,
+   "ai": false,
+   "posts": 26,
+   "examples": [
+    {
+     "title": "N차 방문 진짜진짜 홍대 피자 맛집 '랑트' '랑트 연남'",
+     "area": "연남동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/funkywine/224500453498"
+    },
+    {
+     "title": "성수 피자 맛집 피자 슬라이스 서울 혼밥 가능한 미국식 조각 피자....",
+     "area": "서울숲",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/bbangya--/224504614851"
+    },
+    {
+     "title": "서촌 골목 이탈리아 화덕피자 맛집 비텔로소띠 6가지 메뉴 후기",
+     "area": "서촌",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/s2_72503/224504634116"
+    }
+   ],
+   "score": 50.89,
+   "pick": true
+  },
+  {
+   "menu": "쌀국수",
+   "query": "쌀국수 맛집",
+   "demand": 1373.5,
+   "hot": 0.97,
+   "week": 0.96,
+   "trend": 1.04,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 3,
+   "median": 191,
+   "ai": false,
+   "posts": 6,
+   "examples": [
+    {
+     "title": "후암동 쌀국수 맛집 후암쌀국수｜오래된 동네 맛집! 숙대입구역 근....",
+     "area": "후암동",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/ruffy0809/224500925701"
+    },
+    {
+     "title": "잠실 쌀국수 맛집 포텐, 송리단길 신상 보양쌀국수",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/yoongira/224505484716"
+    },
+    {
+     "title": "여의도 깊고 깔끔한 쌀국수와 수제 사이드가 어우러진 베트남 맛집 ....",
+     "area": "",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/cozy77889/224504165167"
+    }
+   ],
+   "score": 48.18,
+   "pick": true
+  },
+  {
+   "menu": "대방어",
+   "query": "대방어 맛집",
+   "demand": 1085.4,
+   "hot": 3.93,
+   "week": 1.07,
+   "trend": 51.96,
+   "rising": true,
+   "room": "보통",
+   "small": 1,
+   "known": 5,
+   "median": 4635,
+   "ai": false,
+   "posts": 11,
+   "examples": [
+    {
+     "title": "잠실 방이동 비린내 1도 없는 숙성 대방어 맛집 파도집 회린이도 추....",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/kim5376na/224504617755"
+    },
+    {
+     "title": "홍대 대방어 맛집 바다회사랑 서교점｜오픈런 웨이팅 꿀팁 + 대방어....",
+     "area": "합정동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/yebeen3779/224503580107"
+    },
+    {
+     "title": "신당역 방어회 청담수산 황학점 24시간 모듬회",
+     "area": "청담동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hewonh/224504339195"
+    }
+   ],
+   "score": 47.44,
+   "pick": false
+  },
+  {
+   "menu": "샤브샤브",
+   "query": "샤브샤브 맛집",
+   "demand": 2336.4,
+   "hot": 0.97,
+   "week": 0.99,
+   "trend": 0.94,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 2,
+   "known": 3,
+   "median": 252,
+   "ai": false,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "잠실샤브샤브, 미미옥 잠실방이점, 송리단길 데이트 맛집",
+     "area": "송리단길",
+     "date": "2026-11-24",
+     "link": "https://blog.naver.com/idella/224489799626"
+    },
+    {
+     "title": "양재 샤브샤브만 먹기엔 아쉬웠다면?샤브샤브·보쌈·배추만두 다 ....",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/excuse__j/224505599885"
+    },
+    {
+     "title": "[서울 마포구 신촌] 신촌샤브샤브맛집-오늘의샤브 신촌점에서 혼밥....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/eunhye9181/224505501921"
+    }
+   ],
+   "score": 46.48,
+   "pick": true
+  },
+  {
+   "menu": "떡볶이",
+   "query": "떡볶이 맛집",
+   "demand": 1066.6,
+   "hot": 0.91,
+   "week": 1.0,
+   "trend": 0.89,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 2,
+   "known": 4,
+   "median": 846,
+   "ai": false,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "종로구데이트 만화카페 캣툰  보드게임 내기하다 떡볶이 라면까지 ....",
+     "area": "종로",
+     "date": "2026-11-28",
+     "link": "https://blog.naver.com/gfxdcok594/224493597010"
+    },
+    {
+     "title": "트레이더스 12월 첫째주 신상 추천 | 악어떡볶이부터 방어초밥까지",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/jangbogipro/224505127974"
+    },
+    {
+     "title": "[싸다김밥 노원역점] 노원역맛집 추천 김밥부터 떡볶이까지 메뉴다....",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/wjsthfk0625/224505593234"
+    }
+   ],
+   "score": 45.72,
+   "pick": true
+  },
+  {
+   "menu": "머랭롤",
+   "query": "머랭롤 맛집",
+   "demand": 885.6,
+   "hot": 30.76,
+   "week": 8.87,
+   "trend": null,
+   "rising": true,
+   "room": "보통",
+   "small": 1,
+   "known": 3,
+   "median": 1447,
+   "ai": false,
+   "posts": 14,
+   "examples": [
+    {
+     "title": "홍대 머랭롤 맛집 라온디 라즈베리 초코 머랭롤 후기 연남동 디저트....",
+     "area": "연남동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/chxxynii/224504571471"
+    },
+    {
+     "title": "명동 카페 을지로 루이티하우스 요즘 유행하는 딸기 머랭롤 디저트 ....",
+     "area": "을지로",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/dkfma0326/224502490755"
+    },
+    {
+     "title": "[빵굽는쉐프의꿈] 용산｜휴식은 핑계고 머랭롤케이크ㆍ오이바게트....",
+     "area": "해방촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/arwen5140/224504236214"
+    }
+   ],
+   "score": 42.85,
+   "pick": false
+  },
+  {
+   "menu": "파스타",
+   "query": "파스타 맛집",
+   "demand": 735.5,
+   "hot": 0.89,
+   "week": 0.95,
+   "trend": 0.85,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 599,
+   "ai": false,
+   "posts": 19,
+   "examples": [
+    {
+     "title": "이태원 와인바 콘디레 파스타맛집",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/pimacwang/224503498942"
+    },
+    {
+     "title": "녹사평 이태원 맛집 콘디레 분위기 좋은 양식맛집 와인바 파스타 후....",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mamaru-_-/224504397140"
+    },
+    {
+     "title": "[송리단길 브런치] 송파 타드, 잠실 파스타맛집",
+     "area": "송리단길",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/tasty_notes/224504286536"
+    }
+   ],
+   "score": 40.68,
+   "pick": true
+  },
+  {
+   "menu": "마라탕",
+   "query": "마라탕 맛집",
+   "demand": 1641.2,
+   "hot": 0.88,
+   "week": 0.95,
+   "trend": 0.84,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 6,
+   "median": 455,
+   "ai": false,
+   "posts": 1,
+   "examples": [
+    {
+     "title": "숙대맛집 호랑마라 숙대입구점, 얼얼한 마라탕의 신선한 유혹!",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/yuseo1ee/224505628642"
+    },
+    {
+     "title": "깔끔하고 위생적인 양궈푸마라탕 가산점 후기",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/happylove12-/224471448944"
+    },
+    {
+     "title": "[강남구 대치동] 선릉역 마라탕•훠거 맛집, 정통마라탕마포마라회....",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/2woori6/224505610725"
+    }
+   ],
+   "score": 40.67,
+   "pick": true
+  },
+  {
+   "menu": "양꼬치",
+   "query": "양꼬치 맛집",
+   "demand": 1021.3,
+   "hot": 0.9,
+   "week": 0.98,
+   "trend": 0.83,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 4,
+   "median": 215,
+   "ai": false,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "합정 양갈비 땡길 땐 램타운 양꼬치 합정점",
+     "area": "홍대",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mylovetenka/224504562863"
+    },
+    {
+     "title": "잠실새내역 양갈비 하얼빈양꼬치, 잠실새내역 근처 맛집이자 잠실....",
+     "area": "송리단길",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/whiteflower_/224501757051"
+    },
+    {
+     "title": "[사당역] 회식 모임 추천 ! 신셰프양꼬치&훠궈 남현동1호점, 29,900원 ....",
+     "area": "",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/retaliation__/224503896987"
+    }
+   ],
+   "score": 39.95,
+   "pick": true
+  },
+  {
+   "menu": "뱅쇼",
+   "query": "뱅쇼 맛집",
+   "demand": 511.6,
+   "hot": 2.55,
+   "week": 1.26,
+   "trend": 7.95,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 2,
+   "known": 4,
+   "median": 962,
+   "ai": false,
+   "posts": 1,
+   "examples": [],
+   "score": 38.0,
+   "pick": true
+  },
+  {
+   "menu": "굴국밥",
+   "query": "굴국밥 맛집",
+   "demand": 549.3,
+   "hot": 2.32,
+   "week": 1.1,
+   "trend": 6.74,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 4,
+   "median": 366,
+   "ai": false,
+   "posts": 0,
+   "examples": [
+    {
+     "title": "12월 제철음식 굴국밥 맛집 고대등갈비 고려대 근처 한식당 내돈내....",
+     "area": "",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/wndrl7865/224501678942"
+    },
+    {
+     "title": "여의도 굴국밥 맛집 김명자굴국밥, 점심 웨이팅 20분 기다려 먹은 후....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/jieun206/224505483801"
+    },
+    {
+     "title": "[맛집/강남]  김명자굴국밥, 굴돼지보쌈과 생굴회 후기",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/go_food_road/224505076369"
+    }
+   ],
+   "score": 37.5,
+   "pick": true
+  },
+  {
+   "menu": "브런치",
+   "query": "브런치 맛집",
+   "demand": 562.9,
+   "hot": 0.83,
+   "week": 0.96,
+   "trend": 0.7,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 418,
+   "ai": false,
+   "posts": 37,
+   "examples": [
+    {
+     "title": "효창공원 브런치 코쿤 - 바게트 잠봉뵈르 & 머쉬룸스프",
+     "area": "공덕",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/mihyeable/224504799226"
+    },
+    {
+     "title": "[서울/연남] :: 사르르 연남 :: 연남동 브런치",
+     "area": "연희동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/yjbaby3401/224503615190"
+    },
+    {
+     "title": "망원카페 러프러프 망원브런치 맛집",
+     "area": "성수동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/xr3xm11/224504430516"
+    }
+   ],
+   "score": 35.59,
+   "pick": true
+  },
+  {
+   "menu": "찹쌀떡",
+   "query": "찹쌀떡 맛집",
+   "demand": 609.5,
+   "hot": 1.3,
+   "week": 0.58,
+   "trend": 2.87,
+   "rising": true,
+   "room": "보통",
+   "small": 2,
+   "known": 5,
+   "median": 4190,
+   "ai": false,
+   "posts": 13,
+   "examples": [
+    {
+     "title": "5,500원 한 조각에 줄 서는 '이것', 알고 보니 찹쌀떡이 아니었어요",
+     "area": "성수동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/jennytrips/224504597233"
+    },
+    {
+     "title": "올기 겹겹이 찹쌀떡 성수점 가격 웨이팅 메가 사이즈 택배 구매 방....",
+     "area": "성수동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/joone_e/224504808310"
+    },
+    {
+     "title": "올기 성수 본점 겹겹이 초코찹쌀떡, 찹쌀초콜릿 메뉴 가격과 웨이팅....",
+     "area": "성수동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/fwlmq/224504785701"
+    }
+   ],
+   "score": 35.55,
+   "pick": false
+  },
+  {
+   "menu": "휘낭시에",
+   "query": "휘낭시에 맛집",
+   "demand": 559.0,
+   "hot": 1.06,
+   "week": 0.74,
+   "trend": 1.02,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 6,
+   "known": 6,
+   "median": 362,
+   "ai": false,
+   "posts": 11,
+   "examples": [
+    {
+     "title": "[남위례] ☕️플랑리브르 | 스페셜티 원두&수제 스콘과 휘낭시에, 인....",
+     "area": "송파",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/umjilog/224503650804"
+    },
+    {
+     "title": "서울숲 카페 스페셜 땡스투, 크리스마스 분위기 가득한 휘낭시에 맛....",
+     "area": "서울숲",
+     "date": "2026-11-30",
+     "link": "https://blog.naver.com/jeong2_2_/224498277811"
+    },
+    {
+     "title": "성수 조용한 디저트 카페 추천 카페온유 휘낭시에부터 크루키까지 ....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/j__1271/224505521977"
+    }
+   ],
+   "score": 35.46,
+   "pick": true
+  },
+  {
+   "menu": "그릭요거트",
+   "query": "그릭요거트 맛집",
+   "demand": 798.4,
+   "hot": 0.96,
+   "week": 1.02,
+   "trend": 0.71,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 6,
+   "median": 277,
+   "ai": false,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "원주 무실동 그릭요거트 플랜테리어 카페 유얼그릭",
+     "area": "티룸",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/holic___big/224504761225"
+    },
+    {
+     "title": "압구정카페 '요에라 도산점' 그릭요거트아이스크림 후기",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/tjdgusroomm/224503783214"
+    },
+    {
+     "title": "도화동카페 요거트월드 마포점 허니초코그릭요거트 두바이크로플 ....",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/yeroml/224505630989"
+    }
+   ],
+   "score": 35.32,
+   "pick": true
+  },
+  {
+   "menu": "족발",
+   "query": "족발 맛집",
+   "demand": 1010.0,
+   "hot": 0.88,
+   "week": 0.88,
+   "trend": 0.75,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 419,
+   "ai": false,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "종로3가맛집 “빠삭족발” 튀긴족발 먹으러 방문",
+     "area": "익선동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/ssosso370/224503620040"
+    },
+    {
+     "title": "상봉 술집 삼오족발 상봉점, 상봉 족발 맛집",
+     "area": "",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/thepxxnd/224501931431"
+    },
+    {
+     "title": "연남족발1987｜홍대 맛집 추천",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/jennykim1003/224505640207"
+    }
+   ],
+   "score": 34.96,
+   "pick": true
+  },
+  {
+   "menu": "국밥",
+   "query": "국밥 맛집",
+   "demand": 1712.3,
+   "hot": 0.92,
+   "week": 0.96,
+   "trend": 0.93,
+   "rising": false,
+   "room": "보통",
+   "small": 1,
+   "known": 2,
+   "median": 1175,
+   "ai": false,
+   "posts": 11,
+   "examples": [
+    {
+     "title": "양주맛집 생활의국밥 양주점, 흐린 날 생각나는 뜨끈한 양주국밥",
+     "area": "청담동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/sonrock/224504057660"
+    },
+    {
+     "title": "국밥을 팔려는 걸까, 로봇을 팔려는 걸까…상한가 간 파인텍의 ‘강....",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/100wonman_/224504746140"
+    },
+    {
+     "title": "망원맛집 송정 맑은 항정국밥 웨이팅 메뉴 내돈내산 후기",
+     "area": "망원동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/gluck1520/224504273442"
+    }
+   ],
+   "score": 34.86,
+   "pick": false
+  },
+  {
+   "menu": "쌍화차",
+   "query": "쌍화차 맛집",
+   "demand": 389.8,
+   "hot": 1.54,
+   "week": 0.99,
+   "trend": 4.2,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 3,
+   "median": 651,
+   "ai": false,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "[서울/강동] 강동구맛집 쌍화차 샤브육수가 매력적인 라온정 한상 ....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/choi_gukhwa/224505079972"
+    }
+   ],
+   "score": 34.75,
+   "pick": true
+  },
+  {
+   "menu": "굴보쌈",
+   "query": "굴보쌈 맛집",
+   "demand": 427.0,
+   "hot": 2.72,
+   "week": 0.93,
+   "trend": 32.46,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 719,
+   "ai": false,
+   "posts": 1,
+   "examples": [
+    {
+     "title": "종로3가 보쌈골목 삼해집｜제철 굴보쌈 맛집 웨이팅",
+     "area": "",
+     "date": "2026-12-06",
+     "link": "https://blog.naver.com/yum-and-fun/224505576597"
+    },
+    {
+     "title": "장한평역 굴보쌈 맛집 만복원조보쌈칼국수, 맛은 좋았는데",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/4sondaddy/224505521942"
+    }
+   ],
+   "score": 34.72,
+   "pick": true
+  },
+  {
+   "menu": "칼국수",
+   "query": "칼국수 맛집",
+   "demand": 1888.7,
+   "hot": 0.94,
+   "week": 0.94,
+   "trend": 0.98,
+   "rising": false,
+   "room": "보통",
+   "small": 1,
+   "known": 3,
+   "median": 1112,
+   "ai": false,
+   "posts": 9,
+   "examples": [
+    {
+     "title": "압구정 맛집 최가네 샤브 버섯칼국수 내돈내산 후기",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/kguy0123/224504042427"
+    },
+    {
+     "title": "[영등포/보말칼국수배말삼계탕] 다 판다는 뜻인가? 이름이 곧 메뉴....",
+     "area": "문래동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/gbs906/224504114805"
+    },
+    {
+     "title": "시청역 맛집, 정동길 맛집 육개장칼국수와 항정살 따뜻한 한상 [탄....",
+     "area": "을지로",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/richandshiny/224503242992"
+    }
+   ],
+   "score": 33.69,
+   "pick": false
+  },
+  {
+   "menu": "파블로바",
+   "query": "파블로바 맛집",
+   "demand": 255.0,
+   "hot": 2.28,
+   "week": 2.47,
+   "trend": 2.21,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 6,
+   "median": 318,
+   "ai": false,
+   "posts": 6,
+   "examples": [
+    {
+     "title": "연남동 카페 라프하우스｜제철 과일 파블로바가 매력적인 홍대 디....",
+     "area": "연남동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/buzzbee330/224503995353"
+    },
+    {
+     "title": "파블로바 롤케이크로 알려진 장안동 디저트 카페 버터앤츄 파블로....",
+     "area": "익선동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/simpleisbest_j/224503536465"
+    },
+    {
+     "title": "새들러하우스 파블로바 가격 얼마? 롤케이크 웨이팅·메뉴",
+     "area": "가로수길",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hakadoo-/224503933056"
+    }
+   ],
+   "score": 33.21,
+   "pick": true
+  },
+  {
+   "menu": "김밥",
+   "query": "김밥 맛집",
+   "demand": 2378.1,
+   "hot": 0.79,
+   "week": 0.96,
+   "trend": 0.8,
+   "rising": false,
+   "room": "보통",
+   "small": 1,
+   "known": 5,
+   "median": 2326,
+   "ai": false,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "CU 신상 먹기 전 필독! 볶음너구리매콤마요·디핑트러플불고기 김밥 ....",
+     "area": "합정동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/daol-mall/224503948778"
+    },
+    {
+     "title": "언젠가 도장 깨기 하려고 몰래 모아둔 서울 김밥 맛집 저장 리스트 4",
+     "area": "삼청동",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/waltzfor__/224501619278"
+    },
+    {
+     "title": "천호애견동반카페 로우앵글클럽 라떼와 과메기김밥이 맛있는 강동....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/vi_jan_te/224505460898"
+    }
+   ],
+   "score": 32.53,
+   "pick": false
+  },
+  {
+   "menu": "곰탕",
+   "query": "곰탕 맛집",
+   "demand": 449.0,
+   "hot": 1.11,
+   "week": 0.98,
+   "trend": 1.21,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 4,
+   "median": 418,
+   "ai": false,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "명동 하동관 본점 | 한우곰탕 일반 미쉐린 맛집",
+     "area": "을지로",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/record_ch/224504382367"
+    },
+    {
+     "title": "후암동 맛집 서울역근처맛집 마다옥, 감태굴곰탕으로 즐기는 특별....",
+     "area": "후암동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mkiholic/224504231561"
+    },
+    {
+     "title": "후암 맛집 마다옥 - 감태 굴 제철 곰탕에 흠뻑 빠지다..",
+     "area": "후암동",
+     "date": "2026-12-01",
+     "link": "https://blog.naver.com/bungbung_uh/224500437753"
+    }
+   ],
+   "score": 29.67,
+   "pick": true
+  },
+  {
+   "menu": "곱창",
+   "query": "곱창 맛집",
+   "demand": 726.2,
+   "hot": 0.9,
+   "week": 0.95,
+   "trend": 0.8,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 6,
+   "median": 416,
+   "ai": false,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "곱 문래본점, 문래역 2호선 맛집 한우곱창 존맛탱집 찾았다. 문래동7....",
+     "area": "문래동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/oraton0/224503627335"
+    },
+    {
+     "title": "압구정로데오 맛집 서래곱창｜새로 생긴 곱창 맛집! 화려한 불쇼와 ....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/slxlfkw44/224505110647"
+    },
+    {
+     "title": "압구정 곱창집 서래곱창 압구정R점! 블루리본 2027 선정 압구정로데....",
+     "area": "",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/soonysoon/224505061934"
+    }
+   ],
+   "score": 29.64,
+   "pick": true
+  },
+  {
+   "menu": "타코",
+   "query": "타코 맛집",
+   "demand": 413.9,
+   "hot": 0.77,
+   "week": 0.94,
+   "trend": 0.61,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 4,
+   "median": 181,
+   "ai": false,
+   "posts": 9,
+   "examples": [
+    {
+     "title": "구스토 타코(GUSTO TACO): 상수역 돼지고기 타코 맛집! 소고기 구스토 ....",
+     "area": "합정동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sjn1203/224503495601"
+    },
+    {
+     "title": "신당역 맛집 라까예, 중앙시장 블루 또르띠야 타코 후기",
+     "area": "해방촌",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/yimyojung/224501361939"
+    },
+    {
+     "title": "[홍대]세계최초 퓨전 교자맛집!오꼬노미,타코,뿌링클 수제만두전골",
+     "area": "상수동",
+     "date": "2026-11-21",
+     "link": "https://blog.naver.com/chltjsdud0902/224485769130"
+    }
+   ],
+   "score": 29.5,
+   "pick": true
+  },
+  {
+   "menu": "와인",
+   "query": "와인 맛집",
+   "demand": 355.9,
+   "hot": 1.15,
+   "week": 1.1,
+   "trend": 1.26,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 118,
+   "ai": false,
+   "posts": 39,
+   "examples": [
+    {
+     "title": "유명해져, 아니 유명해지지 마! 전국의 신상 와인바 4",
+     "area": "연희동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/winein_media/224504272518"
+    },
+    {
+     "title": "이태원 와인바 콘디레 파스타맛집",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/pimacwang/224503498942"
+    },
+    {
+     "title": "녹사평 이태원 맛집 콘디레 분위기 좋은 양식맛집 와인바 파스타 후....",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mamaru-_-/224504397140"
+    }
+   ],
+   "score": 28.3,
+   "pick": true
+  },
+  {
+   "menu": "훠궈",
+   "query": "훠궈 맛집",
+   "demand": 636.6,
+   "hot": 0.99,
+   "week": 1.01,
+   "trend": 0.88,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 5,
+   "median": 391,
+   "ai": false,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "명동 훠궈맛집 용가회전훠궈, 웨이팅 덜 하는 법이랑 존맛 소스 레....",
+     "area": "신촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/s2_sohyun/224504411881"
+    },
+    {
+     "title": "[용가 회전 훠궈] 잠실방이점 내돈내산 후기⭐️⭐️⭐️⭐️⭐️ |....",
+     "area": "명동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/dodoyun0324/224504496141"
+    }
+   ],
+   "score": 27.75,
+   "pick": true
+  },
+  {
+   "menu": "솥밥",
+   "query": "솥밥 맛집",
+   "demand": 446.7,
+   "hot": 0.97,
+   "week": 1.04,
+   "trend": 0.84,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 3,
+   "median": 250,
+   "ai": false,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "익선동 맛집 담솥 익선직영점 고등어솥밥 13,000원 누룽지 후기",
+     "area": "익선동",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/llonv/224477529575"
+    }
+   ],
+   "score": 25.36,
+   "pick": true
+  },
+  {
+   "menu": "우동",
+   "query": "우동 맛집",
+   "demand": 375.8,
+   "hot": 0.97,
+   "week": 0.99,
+   "trend": 1.13,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 6,
+   "median": 516,
+   "ai": false,
+   "posts": 6,
+   "examples": [
+    {
+     "title": "돈까스 현악기 줄처럼 탱글한 면발의 반란, 합정 냉우동 신흥강자 ....",
+     "area": "합정동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hahahahaman_/224504013386"
+    },
+    {
+     "title": "합정역 맛집 코시 붓가케 우동 돈까스 가성비 밥집 핫플",
+     "area": "상수동",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/sweet9294/224502272734"
+    }
+   ],
+   "score": 25.2,
+   "pick": true
+  },
+  {
+   "menu": "몽블랑",
+   "query": "몽블랑 맛집",
+   "demand": 536.6,
+   "hot": 0.91,
+   "week": 1.0,
+   "trend": 0.97,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 5,
+   "median": 884,
+   "ai": false,
+   "posts": 1,
+   "examples": [],
+   "score": 24.32,
+   "pick": true
+  },
+  {
+   "menu": "꼬막비빔밥",
+   "query": "꼬막비빔밥 맛집",
+   "demand": 228.4,
+   "hot": 1.72,
+   "week": 1.22,
+   "trend": 1.51,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 2,
+   "known": 4,
+   "median": 1575,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 24.18,
+   "pick": true
+  },
+  {
+   "menu": "라멘",
+   "query": "라멘 맛집",
+   "demand": 690.2,
+   "hot": 0.93,
+   "week": 0.97,
+   "trend": 0.97,
+   "rising": false,
+   "room": "보통",
+   "small": 1,
+   "known": 2,
+   "median": 2373,
+   "ai": false,
+   "posts": 19,
+   "examples": [
+    {
+     "title": "삼전역 라멘 맛집 코코로라멘 잠실점 돈코츠라멘 매운대창덮밥",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/ys_cho90/224504602837"
+    },
+    {
+     "title": "연남동 신상 라멘 맛집 니보시츄도쿠 | 566라멘 사장님이 새로 연 멸....",
+     "area": "연남동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/eatshoe/224504277499"
+    },
+    {
+     "title": "[상수동 라멘] 라멘반라이, 멘마가 산처럼 쌓인 츠케멘 후기",
+     "area": "상수동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sudamlog/224503958874"
+    }
+   ],
+   "score": 23.64,
+   "pick": false
+  },
+  {
+   "menu": "머랭쿠키",
+   "query": "머랭쿠키 맛집",
+   "demand": 94.0,
+   "hot": 1.16,
+   "week": 1.23,
+   "trend": 1.21,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 4,
+   "median": 363,
+   "ai": false,
+   "posts": 14,
+   "examples": [
+    {
+     "title": "홍대 머랭롤 맛집 라온디 라즈베리 초코 머랭롤 후기 연남동 디저트....",
+     "area": "연남동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/chxxynii/224504571471"
+    },
+    {
+     "title": "명동 카페 을지로 루이티하우스 요즘 유행하는 딸기 머랭롤 디저트 ....",
+     "area": "을지로",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/dkfma0326/224502490755"
+    },
+    {
+     "title": "[빵굽는쉐프의꿈] 용산｜휴식은 핑계고 머랭롤케이크ㆍ오이바게트....",
+     "area": "해방촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/arwen5140/224504236214"
+    }
+   ],
+   "score": 23.27,
+   "pick": true
+  },
+  {
+   "menu": "수제비",
+   "query": "수제비 맛집",
+   "demand": 343.4,
+   "hot": 0.95,
+   "week": 0.94,
+   "trend": 1.13,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 6,
+   "median": 579,
+   "ai": false,
+   "posts": 5,
+   "examples": [],
+   "score": 23.16,
+   "pick": true
+  },
+  {
+   "menu": "닭갈비",
+   "query": "닭갈비 맛집",
+   "demand": 1116.7,
+   "hot": 0.82,
+   "week": 0.98,
+   "trend": 0.71,
+   "rising": false,
+   "room": "보통",
+   "small": 2,
+   "known": 5,
+   "median": 1833,
+   "ai": false,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "잠실맛집 몽촌닭갈비 | 이영자 픽 석촌호수 맛집 주말 웨이팅 후기",
+     "area": "송리단길",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/fennecfox2e/224499308289"
+    },
+    {
+     "title": "내돈내산 | 잠실 몽촌 닭갈비 <주차가능>",
+     "area": "송리단길",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/whatthedidoo/224504211933"
+    }
+   ],
+   "score": 23.06,
+   "pick": false
+  },
+  {
+   "menu": "호떡",
+   "query": "호떡 맛집",
+   "demand": 466.7,
+   "hot": 1.93,
+   "week": 1.1,
+   "trend": 4.64,
+   "rising": true,
+   "room": "보통",
+   "small": 2,
+   "known": 6,
+   "median": 2994,
+   "ai": false,
+   "posts": 2,
+   "examples": [],
+   "score": 22.81,
+   "pick": false
+  },
+  {
+   "menu": "딸기케이크",
+   "query": "딸기케이크 맛집",
+   "demand": 201.8,
+   "hot": 2.69,
+   "week": 1.56,
+   "trend": 3.74,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 5,
+   "median": 195,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 22.73,
+   "pick": true
+  },
+  {
+   "menu": "위스키",
+   "query": "위스키 맛집",
+   "demand": 374.8,
+   "hot": 0.95,
+   "week": 1.04,
+   "trend": 0.94,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 4,
+   "median": 85,
+   "ai": false,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "잠실혼술바 고도 이용하며 살펴본 저녁 시간 속 위스키와 칵테일 구....",
+     "area": "잠실",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/cufb0rq9/224504617276"
+    }
+   ],
+   "score": 22.26,
+   "pick": true
+  },
+  {
+   "menu": "샌드위치",
+   "query": "샌드위치 맛집",
+   "demand": 609.4,
+   "hot": 0.81,
+   "week": 1.0,
+   "trend": 0.75,
+   "rising": false,
+   "room": "보통",
+   "small": 1,
+   "known": 3,
+   "median": 1089,
+   "ai": false,
+   "posts": 23,
+   "examples": [
+    {
+     "title": "서촌 브런치카페 > 본지르르 ♡ 당근라페 샌드위치맛집♡",
+     "area": "서촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/bonita9988/224503581120"
+    },
+    {
+     "title": "빵부터 잠봉까지 전부 직접 만드는 압구정 샌드위치 맛집 도나르 압....",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sujin385/224504119188"
+    },
+    {
+     "title": "[잠실] 팝베이글 - 송리단길 신상 샌드위치 카페, 파누쪼와 아폴로 ....",
+     "area": "송파",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sweetyoons/224502673886"
+    }
+   ],
+   "score": 22.22,
+   "pick": false
+  },
+  {
+   "menu": "슈톨렌",
+   "query": "슈톨렌 맛집",
+   "demand": 507.8,
+   "hot": 5.92,
+   "week": 2.06,
+   "trend": 12.06,
+   "rising": true,
+   "room": "보통",
+   "small": 2,
+   "known": 7,
+   "median": 2447,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 21.63,
+   "pick": false
+  },
+  {
+   "menu": "유자차",
+   "query": "유자차 맛집",
+   "demand": 171.1,
+   "hot": 1.85,
+   "week": 1.09,
+   "trend": 6.27,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 2,
+   "known": 3,
+   "median": 177,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 20.93,
+   "pick": true
+  },
+  {
+   "menu": "크레페",
+   "query": "크레페 맛집",
+   "demand": 392.8,
+   "hot": 0.85,
+   "week": 0.93,
+   "trend": 0.84,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 6,
+   "median": 389,
+   "ai": false,
+   "posts": 1,
+   "examples": [
+    {
+     "title": "아침에 오픈하는 문래역카페 아맘픽 문래 브런치, 크레페 랩 샌드위....",
+     "area": "문래동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/aelee38/224504274394"
+    }
+   ],
+   "score": 20.81,
+   "pick": true
+  },
+  {
+   "menu": "소시지",
+   "query": "소시지 맛집",
+   "demand": 117.8,
+   "hot": 1.85,
+   "week": 0.99,
+   "trend": 1.85,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 5,
+   "median": 334,
+   "ai": false,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "인스타로 핫한 소시지아조시 망원에 뜨다,,!",
+     "area": "망원동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/pp6074/224503991224"
+    },
+    {
+     "title": "소시지아조시 망원 맛집, 오픈 10분 전 열 팀 웨이팅 데이트 후기",
+     "area": "망원동",
+     "date": "2026-11-24",
+     "link": "https://blog.naver.com/yun__sujin/224489230658"
+    },
+    {
+     "title": "망원동 맛집 소시지아조시 웨이팅 후기 / 망원동 수제소시지 맛집",
+     "area": "망원동",
+     "date": "2026-11-23",
+     "link": "https://blog.naver.com/kyynnss/224488542559"
+    }
+   ],
+   "score": 19.97,
+   "pick": true
+  },
+  {
+   "menu": "호지차",
+   "query": "호지차 맛집",
+   "demand": 358.1,
+   "hot": 0.61,
+   "week": 0.9,
+   "trend": 0.91,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 6,
+   "median": 404,
+   "ai": false,
+   "posts": 1,
+   "examples": [],
+   "score": 19.87,
+   "pick": true
+  },
+  {
+   "menu": "마카롱",
+   "query": "마카롱 맛집",
+   "demand": 354.0,
+   "hot": 1.11,
+   "week": 0.79,
+   "trend": 0.87,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 7,
+   "median": 672,
+   "ai": false,
+   "posts": 1,
+   "examples": [],
+   "score": 19.76,
+   "pick": true
+  },
+  {
+   "menu": "스시",
+   "query": "스시 맛집",
+   "demand": 460.3,
+   "hot": 0.87,
+   "week": 1.01,
+   "trend": 0.84,
+   "rising": false,
+   "room": "보통",
+   "small": 1,
+   "known": 6,
+   "median": 5839,
+   "ai": false,
+   "posts": 25,
+   "examples": [
+    {
+     "title": "[서울 맛집-잠실] 잠실 스시오마카세 맛집 스시소라 그린 | 데이트·....",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/hyoninfo/224504526060"
+    },
+    {
+     "title": "킨텍스 AGF 2026 어디부터 가야 할까? 실버 팰리스 시연과 레드 스테이....",
+     "area": "홍대",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/blood_g2/224504629514"
+    },
+    {
+     "title": "청라 신상명소, 530평 대형베이커리카페와 그릴&스시뷔페를 품은 수....",
+     "area": "정식오픈",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/allthat_incheon/224504729194"
+    }
+   ],
+   "score": 19.31,
+   "pick": false
+  },
+  {
+   "menu": "프렌치토스트",
+   "query": "프렌치토스트 맛집",
+   "demand": 359.5,
+   "hot": 0.85,
+   "week": 1.01,
+   "trend": 0.74,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 5,
+   "known": 5,
+   "median": 186,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 18.96,
+   "pick": true
+  },
+  {
+   "menu": "함박스테이크",
+   "query": "함박스테이크 맛집",
+   "demand": 316.2,
+   "hot": 1.24,
+   "week": 0.9,
+   "trend": 1.06,
+   "rising": false,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 6,
+   "median": 506,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 17.78,
+   "pick": true
+  },
+  {
+   "menu": "군고구마",
+   "query": "군고구마 맛집",
+   "demand": 122.6,
+   "hot": 1.27,
+   "week": 1.1,
+   "trend": 4.19,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 4,
+   "known": 6,
+   "median": 504,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 17.72,
+   "pick": true
+  },
+  {
+   "menu": "핫초코",
+   "query": "핫초코 맛집",
+   "demand": 119.1,
+   "hot": 1.91,
+   "week": 1.2,
+   "trend": 7.26,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 3,
+   "known": 3,
+   "median": 427,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 17.46,
+   "pick": true
+  },
+  {
+   "menu": "계란빵",
+   "query": "계란빵 맛집",
+   "demand": 105.4,
+   "hot": 1.54,
+   "week": 1.05,
+   "trend": 2.03,
+   "rising": true,
+   "room": "틈 있음",
+   "small": 6,
+   "known": 6,
+   "median": 210,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 16.43,
+   "pick": true
+  },
+  {
+   "menu": "딤섬",
+   "query": "딤섬 맛집",
+   "demand": 171.8,
+   "hot": 1.18,
+   "week": 1.39,
+   "trend": 1.06,
+   "rising": true,
+   "room": "보통",
+   "small": 2,
+   "known": 7,
+   "median": 1316,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 12.58,
+   "pick": false
+  },
+  {
+   "menu": "국화빵",
+   "query": "국화빵 맛집",
+   "demand": 67.0,
+   "hot": 1.44,
+   "week": 1.21,
+   "trend": 3.9,
+   "rising": true,
+   "room": "보통",
+   "small": 1,
+   "known": 2,
+   "median": 2717,
+   "ai": false,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "연희동 <연희동 국화빵>",
+     "area": "연희동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/so_ni/224504384107"
+    }
+   ],
+   "score": 9.82,
+   "pick": false
+  },
+  {
+   "menu": "스테이크",
+   "query": null,
+   "demand": 310.5,
+   "hot": 1.01,
+   "week": 1.03,
+   "trend": 0.93,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 11,
+   "examples": [
+    {
+     "title": "[강남 청담 꽃집 소운스플라워] 울프강스테이크하우스청담꽃배달 ....",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sowoonsflower/224504076091"
+    },
+    {
+     "title": "길음 롯데캐슬 신상 맛집 아그니차르｜수비드 스테이크 얹은 인도 ....",
+     "area": "성북동",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/sop_shin/224502963376"
+    },
+    {
+     "title": "종로 우즈웨일 크리스마스 분위기 종각 와인바, 스테이크 파스타 맛....",
+     "area": "익선동",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/tjsk002/224501086681"
+    }
+   ],
+   "score": 7.93,
+   "pick": false
+  },
+  {
+   "menu": "맥주",
+   "query": null,
+   "demand": 292.9,
+   "hot": 0.87,
+   "week": 0.99,
+   "trend": 0.69,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 11,
+   "examples": [],
+   "score": 7.7,
+   "pick": false
+  },
+  {
+   "menu": "밀크티",
+   "query": null,
+   "demand": 279.1,
+   "hot": 0.99,
+   "week": 1.0,
+   "trend": 0.93,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 9,
+   "examples": [
+    {
+     "title": "[성수] 성수 차백도 슈퍼아보카도망고사고 타로밀크티 후기",
+     "area": "성수동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/syp9/224453060404"
+    },
+    {
+     "title": "아운티제니 신구대점 AUNTEA JENNY 중국 상하이 상해 밀크티 브랜드",
+     "area": "신촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/jeongisu_ajimma/224504509836"
+    }
+   ],
+   "score": 7.27,
+   "pick": false
+  },
+  {
+   "menu": "화덕피자",
+   "query": null,
+   "demand": 278.4,
+   "hot": 0.97,
+   "week": 0.87,
+   "trend": 0.79,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 9,
+   "examples": [
+    {
+     "title": "서촌 골목 이탈리아 화덕피자 맛집 비텔로소띠 6가지 메뉴 후기",
+     "area": "서촌",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/s2_72503/224504634116"
+    },
+    {
+     "title": "연남동 양식 화덕피자 맛집 도우도우 연남, 직접 반죽하는 신상 화....",
+     "area": "연남동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/minjaada/224503735369"
+    },
+    {
+     "title": "연남동 피자 맛집 도우도우 내돈내산, 쫄깃한 화덕피자와 아란치니 ....",
+     "area": "연남동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/magaret52/224504014338"
+    }
+   ],
+   "score": 7.26,
+   "pick": false
+  },
+  {
+   "menu": "베이글",
+   "query": null,
+   "demand": 286.3,
+   "hot": 0.94,
+   "week": 0.99,
+   "trend": 0.77,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "후와후와 모치점 :: 망원동 빵지순례 샌드베이글 맛집 내돈내산",
+     "area": "망원동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hee8ii3/224503407988"
+    },
+    {
+     "title": "[잠실] 팝베이글 - 송리단길 신상 샌드위치 카페, 파누쪼와 아폴로 ....",
+     "area": "송파",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sweetyoons/224502673886"
+    }
+   ],
+   "score": 7.11,
+   "pick": false
+  },
+  {
+   "menu": "고구마라떼",
+   "query": "고구마라떼 맛집",
+   "demand": 49.5,
+   "hot": 1.0,
+   "week": 1.03,
+   "trend": 3.3,
+   "rising": true,
+   "room": "보통",
+   "small": 1,
+   "known": 5,
+   "median": 1705,
+   "ai": false,
+   "posts": 0,
+   "examples": [],
+   "score": 6.75,
+   "pick": false
+  },
+  {
+   "menu": "냉면",
+   "query": null,
+   "demand": 298.6,
+   "hot": 0.64,
+   "week": 0.87,
+   "trend": 0.16,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 6,
+   "examples": [
+    {
+     "title": "공덕 수타 간짜장 맛집 짜장면계의 평양냉면 신성각 평일 오픈런 후....",
+     "area": "공덕",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/aaron8305/224504589776"
+    },
+    {
+     "title": "[ 서울 평양냉면 원탑/ 평일 중구 맛집 + 커피] 우래옥 본점 갔다가 ....",
+     "area": "을지로",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/blidnguardy/224504418723"
+    },
+    {
+     "title": "을지로 맛집 철산장 한돈 돼지갈비 물갈비 & 자가제면 평양냉면 존....",
+     "area": "문래동",
+     "date": "2026-11-26",
+     "link": "https://blog.naver.com/foren00n/224493305634"
+    }
+   ],
+   "score": 6.74,
+   "pick": false
+  },
+  {
+   "menu": "소금빵",
+   "query": null,
+   "demand": 255.9,
+   "hot": 0.83,
+   "week": 0.96,
+   "trend": 0.71,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 7,
+   "examples": [],
+   "score": 6.48,
+   "pick": false
+  },
+  {
+   "menu": "와플",
+   "query": null,
+   "demand": 298.3,
+   "hot": 0.94,
+   "week": 0.97,
+   "trend": 1.12,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "카페인중독 송파사거리점 송파 디저트카페 햅쌀와플 떡플 와플맛집....",
+     "area": "송파",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hw981004/224504334686"
+    }
+   ],
+   "score": 6.48,
+   "pick": false
+  },
+  {
+   "menu": "에그타르트",
+   "query": null,
+   "demand": 313.5,
+   "hot": 0.88,
+   "week": 0.97,
+   "trend": 0.92,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [],
+   "score": 6.11,
+   "pick": false
+  },
+  {
+   "menu": "카레",
+   "query": null,
+   "demand": 281.6,
+   "hot": 0.9,
+   "week": 1.0,
+   "trend": 0.87,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "2026년 12월 서울 신상 맛집·카페 오픈 TOP5, 고고카레 명동·커먼이츠....",
+     "area": "을지로",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/reviewwang123/224504484628"
+    }
+   ],
+   "score": 6.04,
+   "pick": false
+  },
+  {
+   "menu": "마들렌",
+   "query": null,
+   "demand": 286.7,
+   "hot": 1.0,
+   "week": 0.92,
+   "trend": 1.0,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "잠실데이트 디저트로 딱! 석촌역카페 마로파티세리 마들렌 5가지 맛....",
+     "area": "송리단길",
+     "date": "2026-11-24",
+     "link": "https://blog.naver.com/leeboyoung99/224490424058"
+    }
+   ],
+   "score": 5.84,
+   "pick": false
+  },
+  {
+   "menu": "야키토리",
+   "query": null,
+   "demand": 283.7,
+   "hot": 0.88,
+   "week": 0.99,
+   "trend": 0.81,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "가성비 좋은 천호역 이자카야 야키토리 봉화 꼬치5종 오마카세",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/jjunggga/224504476051"
+    },
+    {
+     "title": "공덕 이자카야 야키토리쇼몽 마포역점, 분위기 좋은 마포역 술집",
+     "area": "공덕",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/cloud_129/224504183438"
+    }
+   ],
+   "score": 5.81,
+   "pick": false
+  },
+  {
+   "menu": "바스크 치즈케이크",
+   "query": null,
+   "demand": 252.1,
+   "hot": 0.93,
+   "week": 1.0,
+   "trend": 0.9,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "서울 강동구 바스크치즈케이크 맛집 카페 얼터너티브",
+     "area": "송리단길",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/blogmarker/224501728058"
+    }
+   ],
+   "score": 5.72,
+   "pick": false
+  },
+  {
+   "menu": "막걸리",
+   "query": null,
+   "demand": 297.1,
+   "hot": 0.96,
+   "week": 0.95,
+   "trend": 0.88,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 5.69,
+   "pick": false
+  },
+  {
+   "menu": "스키야키",
+   "query": null,
+   "demand": 314.1,
+   "hot": 0.83,
+   "week": 1.13,
+   "trend": 1.17,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 5.58,
+   "pick": false
+  },
+  {
+   "menu": "카이막",
+   "query": null,
+   "demand": 294.1,
+   "hot": 1.12,
+   "week": 0.87,
+   "trend": 1.01,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 5.4,
+   "pick": false
+  },
+  {
+   "menu": "식빵",
+   "query": null,
+   "demand": 161.9,
+   "hot": 0.88,
+   "week": 1.04,
+   "trend": 0.82,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "문래동 식빵맛집 책읽기 좋은 카페 TDBD 더데일리브레드",
+     "area": "문래동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/wkatnv/224423393563"
+    },
+    {
+     "title": "문래 베이커리카페 TDBD 더데일리브레드 생식빵 맛집",
+     "area": "문래동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/occkei/224504398961"
+    },
+    {
+     "title": "문래동 식빵 맛집 이지화이트브레드 쫀득생식빵",
+     "area": "문래동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/crusade7777/224503537634"
+    }
+   ],
+   "score": 5.34,
+   "pick": false
+  },
+  {
+   "menu": "수제버거",
+   "query": null,
+   "demand": 139.8,
+   "hot": 0.78,
+   "week": 0.99,
+   "trend": 0.63,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 11,
+   "examples": [
+    {
+     "title": "한남동맛집 | 고메이 494 수제버거 데일리픽스 21개월아기랑 애견동....",
+     "area": "을지로",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/lolowew/224504623832"
+    },
+    {
+     "title": "[서울 종로] 버거킹 플레임랩 - Have It Your Way 프로그램 햄버거 만들기....",
+     "area": "익선동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/jdsm21/224503847014"
+    },
+    {
+     "title": "서촌 맛집 퀴진 라끌레 수제버거 내돈내산 후기, 늦가을 서촌 은행....",
+     "area": "서촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/neutralwind/224504271750"
+    }
+   ],
+   "score": 5.32,
+   "pick": false
+  },
+  {
+   "menu": "덮밥",
+   "query": null,
+   "demand": 161.0,
+   "hot": 0.88,
+   "week": 0.91,
+   "trend": 0.75,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 7,
+   "examples": [
+    {
+     "title": "삼전역 라멘 맛집 코코로라멘 잠실점 돈코츠라멘 매운대창덮밥",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/ys_cho90/224504602837"
+    },
+    {
+     "title": "연어장덮밥 석촌호수 맛집 어니언스 | 매일 아침 손질하는 생연어",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/hhy0818/224504811139"
+    }
+   ],
+   "score": 5.14,
+   "pick": false
+  },
+  {
+   "menu": "텐동",
+   "query": null,
+   "demand": 285.1,
+   "hot": 0.85,
+   "week": 0.99,
+   "trend": 0.69,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 5.07,
+   "pick": false
+  },
+  {
+   "menu": "사케",
+   "query": null,
+   "demand": 175.3,
+   "hot": 1.07,
+   "week": 1.03,
+   "trend": 1.22,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "을지로 로쿠데나시 _ 사케바, 이자카야, 청모장소 (영업시간·메뉴판....",
+     "area": "을지로",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/haeyules/224504591542"
+    },
+    {
+     "title": "오픈 행사 케이터링 양갱 | 퍼피북클럽 보문동 스토어 소프트 오프....",
+     "area": "성북동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/seollendagwa/224504539254"
+    }
+   ],
+   "score": 4.97,
+   "pick": false
+  },
+  {
+   "menu": "스콘",
+   "query": null,
+   "demand": 158.4,
+   "hot": 0.96,
+   "week": 0.94,
+   "trend": 0.86,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 6,
+   "examples": [
+    {
+     "title": "[남위례] ☕️플랑리브르 | 스페셜티 원두&수제 스콘과 휘낭시에, 인....",
+     "area": "송파",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/umjilog/224503650804"
+    },
+    {
+     "title": "청킴제과 약수 본점 문 닫았다는데, 스콘은 어디서 살 수 있을까?",
+     "area": "성수동",
+     "date": "2026-11-23",
+     "link": "https://blog.naver.com/rich_zeta/224488060556"
+    }
+   ],
+   "score": 4.91,
+   "pick": false
+  },
+  {
+   "menu": "약과",
+   "query": null,
+   "demand": 219.6,
+   "hot": 1.1,
+   "week": 1.02,
+   "trend": 1.08,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 4.89,
+   "pick": false
+  },
+  {
+   "menu": "감바스",
+   "query": null,
+   "demand": 250.1,
+   "hot": 0.89,
+   "week": 0.93,
+   "trend": 1.07,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 4.74,
+   "pick": false
+  },
+  {
+   "menu": "도넛",
+   "query": null,
+   "demand": 172.4,
+   "hot": 0.88,
+   "week": 1.06,
+   "trend": 0.78,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [],
+   "score": 4.73,
+   "pick": false
+  },
+  {
+   "menu": "오마카세",
+   "query": "오마카세 맛집",
+   "demand": 432.2,
+   "hot": 0.87,
+   "week": 0.87,
+   "trend": 0.92,
+   "rising": false,
+   "room": "큰 블로그 판",
+   "small": 0,
+   "known": 5,
+   "median": 1576,
+   "ai": false,
+   "posts": 17,
+   "examples": [
+    {
+     "title": "[서울 맛집-잠실] 잠실 스시오마카세 맛집 스시소라 그린 | 데이트·....",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/hyoninfo/224504526060"
+    },
+    {
+     "title": "가성비 좋은 천호역 이자카야 야키토리 봉화 꼬치5종 오마카세",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/jjunggga/224504476051"
+    },
+    {
+     "title": "[압구정로데오역] 청담 한우오마카세 우월 우마카세 클래식 코스 후....",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/midoly_/224503758655"
+    }
+   ],
+   "score": 4.68,
+   "pick": false
+  },
+  {
+   "menu": "복어",
+   "query": null,
+   "demand": 143.1,
+   "hot": 0.94,
+   "week": 1.01,
+   "trend": 0.88,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 6,
+   "examples": [
+    {
+     "title": "압구정 신사동 맛집 대우복집 | 숯불 복어 구이, 메뉴판 가격",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/eunjin2198/224498241511"
+    },
+    {
+     "title": "[청담/도산대로] 복어 어디까지 먹어봤니? 금돼지식당에서 만든 24시....",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/abile__/224503838367"
+    },
+    {
+     "title": "압구정 대우복집 가오픈 후기 | 숯불 복어구이, 소금 vs 양념 승자는?....",
+     "area": "을지로",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/ezian/224502013665"
+    }
+   ],
+   "score": 4.67,
+   "pick": false
+  },
+  {
+   "menu": "한우 오마카세",
+   "query": null,
+   "demand": 106.6,
+   "hot": 1.14,
+   "week": 1.0,
+   "trend": 1.06,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 9,
+   "examples": [
+    {
+     "title": "[압구정로데오역] 청담 한우오마카세 우월 우마카세 클래식 코스 후....",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/midoly_/224503758655"
+    },
+    {
+     "title": "여의도 맛집 고우가 서울 한우 오마카세 룸식당, 여의도 한우 | 작은....",
+     "area": "여의도",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/ysb2421/224504261757"
+    },
+    {
+     "title": "여의도 ifc몰 맛집 대보정 여의도역 한우 오마카세 저녁 코스요리 후....",
+     "area": "여의도",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/sereinia-/224503250746"
+    }
+   ],
+   "score": 4.49,
+   "pick": false
+  },
+  {
+   "menu": "어묵",
+   "query": null,
+   "demand": 191.1,
+   "hot": 1.13,
+   "week": 1.0,
+   "trend": 1.79,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 4.35,
+   "pick": false
+  },
+  {
+   "menu": "포카치아",
+   "query": null,
+   "demand": 171.3,
+   "hot": 0.9,
+   "week": 1.02,
+   "trend": 0.82,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 4.32,
+   "pick": false
+  },
+  {
+   "menu": "젤라또",
+   "query": null,
+   "demand": 142.4,
+   "hot": 0.64,
+   "week": 0.92,
+   "trend": 0.46,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "채정안 성북동 맛집 어디? 평양식 만두국부터 수육무침, 젤라또까지....",
+     "area": "성북동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/turning772/224503735342"
+    },
+    {
+     "title": "N맛사노바3530(잠실역-빨라쪼)잠실역 지하상가 젤라또 커피 베이커리....",
+     "area": "송파",
+     "date": "2026-11-29",
+     "link": "https://blog.naver.com/jkahnht/224496573240"
+    }
+   ],
+   "score": 4.3,
+   "pick": false
+  },
+  {
+   "menu": "김치전",
+   "query": null,
+   "demand": 158.2,
+   "hot": 0.97,
+   "week": 0.89,
+   "trend": 0.9,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 4.15,
+   "pick": false
+  },
+  {
+   "menu": "깜빠뉴",
+   "query": null,
+   "demand": 146.7,
+   "hot": 0.86,
+   "week": 1.01,
+   "trend": 0.79,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 4.0,
+   "pick": false
+  },
+  {
+   "menu": "빙수",
+   "query": null,
+   "demand": 110.1,
+   "hot": 0.64,
+   "week": 0.97,
+   "trend": 0.14,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "삼청빙수 | 북촌한옥 데이트 녹차팥빙수 안국역 카페 웨이팅꿀팁",
+     "area": "삼청동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/ji-ttaengui/224504779228"
+    }
+   ],
+   "score": 3.93,
+   "pick": false
+  },
+  {
+   "menu": "칵테일",
+   "query": null,
+   "demand": 85.9,
+   "hot": 0.92,
+   "week": 0.9,
+   "trend": 0.8,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "잠실혼술바 고도 이용하며 살펴본 저녁 시간 속 위스키와 칵테일 구....",
+     "area": "잠실",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/cufb0rq9/224504617276"
+    },
+    {
+     "title": "[성수 | 뚝섬 | 서울숲] 연말 모임 장소로 분위기 좋은 칵테일, 위스....",
+     "area": "서울숲",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sseooo_/224503838406"
+    },
+    {
+     "title": "《냅독》  문래동 신상 카페 NAPDOG/낮에는 카페 저녁에는 칵테일바!",
+     "area": "문래동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/ae961207/224503765255"
+    }
+   ],
+   "score": 3.89,
+   "pick": false
+  },
+  {
+   "menu": "하이볼",
+   "query": null,
+   "demand": 155.5,
+   "hot": 0.88,
+   "week": 0.97,
+   "trend": 0.71,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 3.74,
+   "pick": false
+  },
+  {
+   "menu": "프레첼",
+   "query": null,
+   "demand": 138.9,
+   "hot": 1.28,
+   "week": 0.77,
+   "trend": 1.2,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 3.71,
+   "pick": false
+  },
+  {
+   "menu": "두바이 초콜릿",
+   "query": null,
+   "demand": 121.8,
+   "hot": 0.92,
+   "week": 0.85,
+   "trend": 0.93,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "요즘 디저트 유행 속도 실화냐;; 두쫀쿠에서 머랭롤까지 2026년 웨이....",
+     "area": "가로수길",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/eunji0101/224503992328"
+    },
+    {
+     "title": "☁️ 두쫀쿠·과일 찹쌀떡 다음은 이거! 요즘 SNS를 휩쓴 신흥 디저트....",
+     "area": "망원동",
+     "date": "2026-11-30",
+     "link": "https://blog.naver.com/slowwave0717/224498554925"
+    }
+   ],
+   "score": 3.64,
+   "pick": false
+  },
+  {
+   "menu": "아인슈페너",
+   "query": null,
+   "demand": 147.6,
+   "hot": 0.9,
+   "week": 0.9,
+   "trend": 0.65,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 3.64,
+   "pick": false
+  },
+  {
+   "menu": "롤케이크",
+   "query": null,
+   "demand": 69.8,
+   "hot": 1.24,
+   "week": 1.16,
+   "trend": 1.21,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 9,
+   "examples": [
+    {
+     "title": "디저트맛집 신상 명동 카페 크림브륄레 롤케이크 & 아이스티 루이티....",
+     "area": "을지로",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/hapenbum1531/224504628257"
+    },
+    {
+     "title": "파블로바 롤케이크로 알려진 장안동 디저트 카페 버터앤츄 파블로....",
+     "area": "익선동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/simpleisbest_j/224503536465"
+    },
+    {
+     "title": "[빵굽는쉐프의꿈] 용산｜휴식은 핑계고 머랭롤케이크ㆍ오이바게트....",
+     "area": "해방촌",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/arwen5140/224504236214"
+    }
+   ],
+   "score": 3.63,
+   "pick": false
+  },
+  {
+   "menu": "푸딩",
+   "query": null,
+   "demand": 100.4,
+   "hot": 0.91,
+   "week": 0.97,
+   "trend": 0.86,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [],
+   "score": 3.61,
+   "pick": false
+  },
+  {
+   "menu": "소바",
+   "query": null,
+   "demand": 72.7,
+   "hot": 0.66,
+   "week": 0.92,
+   "trend": 0.3,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 8,
+   "examples": [
+    {
+     "title": "강남구청역 에스프레소바 구테로이데 블루리본 카페",
+     "area": "이태원",
+     "date": "2026-12-01",
+     "link": "https://blog.naver.com/my_qration/224496364363"
+    }
+   ],
+   "score": 3.58,
+   "pick": false
+  },
+  {
+   "menu": "규동",
+   "query": null,
+   "demand": 142.5,
+   "hot": 0.94,
+   "week": 0.99,
+   "trend": 0.89,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 3.58,
+   "pick": false
+  },
+  {
+   "menu": "사이드뱅",
+   "query": null,
+   "demand": 97.5,
+   "hot": 0.91,
+   "week": 1.07,
+   "trend": 0.8,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "인모 100%로 만들어진 옆머리가발 사이드뱅가발 핑크에이지로 변신....",
+     "area": "상수동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/quf6192/224504446238"
+    },
+    {
+     "title": "얼굴형 보정 고민 끝! 핑크에이지 사이드뱅 25cm 브라운 착용 후기",
+     "area": "상수동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mimimi4034/224504227648"
+    },
+    {
+     "title": "사이드뱅가발 핑크에이지 사이드뱅 후기 앞머리 안 자르고 분위기 ....",
+     "area": "상수동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/sya5938/224504174178"
+    }
+   ],
+   "score": 3.55,
+   "pick": false
+  },
+  {
+   "menu": "팬케이크",
+   "query": null,
+   "demand": 84.5,
+   "hot": 0.96,
+   "week": 1.04,
+   "trend": 0.94,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 5,
+   "examples": [
+    {
+     "title": "[망원 브런치 맛집] 기글스, 팬케이크 베이스 에그베니와 푸짐한 명....",
+     "area": "상수동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/rrammii/224503735083"
+    },
+    {
+     "title": "여의도브런치 오리지널팬케이크하우스 ifc몰 주말 웨이팅 후기",
+     "area": "여의도",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hhhyeonii/224503533120"
+    },
+    {
+     "title": "여의도맛집 IFC몰 팬케이크 데이트, 저녁 주문은 몇 시까지?",
+     "area": "여의도",
+     "date": "2026-11-25",
+     "link": "https://blog.naver.com/cocoabook/224491121682"
+    }
+   ],
+   "score": 3.45,
+   "pick": false
+  },
+  {
+   "menu": "말차라떼",
+   "query": null,
+   "demand": 95.4,
+   "hot": 0.97,
+   "week": 0.98,
+   "trend": 0.83,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [],
+   "score": 3.37,
+   "pick": false
+  },
+  {
+   "menu": "티라미수",
+   "query": null,
+   "demand": 98.3,
+   "hot": 1.13,
+   "week": 1.03,
+   "trend": 1.27,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "한남동주차카페 트래버틴 한남 카페모카디카페인 티라미수 아메리....",
+     "area": "한남동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/rang4179/224504312819"
+    },
+    {
+     "title": "신당동 프롤라, 창밖 하마와 눈 달린 티라미수가 반겨준 가오픈 첫....",
+     "area": "성수동",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/alsghyaho/224500089857"
+    }
+   ],
+   "score": 3.27,
+   "pick": false
+  },
+  {
+   "menu": "브라우니",
+   "query": null,
+   "demand": 86.6,
+   "hot": 0.9,
+   "week": 0.96,
+   "trend": 0.95,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [],
+   "score": 3.21,
+   "pick": false
+  },
+  {
+   "menu": "츄러스",
+   "query": null,
+   "demand": 103.9,
+   "hot": 0.82,
+   "week": 0.89,
+   "trend": 0.97,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 3.21,
+   "pick": false
+  },
+  {
+   "menu": "스시오마카세",
+   "query": null,
+   "demand": 80.4,
+   "hot": 1.16,
+   "week": 1.03,
+   "trend": 1.29,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "[서울 맛집-잠실] 잠실 스시오마카세 맛집 스시소라 그린 | 데이트·....",
+     "area": "송파",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/hyoninfo/224504526060"
+    },
+    {
+     "title": "잠실오마카세 스시오마카세 대호 런치 후기 신상맛집 송리단길스시",
+     "area": "송리단길",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/muahtoyou/224501565809"
+    },
+    {
+     "title": "송리단길스시오마카세 대호 런치 기념일 방문하기 좋은 디테일한 ....",
+     "area": "송리단길",
+     "date": "2026-12-02",
+     "link": "https://blog.naver.com/pak3806/224501360113"
+    }
+   ],
+   "score": 3.09,
+   "pick": false
+  },
+  {
+   "menu": "인절미",
+   "query": null,
+   "demand": 92.5,
+   "hot": 0.99,
+   "week": 1.05,
+   "trend": 1.0,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 3.03,
+   "pick": false
+  },
+  {
+   "menu": "타르트",
+   "query": null,
+   "demand": 67.4,
+   "hot": 0.89,
+   "week": 1.04,
+   "trend": 0.84,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "북촌 계동길 타르트 맛집 예쁜 한옥카페 보나타",
+     "area": "북촌",
+     "date": "2026-12-03",
+     "link": "https://blog.naver.com/save_space/224499629681"
+    }
+   ],
+   "score": 2.96,
+   "pick": false
+  },
+  {
+   "menu": "리조또",
+   "query": null,
+   "demand": 92.6,
+   "hot": 0.92,
+   "week": 0.91,
+   "trend": 0.82,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 2.89,
+   "pick": false
+  },
+  {
+   "menu": "크로플",
+   "query": null,
+   "demand": 61.5,
+   "hot": 0.9,
+   "week": 1.08,
+   "trend": 0.85,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 4,
+   "examples": [
+    {
+     "title": "[망원 카페] 스탠스커피 망원점 비엔나커피·크로플 맛집 카공·데이....",
+     "area": "망원동",
+     "date": "2026-12-05",
+     "link": "https://blog.naver.com/v0lere/224501667402"
+    }
+   ],
+   "score": 2.82,
+   "pick": false
+  },
+  {
+   "menu": "버터떡",
+   "query": null,
+   "demand": 87.0,
+   "hot": 0.76,
+   "week": 0.93,
+   "trend": 0.5,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 2.8,
+   "pick": false
+  },
+  {
+   "menu": "르뱅쿠키",
+   "query": null,
+   "demand": 76.8,
+   "hot": 0.92,
+   "week": 0.94,
+   "trend": 0.89,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 2.63,
+   "pick": false
+  },
+  {
+   "menu": "애플파이",
+   "query": null,
+   "demand": 67.3,
+   "hot": 0.86,
+   "week": 1.11,
+   "trend": 1.19,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 2.46,
+   "pick": false
+  },
+  {
+   "menu": "슈크림",
+   "query": null,
+   "demand": 48.7,
+   "hot": 1.16,
+   "week": 1.08,
+   "trend": 1.77,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 2.3,
+   "pick": false
+  },
+  {
+   "menu": "요거트 아이스크림",
+   "query": null,
+   "demand": 41.5,
+   "hot": 0.71,
+   "week": 0.95,
+   "trend": 0.53,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 3,
+   "examples": [
+    {
+     "title": "압구정카페 요에라 도산점 내 맘대로 담는 요거트 아이스크림 프로....",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/suminkaeli/224504504533"
+    },
+    {
+     "title": "압구정카페 '요에라 도산점' 그릭요거트아이스크림 후기",
+     "area": "압구정",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/tjdgusroomm/224503783214"
+    }
+   ],
+   "score": 2.22,
+   "pick": false
+  },
+  {
+   "menu": "크루아상",
+   "query": null,
+   "demand": 43.9,
+   "hot": 0.8,
+   "week": 1.0,
+   "trend": 0.78,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 2.19,
+   "pick": false
+  },
+  {
+   "menu": "버터바",
+   "query": null,
+   "demand": 45.1,
+   "hot": 0.81,
+   "week": 0.96,
+   "trend": 0.78,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 2.01,
+   "pick": false
+  },
+  {
+   "menu": "당근케이크",
+   "query": null,
+   "demand": 37.2,
+   "hot": 0.9,
+   "week": 1.04,
+   "trend": 0.97,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 1.92,
+   "pick": false
+  },
+  {
+   "menu": "크림빵",
+   "query": null,
+   "demand": 34.7,
+   "hot": 0.85,
+   "week": 1.12,
+   "trend": 0.94,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [],
+   "score": 1.86,
+   "pick": false
+  },
+  {
+   "menu": "에스프레소바",
+   "query": null,
+   "demand": 30.2,
+   "hot": 0.93,
+   "week": 0.96,
+   "trend": 0.83,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "강남구청역 에스프레소바 구테로이데 블루리본 카페",
+     "area": "이태원",
+     "date": "2026-12-01",
+     "link": "https://blog.naver.com/my_qration/224496364363"
+    }
+   ],
+   "score": 1.81,
+   "pick": false
+  },
+  {
+   "menu": "모듬회",
+   "query": null,
+   "demand": 31.1,
+   "hot": 0.98,
+   "week": 1.0,
+   "trend": 1.38,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 1,
+   "examples": [
+    {
+     "title": "신당역 방어회 청담수산 황학점 24시간 모듬회",
+     "area": "청담동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/hewonh/224504339195"
+    }
+   ],
+   "score": 1.76,
+   "pick": false
+  },
+  {
+   "menu": "에클레어",
+   "query": null,
+   "demand": 30.1,
+   "hot": 1.06,
+   "week": 0.95,
+   "trend": 1.07,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 1.65,
+   "pick": false
+  },
+  {
+   "menu": "수제맥주",
+   "query": null,
+   "demand": 29.8,
+   "hot": 0.82,
+   "week": 0.85,
+   "trend": 0.63,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 1.64,
+   "pick": false
+  },
+  {
+   "menu": "경양식",
+   "query": null,
+   "demand": 24.5,
+   "hot": 0.84,
+   "week": 1.08,
+   "trend": 0.78,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 1.48,
+   "pick": false
+  },
+  {
+   "menu": "오코노미야키",
+   "query": null,
+   "demand": 15.8,
+   "hot": 0.74,
+   "week": 0.85,
+   "trend": 0.9,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [],
+   "score": 1.31,
+   "pick": false
+  },
+  {
+   "menu": "카츠산도",
+   "query": null,
+   "demand": 18.8,
+   "hot": 0.96,
+   "week": 1.01,
+   "trend": 0.73,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 1.3,
+   "pick": false
+  },
+  {
+   "menu": "콘디레",
+   "query": null,
+   "demand": 3.1,
+   "hot": 1.77,
+   "week": 0.95,
+   "trend": 0.8,
+   "rising": true,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "이태원 와인바 콘디레 파스타맛집",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/pimacwang/224503498942"
+    },
+    {
+     "title": "녹사평 이태원 맛집 콘디레 분위기 좋은 양식맛집 와인바 파스타 후....",
+     "area": "이태원",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mamaru-_-/224504397140"
+    }
+   ],
+   "score": 0.93,
+   "pick": false
+  },
+  {
+   "menu": "내추럴 와인",
+   "query": null,
+   "demand": 6.5,
+   "hot": 1.03,
+   "week": 0.98,
+   "trend": 0.87,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 0.76,
+   "pick": false
+  },
+  {
+   "menu": "카눌레",
+   "query": null,
+   "demand": 5.2,
+   "hot": 0.91,
+   "week": 1.03,
+   "trend": 0.98,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 0,
+   "examples": [],
+   "score": 0.68,
+   "pick": false
+  },
+  {
+   "menu": "딸기크림 쫀득빵",
+   "query": null,
+   "demand": null,
+   "hot": null,
+   "week": null,
+   "trend": null,
+   "rising": false,
+   "room": null,
+   "small": null,
+   "known": null,
+   "median": null,
+   "ai": null,
+   "posts": 2,
+   "examples": [
+    {
+     "title": "GS25 신상 후와후와 딸기크림 쫀득빵 후기",
+     "area": "망원동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/dmswls1117/224504505909"
+    },
+    {
+     "title": "GS25 편의점 신상 후와후와 딸기크림쫀득빵 칼로리, 가격, 후기",
+     "area": "망원동",
+     "date": "2026-12-04",
+     "link": "https://blog.naver.com/mini_o_-/224504281842"
+    }
+   ],
+   "score": 0.0,
+   "pick": false
+  }
+ ]
+}
