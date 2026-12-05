@@ -94,5 +94,42 @@
         "text": "미니멀리즘 인테리어의 주방 겸 거실 공간."
       }
     ]
+  },
+  {
+    "at": "2026-12-05T20:44:43+00:00",
+    "model": "HCX-005",
+    "images": 2898,
+    "promptTokens": 5364602,
+    "completionTokens": 257202,
+    "wonGuess": 7991.8,
+    "perImage": 1851,
+    "budget": 12000000,
+    "errors": 425,
+    "mode": "dataUriPrefixed",
+    "stoppedByError": false,
+    "lastError": "429 {\"status\":{\"code\":\"42901\",\"message\":\"Too many requests: rate exceeded. Check response headers for current limits and retry information.\"},\"result\":null}",
+    "probe": [
+      {
+        "mode": "openaiJson",
+        "ok": false,
+        "status": "error",
+        "error": "400 {\"error\":{\"message\":\"Invalid parameter: response_format. Please refer to API documentation ensure all parameter values, types, and formats are correct\",\"code\":\"40001\"}}"
+      },
+      {
+        "mode": "dataUriPrefixed",
+        "ok": true,
+        "status": "ok",
+        "error": null
+      }
+    ],
+    "unparsed": 0,
+    "retries": 0,
+    "workers": 4,
+    "minutes": 201,
+    "timeStop": false,
+    "finish": {
+      "stop": 2898
+    },
+    "unparsedSamples": []
   }
 ]

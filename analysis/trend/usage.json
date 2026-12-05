@@ -18,5 +18,16 @@
     "budget": 400000,
     "batches": 61,
     "failedBatches": 0
+  },
+  {
+    "at": "2026-12-05T20:44:57+00:00",
+    "model": "HCX-005",
+    "calls": 2,
+    "promptTokens": 6022,
+    "completionTokens": 324,
+    "wonGuess": 9.1,
+    "budget": 400000,
+    "batches": 2,
+    "failedBatches": 3
   }
 ]
