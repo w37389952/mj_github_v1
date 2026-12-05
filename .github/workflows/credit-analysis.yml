@@ -10,13 +10,16 @@ on:
         description: "HCX에 보여 줄 썸네일 수 상한. 시험은 60, 본 회차는 콘솔 확인 뒤 늘린다"
         default: "60"
       keyword_limit:
-        description: "검색어 몇 개까지 (analysis/thumbs/keywords.txt 위에서부터). 0이면 검색 없이 메이트·내 글만 읽는 빠른 점검(10분 안팎)"
-        default: "52"
+        description: "검색어 몇 개까지 (analysis/thumbs/keywords.txt 위에서부터, 지금 74개). 0이면 검색 없이 메이트·내 글만 읽는 빠른 점검(10분 안팎)"
+        default: "74"
       token_budget:
         description: "썸네일 분석 토큰 상한 (입력+출력)"
         default: "120000"
       strip_n:
         description: "통합검색 사진 줄에서 글마다 앞 몇 장을 읽을까 (1이면 대표 사진만)"
+        default: "4"
+      workers:
+        description: "사진 몇 장을 나란히 읽을까 (한 장에 6~7초라 본 회차는 4). 280분이 지나면 읽은 데까지 남기고 멈춘다"
         default: "4"
       trend:
         description: "요즘 뜨는 메뉴·컨셉 리포트도 돌릴까 (1이면 돌림)"
@@ -52,13 +55,14 @@ jobs:
           KEYWORD_LIMIT: ${{ inputs.keyword_limit }}
           TOKEN_BUDGET: ${{ inputs.token_budget }}
           STRIP_N: ${{ inputs.strip_n }}
-        run: python scripts/thumbs.py
+          WORKERS: ${{ inputs.workers }}
+        run: python -u scripts/thumbs.py
 
       - name: 요즘 뜨는 메뉴·컨셉
         if: ${{ inputs.trend == '1' }}
         env:
           CLOVA_STUDIO_KEY: ${{ secrets.CLOVA_STUDIO_KEY }}
-        run: python scripts/trend.py || echo "리포트를 건너뜁니다."
+        run: python -u scripts/trend.py || echo "리포트를 건너뜁니다."
 
       - name: 결과 커밋
         if: always()

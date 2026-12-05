@@ -29,11 +29,13 @@ import random
 import re
 import statistics
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -55,6 +57,11 @@ STRIP_N = max(1, int(_env("STRIP_N", "4")))
 # 사진 줄은 통합검색에서 보인다. 블로그탭은 썸네일 한 장이라 2번째 장부터는 이 묶음만 읽는다.
 STRIP_SURFACES = tuple(s.strip() for s in _env("STRIP_SURFACES", "all,mine,mate").split(",") if s.strip())
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "100000"))
+WORKERS = max(1, int(_env("WORKERS", "4")))           # 사진 몇 장을 나란히 읽을까
+# GitHub 작업은 6시간(워크플로 상한 330분)이 넘으면 끊기고, 끊기면 아무것도 안 남는다.
+# 사진 읽기는 이 시간이 지나면 멈추고 읽은 데까지 남긴다(뒤에 메뉴 리포트·커밋 시간을 남겨 둠).
+TIME_LIMIT_MIN = int(_env("TIME_LIMIT_MIN", "280"))
+T0 = time.time()
 NO_CLOVA = _env("NO_CLOVA", "0") == "1"
 SHEET = _env("SHEET", "0") == "1"
 MODEL = "HCX-005"
@@ -204,26 +211,34 @@ def image_bytes(url):
 
 SPENT = {"prompt": 0, "completion": 0, "calls": 0, "errors": 0,
          "streak": 0, "fatal": False, "lastError": None, "mode": "dataUriPrefixed", "probe": [],
-         "unparsed": 0, "samples": [], "finish": {}}
+         "unparsed": 0, "samples": [], "finish": {}, "retries": 0, "budgetStop": False}
+_LOCK = threading.Lock()
 IMAGE_GUESS = 1200      # 사진 한 장 입력 토큰 어림(공식 예시 843). 첫 응답부터 실제 값으로 바꾼다.
 
-SYSTEM = """너는 네이버 블로그 썸네일(글의 대표 사진)을 분류한다. 사진에 보이는 것만 근거로 삼는다.
-JSON 하나만 내놓는다. 다른 말은 붙이지 않는다."""
+# 12/5 빠른 점검에서 41장 중 23장이 JSON 대신 설명 문장('카페 내부를 보여주는 사진입니다.')이나
+# '* 종류: 음식' 같은 목록으로 답했다. 보기를 '|'로 늘어놓은 틀을 주면 틀을 베끼거나 풀어서 설명했다.
+# 그래서 보기는 따로 적고, 값을 채운 예시 한 줄을 그대로 따라 쓰게 한다.
+SYSTEM = """너는 사진 분류기다. 답은 언제나 { 로 시작해서 } 로 끝나는 JSON 한 개다.
+설명 문장, 목록 기호(*, -), 마크다운은 쓰지 않는다. 사진에 보이는 것만 근거로 삼는다."""
 
-ASK = """이 사진은 서울 카페·맛집 블로그 글의 썸네일이다. 아래 꼴로만 답하라.
-{
-  "종류": "외관 | 내부전경 | 좌석·창가 | 음식 | 음료 | 디저트·빵 | 메뉴판·가격 | 사람 | 풍경·거리 | 글자카드 | 여러장모음 | 기타 중 하나",
-  "글자": "없음 | 조금(가게이름 정도) | 많음(제목·설명 문구)",
-  "글자내용": "사진 위에 얹은 글자가 있으면 그대로 짧게, 없으면 빈칸",
-  "모음": "한장 | 여러장(2~4칸 콜라주)",
-  "거리": "멀리(공간 전체) | 중간 | 가까이(음식·음료 클로즈업)",
-  "각도": "정면 | 위에서 내려다봄 | 비스듬히",
-  "밝기": "밝음 | 보통 | 어두움",
-  "색감": "따뜻함 | 차가움 | 중간",
-  "사람": "없음 | 손만 | 사람 있음",
-  "계절감": "크리스마스·연말 장식, 단풍, 눈 같은 철 느낌이 있으면 짧게, 없으면 빈칸",
-  "한줄": "이 썸네일이 무엇을 보여 주는지 15자 안팎"
-}"""
+ASK = """이 사진은 서울 카페·맛집 블로그 글에 실린 사진이다. 칸마다 보기 중 하나를 골라 JSON 한 개로만 답하라.
+종류: 외관, 내부전경, 좌석·창가, 음식, 음료, 디저트·빵, 메뉴판·가격, 사람, 풍경·거리, 글자카드, 여러장모음, 기타
+글자(사진 위에 얹은 제목·문구): 없음, 조금, 많음
+모음(한 장에 사진 여러 칸): 한장, 여러장
+거리: 멀리, 중간, 가까이
+사람: 없음, 손만, 있음
+밝기: 밝음, 보통, 어두움
+계절감: 없음, 크리스마스, 겨울, 가을, 기타
+글자내용: 얹은 글자를 그대로 짧게(없으면 빈칸). 한줄: 무엇을 보여 주는지 15자 안팎.
+답 예시(이 꼴 그대로, 값만 바꿔서):
+{"종류": "음료", "글자": "없음", "글자내용": "", "모음": "한장", "거리": "가까이", "사람": "손만", "밝기": "밝음", "계절감": "없음", "한줄": "라떼 두 잔이 놓인 창가 자리"}"""
+
+STRICT = "\n설명하지 말고 위 예시와 같은 JSON 한 줄만 답하라. 첫 글자는 { 이다."
+
+# 오픈AI 호환 주소의 response_format으로 JSON 꼴을 강제할 수 있는지 시험(probe)에서 먼저 본다.
+LABEL_KEYS = ("종류", "글자", "글자내용", "모음", "거리", "사람", "밝기", "계절감", "한줄")
+LABEL_SCHEMA = {"type": "object", "properties": {k: {"type": "string"} for k in LABEL_KEYS},
+                "required": list(LABEL_KEYS)}
 
 
 CLOVA_OPENAI_URL = "https://clovastudio.stream.ntruss.com/v1/openai/chat/completions"
@@ -231,7 +246,8 @@ CLOVA_OPENAI_URL = "https://clovastudio.stream.ntruss.com/v1/openai/chat/complet
 # 사진을 넘기는 방식. 12/5 실제로 부르니 dataUri에 base64만 넣으면 40001(Invalid parameter),
 # imageUrl에 '?type=w773' 주소를 넣으면 40063(Invalid image url)이 났다. 시험(probe)에서 아래 차례로
 # 한 장씩 해 보고, 처음 된 방식으로 그 회차를 돈다. 실패한 시도는 돈이 들지 않는다(400).
-PROBE_MODES = ("dataUriPrefixed", "openai", "imageUrlPlain", "imageUrl", "dataUri")
+PROBE_MODES = ("openaiJson", "dataUriPrefixed", "openai", "imageUrlPlain", "imageUrl", "dataUri")
+STRICT_MODES = ("openaiJson",)          # 시험에서 JSON까지 제대로 나와야 통과로 치는 방식
 URL_MODES = ("imageUrl", "imageUrlPlain")
 
 
@@ -246,21 +262,27 @@ def web_url(url):
     return plain_url(url) + "?type=w773"
 
 
-def clova_request(data, url, mode):
-    """방식별 (주소, 요청 본문)."""
+def clova_request(data, url, mode, strict=False):
+    """방식별 (주소, 요청 본문). strict면 'JSON 한 줄만' 다짐을 붙이고 온도를 0으로."""
     b64 = base64.b64encode(data).decode()
-    if mode == "openai":
-        return CLOVA_OPENAI_URL, {
+    ask = ASK + (STRICT if strict else "")
+    temp = 0.0 if strict else 0.1
+    if mode in ("openai", "openaiJson"):
+        payload = {
             "model": MODEL,
             "messages": [
                 {"role": "system", "content": SYSTEM},
                 {"role": "user", "content": [
                     {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}},
-                    {"type": "text", "text": ASK},
+                    {"type": "text", "text": ask},
                 ]},
             ],
-            "max_tokens": 300, "temperature": 0.1, "top_p": 0.8,
+            "max_tokens": 300, "temperature": temp, "top_p": 0.8,
         }
+        if mode == "openaiJson":
+            payload["response_format"] = {"type": "json_schema",
+                                          "json_schema": {"name": "label", "schema": LABEL_SCHEMA}}
+        return CLOVA_OPENAI_URL, payload
     if mode == "imageUrl":
         image = {"type": "image_url", "imageUrl": {"url": web_url(url)}}
     elif mode == "imageUrlPlain":
@@ -272,27 +294,49 @@ def clova_request(data, url, mode):
     return CLOVA_URL, {
         "messages": [
             {"role": "system", "content": [{"type": "text", "text": SYSTEM}]},
-            {"role": "user", "content": [image, {"type": "text", "text": ASK}]},
+            {"role": "user", "content": [image, {"type": "text", "text": ask}]},
         ],
-        "maxTokens": 300, "temperature": 0.1, "topP": 0.8,
+        "maxTokens": 300, "temperature": temp, "topP": 0.8,
     }
 
 
-def clova_image(data, url=None, mode=None):
-    """사진 한 장을 읽힌다. 실패해도 멈추지 않고 None을 돌려주고, 까닭은 SPENT["lastError"]에 남긴다.
-    12/4 첫 회차가 50분 모은 뒤 사진 읽기에서 예외로 끝나 아무것도 못 남겼다(로그는 로그인해야 보여
-    까닭을 몰랐다). 그래서 오류 문구를 usage.json에 남기고, 몇 번 연달아 실패하면 SPENT["fatal"]로
-    사진 읽기만 접는다."""
-    if NO_CLOVA or not CLOVA_KEY or date.today() > STOP_AFTER or SPENT["fatal"]:
-        return None
-    used = SPENT["prompt"] + SPENT["completion"]
-    per = (SPENT["prompt"] // SPENT["calls"]) if SPENT["calls"] else IMAGE_GUESS
-    if used + per + 400 > TOKEN_BUDGET:
-        return None
-    mode = mode or SPENT["mode"]
+KV_RE = re.compile(r"(종류|글자내용|글자|모음|거리|사람|밝기|계절감|한줄)\s*[:：=]\s*([^\n*]+)")
+
+
+def parse_label(content):
+    """답에서 칸을 읽는다. JSON이 아니어도 '종류: 음식' 같은 줄이 셋 넘게 있으면 받아 준다."""
+    m = re.search(r"\{.*\}", content, re.S)
+    if m:
+        try:
+            got = json.loads(m.group(0))
+            if isinstance(got, dict):
+                return got
+        except json.JSONDecodeError:
+            pass
+    pairs = {}
+    for k, v in KV_RE.findall(content):
+        pairs.setdefault(k, v.strip().strip('",').strip())
+    return pairs if len(pairs) >= 3 else None
+
+
+def ask(data, url=None, mode=None, strict=False):
+    """사진 한 장을 읽힌다. (칸 dict 또는 None, 상태)를 돌려준다.
+    상태: ok(읽음) · unparsed(답은 왔는데 칸을 못 읽음) · error(HTTP·연결 오류) · skip(부르지 않음).
+    실패해도 멈추지 않고 까닭은 SPENT["lastError"]에 남긴다. 12/4 첫 회차가 50분 모은 뒤 예외로 끝나
+    아무것도 못 남긴 뒤로 이렇게 했다. 다섯 번 연달아 HTTP 오류면 SPENT["fatal"]로 사진 읽기만 접는다.
+    여러 장을 나란히 읽으므로 SPENT는 _LOCK 안에서만 고친다."""
+    with _LOCK:
+        if NO_CLOVA or not CLOVA_KEY or date.today() > STOP_AFTER or SPENT["fatal"]:
+            return None, "skip"
+        used = SPENT["prompt"] + SPENT["completion"]
+        per = (SPENT["prompt"] // SPENT["calls"]) if SPENT["calls"] else IMAGE_GUESS
+        if used + per + 400 > TOKEN_BUDGET:
+            SPENT["budgetStop"] = True
+            return None, "skip"
+        mode = mode or SPENT["mode"]
     if mode in URL_MODES and not url:
-        return None
-    endpoint, payload = clova_request(data, url, mode)
+        return None, "skip"
+    endpoint, payload = clova_request(data, url, mode, strict)
     body = json.dumps(payload).encode()
     got = None
     for attempt in range(3):
@@ -304,65 +348,84 @@ def clova_image(data, url=None, mode=None):
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
                 got = json.loads(r.read().decode())
-            SPENT["streak"] = 0
+            with _LOCK:
+                SPENT["streak"] = 0
             break
         except urllib.error.HTTPError as exc:
             msg = exc.read().decode("utf-8", "replace")[:300]
-            SPENT["errors"] += 1
-            SPENT["lastError"] = f"{exc.code} {msg}"
+            with _LOCK:
+                SPENT["errors"] += 1
+                SPENT["lastError"] = f"{exc.code} {msg}"
             print(f"  HCX 오류 {exc.code}: {msg[:200]}", file=sys.stderr)
             if exc.code == 429 and attempt < 2:      # 잠깐 몰렸다. 쉬었다 같은 사진을 다시.
                 time.sleep(20 * (attempt + 1))
                 continue
             if exc.code in (401, 403):
-                SPENT["fatal"] = True
+                with _LOCK:
+                    SPENT["fatal"] = True
         except Exception as exc:
-            SPENT["errors"] += 1
-            SPENT["lastError"] = f"연결 {exc}"[:300]
+            with _LOCK:
+                SPENT["errors"] += 1
+                SPENT["lastError"] = f"연결 {exc}"[:300]
             print(f"  HCX 연결 오류: {exc}", file=sys.stderr)
-        SPENT["streak"] += 1
-        if SPENT["streak"] >= 5:                     # 다섯 장 연달아 실패하면 사진 읽기를 접는다
-            SPENT["fatal"] = True
-        return None
+        with _LOCK:
+            SPENT["streak"] += 1
+            if SPENT["streak"] >= 5:                 # 다섯 번 연달아 실패하면 사진 읽기를 접는다
+                SPENT["fatal"] = True
+        return None, "error"
     if "choices" in got:            # 오픈AI 호환 응답
         usage = got.get("usage") or {}
-        SPENT["prompt"] += int(usage.get("prompt_tokens") or 0)
-        SPENT["completion"] += int(usage.get("completion_tokens") or 0)
+        p, c = int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0)
         choice = (got.get("choices") or [{}])[0]
         content = (choice.get("message") or {}).get("content") or ""
         finish = choice.get("finish_reason")
     else:
         result = got.get("result") or {}
         usage = result.get("usage") or {}
-        SPENT["prompt"] += int(usage.get("promptTokens") or 0)
-        SPENT["completion"] += int(usage.get("completionTokens") or 0)
+        p, c = int(usage.get("promptTokens") or 0), int(usage.get("completionTokens") or 0)
         content = (result.get("message") or {}).get("content") or ""
         finish = result.get("finishReason")
-    SPENT["calls"] += 1
-    SPENT["finish"][str(finish)] = SPENT["finish"].get(str(finish), 0) + 1
     if isinstance(content, list):   # 혹시 조각 목록으로 오면 글자만 잇는다
-        content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
-    m = re.search(r"\{.*\}", content, re.S)
-    if not m:
-        # 12/5 시험 회차에서 60장 중 36장이 JSON 없이 짧게 답했는데, 무슨 말이었는지 안 남겨서
-        # 까닭을 몰랐다. 몇 개는 그대로 남겨 다음에 고칠 수 있게 한다.
-        SPENT["unparsed"] += 1
-        if len(SPENT["samples"]) < 12:
-            SPENT["samples"].append({"finish": finish, "text": content[:200]})
-        return None
-    try:
-        got = json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return {"한줄": content[:60]}
-    if not isinstance(got, dict):
-        return None
+        content = "".join(x.get("text", "") for x in content if isinstance(x, dict))
+    label = parse_label(content)
+    with _LOCK:
+        SPENT["prompt"] += p
+        SPENT["completion"] += c
+        SPENT["calls"] += 1
+        if strict:
+            SPENT["retries"] += 1
+        SPENT["finish"][str(finish)] = SPENT["finish"].get(str(finish), 0) + 1
+        if label is None:
+            # 무슨 말이었는지 몇 개는 그대로 남겨 다음에 고칠 수 있게 한다.
+            SPENT["unparsed"] += 1
+            if len(SPENT["samples"]) < 12:
+                SPENT["samples"].append({"finish": finish, "strict": strict, "text": content[:200]})
+    if label is None:
+        return None, "unparsed"
     # 보기 목록을 통째로 베껴 답한 칸('외관 | 내부전경 | …')은 모름으로 둔다.
-    return {k: ("?" if isinstance(v, str) and v.count("|") >= 2 else v) for k, v in got.items()}
+    return {k: ("?" if isinstance(v, str) and v.count("|") >= 2 else v) for k, v in label.items()}, "ok"
+
+
+def clova_image(data, url=None, mode=None, strict=False):
+    """칸만 돌려준다(시험·예전 호출용)."""
+    return ask(data, url, mode, strict)[0]
+
+
+def label_photo(url):
+    """사진 한 장: 받아서 읽히고, 칸을 못 읽은 답이면 'JSON 한 줄만' 다짐을 붙여 한 번 더 묻는다.
+    돌려주는 값: (주소, 칸 또는 None, HCX를 불렀는지)."""
+    data = image_bytes(url)
+    if not data:
+        return url, None, False
+    label, status = ask(data, url)
+    if status == "unparsed":
+        label, _ = ask(data, url, strict=True)
+    return url, label, status != "skip"
 
 
 # ── 정리 ────────────────────────────────────────────────────────────
 
-FIELDS = ("종류", "글자", "모음", "거리", "각도", "밝기", "색감", "사람")
+FIELDS = ("종류", "글자", "모음", "거리", "사람", "밝기", "계절감")
 
 
 def tally(items):
@@ -457,8 +520,9 @@ def keywords():
 
 
 def probe():
-    """사진 읽기가 되는지 내 글 대표 사진 한 장으로 먼저 본다(1원 안팎). 파일로 보내기(dataUri)가
-    안 되면 주소로 보내기(imageUrl)를 해 보고, 둘 다 안 되면 50분 모으기 전에 멈춘다."""
+    """사진 읽기가 되는지 내 글 대표 사진 한 장으로 먼저 본다(장당 2~3원). 방식을 차례로 해 보고 처음
+    된 방식으로 돈다. JSON 꼴을 강제하는 방식(openaiJson)은 칸까지 제대로 읽혀야 통과로 친다.
+    다 안 되면 50분 모으기 전에 멈춘다."""
     for bid, log in rss(MY_BLOG, 3):
         thumb = (post_info(bid, log) or {}).get("thumb")
         data = image_bytes(thumb) if thumb else b""
@@ -466,19 +530,19 @@ def probe():
             continue
         for mode in PROBE_MODES:
             SPENT["streak"], SPENT["fatal"], SPENT["lastError"] = 0, False, None
-            before = SPENT["calls"]
-            clova_image(data, thumb, mode)
-            ok = SPENT["calls"] > before
-            SPENT["probe"].append({"mode": mode, "ok": ok, "error": None if ok else SPENT["lastError"]})
+            label, status = ask(data, thumb, mode)
+            ok = status == "ok" if mode in STRICT_MODES else status in ("ok", "unparsed")
+            SPENT["probe"].append({"mode": mode, "ok": ok, "status": status,
+                                   "error": None if status in ("ok", "unparsed") else SPENT["lastError"]})
             if ok:
                 SPENT["mode"] = mode
-                print(f"사진 읽기 시험 통과 ({mode})")
+                print(f"사진 읽기 시험 통과 ({mode})", flush=True)
                 return True
             if str(SPENT["lastError"] or "").startswith(("401", "403")):
                 break
         SPENT["fatal"] = True
         return False
-    print("시험할 사진을 못 받아 시험 없이 갑니다.")
+    print("시험할 사진을 못 받아 시험 없이 갑니다.", flush=True)
     return True
 
 
@@ -492,7 +556,9 @@ def write_usage(now):
                 "perImage": round(SPENT["prompt"] / SPENT["calls"]) if SPENT["calls"] else None,
                 "budget": TOKEN_BUDGET, "errors": SPENT["errors"], "mode": SPENT["mode"],
                 "stoppedByError": SPENT["fatal"], "lastError": SPENT["lastError"], "probe": SPENT["probe"],
-                "unparsed": SPENT["unparsed"], "finish": SPENT["finish"], "unparsedSamples": SPENT["samples"]})
+                "unparsed": SPENT["unparsed"], "retries": SPENT["retries"], "workers": WORKERS,
+                "minutes": round((time.time() - T0) / 60), "timeStop": bool(SPENT.get("timeStop")),
+                "finish": SPENT["finish"], "unparsedSamples": SPENT["samples"]})
     if not NO_CLOVA:
         log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return won
@@ -508,7 +574,7 @@ def main():
         sys.exit(1)
 
     words = keywords()
-    print(f"검색어 {len(words)}개 × 블로그탭·통합검색 상위 {TOP_N}위")
+    print(f"검색어 {len(words)}개 × 블로그탭·통합검색 상위 {TOP_N}위", flush=True)
     for word in words:
         for surface in ("tab", "all"):
             for rank, (bid, log) in enumerate(search(word, surface), 1):
@@ -524,7 +590,7 @@ def main():
             items.append({"surface": "mate", "keyword": "", "rank": rank, "blogId": b, "logNo": log})
     for rank, (b, log) in enumerate(rss(MY_BLOG, MY_POSTS), 1):
         items.append({"surface": "mine", "keyword": "", "rank": rank, "blogId": b, "logNo": log})
-    print(f"모은 글 {len(items)}편 (메이트 {len(mates)}곳, 내 글 포함)")
+    print(f"모은 글 {len(items)}편 (메이트 {len(mates)}곳, 내 글 포함)", flush=True)
 
     # 같은 글은 한 번만 받는다.
     info, vis = {}, {}
@@ -557,39 +623,58 @@ def main():
                 if q:
                     order.append(q.pop(0))
     # 자리 순서로 읽는다. 먼저 모든 글의 대표 사진(1번)을, 그다음 2번 사진을 … 장수 상한에
-    # 걸려도 글마다 고르게 들어간다.
-    labels, shown, stop = {}, 0, False
-    for pos in range(STRIP_N):
+    # 걸려도 글마다 고르게 들어간다. 한 장에 6~7초 걸려(12/5 실측) WORKERS장씩 나란히 읽는다.
+    if SHEET:                           # PC 시험용 사진 모음판
         for it in order:
-            strip = it.get("_strip") or ([it["thumb"]] if it.get("thumb") else [])
-            if pos >= len(strip) or (pos > 0 and it["surface"] not in STRIP_SURFACES):
-                continue
-            url = strip[pos]
+            if it.get("thumb"):
+                it["_img"] = image_bytes(it["thumb"])
+    labels, shown, stop = {}, 0, NO_CLOVA
+    started = time.time()
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        for pos in range(STRIP_N):
+            if stop:
+                break
+            todo = []
+            for it in order:
+                strip = it.get("_strip") or ([it["thumb"]] if it.get("thumb") else [])
+                if pos >= len(strip) or (pos > 0 and it["surface"] not in STRIP_SURFACES):
+                    continue
+                if strip[pos] not in labels and strip[pos] not in todo:
+                    todo.append(strip[pos])
+            todo = todo[:max(0, MAX_IMAGES - shown)]
+            step = WORKERS * 10
+            for k in range(0, len(todo), step):
+                for url, got, called in pool.map(label_photo, todo[k:k + step]):
+                    shown += called
+                    if got:
+                        labels[url] = got
+                # 다짐해서 다시 물어도 칸이 거의 안 읽히면 돈과 시간만 든다. 40장 넘게 읽고도 다섯에
+                # 하나도 안 읽히면 멈추고, 못 읽은 답 원문(unparsedSamples)을 보고 고친다.
+                if shown >= 40 and len(labels) < shown * 0.2:
+                    SPENT["lastError"] = f"칸이 거의 안 읽힘({len(labels)}/{shown}) — unparsedSamples를 볼 것"
+                    print(SPENT["lastError"], file=sys.stderr, flush=True)
+                    SPENT["fatal"] = True
+                if (time.time() - T0) / 60 > TIME_LIMIT_MIN:
+                    print(f"{TIME_LIMIT_MIN}분이 지나 사진 읽기를 멈추고 읽은 데까지 남깁니다.", flush=True)
+                    SPENT["timeStop"] = True
+                if SPENT["fatal"] or SPENT["budgetStop"] or SPENT.get("timeStop"):
+                    break
+                if k and k % (step * 5) == 0:
+                    print(f"    … {shown}장 · {(time.time() - started) / 60:.0f}분", flush=True)
+            print(f"  {pos + 1}번째 사진까지: {shown}장 읽음 · 칸 읽힘 {len(labels)}장 · "
+                  f"{(time.time() - started) / 60:.0f}분", flush=True)
+            if SPENT["fatal"]:
+                print(f"사진 읽기가 연달아 실패해 멈춥니다: {SPENT['lastError']}", file=sys.stderr, flush=True)
+                stop = True
+            elif SPENT["budgetStop"] or SPENT.get("timeStop") or shown >= MAX_IMAGES:
+                print("토큰·장수·시간 상한에 닿아 사진 읽기를 멈춥니다.", flush=True)
+                stop = True
+    for it in order:
+        strip = it.get("_strip") or ([it["thumb"]] if it.get("thumb") else [])
+        for pos, url in enumerate(strip[:STRIP_N]):
             got = labels.get(url)
-            if got is None:
-                want_label = shown < MAX_IMAGES and not stop and not NO_CLOVA
-                if not want_label and not (SHEET and pos == 0):
-                    continue
-                data = image_bytes(url)
-                if not data:
-                    continue
-                if SHEET and pos == 0:
-                    it["_img"] = data
-                if not want_label:
-                    continue
-                got = clova_image(data, url)
-                if SPENT["fatal"]:
-                    print(f"사진 읽기가 연달아 실패해 멈춥니다: {SPENT['lastError']}", file=sys.stderr)
-                    stop = True
-                    continue
-                if got is None and SPENT["prompt"] + SPENT["completion"] + 1600 > TOKEN_BUDGET:
-                    print("토큰 상한에 닿아 사진 읽기를 멈춥니다.")
-                    stop = True
-                    continue
-                shown += 1
-                if not got:
-                    continue
-                labels[url] = got
+            if not got or (pos > 0 and it["surface"] not in STRIP_SURFACES):
+                continue
             if pos == 0:
                 it["labels"] = got
             else:
