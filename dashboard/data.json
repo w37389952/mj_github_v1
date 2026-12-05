@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T01:57:00+09:00",
+  "updated": "2026-12-06T02:45:00+09:00",
   "projects": [
     {
       "id": "band",
@@ -108,6 +108,10 @@
         {
           "label": "글쓰기 도구",
           "url": "https://w37389952.github.io/mj_github_v1/write.html"
+        },
+        {
+          "label": "분석",
+          "url": "https://w37389952.github.io/mj_github_v1/analysis.html"
         }
       ],
       "progress": 90
@@ -1173,16 +1177,34 @@
       "project": "radar",
       "title": "지금 도는 크레딧 분석 취소 → '통합검색 칸별 읽기·주제 지도' PR 합치기 → 크레딧 분석 다시 Run(max_images 5000, token_budget 12000000) + 주제 지도 Run(기본값 그대로)",
       "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-06"
     },
     {
       "project": "radar",
       "title": "주제 지도 결과로 메이트가 잘 나오는 분야·주제와 내 글 비교 정리, 글감 고르기에 반영",
       "owner": "Claude",
       "status": "할 일"
+    },
+    {
+      "project": "radar",
+      "title": "돌고 있는 '주제 지도' 하나 취소(예전 메이트 목록으로 도는 중) → '카페·맛집 메이트·분석 페이지' PR 합치기 → 주제 지도 다시 Run(기본값 그대로). 크레딧 분석은 그대로 둔다",
+      "owner": "MJ",
+      "status": "할 일"
+    },
+    {
+      "project": "radar",
+      "title": "주제 지도·사진 줄 결과를 읽고 결론을 분석 페이지 '한눈에'(analysis/notes.md)에 적기",
+      "owner": "Claude",
+      "status": "할 일"
     }
   ],
   "log": [
+    {
+      "date": "2026-12-06",
+      "project": "radar",
+      "text": "카페·맛집 메이트 35곳을 새로 찾았다(메이트 푸드 선정 후기 93곳 중 카페·맛집이 40% 넘고 지금도 쓰는 곳). 분석 결과를 한곳에서 보는 '분석' 페이지를 만들고, 순위 페이지에 통합검색 후기 칸 밖(사진 칸·AI 인용)에 뜬 것도 따로 보이게 했다."
+    },
     {
       "date": "2026-12-06",
       "project": "radar",
