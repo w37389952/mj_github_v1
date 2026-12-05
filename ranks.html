@@ -135,10 +135,14 @@
     <a class="subtab" href="index.html" role="tab" aria-selected="false">신상 검색</a>
     <a class="subtab" href="write.html" role="tab" aria-selected="false">글쓰기</a>
     <span class="subtab" role="tab" aria-selected="true">순위</span>
+    <a class="subtab" href="analysis.html" role="tab" aria-selected="false">분석</a>
   </div>
 
   <div class="note">
     막대는 날마다 잰 순위입니다. <b>높을수록 좋은 자리</b>이고, 회색은 30위 밖이라 못 찾은 날입니다.
+    <br><b>통합 N위</b>는 12/7부터 통합검색의 <b>블로그 후기 칸</b>(사진 줄이 붙는 카드) 안에서 센 자리입니다.
+    12/6까지는 이미지 모음·AI 브리핑에 뜬 것까지 섞어 세서 실제보다 높게 나왔습니다.
+    ‘통합 사진 칸만’은 후기 칸엔 없고 이미지 모음에 사진 한 장만 뜬 것입니다.
   </div>
 
   <div class="note" style="background:none;border:1px solid var(--line);color:var(--ink-soft)">
@@ -282,7 +286,11 @@ function render(data) {
       const lastAll = allDays.length
         ? (post.historyAll[allDays[allDays.length - 1]] || {})[kw] ?? null
         : undefined;
-      box.append(keywordRow(kw, days, series, lastAll));
+      // 12/7부터: 후기 칸 말고 어느 칸에 떴는지(이미지 칸·AI 브리핑 …)
+      const lastWhere = allDays.length
+        ? ((post.whereAll || {})[allDays[allDays.length - 1]] || {})[kw] || []
+        : [];
+      box.append(keywordRow(kw, days, series, lastAll, lastWhere));
     });
     if (LABELS[logNo] === "off") box.classList.add("off");
     $("list").append(box);
@@ -432,7 +440,7 @@ function tipFor(want) {
   return `관심도 ${want} — '${(KW && KW.anchor) || "성수동 카페"}'를 100으로 놓은 상대값입니다.`;
 }
 
-function keywordRow(kw, days, series, lastAll) {
+function keywordRow(kw, days, series, lastAll, lastWhere = []) {
   const row = document.createElement("div");
   row.className = "kwrow";
 
@@ -475,11 +483,21 @@ function keywordRow(kw, days, series, lastAll) {
      아직 안 잰 것이고, null 이면 재었는데 30위 밖이라는 뜻이라 갈라 적는다. */
   if (lastAll !== undefined) {
     const all = document.createElement("span");
-    all.className = "now all" + (lastAll ? "" : " miss");
-    all.textContent = lastAll ? `통합 ${lastAll}위` : "통합 밖";
-    all.title = "네이버 통합검색(검색창에 그냥 쳤을 때)에서의 자리입니다. "
-      + "블로그 탭과 다를 수 있습니다 — 유입분석으로는 통합검색이 19.2%, "
-      + "블로그검색이 8.2%였으니 이쪽이 더 중요합니다.";
+    /* 통합검색 화면에는 칸이 여럿이다. 순위는 '블로그 후기 칸'(사진 줄이 붙는 카드) 안에서 센다.
+       후기 칸엔 없어도 AI 브리핑 인용·이미지 칸에 뜰 수 있어 따로 적는다. */
+    const ai = lastWhere.includes("ai_briefing");
+    const other = lastWhere.some(w => ["intentblock", "influencer", "fuq"].includes(w));
+    const img = lastWhere.includes("image");
+    let label = "통합 밖";
+    if (lastAll) label = `통합 ${lastAll}위` + (ai ? " · AI 인용" : "");
+    else if (ai) label = "통합 AI 인용";
+    else if (other) label = "통합 다른 칸";
+    else if (img) label = "통합 사진 칸만";
+    all.className = "now all" + (lastAll || ai || other ? "" : " miss");
+    all.textContent = label;
+    all.title = "네이버 통합검색(검색창에 그냥 쳤을 때)에서 블로그 후기 칸(사진 줄이 붙는 카드) 안의 자리입니다. "
+      + "'사진 칸만'은 후기 칸엔 없고 이미지 모음에 사진 한 장만 뜬 것, 'AI 인용'은 AI 브리핑 답 밑에 인용된 것입니다. "
+      + "12/6까지의 숫자는 이미지 칸 등이 섞여 있어 실제보다 높게 나왔습니다.";
     row.append(all);
   }
 

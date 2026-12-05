@@ -36,11 +36,14 @@ import serp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "topics"
-MATE_BLOGS = ROOT / "analysis" / "mate" / "blogs.txt"
+MATE_BLOGS = ROOT / "analysis" / "mate" / "blogs.txt"     # MJ가 고른 메이트 18곳(분야가 섞임)
+FOUND_BLOGS = ROOT / "analysis" / "mate" / "found.txt"    # Claude가 찾은 카페·맛집 메이트(12/6)
 STOP_AFTER = date(2026, 12, 28)
 _env = lambda k, d: (os.environ.get(k) or "").strip() or d
 MY_BLOG = _env("MY_BLOG_IDS", "haranalice").split(",")[0].strip()
-POSTS_PER_BLOG = int(_env("POSTS_PER_BLOG", "25"))   # 메이트·내 블로그마다 최근 글 몇 편
+POSTS_PER_BLOG = int(_env("POSTS_PER_BLOG", "12"))   # 카페·맛집 메이트마다 최근 글 몇 편
+PICKS_POSTS = int(_env("PICKS_POSTS", "8"))          # MJ가 고른 메이트마다(견줘 보기용)
+MY_POSTS = int(_env("MY_POSTS", "25"))               # 내 블로그
 EXPAND_BLOGS = int(_env("EXPAND_BLOGS", "15"))       # 이긴 블로그 몇 곳 더 읽을까
 EXPAND_POSTS = int(_env("EXPAND_POSTS", "20"))
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "800000"))
@@ -385,17 +388,23 @@ def md_table(rows, head, mine=None):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    mates = [ln.strip() for ln in MATE_BLOGS.read_text(encoding="utf-8").splitlines()
-             if ln.strip() and not ln.startswith("#")]
-    blogs = [(b, "mate") for b in mates] + [(MY_BLOG, "mine")]
+    def ids(path):
+        if not path.exists():
+            return []
+        return [b for b in (ln.split("#")[0].strip() for ln in path.read_text(encoding="utf-8").splitlines()) if b]
+
+    found = ids(FOUND_BLOGS)
+    picks = [b for b in ids(MATE_BLOGS) if b not in found]
+    blogs = [(b, "found") for b in found] + [(b, "mate") for b in picks] + [(MY_BLOG, "mine")]
+    size = {"found": POSTS_PER_BLOG, "mate": PICKS_POSTS, "mine": MY_POSTS}
     posts = []
     for b, group in blogs:
-        items = rss_items(b, POSTS_PER_BLOG)
+        items = rss_items(b, size[group])
         for it in items:
             it["group"] = group
         posts += items
         time.sleep(0.5)
-    print(f"메이트 {len(mates)}곳 + 내 블로그: 글 {len(posts)}편", flush=True)
+    print(f"카페·맛집 메이트 {len(found)}곳 + 고른 메이트 {len(picks)}곳 + 내 블로그: 글 {len(posts)}편", flush=True)
 
     label(posts)
     print(f"칸 붙임: {sum(1 for p in posts if p.get('주제'))}/{len(posts)}편 · HCX {SPENT['calls']}회", flush=True)
@@ -453,11 +462,14 @@ def main():
             "visitors": visitors(b)})
         time.sleep(0.3)
 
+    # 견줄 기준은 카페·맛집 메이트(found). found.txt가 없으면 고른 메이트로.
+    base_group = "found" if any(p["group"] == "found" for p in posts) else "mate"
+    base = [p for p in posts if p["group"] == base_group]
     mate = [p for p in posts if p["group"] == "mate"]
     mine = [p for p in posts if p["group"] == "mine"]
     win = [p for p in posts if p["group"] == "winner"]
-    sub_rows = [r for r in table(mate, "세부") if r["posts"] >= 2][:40]
-    hits = sorted([p for p in mate if top3(p, "seenBroad")], key=lambda p: -(p.get("demand") or 0))[:50]
+    sub_rows = [r for r in table(base, "세부") if r["posts"] >= 2][:40]
+    hits = sorted([p for p in base if top3(p, "seenBroad")], key=lambda p: -(p.get("demand") or 0))[:50]
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     summary = {
         "generatedAt": now, "model": MODEL,
@@ -465,8 +477,12 @@ def main():
                  "이 블로그가 후기 칸 10위 안·AI 브리핑·주제 묶음·인플루언서·함께 찾는 질문 중 어딘가에 보인 비율. "
                  "broadTop3Pct는 넓은 검색어에서 후기 칸 1~3위이거나 AI 브리핑에 인용된 비율. "
                  "aiPagePct는 넓은 검색어 화면에 AI 브리핑이 뜬 비율. demand는 넓은 검색어의 관심도(성수동 카페=100)."),
-        "counts": {"mate": len(mate), "mine": len(mine), "winner": len(win),
-                   "checked": sum(1 for p in posts if p.get("seen") is not None)},
+        "base": base_group,
+        "groupNames": {"found": "카페·맛집 메이트", "mate": "MJ가 고른 메이트", "mine": "내 블로그",
+                       "winner": "검색 1~3위에 자주 나온 블로그"},
+        "counts": {"found": len(base) if base_group == "found" else 0, "mate": len(mate), "mine": len(mine),
+                   "winner": len(win), "checked": sum(1 for p in posts if p.get("seen") is not None)},
+        "found": {k: table(base, k) for k in ("주제", "글꼴", "누구랑", "지역", "시기")},
         "mate": {k: table(mate, k) for k in ("주제", "글꼴", "누구랑", "지역", "시기")},
         "mine": {k: table(mine, k) for k in ("주제", "글꼴", "누구랑", "지역", "시기")},
         "winner": {k: table(win, k) for k in ("주제", "글꼴", "누구랑", "지역")},
@@ -486,12 +502,14 @@ def main():
                                                 "posts": rows}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     md = [f"# 주제 지도 ({now[:10]})", "",
-          f"메이트 글 {len(mate)}편 · 내 글 {len(mine)}편 · 이긴 블로그 글 {len(win)}편. {summary['note']}", "",
-          "## 주제", md_table(summary["mate"]["주제"], "주제", summary["mine"]["주제"]), "",
-          "## 글꼴", md_table(summary["mate"]["글꼴"], "글꼴", summary["mine"]["글꼴"]), "",
-          "## 누구랑", md_table(summary["mate"]["누구랑"], "누구랑", summary["mine"]["누구랑"]), "",
-          "## 지역", md_table(summary["mate"]["지역"], "지역", summary["mine"]["지역"]), "",
-          "## 시기", md_table(summary["mate"]["시기"], "시기", summary["mine"]["시기"]), "",
+          f"카페·맛집 메이트 글 {len(base)}편 · 고른 메이트 글 {len(mate)}편 · 내 글 {len(mine)}편 · "
+          f"이긴 블로그 글 {len(win)}편. 표의 '메이트'는 {summary['groupNames'][base_group]}. {summary['note']}", "",
+          "## 주제", md_table(summary["found"]["주제"], "주제", summary["mine"]["주제"]), "",
+          "## 글꼴", md_table(summary["found"]["글꼴"], "글꼴", summary["mine"]["글꼴"]), "",
+          "## 누구랑", md_table(summary["found"]["누구랑"], "누구랑", summary["mine"]["누구랑"]), "",
+          "## 지역", md_table(summary["found"]["지역"], "지역", summary["mine"]["지역"]), "",
+          "## 시기", md_table(summary["found"]["시기"], "시기", summary["mine"]["시기"]), "",
+          "## MJ가 고른 메이트의 주제(견줘 보기)", md_table(summary["mate"]["주제"], "주제"), "",
           "## 메이트가 자주 쓰는 세부 주제(2편 이상)", md_table(sub_rows, "세부"), "",
           "## 블로그별 분야", "| 블로그 | 무리 | 많이 쓰는 주제 | 세부 | 이름 검색 보임 | 넓은 검색 보임 | 하루 방문자 |",
           "|---|---|---|---|---|---|---|"]
