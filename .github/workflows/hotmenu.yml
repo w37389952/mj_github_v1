@@ -1,0 +1,56 @@
+name: 찾아갈 메뉴 — 뜨는 메뉴와 들어갈 틈 (매주 월요일)
+
+# 요즘 뜨는 메뉴를 찾는 사람 수(검색어트렌드)와, '{메뉴} 맛집' 통합검색 후기 칸에 작은 블로그가
+# 들어갈 틈이 있는지 잰다. 밤마다 모으는 신상 글에서 그 메뉴가 나온 가게도 붙인다.
+# 하이퍼클로바X를 부르지 않는다. 검색어트렌드는 NAVER API HUB 한시 무료라 크레딧이 줄지 않는다.
+# 결과는 analysis/hotmenu/summary.json → 분석 탭 '찾아갈 메뉴'.
+on:
+  schedule:
+    - cron: "0 21 * * 0"        # 월요일 06:00 (한국 시각). GitHub 사정으로 늦게 시작하기도 한다.
+  workflow_dispatch:
+    inputs:
+      search:
+        description: "통합검색을 열어 볼 메뉴 수"
+        default: "60"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hotmenu
+  cancel-in-progress: false
+
+jobs:
+  hotmenu:
+    runs-on: ubuntu-latest
+    # 검색 60번 + 블로그 방문자 수백 곳이라 20~30분 걸린다. 스크립트가 50분에 검색을 멈춘다.
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 찾아갈 메뉴
+        env:
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          HOTMENU_SEARCH: ${{ inputs.search || '60' }}
+          MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
+        run: python -u scripts/hotmenu.py
+
+      - name: 결과 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d analysis/hotmenu ] && git add analysis/hotmenu
+          git diff --staged --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "찾아갈 메뉴: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
