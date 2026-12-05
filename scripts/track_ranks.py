@@ -323,6 +323,10 @@ def breath():
     return random.uniform(2.0, 5.0)
 
 
+# 통합검색에서 후기 칸 말고 어느 칸에 떴는지(이미지 칸·AI 브리핑 등). rank_of(surface="all")가 채운다.
+LAST_WHERE = {}
+
+
 def rank_of(query, blog_id=BLOG_ID, attempts=3, surface="tab"):
     """블로그 탭에서 몇 번째로 나오는지. 안 보이면 None.
 
@@ -351,6 +355,9 @@ def rank_of(query, blog_id=BLOG_ID, attempts=3, surface="tab"):
         # 통합검색은 이미지 칸·AI 브리핑·함께 찾는 질문에 나온 블로그까지 앞자리로 잡혔다.
         # 두 번째 값(화면에서 찾은 블로그 수)은 '읽었나'를 가르는 데 쓰므로 화면 전체로 센다.
         secs = serp.sections(html)
+        if surface == "all":
+            LAST_WHERE.clear()
+            LAST_WHERE.update({k: v for k, v in serp.where(secs, blog_id).items() if k != serp.MAIN})
         everywhere = {b for name, items in secs.items() if not name.startswith("_") for b, _ in items}
         seen = []
         for found, _ in serp.main_posts(html):
@@ -397,6 +404,7 @@ def drop_blind_days(posts):
         for entry in posts.values():
             (entry.get("history") or {}).pop(day, None)
             (entry.get("historyAll") or {}).pop(day, None)
+            (entry.get("whereAll") or {}).pop(day, None)
     if bad:
         print(f"  통째로 못 잰 날을 지웠습니다: {', '.join(sorted(bad))}")
     return posts
@@ -441,7 +449,7 @@ def main():
             continue
 
         row = {}
-        row_all = {}
+        row_all, where_all = {}, {}
         marks = []
         for query in entry["keywords"]:
             place, pool = rank_of(query)
@@ -465,6 +473,8 @@ def main():
                 said_all = "통합 못 쟀음"
             else:
                 row_all[query] = place_all
+                if LAST_WHERE:                     # 이미지 칸·AI 브리핑 등 다른 칸에 뜬 것
+                    where_all[query] = sorted(LAST_WHERE)
                 said_all = f"통합 {('%d위' % place_all) if place_all else '없음'}"
             said_tab = ("%d위" % place) if place else "없음"
             marks.append(f"{query} 블로그 {said_tab} · {said_all}")
@@ -475,6 +485,8 @@ def main():
             entry["history"][today] = row
         if row_all:
             entry.setdefault("historyAll", {})[today] = row_all
+        if where_all:
+            entry.setdefault("whereAll", {})[today] = where_all
         print(f"  {post['title'][:34]:<34} {', '.join(marks)}")
 
     # 한 번도 못 읽었으면 파일을 건드리지 않는다.
@@ -499,7 +511,7 @@ def main():
     # 오래된 기록은 버린다. 파일이 계속 부풀면 화면이 무거워진다.
     cutoff = (date.today().toordinal() - KEEP_DAYS)
     for entry in posts.values():
-        for key in ("history", "historyAll"):
+        for key in ("history", "historyAll", "whereAll"):
             if key in entry:
                 entry[key] = {
                     day: row for day, row in entry[key].items()

@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       posts_per_blog:
-        description: "메이트·내 블로그마다 최근 글 몇 편 (글마다 통합검색을 두 번 연다)"
-        default: "25"
+        description: "카페·맛집 메이트(35곳)마다 최근 글 몇 편 (글마다 통합검색을 두 번 연다)"
+        default: "12"
       expand_blogs:
         description: "메이트 검색어에서 1~3위에 자주 나온 다른 블로그를 몇 곳 더 읽을까 (주제만 나눔)"
         default: "15"
@@ -26,7 +26,7 @@ concurrency:
 jobs:
   topics:
     runs-on: ubuntu-latest
-    # 검색을 900번 안팎 해서 1시간 반쯤 걸린다. 스크립트가 200분에 스스로 멈춘다.
+    # 검색을 1,200번 안팎 해서 2시간쯤 걸린다. 스크립트가 200분에 스스로 멈춘다.
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4

@@ -44,14 +44,17 @@ import serp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "thumbs"
-MATE_BLOGS = ROOT / "analysis" / "mate" / "blogs.txt"
+# 12/6부터 Claude가 찾은 카페·맛집 메이트(found.txt)를 쓴다. MJ가 고른 18곳은 레시피·여행 등 분야가 섞여 있었다.
+MATE_BLOGS = ROOT / "analysis" / "mate" / "found.txt"
+if not MATE_BLOGS.exists():
+    MATE_BLOGS = ROOT / "analysis" / "mate" / "blogs.txt"
 STOP_AFTER = date(2026, 12, 28)
 
 _env = lambda k, d: (os.environ.get(k) or "").strip() or d
 MY_BLOG = _env("MY_BLOG_IDS", "haranalice").split(",")[0].strip()
 KEYWORD_LIMIT = int(_env("KEYWORD_LIMIT", "60"))     # 검색어 몇 개까지
 TOP_N = int(_env("TOP_N", "10"))                      # 검색어마다 몇 위까지
-MATE_POSTS = int(_env("MATE_POSTS", "10"))            # 메이트 블로그마다 최근 글 몇 편
+MATE_POSTS = int(_env("MATE_POSTS", "6"))             # 메이트 블로그마다 최근 글 몇 편(35곳이라 6편)
 MY_POSTS = int(_env("MY_POSTS", "40"))                # 내 글 몇 편
 MAX_IMAGES = int(_env("MAX_IMAGES", "50"))            # 이번 회차에 HCX에 보여 줄 사진 수 상한
 # 통합검색은 글마다 사진 한 장이 아니라 사진 줄(대표 사진 + 본문 1~9번째, 10장)을 보여 준다
@@ -486,7 +489,7 @@ def groups(items):
         hi = vis[int(len(vis) * 0.75)]
         add(f"방문자 많은 블로그(하루 {hi:,}명 이상)", lambda it: it["surface"] in ("tab", "all")
             and (it.get("visitors") or 0) >= hi)
-    add("메이트", lambda it: it["surface"] == "mate")
+    add("카페·맛집 메이트" if MATE_BLOGS.name == "found.txt" else "메이트", lambda it: it["surface"] == "mate")
     add("내 글", lambda it: it["surface"] == "mine")
     return g
 

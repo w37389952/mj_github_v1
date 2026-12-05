@@ -1,0 +1,39 @@
+# 카페·맛집 메이트 (Claude가 찾음, 2026-12-06)
+# 찾은 법: 네이버 블로그 검색 '네이버 메이트 푸드 선정' 등 다섯 가지로 '메이트 선정 후기'를 쓴 블로그 93곳을 모았다.
+# 그중 최근 글 30편 제목에 카페·맛집·디저트·빵 말이 40% 넘게 들고, 11/28 뒤에도 글을 쓴 곳만 남겼다(레시피 위주는 뺌).
+# 줄 끝 주석: 카페·맛집 비중 / 하루 방문자(최근 닷새 가운데값, 숨긴 곳은 -)
+klas2400  # 100% / 692
+beautifulandnormal  # 80% / 636
+clover9272  # 73% / 841
+eastssunrise  # 72% / 1848
+somsomlog_  # 70% / 643
+migong-  # 67% / 1829
+bhw0302  # 67% / 552
+jinjinjw  # 66% / 1005
+ruddylee  # 66% / 546
+yjheo309  # 63% / 1784
+kittyys  # 62% / 2123
+hs2hs21127  # 61% / 820
+litdaffodil  # 60% / 404
+seokd1005  # 60% / 924
+yuhandme  # 60% / 696
+hjdo2000  # 60% / -
+yoojha92  # 57% / 1488
+taek36_  # 57% / 466
+l_s_stellae  # 53% / 1528
+tellingstorys  # 52% / 508
+onyalix  # 52% / 662
+dbstns92  # 50% / 767
+wwwseulcom  # 48% / 12213
+sillysillylove_  # 48% / 282
+4julove  # 45% / 2447
+gamjavibe  # 45% / 3923
+lovevim33  # 43% / 3885
+yumiland  # 43% / 419
+summerthecat  # 43% / 675
+nam4444444  # 43% / 543
+jasmin-7  # 41% / 388
+apexism  # 41% / 4712
+dlsk1012  # 41% / 2444
+flexhyun2726  # 41% / 1429
+jiae_jiyo  # 41% / 634
