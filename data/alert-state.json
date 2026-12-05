@@ -2,9 +2,12 @@
   "told": {
     "fixed|gap|seoul|일반음식점|2026-11-02|2026-11-03": "2026-12-04",
     "fixed|gap|seoul|일반음식점|2026-11-06|2026-11-23": "2026-12-04",
-    "fixed|gap|seoul|일반음식점|2026-11-27|2026-11-27": "2026-12-04"
+    "fixed|gap|seoul|일반음식점|2026-11-27|2026-11-27": "2026-12-04",
+    "open|source|national|||": "2026-12-05"
   },
   "failDays": [],
-  "openSince": {},
-  "lastOk": "2026-12-04"
+  "openSince": {
+    "open|source|national|||": "2026-12-05"
+  },
+  "lastOk": "2026-12-05"
 }
