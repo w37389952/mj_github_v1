@@ -52,6 +52,8 @@ MAX_IMAGES = int(_env("MAX_IMAGES", "50"))            # 이번 회차에 HCX에 
 # 통합검색은 글마다 사진 한 장이 아니라 사진 줄(대표 사진 + 본문 1~9번째, 10장)을 보여 준다
 # (2026-12-04 확인). 폰 화면에 먼저 보이는 앞 몇 장을 읽는다. 1이면 대표 사진만 읽는다.
 STRIP_N = max(1, int(_env("STRIP_N", "4")))
+# 사진 줄은 통합검색에서 보인다. 블로그탭은 썸네일 한 장이라 2번째 장부터는 이 묶음만 읽는다.
+STRIP_SURFACES = tuple(s.strip() for s in _env("STRIP_SURFACES", "all,mine,mate").split(",") if s.strip())
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "100000"))
 NO_CLOVA = _env("NO_CLOVA", "0") == "1"
 SHEET = _env("SHEET", "0") == "1"
@@ -201,7 +203,8 @@ def image_bytes(url):
 # ── 하이퍼클로바X ────────────────────────────────────────────────────
 
 SPENT = {"prompt": 0, "completion": 0, "calls": 0, "errors": 0,
-         "streak": 0, "fatal": False, "lastError": None, "mode": "dataUriPrefixed", "probe": []}
+         "streak": 0, "fatal": False, "lastError": None, "mode": "dataUriPrefixed", "probe": [],
+         "unparsed": 0, "samples": [], "finish": {}}
 IMAGE_GUESS = 1200      # 사진 한 장 입력 토큰 어림(공식 예시 843). 첫 응답부터 실제 값으로 바꾼다.
 
 SYSTEM = """너는 네이버 블로그 썸네일(글의 대표 사진)을 분류한다. 사진에 보이는 것만 근거로 삼는다.
@@ -325,21 +328,36 @@ def clova_image(data, url=None, mode=None):
         usage = got.get("usage") or {}
         SPENT["prompt"] += int(usage.get("prompt_tokens") or 0)
         SPENT["completion"] += int(usage.get("completion_tokens") or 0)
-        content = (((got.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+        choice = (got.get("choices") or [{}])[0]
+        content = (choice.get("message") or {}).get("content") or ""
+        finish = choice.get("finish_reason")
     else:
         result = got.get("result") or {}
         usage = result.get("usage") or {}
         SPENT["prompt"] += int(usage.get("promptTokens") or 0)
         SPENT["completion"] += int(usage.get("completionTokens") or 0)
         content = (result.get("message") or {}).get("content") or ""
+        finish = result.get("finishReason")
     SPENT["calls"] += 1
+    SPENT["finish"][str(finish)] = SPENT["finish"].get(str(finish), 0) + 1
     if isinstance(content, list):   # 혹시 조각 목록으로 오면 글자만 잇는다
         content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
     m = re.search(r"\{.*\}", content, re.S)
+    if not m:
+        # 12/5 시험 회차에서 60장 중 36장이 JSON 없이 짧게 답했는데, 무슨 말이었는지 안 남겨서
+        # 까닭을 몰랐다. 몇 개는 그대로 남겨 다음에 고칠 수 있게 한다.
+        SPENT["unparsed"] += 1
+        if len(SPENT["samples"]) < 12:
+            SPENT["samples"].append({"finish": finish, "text": content[:200]})
+        return None
     try:
-        return json.loads(m.group(0)) if m else None
+        got = json.loads(m.group(0))
     except json.JSONDecodeError:
         return {"한줄": content[:60]}
+    if not isinstance(got, dict):
+        return None
+    # 보기 목록을 통째로 베껴 답한 칸('외관 | 내부전경 | …')은 모름으로 둔다.
+    return {k: ("?" if isinstance(v, str) and v.count("|") >= 2 else v) for k, v in got.items()}
 
 
 # ── 정리 ────────────────────────────────────────────────────────────
@@ -473,7 +491,8 @@ def write_usage(now):
                 "completionTokens": SPENT["completion"], "wonGuess": round(won, 1),
                 "perImage": round(SPENT["prompt"] / SPENT["calls"]) if SPENT["calls"] else None,
                 "budget": TOKEN_BUDGET, "errors": SPENT["errors"], "mode": SPENT["mode"],
-                "stoppedByError": SPENT["fatal"], "lastError": SPENT["lastError"], "probe": SPENT["probe"]})
+                "stoppedByError": SPENT["fatal"], "lastError": SPENT["lastError"], "probe": SPENT["probe"],
+                "unparsed": SPENT["unparsed"], "finish": SPENT["finish"], "unparsedSamples": SPENT["samples"]})
     if not NO_CLOVA:
         log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return won
@@ -543,7 +562,7 @@ def main():
     for pos in range(STRIP_N):
         for it in order:
             strip = it.get("_strip") or ([it["thumb"]] if it.get("thumb") else [])
-            if pos >= len(strip):
+            if pos >= len(strip) or (pos > 0 and it["surface"] not in STRIP_SURFACES):
                 continue
             url = strip[pos]
             got = labels.get(url)

@@ -10,7 +10,7 @@ on:
         description: "HCX에 보여 줄 썸네일 수 상한. 시험은 60, 본 회차는 콘솔 확인 뒤 늘린다"
         default: "60"
       keyword_limit:
-        description: "검색어 몇 개까지 (analysis/thumbs/keywords.txt 위에서부터)"
+        description: "검색어 몇 개까지 (analysis/thumbs/keywords.txt 위에서부터). 0이면 검색 없이 메이트·내 글만 읽는 빠른 점검(10분 안팎)"
         default: "52"
       token_budget:
         description: "썸네일 분석 토큰 상한 (입력+출력)"
@@ -32,7 +32,8 @@ concurrency:
 jobs:
   analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    # 본 회차(사진 수천 장)는 사진 읽기만 2~3시간 걸린다. GitHub 한 작업 한도(6시간) 안에서 넉넉히.
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
 
