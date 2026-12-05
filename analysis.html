@@ -57,9 +57,13 @@
   th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; white-space: nowrap; }
   th { color: var(--ink-soft); font-weight: 600; font-size: 12.5px; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  td.wrap { white-space: normal; word-break: keep-all; min-width: 160px; }
+  td.tw { white-space: normal; word-break: keep-all; min-width: 160px; }
   .bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--bar); vertical-align: middle; margin-right: 6px; }
   .bar.mine { background: var(--bar-mine); }
+  .rise { display: inline-block; font-size: 11.5px; font-weight: 700; color: #b5532a; margin-left: 4px; }
+  .room-ok { color: #4f7a45; font-weight: 600; } .room-mid { color: var(--ink-soft); } .room-big { color: #a3968a; }
+  .shops a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+  .shops div { font-size: 12.5px; margin-top: 2px; }
   .pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin: 2px 4px 2px 0; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
   .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
@@ -85,9 +89,15 @@
   </div>
 
   <div class="jump">
-    <a href="#notes">한눈에</a> · <a href="#topics">주제 지도</a> · <a href="#thumbs">사진 줄</a> ·
+    <a href="#hotmenu">찾아갈 메뉴</a> · <a href="#notes">한눈에</a> · <a href="#topics">주제 지도</a> · <a href="#thumbs">사진 줄</a> ·
     <a href="#trend">신상 글 말</a> · <a href="#mate">메이트 글</a> · <a href="#credit">크레딧</a>
   </div>
+
+  <section id="hotmenu">
+    <h2>찾아갈 메뉴</h2>
+    <div class="sub" id="hotmenuSub">요즘 찾는 사람이 많거나 느는 메뉴 중, 작은 블로그도 통합검색에 들어갈 틈이 있는 것. 매주 월요일 아침에 새로 잰다.</div>
+    <div id="hotmenuBody"><p class="empty">불러오는 중…</p></div>
+  </section>
 
   <section id="notes">
     <h2>한눈에 — 무엇을 쓰면 좋을까</h2>
@@ -164,7 +174,7 @@ function md(text) {
       const cells = line.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
       if (cells.every(c => /^:?-+:?$/.test(c))) continue;
       if (!table) { close(); html += '<div class="scroll"><table><thead><tr>' + cells.map(c => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>"; table = true; continue; }
-      html += "<tr>" + cells.map(c => `<td class="wrap">${inline(c)}</td>`).join("") + "</tr>";
+      html += "<tr>" + cells.map(c => `<td class="tw">${inline(c)}</td>`).join("") + "</tr>";
       continue;
     }
     if (table) close();
@@ -237,8 +247,8 @@ function renderTopics(s) {
       + `<th>세부</th><th class="num">넓은 검색 보임</th><th class="num">하루 방문자</th></tr></thead><tbody>`;
     for (const b of s.blogs) {
       const tops = b.topics.map(t => `${t.topic} ${t.share}%`).join(", ");
-      h += `<tr><td>${esc(b.blog)}</td><td>${esc(names[b.group] || b.group)}</td><td class="wrap">${esc(tops)}</td>`
-        + `<td class="wrap">${esc((b.sub || []).join(", "))}</td><td class="num">${pct(b.broadShownPct)}</td><td class="num">${b.visitors ? b.visitors.toLocaleString() : "—"}</td></tr>`;
+      h += `<tr><td>${esc(b.blog)}</td><td>${esc(names[b.group] || b.group)}</td><td class="tw">${esc(tops)}</td>`
+        + `<td class="tw">${esc((b.sub || []).join(", "))}</td><td class="num">${pct(b.broadShownPct)}</td><td class="num">${b.visitors ? b.visitors.toLocaleString() : "—"}</td></tr>`;
     }
     h += "</tbody></table></div>";
   }
@@ -284,6 +294,43 @@ function renderThumbs(s) {
   $("thumbsBody").innerHTML = h;
 }
 
+/* ── 찾아갈 메뉴 ─────────────────────────────────────────── */
+function renderHotmenu(s) {
+  if (!s || !s.items || !s.items.length) {
+    $("hotmenuBody").innerHTML = '<p class="empty">아직 안 돌렸어요. Actions의 ‘찾아갈 메뉴’를 Run workflow 하면 30분쯤 뒤에 나와요. 그다음부터는 매주 월요일 아침에 저절로 새로 잽니다.</p>';
+    return;
+  }
+  $("hotmenuSub").textContent = `${day(s.generatedAt)} · 메뉴 ${s.candidates}개 중 ${s.searched}개를 통합검색으로 확인`;
+  const times = (v, label) => (v && v >= 1.2 ? `${label} ${v >= 10 ? Math.round(v) : v.toFixed(1)}배` : "");
+  const flow = r => [times(r.week, "지난주"), times(r.trend, "석 달")].filter(Boolean).join(" · ") || "그대로";
+  const roomCell = r => {
+    if (!r.room) return '<span class="room-mid">—</span>';
+    const cls = r.room === "틈 있음" ? "room-ok" : r.room === "큰 블로그 판" ? "room-big" : "room-mid";
+    const detail = r.known ? ` <span class="hint">작은 블로그 ${r.small}/${r.known} · 가운데 ${r.median.toLocaleString()}명</span>` : "";
+    return `<span class="${cls}">${esc(r.room)}</span>${detail}`;
+  };
+  const shops = r => (r.examples || []).map(e =>
+    `<div><a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title.slice(0, 30))}</a> <span class="hint">${esc(e.date.slice(5).replace("-", "/"))}</span></div>`).join("")
+    + (r.posts > 3 ? `<div class="hint">최근 2주 신상 글 ${r.posts}편</div>` : "");
+  const good = s.items.filter(r => r.room !== "큰 블로그 판" && (r.demand || r.posts)).slice(0, 25);
+  const maxD = Math.max(...good.map(r => Math.min(r.demand || 0, 1500)), 1);
+  let h = `<p class="hint">‘찾는 사람’은 네이버에서 그 메뉴를 찾는 양이다(‘${esc(s.anchor)}’=100). ‘들어갈 틈’은 ‘메뉴 + 맛집’으로 통합검색을 열었을 때 블로그 후기 칸 위 7곳 중 하루 방문자 1천 명 아래 블로그가 몇 곳인지다. ‘신상 글’은 밤마다 모으는 신상 가게 블로그 글 중 그 메뉴가 나온 글이다(서울 가게, 제목에 메뉴가 나온 글). 위에 있을수록 쓰기 좋다.</p>`;
+  h += `<div class="scroll"><table><thead><tr><th>메뉴</th><th class="num">찾는 사람</th><th>요즘</th><th>들어갈 틈</th><th>이 메뉴가 나온 신상 글</th></tr></thead><tbody>`;
+  for (const r of good) {
+    h += `<tr><td><b>${esc(r.menu)}</b>${r.rising ? '<span class="rise">뜨는 중</span>' : ""}</td>`
+      + `<td class="num">${r.demand == null ? "—" : bar(Math.min(r.demand, 1500), maxD) + Math.round(r.demand).toLocaleString()}</td>`
+      + `<td>${r.demand == null ? "—" : flow(r)}</td><td class="tw">${roomCell(r)}</td>`
+      + `<td class="tw shops">${shops(r) || '<span class="hint">아직 없음</span>'}</td></tr>`;
+  }
+  h += "</tbody></table></div>";
+  const big = s.items.filter(r => r.room === "큰 블로그 판");
+  if (big.length) {
+    h += `<p class="hint" style="margin-top:10px">큰 블로그 판이라 피할 메뉴(후기 칸이 전부 하루 1천 명 넘는 블로그): `
+      + big.map(r => `${esc(r.menu)}(${r.median.toLocaleString()}명)`).join(", ") + "</p>";
+  }
+  $("hotmenuBody").innerHTML = h;
+}
+
 /* ── 뜨는 메뉴 ───────────────────────────────────────────── */
 function renderTrend(s) {
   if (!s) { $("trendBody").innerHTML = '<p class="empty">아직 결과가 없어요.</p>'; return; }
@@ -323,12 +370,13 @@ function renderCredit(logs) {
 }
 
 (async () => {
-  const [notes, topics, thumbs, trend, mate, u1, u2, u3, u4] = await Promise.all([
+  const [notes, topics, thumbs, trend, mate, u1, u2, u3, u4, hot] = await Promise.all([
     load("analysis/notes.md", "text"), load("analysis/topics/summary.json"), load("analysis/thumbs/summary.json"),
     load("analysis/trend/summary.json"), load("analysis/mate/findings.md", "text"),
     load("analysis/thumbs/usage.json"), load("analysis/trend/usage.json"), load("analysis/topics/usage.json"),
-    load("analysis/mate/usage.json"),
+    load("analysis/mate/usage.json"), load("analysis/hotmenu/summary.json"),
   ]);
+  renderHotmenu(hot);
   $("notesBody").innerHTML = notes ? md(notes.replace(/^# .*\n/, "")) : '<p class="empty">아직 없어요.</p>';
   $("mateBody").innerHTML = mate ? md(mate) : '<p class="empty">아직 없어요.</p>';
   renderTopics(topics);
