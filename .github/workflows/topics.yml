@@ -1,0 +1,62 @@
+name: 주제 지도 — 잘 나오는 글의 주제 (손으로 돌림)
+
+# 메이트·내 블로그의 최근 글을 하이퍼클로바X로 주제별로 나누고, 그 글이 통합검색에 실제로 뜨는지 잰다.
+# 네이버 클라우드 무료 크레딧(2026-12-31 만료)을 쓴다. 글 제목·요약만 읽어 한 회차 천 원 안팎.
+# 돈이 드는 일이라 일정으로 돌지 않고, Actions 화면에서 'Run workflow'를 눌렀을 때만 돈다.
+on:
+  workflow_dispatch:
+    inputs:
+      posts_per_blog:
+        description: "메이트·내 블로그마다 최근 글 몇 편 (글마다 통합검색을 두 번 연다)"
+        default: "25"
+      expand_blogs:
+        description: "메이트 검색어에서 1~3위에 자주 나온 다른 블로그를 몇 곳 더 읽을까 (주제만 나눔)"
+        default: "15"
+      token_budget:
+        description: "하이퍼클로바X 토큰 상한 (입력+출력). 80만이면 최대 약 2천 원"
+        default: "800000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: topics
+  cancel-in-progress: false
+
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    # 검색을 900번 안팎 해서 1시간 반쯤 걸린다. 스크립트가 200분에 스스로 멈춘다.
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 주제 지도
+        env:
+          CLOVA_STUDIO_KEY: ${{ secrets.CLOVA_STUDIO_KEY }}
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
+          POSTS_PER_BLOG: ${{ inputs.posts_per_blog }}
+          EXPAND_BLOGS: ${{ inputs.expand_blogs }}
+          TOKEN_BUDGET: ${{ inputs.token_budget }}
+        run: python -u scripts/topics.py
+
+      - name: 결과 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d analysis/topics ] && git add analysis/topics
+          git diff --staged --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "주제 지도: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
