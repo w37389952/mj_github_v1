@@ -39,6 +39,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import serp  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "thumbs"
 MATE_BLOGS = ROOT / "analysis" / "mate" / "blogs.txt"
@@ -91,22 +94,21 @@ def pause(lo=2.0, hi=4.5):
 
 
 def search(query, surface):
-    """검색 결과에 나온 블로그 글을 위에서부터 순서대로. 빈 화면이면 쉬었다 다시."""
+    """검색 결과의 블로그 후기 칸 글을 위에서부터 순서대로. 빈 화면이면 쉬었다 다시.
+
+    12/6까지는 화면 전체에서 블로그 주소를 순서대로 셌다. 그래서 통합검색에서 이미지 칸이 후기 칸보다
+    먼저 나오는 검색어('성수 카페' 등)는 이미지 칸 블로그가 '1~10위'로 잡혔다. 이제 칸별로 읽는다(serp.py)."""
     q = urllib.parse.quote(query)
     url = (f"https://search.naver.com/search.naver?query={q}" if surface == "all"
            else f"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_jum&query={q}")
     for attempt in range(3):
         try:
-            html = get(url).replace("\\u002F", "/").replace("\\u002f", "/")
+            html = get(url)
         except Exception:
             html = ""
-        seen = []
-        for m in POST_RE.finditer(html):
-            key = (m.group(1), m.group(2))
-            if key not in seen:
-                seen.append(key)
-        if seen:
-            return seen[:TOP_N]
+        seen = serp.main_posts(html)
+        if seen or serp.sections(html)["_order"]:
+            return seen[:TOP_N]                 # 화면은 읽었는데 후기 칸이 없으면 빈 목록
         time.sleep(6 * (attempt + 1))
     return []
 

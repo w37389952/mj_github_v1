@@ -19,6 +19,9 @@ import urllib.request
 from datetime import date, datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import serp  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 STORE = DATA / "ranks.json"
@@ -344,16 +347,21 @@ def rank_of(query, blog_id=BLOG_ID, attempts=3, surface="tab"):
         except Exception:
             html = ""
 
+        # 2026-12-06부터 블로그 후기 칸 안에서만 센다(serp.py). 그 전에는 화면 전체에서 셌기 때문에
+        # 통합검색은 이미지 칸·AI 브리핑·함께 찾는 질문에 나온 블로그까지 앞자리로 잡혔다.
+        # 두 번째 값(화면에서 찾은 블로그 수)은 '읽었나'를 가르는 데 쓰므로 화면 전체로 센다.
+        secs = serp.sections(html)
+        everywhere = {b for name, items in secs.items() if not name.startswith("_") for b, _ in items}
         seen = []
-        for match in BLOG_LINK_RE.finditer(html):
-            found = match.group(1)
+        for found, _ in serp.main_posts(html):
             if found not in seen:
                 seen.append(found)
 
-        if seen:
+        pool = max(len(everywhere), len(seen))
+        if pool:
             if blog_id in seen:
-                return seen.index(blog_id) + 1, len(seen)
-            return None, len(seen)
+                return seen.index(blog_id) + 1, pool
+            return None, pool
 
         if attempt < attempts:
             time.sleep(5 * attempt)          # 5초, 10초 쉬었다 다시
