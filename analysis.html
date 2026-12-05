@@ -86,12 +86,12 @@
 
   <div class="jump">
     <a href="#notes">한눈에</a> · <a href="#topics">주제 지도</a> · <a href="#thumbs">사진 줄</a> ·
-    <a href="#trend">뜨는 메뉴</a> · <a href="#mate">메이트 글</a> · <a href="#credit">크레딧</a>
+    <a href="#trend">신상 글 말</a> · <a href="#mate">메이트 글</a> · <a href="#credit">크레딧</a>
   </div>
 
   <section id="notes">
-    <h2>한눈에 보는 결론</h2>
-    <div class="sub">Claude가 결과를 읽고 정리한 것</div>
+    <h2>한눈에 — 무엇을 쓰면 좋을까</h2>
+    <div class="sub">아래 자료를 읽고 정리한 결론</div>
     <div class="md" id="notesBody"><p class="empty">불러오는 중…</p></div>
   </section>
 
@@ -108,8 +108,8 @@
   </section>
 
   <section id="trend">
-    <h2>요즘 뜨는 메뉴·컨셉</h2>
-    <div class="sub" id="trendSub">밤마다 모으는 신상 글 제목·요약에서 뽑은 말</div>
+    <h2>신상 글에 많이 나온 말</h2>
+    <div class="sub" id="trendSub">밤마다 모으는 신상 글 제목·요약에서 뽑은 말 — 남들도 많이 쓰는 말이다</div>
     <div id="trendBody"><p class="empty">불러오는 중…</p></div>
   </section>
 
@@ -121,7 +121,7 @@
 
   <section id="credit">
     <h2>크레딧 쓴 돈 (어림)</h2>
-    <div class="sub">스크립트가 토큰 수로 계산한 값. 콘솔에는 하루 늦게 잡힌다. 12/31 만료, 12/28 뒤엔 안 부른다.</div>
+    <div class="sub">쓴 양으로 계산한 어림값. 12/31에 만료되고, 12/28 뒤로는 쓰지 않는다.</div>
     <div id="creditBody"><p class="empty">불러오는 중…</p></div>
   </section>
 
@@ -253,7 +253,7 @@ function renderThumbs(s) {
   }
   const groups = Object.entries(s.groups);
   $("thumbsSub").textContent = `${day(s.generatedAt)} · 글 ${s.posts}편 중 사진을 읽은 글 ${s.labeled}편`;
-  let h = `<p class="hint">칸마다 그 무리 대표 사진(첫 장) 중 몇 %인지. 통합검색 순위는 12/7부터 블로그 후기 칸 안에서 센다.</p>`;
+  let h = `<p class="hint">칸마다 그 무리 대표 사진(첫 장) 중 몇 %인지. ‘통합검색 위쪽’은 블로그 후기 칸(사진 줄이 붙는 카드) 1~3위 글이다.</p>`;
   const strip = groups.filter(([, g]) => g["사진줄"] && g["사진줄"]["글수"]);
   if (strip.length) {
     const key = Object.keys(strip[0][1]["사진줄"]).find(k => k.startsWith("앞"));
