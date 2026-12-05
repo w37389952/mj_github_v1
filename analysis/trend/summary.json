@@ -1,482 +1,477 @@
 {
-  "generatedAt": "2026-12-04T18:55:32+00:00",
-  "posts": 1826,
+  "generatedAt": "2026-12-05T04:59:35+00:00",
+  "posts": 1821,
+  "postsRead": 1821,
   "model": "HCX-005",
   "note": "posts는 신상 글 몇 편에 나왔는지, demand는 검색 관심도(성수동 카페=100), trend는 석 달 새 몇 배인지",
   "menus": [
     {
-      "word": "말차라떼",
-      "posts": 38,
+      "word": "커피",
+      "posts": 14,
       "demand": null,
       "trend": null
     },
     {
-      "word": "머랭롤 케이크",
-      "posts": 38,
+      "word": "소금빵",
+      "posts": 9,
+      "demand": 255.9,
+      "trend": 0.71
+    },
+    {
+      "word": "찹쌀떡",
+      "posts": 6,
       "demand": null,
       "trend": null
     },
     {
-      "word": "돈까스",
-      "posts": 38,
-      "demand": 1321.9,
-      "trend": 0.78
-    },
-    {
-      "word": "밀크티",
-      "posts": 37,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "타코",
-      "posts": 37,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "딸기 머랭롤",
-      "posts": 37,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "까놀리(칸놀리)",
-      "posts": 36,
+      "word": "피자",
+      "posts": 5,
       "demand": null,
       "trend": null
     },
     {
       "word": "휘낭시에",
-      "posts": 34,
+      "posts": 5,
       "demand": 559.0,
       "trend": 1.02
     },
     {
-      "word": "머랭롤케이크",
-      "posts": 34,
+      "word": "머랭롤",
+      "posts": 5,
       "demand": null,
       "trend": null
     },
     {
-      "word": "붕어빵",
-      "posts": 34,
-      "demand": 934.5,
-      "trend": 10.98
-    },
-    {
-      "word": "츠케멘",
-      "posts": 33,
+      "word": "스테이크",
+      "posts": 5,
       "demand": null,
       "trend": null
     },
     {
-      "word": "탕수육",
-      "posts": 33,
+      "word": "와인",
+      "posts": 4,
       "demand": null,
       "trend": null
     },
     {
-      "word": "빼빼로",
-      "posts": 33,
+      "word": "케이크",
+      "posts": 4,
       "demand": null,
       "trend": null
     },
     {
-      "word": "누룽지 카페 라떼",
-      "posts": 32,
+      "word": "파블로바",
+      "posts": 4,
       "demand": null,
       "trend": null
     },
     {
-      "word": "남산 월백",
-      "posts": 32,
+      "word": "국화빵",
+      "posts": 4,
       "demand": null,
       "trend": null
     },
     {
-      "word": "소프트 아이스크림",
-      "posts": 32,
+      "word": "샌드위치",
+      "posts": 4,
+      "demand": 609.4,
+      "trend": 0.75
+    },
+    {
+      "word": "타코",
+      "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "말차라떼",
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
       "word": "국밥",
-      "posts": 30,
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
-      "word": "막걸리",
-      "posts": 30,
-      "demand": 297.1,
-      "trend": 0.88
-    },
-    {
-      "word": "감태굴곰탕",
-      "posts": 30,
+      "word": "딸기크림 쫀득빵",
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
-      "word": "순두부",
-      "posts": 27,
+      "word": "소시지",
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
-      "word": "쭈꾸미",
-      "posts": 27,
+      "word": "밀크티",
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
-      "word": "고추간짜장",
-      "posts": 26,
+      "word": "한우 오마카세",
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
-      "word": "고추짬뽕",
-      "posts": 26,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "팬케이크 베이스 에그베니",
-      "posts": 25,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "마제소바",
-      "posts": 25,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "커피",
-      "posts": 23,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "닭한마리",
-      "posts": 23,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "수제버거",
-      "posts": 22,
+      "word": "떡볶이",
+      "posts": 3,
       "demand": null,
       "trend": null
     },
     {
       "word": "브런치",
-      "posts": 21,
+      "posts": 2,
       "demand": 562.9,
       "trend": 0.7
     },
     {
-      "word": "수박주스",
-      "posts": 21,
+      "word": "맥주",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "살몬 수란 베네딕트",
-      "posts": 20,
+      "word": "디저트",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "콜라보",
-      "posts": 19,
+      "word": "김치전",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "대방어",
-      "posts": 18,
+      "word": "돈까스",
+      "posts": 2,
+      "demand": 1321.9,
+      "trend": 0.78
+    },
+    {
+      "word": "사우나",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "일본식 갈비찜",
-      "posts": 18,
+      "word": "스시오마카세",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "당근라페 샌드위치",
-      "posts": 17,
+      "word": "화덕피자",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "달걀 샌드위치",
-      "posts": 17,
+      "word": "라멘",
+      "posts": 2,
+      "demand": 690.2,
+      "trend": 0.97
+    },
+    {
+      "word": "오코노미야키",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "들깨바게트",
-      "posts": 16,
+      "word": "베이글",
+      "posts": 2,
+      "demand": 286.3,
+      "trend": 0.77
+    },
+    {
+      "word": "에그타르트",
+      "posts": 2,
+      "demand": 313.5,
+      "trend": 0.92
+    },
+    {
+      "word": "사이드뱅",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "담금주",
-      "posts": 16,
+      "word": "쌀국수",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "냉우동",
-      "posts": 15,
+      "word": "모듬회",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
     {
-      "word": "카페",
-      "posts": 13,
+      "word": "콘디레",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "롤케이크",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "그릭요거트",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "복어",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "스시",
+      "posts": 2,
       "demand": null,
       "trend": null
     }
   ],
   "concepts": [
     {
-      "word": "통창뷰",
-      "posts": 108,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "루프탑",
-      "posts": 73,
-      "demand": 34.5,
-      "trend": 0.55
-    },
-    {
-      "word": "팝업",
-      "posts": 71,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "혼술바",
-      "posts": 39,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "오픈카톡",
-      "posts": 37,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "두피 관리",
-      "posts": 37,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "자연과 전통",
-      "posts": 36,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "아침8시 오픈",
-      "posts": 36,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "메인거리뷰",
-      "posts": 36,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "재즈바",
-      "posts": 35,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "조용한 골목 카페",
-      "posts": 35,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "가로수길",
-      "posts": 33,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "반려견 동반",
-      "posts": 32,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "글루텐프리 케이크",
-      "posts": 32,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "캡슐 호텔",
-      "posts": 32,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "방문상담",
-      "posts": 30,
-      "demand": null,
-      "trend": null
-    },
-    {
       "word": "가오픈",
-      "posts": 27,
+      "posts": 100,
       "demand": 10.9,
       "trend": 1.01
     },
     {
-      "word": "등산",
-      "posts": 25,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "바다 뷰",
-      "posts": 24,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "닷지석",
-      "posts": 23,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "데이트",
-      "posts": 21,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "휴대전화 사진전",
-      "posts": 21,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "야외 한복 촬영",
-      "posts": 20,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "야경 명소",
-      "posts": 20,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "아이와 함께 가기 좋은",
-      "posts": 20,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "조용한 분위기",
-      "posts": 20,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "LP바",
-      "posts": 19,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "문화가 있는 날",
-      "posts": 19,
-      "demand": null,
-      "trend": null
-    },
-    {
-      "word": "야간개장",
-      "posts": 19,
+      "word": "팝업",
+      "posts": 98,
       "demand": null,
       "trend": null
     },
     {
       "word": "오픈런",
-      "posts": 15,
+      "posts": 34,
       "demand": null,
       "trend": null
     },
     {
-      "word": "해방촌",
-      "posts": 15,
+      "word": "신상",
+      "posts": 33,
       "demand": null,
       "trend": null
     },
     {
-      "word": "웨이팅",
-      "posts": 11,
+      "word": "오픈",
+      "posts": 30,
       "demand": null,
       "trend": null
     },
     {
-      "word": "캠핑감성",
+      "word": "콜키지 프리",
+      "posts": 22,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "신촌",
+      "posts": 17,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "반려견 동반",
+      "posts": 14,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "루프탑",
+      "posts": 13,
+      "demand": 34.5,
+      "trend": 0.55
+    },
+    {
+      "word": "새로 생긴",
+      "posts": 12,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "오픈 키친",
       "posts": 10,
       "demand": null,
       "trend": null
     },
     {
-      "word": "노키즈존",
-      "posts": 7,
-      "demand": 33.6,
-      "trend": 1.29
+      "word": "데이트",
+      "posts": 9,
+      "demand": null,
+      "trend": null
     },
     {
-      "word": "100% 예약제",
+      "word": "팝업스토어",
+      "posts": 8,
+      "demand": 160.5,
+      "trend": 0.63
+    },
+    {
+      "word": "연말모임",
       "posts": 7,
       "demand": null,
       "trend": null
     },
     {
-      "word": "디저트",
+      "word": "신상카페",
+      "posts": 6,
+      "demand": 24.5,
+      "trend": 0.6
+    },
+    {
+      "word": "룸식당",
       "posts": 6,
       "demand": null,
       "trend": null
     },
     {
-      "word": "갤러리",
+      "word": "통창뷰",
       "posts": 5,
       "demand": null,
       "trend": null
     },
     {
-      "word": "돌잔치",
+      "word": "오픈형 주방",
       "posts": 5,
       "demand": null,
       "trend": null
     },
     {
-      "word": "오픈키친",
+      "word": "가오픈기간",
+      "posts": 5,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "LP바",
       "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "프라이빗룸",
+      "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "브런치",
+      "posts": 4,
+      "demand": 562.9,
+      "trend": 0.7
+    },
+    {
+      "word": "오마카세",
+      "posts": 4,
+      "demand": 432.2,
+      "trend": 0.92
+    },
+    {
+      "word": "예약",
+      "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "다찌석",
+      "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "런칭",
+      "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "글루텐프리",
+      "posts": 4,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "이자카야",
+      "posts": 3,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "웨이팅",
+      "posts": 3,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "야외 사우나",
+      "posts": 3,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "포토콜",
+      "posts": 3,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "한옥",
+      "posts": 3,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "오픈주방",
+      "posts": 3,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "기념일",
+      "posts": 3,
+      "demand": 78.9,
+      "trend": 1.08
+    },
+    {
+      "word": "데이트코스",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "핀란드식",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "한옥 카페",
+      "posts": 2,
+      "demand": null,
+      "trend": null
+    },
+    {
+      "word": "찜질방",
+      "posts": 2,
       "demand": null,
       "trend": null
     },
@@ -485,6 +480,12 @@
       "posts": 2,
       "demand": 93.5,
       "trend": 0.89
+    },
+    {
+      "word": "운동",
+      "posts": 2,
+      "demand": null,
+      "trend": null
     }
   ]
 }

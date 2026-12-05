@@ -7,5 +7,16 @@
     "completionTokens": 3708,
     "wonGuess": 75.7,
     "budget": 400000
+  },
+  {
+    "at": "2026-12-05T04:59:35+00:00",
+    "model": "HCX-005",
+    "calls": 61,
+    "promptTokens": 181099,
+    "completionTokens": 10674,
+    "wonGuess": 279.7,
+    "budget": 400000,
+    "batches": 61,
+    "failedBatches": 0
   }
 ]
