@@ -79,6 +79,9 @@ NOT_SEOUL = re.compile(
     r"도쿄|오사카|후쿠오카|교토|일본|대만|타이베이|홍콩|방콕|다낭|하노이|파리|뉴욕|런던|여행")
 # 크레딧 분석이 뽑은 말 중 메뉴로 보기 어려운 것
 GENERIC = {"커피", "디저트", "케이크", "빵", "음료", "라떼", "아메리카노", "메뉴", "음식", "요리", "차", "술"}
+# 신상 글에서 뽑힌 말 중 먹는 것이 아닌 말(12/6 결과에 '사우나'가 메뉴로 끼었다)
+NOT_MENU = re.compile(r"사우나|스파|찜질|호텔|숙소|펜션|팝업|전시|공연|마켓|트리|크리스마스|연말|뷰|루프탑|테라스|반려|애견|"
+                      r"키즈|주차|예약|웨이팅|오픈|신상|분위기|데이트|감성|인테리어|포토|사진|굿즈|선물|플리|공방|클래스|체험")
 
 
 def nospace(s):
@@ -113,7 +116,7 @@ def candidates():
     trend = load_json(ROOT / "analysis" / "trend" / "summary.json", {}) or {}
     for r in trend.get("menus") or []:
         w = (r.get("word") or "").strip()
-        if 2 <= len(w) <= 12 and w not in GENERIC and w not in words:
+        if 2 <= len(w) <= 12 and w not in GENERIC and not NOT_MENU.search(w) and w not in words:
             words.append(w)
     return words
 
