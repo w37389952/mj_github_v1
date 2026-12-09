@@ -12,6 +12,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import uuid
@@ -23,6 +24,9 @@ OUT = ROOT / "analysis" / "trend"
 STOP_AFTER = date(2026, 12, 28)
 _env = lambda k, d: (os.environ.get(k) or "").strip() or d
 TOKEN_BUDGET = int(_env("TREND_TOKEN_BUDGET", "400000"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import clova  # noqa: E402
+TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(17만 원)을 넘지 않게
 BATCH = 30
 MODEL = "HCX-005"
 CLOVA_KEY = os.environ.get("CLOVA_STUDIO_KEY", "").strip()
@@ -52,17 +56,25 @@ def clova(text):
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": ASK + text}],
         "maxTokens": 1500, "temperature": 0.1,
     }).encode()
-    req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
-        "Authorization": f"Bearer {CLOVA_KEY}", "Content-Type": "application/json",
-        "X-NCP-CLOVASTUDIO-REQUEST-ID": uuid.uuid4().hex,
-    })
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            got = json.loads(r.read().decode())
-    except urllib.error.HTTPError as exc:
-        print(f"  HCX 오류 {exc.code}: {exc.read().decode('utf-8', 'replace')[:200]}", file=sys.stderr)
-        if exc.code in (401, 403):
-            raise
+    # 12/6 새벽 사진 분석·주제 지도와 같이 돌다 429(1분 한도 넘음)로 세 묶음을 잃었다. 쉬었다 다시 보낸다.
+    for attempt in range(5):
+        req = urllib.request.Request(CLOVA_URL, data=body, method="POST", headers={
+            "Authorization": f"Bearer {CLOVA_KEY}", "Content-Type": "application/json",
+            "X-NCP-CLOVASTUDIO-REQUEST-ID": uuid.uuid4().hex,
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                got = json.loads(r.read().decode())
+            break
+        except urllib.error.HTTPError as exc:
+            print(f"  HCX 오류 {exc.code}: {exc.read().decode('utf-8', 'replace')[:200]}", file=sys.stderr)
+            if exc.code in (401, 403):
+                raise
+            if exc.code == 429 and attempt < 4:
+                time.sleep(15 * (attempt + 1))
+                continue
+            return None
+    else:
         return None
     result = got.get("result") or {}
     usage = result.get("usage") or {}

@@ -63,6 +63,8 @@ STRIP_N = max(1, int(_env("STRIP_N", "4")))
 # 사진 줄은 통합검색에서 보인다. 블로그탭은 썸네일 한 장이라 2번째 장부터는 이 묶음만 읽는다.
 STRIP_SURFACES = tuple(s.strip() for s in _env("STRIP_SURFACES", "all,mine,mate").split(",") if s.strip())
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "100000"))
+import clova  # noqa: E402
+TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(17만 원)을 넘지 않게
 WORKERS = max(1, int(_env("WORKERS", "4")))           # 사진 몇 장을 나란히 읽을까
 # GitHub 작업은 6시간(워크플로 상한 330분)이 넘으면 끊기고, 끊기면 아무것도 안 남는다.
 # 사진 읽기는 이 시간이 지나면 멈추고 읽은 데까지 남긴다(뒤에 메뉴 리포트·커밋 시간을 남겨 둠).

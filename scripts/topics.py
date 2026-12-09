@@ -47,6 +47,8 @@ MY_POSTS = int(_env("MY_POSTS", "25"))               # 내 블로그
 EXPAND_BLOGS = int(_env("EXPAND_BLOGS", "15"))       # 이긴 블로그 몇 곳 더 읽을까
 EXPAND_POSTS = int(_env("EXPAND_POSTS", "20"))
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "800000"))
+import clova  # noqa: E402
+TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(17만 원)을 넘지 않게
 CHECK = _env("CHECK_EXPOSURE", "1") == "1"           # 통합검색 노출을 잴까
 DEMAND = _env("DEMAND", "1") == "1"                  # 검색 관심도를 잴까
 DEMAND_LIMIT = int(_env("DEMAND_LIMIT", "400"))      # 데이터랩 하루 1,000회 한도 안에서

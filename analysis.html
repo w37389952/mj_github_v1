@@ -69,6 +69,17 @@
   .card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   .card .big { font-size: 22px; font-weight: 700; }
   .card .lbl { font-size: 12.5px; color: var(--ink-soft); }
+  .card a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink-faint); }
+  .card .nm { font-size: 15.5px; font-weight: 700; }
+  .card .mn { font-size: 13px; margin-top: 4px; }
+  .card .why { font-size: 13px; margin-top: 6px; color: var(--ink-soft); word-break: keep-all; }
+  .headline { font-size: 17px; font-weight: 700; margin-top: 10px; word-break: keep-all; }
+  ul.plain { padding-left: 18px; margin-top: 6px; } ul.plain li { font-size: 14.5px; margin-top: 6px; word-break: keep-all; }
+  .find { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .find input { font: inherit; font-size: 14px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 200px; }
+  .chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+  .chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .up { color: #4f7a45; font-weight: 600; } .down { color: #b5532a; font-weight: 600; }
   footer { margin-top: 44px; color: var(--ink-faint); font-size: 12.5px; }
 </style>
 </head>
@@ -89,14 +100,32 @@
   </div>
 
   <div class="jump">
-    <a href="#hotmenu">찾아갈 메뉴</a> · <a href="#notes">한눈에</a> · <a href="#topics">주제 지도</a> · <a href="#thumbs">사진 줄</a> ·
+    <a href="#weekly">이번 주 할 일</a> · <a href="#hotmenu">찾아갈 메뉴</a> · <a href="#shops">신상 가게</a> · <a href="#anatomy">후기 칸 해부</a> · <a href="#notes">한눈에</a> · <a href="#topics">주제 지도</a> · <a href="#thumbs">사진 줄</a> ·
     <a href="#trend">신상 글 말</a> · <a href="#mate">메이트 글</a> · <a href="#credit">크레딧</a>
   </div>
+
+  <section id="weekly">
+    <h2>이번 주 할 일</h2>
+    <div class="sub" id="weeklySub">매주 월요일 아침, 아래 자료를 읽고 이번 주에 갈 곳과 쓸 글을 골라요.</div>
+    <div id="weeklyBody"><p class="empty">불러오는 중…</p></div>
+  </section>
 
   <section id="hotmenu">
     <h2>찾아갈 메뉴</h2>
     <div class="sub" id="hotmenuSub">요즘 찾는 사람이 많거나 느는 메뉴 중, 작은 블로그도 통합검색에 들어갈 틈이 있는 것. 매주 월요일 아침에 새로 잰다.</div>
     <div id="hotmenuBody"><p class="empty">불러오는 중…</p></div>
+  </section>
+
+  <section id="shops">
+    <h2>신상 가게 카드</h2>
+    <div class="sub" id="shopsSub">새로 문 연 서울 가게. 신상 글을 읽고 가게마다 메뉴·가격·오픈일을 모았어요. 매일 아침 늘어요.</div>
+    <div id="shopsBody"><p class="empty">불러오는 중…</p></div>
+  </section>
+
+  <section id="anatomy">
+    <h2>후기 칸 해부 — 든 글과 못 든 글</h2>
+    <div class="sub" id="anatomySub">같은 검색어에서 통합검색 후기 칸에 든 글과 못 든 글은 무엇이 다른가. 매일 밤 쌓여요.</div>
+    <div id="anatomyBody"><p class="empty">불러오는 중…</p></div>
   </section>
 
   <section id="notes">
@@ -131,7 +160,7 @@
 
   <section id="credit">
     <h2>크레딧 쓴 돈 (어림)</h2>
-    <div class="sub">쓴 양으로 계산한 어림값. 12/31에 만료되고, 12/28 뒤로는 쓰지 않는다.</div>
+    <div class="sub">쓴 양으로 계산한 어림값. 12/31에 만료되고, 12/28 뒤로는 쓰지 않아요.</div>
     <div id="creditBody"><p class="empty">불러오는 중…</p></div>
   </section>
 
@@ -309,13 +338,17 @@ function renderHotmenu(s) {
     const detail = r.known ? ` <span class="hint">작은 블로그 ${r.small}/${r.known} · 가운데 ${r.median.toLocaleString()}명</span>` : "";
     return `<span class="${cls}">${esc(r.room)}</span>${detail}`;
   };
-  const shops = r => (r.examples || []).map(e =>
+  const cardShops = r => (window.SHOPCARDS || []).filter(c => (c.menus || []).some(m => m.name.replace(/\s/g, "").includes(r.menu.replace(/\s/g, "")))).slice(0, 3);
+  const shops = r => { const cs = cardShops(r); if (cs.length) return cs.map(c => {
+      const m = c.menus.find(m => m.name.replace(/\s/g, "").includes(r.menu.replace(/\s/g, "")));
+      return `<div><a href="${esc((c.posts[0] || {}).link)}" target="_blank" rel="noopener">${esc(c.name)}</a> <span class="hint">${esc(c.area || "")}${m && m.price ? " · " + esc(m.name) + " " + esc(m.price) : ""}</span></div>`; }).join("");
+    return (r.examples || []).map(e =>
     `<div><a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title.slice(0, 30))}</a> <span class="hint">${esc(e.date.slice(5).replace("-", "/"))}</span></div>`).join("")
-    + (r.posts > 3 ? `<div class="hint">최근 2주 신상 글 ${r.posts}편</div>` : "");
+    + (r.posts > 3 ? `<div class="hint">최근 2주 신상 글 ${r.posts}편</div>` : ""); };
   const good = s.items.filter(r => r.room !== "큰 블로그 판" && (r.demand || r.posts)).slice(0, 25);
   const maxD = Math.max(...good.map(r => Math.min(r.demand || 0, 1500)), 1);
   let h = `<p class="hint">‘찾는 사람’은 네이버에서 그 메뉴를 찾는 양이다(‘${esc(s.anchor)}’=100). ‘들어갈 틈’은 ‘메뉴 + 맛집’으로 통합검색을 열었을 때 블로그 후기 칸 위 7곳 중 하루 방문자 1천 명 아래 블로그가 몇 곳인지다. ‘신상 글’은 밤마다 모으는 신상 가게 블로그 글 중 그 메뉴가 나온 글이다(서울 가게, 제목에 메뉴가 나온 글). 위에 있을수록 쓰기 좋다.</p>`;
-  h += `<div class="scroll"><table><thead><tr><th>메뉴</th><th class="num">찾는 사람</th><th>요즘</th><th>들어갈 틈</th><th>이 메뉴가 나온 신상 글</th></tr></thead><tbody>`;
+  h += `<div class="scroll"><table><thead><tr><th>메뉴</th><th class="num">찾는 사람</th><th>요즘</th><th>들어갈 틈</th><th>이 메뉴가 나온 신상 가게</th></tr></thead><tbody>`;
   for (const r of good) {
     h += `<tr><td><b>${esc(r.menu)}</b>${r.rising ? '<span class="rise">뜨는 중</span>' : ""}</td>`
       + `<td class="num">${r.demand == null ? "—" : bar(Math.min(r.demand, 1500), maxD) + Math.round(r.demand).toLocaleString()}</td>`
@@ -350,6 +383,137 @@ function renderTrend(s) {
     + list(s.menus, "메뉴") + list(s.concepts, "컨셉");
 }
 
+/* ── 이번 주 할 일 ───────────────────────────────────────── */
+function renderWeekly(s) {
+  if (!s || !s.headline) {
+    $("weeklyBody").innerHTML = '<p class="empty">첫 정리는 월요일 아침에 나와요.</p>';
+    return;
+  }
+  $("weeklySub").textContent = `${s.week} 주 · 찾아갈 메뉴·신상 가게·후기 칸 해부를 읽고 골랐어요.`;
+  let h = `<div class="headline">${esc(s.headline)}</div>`;
+  if (s.go && s.go.length) {
+    h += `<h3 class="t">찾아갈 곳</h3><div class="cards">`;
+    for (const g of s.go) {
+      const menu = (g.menus || []).map(m => `${esc(m.name)}${m.price ? " " + esc(m.price) : ""}`).join(" · ");
+      const open = [g.open, g.openDate ? g.openDate.slice(5).replace("-", "/") : ""].filter(Boolean).join(" ");
+      h += `<div class="card"><div class="nm">${g.link ? `<a href="${esc(g.link)}" target="_blank" rel="noopener">${esc(g.name)}</a>` : esc(g.name)}</div>`
+        + `<div class="lbl">${esc([g.kind, g.area, open].filter(Boolean).join(" · "))}</div>`
+        + (menu ? `<div class="mn">${menu}</div>` : "") + `<div class="why">${esc(g.why)}</div></div>`;
+    }
+    h += "</div>";
+  }
+  if (s.write && s.write.length) {
+    h += `<h3 class="t">쓸 글</h3><ul class="plain">`;
+    for (const w of s.write) h += `<li><span class="pill">${esc(w.query)}</span> <b>${esc(w.title)}</b><div class="hint">${esc(w.why)}</div></li>`;
+    h += "</ul>";
+  }
+  if (s.how && s.how.length) {
+    h += `<h3 class="t">이렇게 쓰면 후기 칸에 들 가능성이 높아요</h3><ul class="plain">` + s.how.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>";
+  }
+  $("weeklyBody").innerHTML = h;
+}
+
+/* ── 신상 가게 카드 ──────────────────────────────────────── */
+function renderShops(s) {
+  const list = (s && s.shops) || [];
+  window.SHOPCARDS = list;
+  if (!list.length) {
+    $("shopsBody").innerHTML = '<p class="empty">첫 카드는 내일 아침에 나와요. 그다음부터 매일 아침 늘어요.</p>';
+    return;
+  }
+  $("shopsSub").textContent = `${day(s.generatedAt)} · 최근 30일 신상 글에서 찾은 서울 가게 ${list.length}곳 · 매일 아침 늘어요`;
+  const kinds = ["전체", "카페", "빵·디저트", "식당", "술집", "가오픈"];
+  let h = `<div class="find"><input id="shopQ" type="search" placeholder="메뉴·동네·가게 이름 (예: 소금빵, 성수)">`
+    + kinds.map((k, i) => `<button class="chip" data-k="${esc(k)}" aria-pressed="${i === 0}">${esc(k)}</button>`).join("") + `</div>`
+    + `<div class="cards" id="shopCards"></div><p class="hint" id="shopMore"></p>`;
+  $("shopsBody").innerHTML = h;
+  let kind = "전체";
+  const draw = () => {
+    const q = ($("shopQ").value || "").replace(/\s/g, "").toLowerCase();
+    const rows = list.filter(c => {
+      if (kind === "가오픈" ? c.open !== "가오픈" : kind !== "전체" && c.kind !== kind) return false;
+      if (!q) return true;
+      const hay = [c.name, c.area, c.kind, c.address, c.feature, ...(c.menus || []).map(m => m.name)].join(" ").replace(/\s/g, "").toLowerCase();
+      return hay.includes(q);
+    });
+    $("shopCards").innerHTML = rows.slice(0, 60).map(c => {
+      const open = [c.open, c.openDate ? c.openDate.slice(5).replace("-", "/") : ""].filter(Boolean).join(" ");
+      const pills = [c.waiting === "있음" ? "웨이팅 있음" : "", c.reserve === "가능" ? "예약 가능" : "", c.parking === "가능" ? "주차 가능" : ""].filter(Boolean);
+      const menu = (c.menus || []).slice(0, 4).map(m => `${esc(m.name)}${m.price ? " " + esc(m.price) : ""}`).join(" · ");
+      const posts = (c.posts || []).map((p, i) => `<a href="${esc(p.link)}" target="_blank" rel="noopener">글${i + 1}</a>`).join(" ");
+      return `<div class="card"><div class="nm">${esc(c.name)}</div>`
+        + `<div class="lbl">${esc([c.kind, c.area, open].filter(Boolean).join(" · "))}</div>`
+        + (menu ? `<div class="mn">${menu}</div>` : "")
+        + (c.feature ? `<div class="why">${esc(c.feature)}</div>` : "")
+        + (c.photoSpot ? `<div class="hint">사진: ${esc(c.photoSpot)}</div>` : "")
+        + (pills.length ? `<div>${pills.map(p => `<span class="pill">${p}</span>`).join("")}</div>` : "")
+        + `<div class="hint">${c.hours ? esc(c.hours) + " · " : ""}${posts}${c.n > (c.posts || []).length ? ` 외 ${c.n - c.posts.length}편` : ""}</div></div>`;
+    }).join("") || '<p class="empty">맞는 가게가 없어요.</p>';
+    $("shopMore").textContent = rows.length > 60 ? `${rows.length}곳 중 60곳만 보여요. 검색어를 더 좁혀 보세요.` : "";
+  };
+  $("shopQ").addEventListener("input", draw);
+  for (const b of document.querySelectorAll("#shopsBody .chip")) {
+    b.addEventListener("click", () => {
+      kind = b.dataset.k;
+      for (const x of document.querySelectorAll("#shopsBody .chip")) x.setAttribute("aria-pressed", String(x === b));
+      draw();
+    });
+  }
+  draw();
+}
+
+/* ── 후기 칸 해부 ────────────────────────────────────────── */
+const UNIT = { visitors: "명", chars: "자", photos: "장", hashtags: "개", comments: "개", ageDays: "일", titleLen: "자",
+  bodyExact: "번", bodyCore: "번", infoCount: "가지", food4: "장" };
+function aval(r, v) {
+  if (v === null || v === undefined) return "—";
+  return r.kind === "pct" ? `${v}%` : `${Number(v).toLocaleString()}${UNIT[r.key] || ""}`;
+}
+function renderAnatomy(s) {
+  if (!s || !s.compared || !s.compared.in) {
+    $("anatomyBody").innerHTML = '<p class="empty">오늘 밤 처음 돌아요. 내일 아침에 첫 결과가 나오고, 매일 밤 쌓여요.</p>';
+    return;
+  }
+  const c = s.compared;
+  $("anatomySub").textContent = `${day(s.generatedAt)} · 검색어 ${s.keywords}개 · 든 글 ${c.in.toLocaleString()}편과 못 든 글 ${c.out.toLocaleString()}편 비교 · ${s.nights}일째 쌓는 중`;
+  let h = `<p class="hint">‘든 글’은 통합검색 블로그 후기 칸 위 7편, ‘못 든 글’은 같은 검색어 블로그 탭 1~30위 중 후기 칸에 없는 글이에요. `
+    + `‘작은 블로그끼리’는 하루 방문자 1천 명 아래 블로그만 견준 값이라, 블로그 크기와 상관없이 글이 달라서 생기는 차이를 볼 수 있어요.</p>`;
+  if (c.in < 100 || c.out < 100) h += `<p class="hint">아직 글이 적어요. 며칠 쌓이면 더 믿을 만해져요.</p>`;
+  const hl = s.highlights || [];
+  if (hl.length) {
+    h += `<h3 class="t">차이가 큰 것</h3><ul class="plain">`;
+    for (const r of hl) {
+      const cls = r.gap > 0 ? "up" : "down";
+      const small = r.smallIn !== null && r.smallIn !== undefined && r.nSmallIn >= 25 && r.nSmallOut >= 25
+        ? ` <span class="hint">(작은 블로그끼리 ${aval(r, r.smallIn)} 대 ${aval(r, r.smallOut)})</span>` : "";
+      h += `<li><b>${esc(r.label)}</b> — 든 글 <span class="${cls}">${aval(r, r.in)}</span> · 못 든 글 ${aval(r, r.out)}${small}</li>`;
+    }
+    h += "</ul>";
+  }
+  h += `<h3 class="t">항목별</h3><div class="scroll"><table><thead><tr><th>항목</th><th class="num">든 글</th><th class="num">못 든 글</th>`
+    + `<th class="num">작은 블로그끼리: 든 글</th><th class="num">못 든 글</th></tr></thead><tbody>`;
+  for (const r of s.features || []) {
+    const cls = Math.abs(r.gap || 0) >= 8 ? (r.gap > 0 ? "up" : "down") : "";
+    h += `<tr><td>${esc(r.label)}</td><td class="num ${cls}">${aval(r, r.in)}</td><td class="num">${aval(r, r.out)}</td>`
+      + `<td class="num">${aval(r, r.smallIn)}</td><td class="num">${aval(r, r.smallOut)}</td></tr>`;
+  }
+  h += "</tbody></table></div>";
+  const types = Object.entries(s.byType || {}).filter(([, t]) => t.nIn >= 20 && t.top && t.top.length);
+  if (types.length) {
+    h += `<h3 class="t">검색어 묶음별로 차이가 큰 것</h3><ul class="plain">`;
+    for (const [name, t] of types) {
+      h += `<li><b>${esc(name)}</b> <span class="hint">(든 글 ${t.nIn} · 못 든 글 ${t.nOut})</span> — `
+        + t.top.slice(0, 4).map(r => `${esc(r.label)} ${aval(r, r.in)} 대 ${aval(r, r.out)}`).join(", ") + "</li>";
+    }
+    h += "</ul>";
+  }
+  if (s.firstPhoto && s.firstPhoto.length) {
+    h += `<h3 class="t">첫 사진 종류</h3><div class="scroll"><table><thead><tr><th>종류</th><th class="num">든 글</th><th class="num">못 든 글</th></tr></thead><tbody>`
+      + s.firstPhoto.map(r => `<tr><td>${esc(r.kind)}</td><td class="num">${r.in}%</td><td class="num">${r.out}%</td></tr>`).join("") + "</tbody></table></div>";
+  }
+  $("anatomyBody").innerHTML = h;
+}
+
 /* ── 크레딧 ──────────────────────────────────────────────── */
 function renderCredit(logs) {
   const rows = [];
@@ -363,26 +527,32 @@ function renderCredit(logs) {
   }
   if (!rows.length) { $("creditBody").innerHTML = '<p class="empty">기록이 없어요.</p>'; return; }
   let h = `<div class="cards"><div class="card"><div class="big">${Math.round(total).toLocaleString()}원</div><div class="lbl">지금까지 쓴 돈(어림)</div></div>`
-    + `<div class="card"><div class="big">${Math.round(200000 - total).toLocaleString()}원</div><div class="lbl">남은 크레딧(어림, 20만 원에서)</div></div></div>`;
+    + `<div class="card"><div class="big">${Math.round(200000 - total).toLocaleString()}원</div><div class="lbl">남은 크레딧(어림, 20만 원에서)</div></div></div>`
+    + `<p class="hint">매일 밤 남은 돈을 12/28까지 나눠 써요. 모두 합쳐 17만 원이 되면 멈춰서, 크레딧을 넘겨 돈이 나가는 일은 없어요.</p>`;
   h += `<div class="scroll"><table><thead><tr><th>분석</th><th class="num">회차</th><th class="num">쓴 돈(어림)</th><th>마지막</th></tr></thead><tbody>`;
   for (const [name, n, won, last] of rows) h += `<tr><td>${esc(name)}</td><td class="num">${n}</td><td class="num">${Math.round(won).toLocaleString()}원</td><td>${last}</td></tr>`;
   $("creditBody").innerHTML = h + "</tbody></table></div>";
 }
 
 (async () => {
-  const [notes, topics, thumbs, trend, mate, u1, u2, u3, u4, hot] = await Promise.all([
+  const [notes, topics, thumbs, trend, mate, u1, u2, u3, u4, hot, weekly, cards, anat, u5, u6, u7] = await Promise.all([
     load("analysis/notes.md", "text"), load("analysis/topics/summary.json"), load("analysis/thumbs/summary.json"),
     load("analysis/trend/summary.json"), load("analysis/mate/findings.md", "text"),
     load("analysis/thumbs/usage.json"), load("analysis/trend/usage.json"), load("analysis/topics/usage.json"),
     load("analysis/mate/usage.json"), load("analysis/hotmenu/summary.json"),
+    load("analysis/weekly/latest.json"), load("analysis/shops/cards.json"), load("analysis/anatomy/summary.json"),
+    load("analysis/anatomy/usage.json"), load("analysis/shops/usage.json"), load("analysis/weekly/usage.json"),
   ]);
+  renderWeekly(weekly);
+  renderShops(cards);
+  renderAnatomy(anat);
   renderHotmenu(hot);
   $("notesBody").innerHTML = notes ? md(notes.replace(/^# .*\n/, "")) : '<p class="empty">아직 없어요.</p>';
   $("mateBody").innerHTML = mate ? md(mate) : '<p class="empty">아직 없어요.</p>';
   renderTopics(topics);
   renderThumbs(thumbs);
   renderTrend(trend);
-  renderCredit([["사진(썸네일)", u1], ["뜨는 메뉴", u2], ["주제 지도", u3], ["메이트 글", u4]]);
+  renderCredit([["후기 칸 해부", u5], ["신상 가게 카드", u6], ["이번 주 할 일", u7], ["사진(썸네일)", u1], ["신상 글 말", u2], ["주제 지도", u3], ["메이트 글", u4]]);
   $("period").textContent = "분석 결과를 한곳에 모았어요. 분석을 새로 돌리면 몇 분 안에 바뀝니다.";
 })();
 </script>
