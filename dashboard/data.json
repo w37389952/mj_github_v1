@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 17:20",
+  "updated": "2026-12-10 18:00",
   "projects": [
     {
       "id": "band",
@@ -145,6 +145,14 @@
         }
       ],
       "progress": 90
+    },
+    {
+      "id": "tools",
+      "name": "작업 도구 설치",
+      "group": "코드",
+      "status": "운영 중",
+      "summary": "영상·소리·웹 작업에 쓸 Claude 도구를 공식 저장소에서만 설치했다. 유료 키는 넣지 않고 무료 기능만 켜 둔다.",
+      "progress": 100
     }
   ],
   "tasks": [
@@ -1225,9 +1233,20 @@
       "title": "'밤 크레딧 작업' PR 합치기. 누를 것은 없고 오늘 밤 03:00부터 매일 저절로 돎(후기 칸 해부·신상 가게 카드), 이번 주 할 일은 월요일 09:00",
       "owner": "MJ",
       "status": "할 일"
+    },
+    {
+      "project": "tools",
+      "title": "Claude Code 다시 시작해서 새 도구 불러오기",
+      "owner": "MJ",
+      "status": "할 일"
     }
   ],
   "log": [
+    {
+      "date": "2026-12-10",
+      "project": "tools",
+      "text": "yt-dlp, Agent Reach(무료 채널만), watch, earshot, frontend-design, grill-me, hyperframes, agent-browser, find-skills, OpenMontage를 공식 저장소에서 설치하고 하나씩 확인했다. 유료 키는 비워 뒀다."
+    },
     {
       "date": "2026-12-10",
       "project": "suno",
