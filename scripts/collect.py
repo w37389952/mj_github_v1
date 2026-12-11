@@ -238,6 +238,14 @@ def district_of(row):
     return ""
 
 
+def has_area(place):
+    """신고 면적이 0보다 큰 수로 적혀 있나. 원본은 빈칸이나 '.00'으로 비운다."""
+    try:
+        return float(str(place.get("area") or "").strip() or 0) > 0
+    except ValueError:
+        return False
+
+
 def is_excluded(name):
     """체인 지점인지 판단한다.
 
@@ -648,6 +656,14 @@ def main():
     changed = dedupe(changed)
 
     national_stats = merge_national(opened, cutoff, counts)
+
+    # 신고 면적이 아예 없는(빈칸·0) 곳은 신규 목록에 올리지 않는다(MJ, 2026-12-11).
+    # 백화점·마트 행사 매장, '한시적영업', 광장 행사 부스가 대부분이라 새로 문 연 가게가 아니다.
+    # 날짜별 개수(counts)는 이미 셌으므로 원본 빈칸 점검에는 영향이 없다.
+    # 나중에 면적이 채워지면 그날 새로 들어온 곳으로 보인다.
+    before = len(opened)
+    opened = [p for p in opened if has_area(p)]
+    dropped["면적 없음"] = before - len(opened)
 
     opened.sort(key=lambda p: (p["licenseDate"], p["name"]), reverse=True)
     changed.sort(key=lambda p: (p["modifiedDate"], p["name"]), reverse=True)
