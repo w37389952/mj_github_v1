@@ -479,7 +479,8 @@ function renderAnatomy(s) {
   let h = `<p class="hint">‘든 글’은 통합검색 블로그 후기 칸 위 7편, ‘못 든 글’은 같은 검색어 블로그 탭 1~30위 중 후기 칸에 없는 글이에요. `
     + `‘작은 블로그끼리’는 하루 방문자 1천 명 아래 블로그만 견준 값이라, 블로그 크기와 상관없이 글이 달라서 생기는 차이를 볼 수 있어요.</p>`;
   if (c.in < 100 || c.out < 100) h += `<p class="hint">아직 글이 적어요. 며칠 쌓이면 더 믿을 만해져요.</p>`;
-  const hl = s.highlights || [];
+  h += `<p class="hint">제목 속 검색어 칸은 견주는 기준이 아니에요. 못 든 글은 블로그 탭 상위 글이라 제목에 검색어가 거의 다 들어 있어요. 후기 칸에 든 글도 대부분 넣었으니, 검색어는 기본으로 넣고 차이는 다른 칸에서 찾아요.</p>`;
+  const hl = (s.highlights || []).filter(r => !["titleKw", "titleFront", "bodyExact", "bodyCore"].includes(r.key));
   if (hl.length) {
     h += `<h3 class="t">차이가 큰 것</h3><ul class="plain">`;
     for (const r of hl) {
