@@ -2113,10 +2113,12 @@ function drawAddedNote(add, places) {
 
 const SOURCE_NAME = { seoul: "서울시 자료", national: "전국 자료" };
 
-/** 이 가게가 '자료가 비었던 날'에 신고한 곳이면 그 빈칸 정보, 아니면 null. */
+/** 이 가게가 '자료가 비었던 날'에 신고한(간판 교체 탭에서는 바뀐) 곳이면 그 빈칸 정보, 아니면 null.
+    서울시 자료가 빈 날에는 그 업종의 '바뀐 가게'도 같이 비었다(2026-11 일반음식점: 0곳). */
 function gapOf(p) {
   const gaps = (HEALTH && HEALTH.problems || []).filter(g => g.kind === "gap");
-  return gaps.find(g => g.category === p.category && p.licenseDate >= g.from && p.licenseDate <= g.to) || null;
+  const day = activeTab === "changed" ? (p.modifiedDate || "") : p.licenseDate;
+  return gaps.find(g => g.category === p.category && day >= g.from && day <= g.to) || null;
 }
 
 /** 서울시 자료엔 없고 전국 자료에만 있는데 '되찾은 곳'에는 들지 않은 가게.
@@ -2471,6 +2473,10 @@ function refreshForTab() {
     cat.dataset.mode = wantMap ? "map" : "";
     cat.value = "";
   }
+  // 간판 교체 탭에서는 '빈 날'을 바뀐 날로 본다. 이름도 그에 맞춘다.
+  const gapOpt = cat.querySelector('option[value="gapdays"]');
+  if (gapOpt) gapOpt.textContent = activeTab === "changed"
+    ? "자료가 비었던 날 바뀐 곳 (빈 수집날)" : "자료가 비었던 날 신고한 곳 (빈 수집날)";
   $("subtabs").hidden = !isBlog;
   [$("districtMulti"), $("bizTypeMulti"), $("categoryFilter")]
     .forEach(el => { el.hidden = isBlog; });
