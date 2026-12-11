@@ -557,7 +557,10 @@ def summarize(posts, obs, pool):
         "compared": {"in": sum(1 for s, _ in rows if s == "in"), "out": sum(1 for s, _ in rows if s == "out"),
                      "smallIn": sum(1 for s, _ in small if s == "in"), "smallOut": sum(1 for s, _ in small if s == "out")},
         "features": allc,
-        "highlights": [r for r in sorted(allc, key=lambda r: -abs(r["gap"])) if abs(r["gap"]) >= 8 and r["key"] != "visitors"][:10],
+        # 못 든 글은 블로그 탭 1~30위라 제목에 검색어가 있는 글이 많을 수밖에 없다(블로그 탭이 제목을 크게 본다).
+        # 그래서 제목·본문 속 검색어 칸은 '차이가 큰 것'과 이번 주 할 일에서 뺀다. 표에는 남긴다.
+        "highlights": [r for r in sorted(allc, key=lambda r: -abs(r["gap"])) if abs(r["gap"]) >= 8
+                       and r["key"] not in ("visitors", "titleKw", "titleFront", "bodyExact", "bodyCore")][:10],
         "byType": types,
         "firstPhoto": first_kinds[:10],
     }

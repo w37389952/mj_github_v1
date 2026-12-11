@@ -2134,7 +2134,7 @@ function recoveredBadge(p) {
   if (!r || !r.on) return "";
   const why = r.why === "national"
     ? `서울시 자료에는 없고 전국 자료에만 있던 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`
-    : `신고하고 열흘 넘게 지나서야 자료에 올라온 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`;
+    : `${activeTab === "changed" ? "바뀌고" : "신고하고"} 열흘 넘게 지나서야 자료에 올라온 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`;
   return `<span class="badge recovered" title="${why}">🔁 놓쳤다가 되찾음 ${fmtShort(r.on)}</span>`;
 }
 
@@ -2179,11 +2179,14 @@ function drawRecoveredNote(places) {
   const box = $("recoveredNote");
   const batches = {};
   places.forEach(p => { if (p.recovered && p.recovered.on) batches[p.recovered.on] = (batches[p.recovered.on] || 0) + 1; });
+  // 간판 교체 탭도 같은 안내를 쓴다(2026-12-11). '다 봤어요'는 탭마다 따로 기억한다.
+  const pre = activeTab === "changed" ? "c:" : "";
+  const where2 = activeTab === "changed" ? "바뀐 날" : "신고일";
   const seen = seenRecovered();
-  const fresh = Object.keys(batches).filter(d => !seen.includes(d)).sort().reverse();
+  const fresh = Object.keys(batches).filter(d => !seen.includes(pre + d)).sort().reverse();
   // 서울시 자료엔 없고 전국 자료에만 있는 곳 중 위 '되찾은 곳'에 안 든 것. 처음 보는 가게가 있을 때만 띄운다.
   const nationalOnly = places.filter(isNationalOnly);
-  const freshNational = nationalOnly.some(p => !seen.includes("n:" + p.id));
+  const freshNational = nationalOnly.some(p => !seen.includes(pre + "n:" + p.id));
   box.hidden = !fresh.length && !freshNational && !recoveredBatch;
   if (box.hidden) return;
   box.innerHTML = "";
@@ -2200,9 +2203,9 @@ function drawRecoveredNote(places) {
     + (g.level === "open" ? "(아직 빔)" : `(${SOURCE_NAME[g.source] || ""} 빔 → 메움)`)))];
   const msg = document.createElement("span");
   msg.textContent = (Object.keys(batches).length
-    ? "📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 신고일 자리에 섞여 있어요."
+    ? `📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`
       + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "")
-    : "📌 서울시 자료엔 없고 전국 자료에만 있는 가게가 있어요. 아래 목록의 신고일 자리에 섞여 있어요.")
+    : `📌 서울시 자료엔 없고 전국 자료에만 있는 가게가 있어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`)
     + " 골라 보기:";
   msg.style.flex = "1 1 100%";
   box.append(msg);
@@ -2234,8 +2237,8 @@ function drawRecoveredNote(places) {
     box.append(button("← 전체 보기", () => { recoveredBatch = ""; resetPaging(); refreshForTab(); }, true));
   }
   box.append(button("✓ 다 봤어요 · 안내 닫기", () => {
-    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, ...Object.keys(batches),
-      ...nationalOnly.map(p => "n:" + p.id)])]));
+    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, ...Object.keys(batches).map(d => pre + d),
+      ...nationalOnly.map(p => pre + "n:" + p.id)])]));
     recoveredBatch = "";
     resetPaging();
     refreshForTab();
@@ -2411,7 +2414,7 @@ function refreshForTab() {
      지금은 몇 건 안 되므로 3,500장 사이에서 찾을 수가 없다. 그래서 따로 센다. */
   // 수집 경고와 '되찾은 곳' 안내는 신규 오픈 탭에만 띄운다.
   drawHealthNote(activeTab === "opened");
-  drawRecoveredNote(activeTab === "opened" ? places : []);
+  drawRecoveredNote(activeTab === "opened" || activeTab === "changed" ? places : []);
 
   // 새 목록을 막 더했을 때만 '그동안 놓친 곳' 안내를 띄운다(ADDITIONS 참고).
   const addition = activeTab === "opened" ? activeAddition() : null;

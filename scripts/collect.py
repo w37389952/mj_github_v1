@@ -344,7 +344,7 @@ TRACKED = {
 }
 
 
-def stamp_history(items, seen, today, mark_recovered=False):
+def stamp_history(items, seen, today, mark_recovered=False, recover_by="licenseDate", known=None):
     """처음 등장한 날짜, 마지막으로 달라진 날짜, 바뀐 항목을 표시한다.
 
     상호가 바뀌었다는 것은 대개 그 자리에 다른 가게가 들어왔다는 뜻이라
@@ -374,8 +374,11 @@ def stamp_history(items, seen, today, mark_recovered=False):
         # 600곳이 그랬다). 그래서 '되찾음' 표시를 따로 달아 화면에서 모아 보게 한다.
         if (before or {}).get("recovered"):
             item["recovered"] = before["recovered"]
+        # 간판 교체 목록은 recover_by="modifiedDate"로 본다. 인허가 90일이 지나 신규 목록에서
+        # 넘어온 곳(known)은 이미 보던 가게라 되찾은 게 아니다.
         elif (mark_recovered and before is None and seen
-              and item["licenseDate"] and item["licenseDate"] < stale):
+              and not (known and item["id"] in known)
+              and item.get(recover_by) and item[recover_by] < stale):
             item["recovered"] = {"on": today,
                                  "why": "national" if item.get("src") == "n" else "late"}
 
@@ -552,6 +555,60 @@ def merge_national(opened, cutoff, counts):
     return stats
 
 
+def merge_national_changed(changed, cutoff, stats):
+    """전국 API에서 최근에 고쳐진 예전 인허가(간판 교체 후보)를 받아 '바뀐 가게'와 합친다.
+
+    서울시 목록이 비었던 날에 이름만 바꿔 새로 연 가게를 메우려는 것이다(2026-12-11).
+    stats는 merge_national이 돌려준 것에 이어 쌓는다.
+    """
+    try:
+        import national
+    except Exception:                       # pragma: no cover
+        return
+    if not (stats or {}).get("enabled"):
+        return
+    st = stats.setdefault("changed", {"services": {}, "matched": 0, "added": 0, "errors": []})
+    by_id = {p["id"]: p for p in changed if p.get("id")}
+    by_key = {_same_shop_key(p): p for p in changed}
+    for category in SERVICES:
+        if category not in national.SERVICES:
+            continue
+        print(f"전국 API 바뀐 가게 수집 중: {category}", file=sys.stderr)
+        try:
+            for row in national.fetch_updated_since(category, cutoff, st["services"]):
+                if not national.is_open(row):
+                    continue
+                item = national.normalize(row, category, _district_of_address, geo)
+                # 최근 인허가는 '신규 오픈'에서 이미 다룬다. 고친 날이 기간 밖이면 고친 게 아니다.
+                if not item["licenseDate"] or item["licenseDate"] >= cutoff.isoformat():
+                    continue
+                if not item["modifiedDate"] or item["modifiedDate"] < cutoff.isoformat():
+                    continue
+                if UPTAE_FILTER and item["bizType"] not in UPTAE_FILTER:
+                    continue
+                if DISTRICTS and item["district"] not in DISTRICTS:
+                    continue
+                if is_excluded(item["name"]) or item["bizType"] in EXCLUDE_UPTAE:
+                    continue
+                mine = (by_id.get(item["id"]) if item["id"] else None) or by_key.get(_same_shop_key(item))
+                if mine is not None:
+                    st["matched"] += 1
+                    if mine.get("src", "s") == "s":
+                        mine["src"] = "sn"
+                    continue
+                item["src"] = "n"
+                changed.append(item)
+                if item["id"]:
+                    by_id[item["id"]] = item
+                by_key[_same_shop_key(item)] = item
+                st["added"] += 1
+        except Exception as exc:
+            st["errors"].append({"category": category, "error": str(exc)[:300]})
+            print(f"  전국 API 바뀐 가게 {category} 실패: {exc}", file=sys.stderr)
+    print(f"전국 API 바뀐 가게: 서울시 목록과 맞춘 곳 {st['matched']:,} · 더한 곳 {st['added']:,}",
+          file=sys.stderr)
+
+
 def tally_national(counts, item):
     by_day = counts["national"].setdefault(item["category"], {})
     by_day[item["licenseDate"]] = by_day.get(item["licenseDate"], 0) + 1
@@ -656,6 +713,10 @@ def main():
     changed = dedupe(changed)
 
     national_stats = merge_national(opened, cutoff, counts)
+    try:
+        merge_national_changed(changed, cutoff, national_stats)
+    except Exception as exc:                # pragma: no cover
+        print(f"전국 바뀐 가게를 합치다 넘어졌습니다(수집은 계속합니다): {exc}", file=sys.stderr)
 
     # 신고 면적이 아예 없는(빈칸·0) 곳은 신규 목록에 올리지 않는다(MJ, 2026-12-11).
     # 백화점·마트 행사 매장, '한시적영업', 광장 행사 부스가 대부분이라 새로 문 연 가게가 아니다.
@@ -672,7 +733,8 @@ def main():
     seen_opened = load_seen(DATA_DIR / "seen.json")
     seen_changed = load_seen(DATA_DIR / "seen-changed.json")
     stamp_history(opened, seen_opened, today.isoformat(), mark_recovered=True)
-    stamp_history(changed, seen_changed, today.isoformat())
+    stamp_history(changed, seen_changed, today.isoformat(), mark_recovered=True,
+                  recover_by="modifiedDate", known=seen_opened)
 
     # 네이버 지역 검색으로 공식 링크를 채운다. 목록이 최신순이라 앞쪽부터
     # 채워지고, 나머지는 다음 회차에 이어서 본다.
