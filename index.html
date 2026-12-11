@@ -489,7 +489,6 @@
         <option value="즉석판매제조가공업">즉석판매제조가공(로스팅·수제청·디저트·반찬 등)</option>
         <option value="small">면적이 작게 적힌 곳 (10㎡ 미만 · 다시 보기)</option>
         <option value="recovered">놓쳤다가 되찾은 곳 · 전국 자료에만 있는 곳</option>
-        <option value="gapdays">자료가 비었던 날 신고한 곳 (빈 수집날)</option>
       </select>
       <select id="monthFilter" class="field"><option value="">전체 기간</option></select>
       <button type="button" class="multi-btn" id="rangeToggle">기간검색 <span class="caret">▾</span></button>
@@ -575,6 +574,7 @@ let activeTab = "opened";
 // 간판 교체 탭에서 '바뀐 내용 아는 것만' 볼지. 탭을 옮기면 풀린다.
 let onlyKnownChanges = false;
 let onlyFresh = false;
+const GAP_DAYS = "gap-days";          // recoveredBatch에 넣으면 자료가 비었던 날 신고한(간판 교체: 바뀐) 곳만 본다
 const NATIONAL_ONLY = "national-only";  // recoveredBatch에 넣으면 전국 자료에만 있는 곳(되찾은 곳 빼고)만 본다
 let recoveredBatch = "";             // '되찾은 곳' 안내에서 고른 날(그날 되찾은 것만)
 let NOTICE = null;                   // data/notice.json — 장기 문제 알림(켜져 있을 때만 active)
@@ -1802,6 +1802,7 @@ function matches(place, f, t) {
   if (onlyFresh && !isUnseenLate(place)) return false;
   if (onlyMapped && !place.mapSeen) return false;
   if (recoveredBatch === NATIONAL_ONLY) { if (!isNationalOnly(place)) return false; }
+  else if (recoveredBatch === GAP_DAYS) { if (!gapOf(place)) return false; }
   else if (recoveredBatch && (place.recovered || {}).on !== recoveredBatch) return false;
   if (t.kind === "blog") return matchesPost(place, f);
   // 무엇이 바뀌었는지 아는 것만 보겠다고 했으면 그것만 남긴다.
@@ -2189,7 +2190,11 @@ function drawRecoveredNote(places) {
   // 서울시 자료엔 없고 전국 자료에만 있는 곳 중 위 '되찾은 곳'에 안 든 것. 처음 보는 가게가 있을 때만 띄운다.
   const nationalOnly = places.filter(isNationalOnly);
   const freshNational = nationalOnly.some(p => !seen.includes(pre + "n:" + p.id));
-  box.hidden = !fresh.length && !freshNational && !recoveredBatch;
+  // 자료가 비었던 날 신고한(간판 교체 탭: 바뀐) 곳을 버튼 하나로 모아 본다(2026-12-11 사용자 요청).
+  const gaps = (HEALTH && HEALTH.problems || []).filter(g => g.kind === "gap");
+  const gapCount = places.filter(p => gapOf(p)).length;
+  const showGap = gaps.length && !seen.includes(pre + "gap");
+  box.hidden = !fresh.length && !freshNational && !recoveredBatch && !showGap;
   if (box.hidden) return;
   box.innerHTML = "";
   const button = (text, onClick, ghost) => {
@@ -2200,18 +2205,35 @@ function drawRecoveredNote(places) {
     b.addEventListener("click", onClick);
     return b;
   };
-  const gaps = (HEALTH && HEALTH.problems || []).filter(g => g.kind === "gap");
+  const isChangedTab = activeTab === "changed";
   const where = [...new Set(gaps.map(g => `${g.category} ${fmtShort(g.from)}${g.from === g.to ? "" : "~" + fmtShort(g.to)}`
-    + (g.level === "open" ? "(아직 빔)" : `(${SOURCE_NAME[g.source] || ""} 빔 → 메움)`)))];
+    + (isChangedTab ? "" : g.level === "open" ? "(아직 빔)" : `(${SOURCE_NAME[g.source] || ""} 빔 → 메움)`)))];
   const msg = document.createElement("span");
-  msg.textContent = (Object.keys(batches).length
+  msg.textContent = isChangedTab
+    ? (gapCount
+        ? "📌 서울시 자료가 비었던 날에는 바뀐 가게도 같이 빠졌어요. 전국 자료로 되찾아 아래 목록의 바뀐 날 자리에 섞어 두었어요."
+        : "📌 서울시 자료가 비었던 날에는 바뀐 가게도 같이 빠졌어요. 다음 밤 수집 때 전국 자료로 되찾아 채워요.")
+      + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "")
+      + (gapCount ? " 골라 보기:" : "")
+    : (Object.keys(batches).length
     ? `📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`
       + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "")
     : `📌 서울시 자료엔 없고 전국 자료에만 있는 가게가 있어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`)
     + " 골라 보기:";
   msg.style.flex = "1 1 100%";
   box.append(msg);
-  const list = recoveredBatch && recoveredBatch !== NATIONAL_ONLY && !fresh.includes(recoveredBatch)
+  if (gapCount) {
+    box.append(button(`자료가 비었던 날 ${isChangedTab ? "바뀐" : "신고한"} 곳 ${gapCount}곳`, () => {
+      recoveredBatch = GAP_DAYS;
+      $("categoryFilter").value = "";
+      $("monthFilter").value = "";
+      $("fromDate").value = "";
+      $("toDate").value = "";
+      resetPaging();
+      refreshForTab();
+    }, recoveredBatch && recoveredBatch !== GAP_DAYS));
+  }
+  const list = recoveredBatch && recoveredBatch !== NATIONAL_ONLY && recoveredBatch !== GAP_DAYS && !fresh.includes(recoveredBatch)
     ? [recoveredBatch, ...fresh] : fresh;
   list.forEach(day => {
     box.append(button(`${fmtShort(day)}에 되찾은 곳 ${batches[day] || 0}곳`, () => {
@@ -2239,7 +2261,7 @@ function drawRecoveredNote(places) {
     box.append(button("← 전체 보기", () => { recoveredBatch = ""; resetPaging(); refreshForTab(); }, true));
   }
   box.append(button("✓ 다 봤어요 · 안내 닫기", () => {
-    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, ...Object.keys(batches).map(d => pre + d),
+    store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, pre + "gap", ...Object.keys(batches).map(d => pre + d),
       ...nationalOnly.map(p => pre + "n:" + p.id)])]));
     recoveredBatch = "";
     resetPaging();
@@ -2473,10 +2495,7 @@ function refreshForTab() {
     cat.dataset.mode = wantMap ? "map" : "";
     cat.value = "";
   }
-  // 간판 교체 탭에서는 '빈 날'을 바뀐 날로 본다. 이름도 그에 맞춘다.
-  const gapOpt = cat.querySelector('option[value="gapdays"]');
-  if (gapOpt) gapOpt.textContent = activeTab === "changed"
-    ? "자료가 비었던 날 바뀐 곳 (빈 수집날)" : "자료가 비었던 날 신고한 곳 (빈 수집날)";
+
   $("subtabs").hidden = !isBlog;
   [$("districtMulti"), $("bizTypeMulti"), $("categoryFilter")]
     .forEach(el => { el.hidden = isBlog; });
