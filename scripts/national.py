@@ -130,9 +130,15 @@ def _fetch(service, params, attempts=5):
             delay = min(delay * 2, 60)
 
 
-def fetch_since(category, since, stats):
+# 한 자치구·한 영업 종류에서 '최근에 고친 곳'이 이보다 많으면 원본이 통째로 다시
+# 실린 것(날짜만 일괄로 바뀜)으로 보고 그 자치구는 건너뛴다. 평소엔 수십~수백 곳이다.
+UPDATED_MAX = 4000
+
+
+def fetch_since(category, since, stats, cond="LCPMT_YMD", value=None, limit=None):
     """since(포함) 뒤로 인허가가 난 서울 가게를 영업 상태와 상관없이 모두 준다.
 
+    cond="DAT_UPDT_PNT"면 인허가일 대신 '자료를 고친 때'로 고른다(간판 교체용).
     stats에는 호출 수·건수·오류를 쌓는다. 키 오류는 SourceError로 올린다.
     한 자치구가 끝까지 실패해도 나머지는 계속 받고, 실패한 자치구를 stats에 남긴다.
     """
@@ -145,7 +151,7 @@ def fetch_since(category, since, stats):
                 "pageNo": page,
                 "numOfRows": PAGE,
                 "returnType": "json",
-                "cond[LCPMT_YMD::GTE]": since.strftime("%Y%m%d"),
+                f"cond[{cond}::GTE]": value or since.strftime("%Y%m%d"),
                 "cond[OPN_ATMY_GRP_CD::EQ]": code,
             }
             try:
@@ -157,6 +163,9 @@ def fetch_since(category, since, stats):
                                           "error": _hide_key(str(exc))[:200]})
                 break
             st["calls"] += 1
+            if limit and page == 1 and total > limit:
+                st.setdefault("tooMany", []).append({"code": code, "total": total})
+                break
             st["rows"] += len(rows)
             for row in rows:
                 row["_code"] = code
@@ -165,6 +174,17 @@ def fetch_since(category, since, stats):
                 break
             page += 1
             time.sleep(0.1)
+
+
+def fetch_updated_since(category, since, stats):
+    """since(포함) 뒤로 자료가 고쳐진 서울 가게(간판 교체 후보)를 준다.
+
+    왜 (2026-12-11): 서울시 목록이 11/6~11/23에 비었을 때 '바뀐 가게'도 같이 비었다.
+    12/4에 전국 자료로 메운 건 새 인허가뿐이라, 예전 인허가 자리에 이름만 바꿔
+    새로 연 가게(턴다운서비스 연희, 인허가 3/3 · 11월 상호 변경)는 끝내 못 봤다.
+    """
+    return fetch_since(category, since, stats, cond="DAT_UPDT_PNT",
+                       value=since.strftime("%Y%m%d") + "000000", limit=UPDATED_MAX)
 
 
 def _ymd(value):
