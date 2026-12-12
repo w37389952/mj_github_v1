@@ -1,11 +1,1347 @@
 {
-  "generatedAt": "2026-12-11T07:20:44+00:00",
+  "generatedAt": "2026-12-12T08:08:18+00:00",
   "period": {
-    "from": "2026-09-12",
-    "to": "2026-12-11"
+    "from": "2026-09-13",
+    "to": "2026-12-12"
   },
   "source": "seoul-opendata",
   "places": [
+    {
+      "id": "3010000-101-2026-00844",
+      "name": "희망도시락 행복한반찬가게",
+      "address": "서울특별시 중구 세종대로 110, 서울특별시청 (태평로1가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566567,
+      "lon": 126.978204,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-101-2026-00895",
+      "name": "홍어전문점",
+      "address": "서울특별시 마포구 망원로11길 29, 1층 7호 (망원동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "29.70",
+      "lat": 37.558941,
+      "lon": 126.906283,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00842",
+      "name": "홀썸",
+      "address": "서울특별시 중구 을지로 281 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3000000-104-2026-00171",
+      "name": "헤리트(Herit)",
+      "address": "서울특별시 종로구 효자로 19, 3,4층 (통의동)",
+      "district": "종로구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "413.96",
+      "lat": 37.577759,
+      "lon": 126.973756,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3180000-104-2026-00616",
+      "name": "행복생활에프앤비",
+      "address": "서울특별시 영등포구 경인로 846, 롯데백화점 영등포점 식품관 지하1층 (영등포동)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "백화점",
+      "phone": "",
+      "area": "6.60",
+      "lat": 37.515905,
+      "lon": 126.907372,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3060000-107-2026-00168",
+      "name": "한아름뻥튀기",
+      "address": "서울특별시 중랑구 망우로62길 57, 아랑피아노학원 1층 (망우동)",
+      "district": "중랑구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "66.00",
+      "lat": 37.596923,
+      "lon": 127.098749,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3220000-104-2026-00887",
+      "name": "피자웨이 강남본점",
+      "address": "서울특별시 강남구 테헤란로25길 59, 지하 1층 (역삼동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "02-2038-3692",
+      "area": "40.00",
+      "lat": 37.504258,
+      "lon": 127.034173,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3230000-104-2026-00558",
+      "name": "피에르 에르메 파리 롯데백화점 잠실점",
+      "address": "서울특별시 송파구 올림픽로 240, 롯데백화점 잠실점 지하1층 (잠실동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "일반조리판매",
+      "phone": "02-2016-4511",
+      "area": "9.90",
+      "lat": 37.51127,
+      "lon": 127.097937,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3020000-101-2026-00538",
+      "name": "폼므(Pmme)",
+      "address": "서울특별시 용산구 한남대로20길 61-7, 3층 (한남동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "28.71",
+      "lat": 37.535158,
+      "lon": 127.010466,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3000000-101-2026-00388",
+      "name": "폴(PAUL)",
+      "address": "서울특별시 종로구 종로3길 17, D타워 306,307호 (청진동)",
+      "district": "종로구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "214.00",
+      "lat": 37.571052,
+      "lon": 126.978929,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://www.baristapaulbassett.co.kr/Index.pb",
+        "category": "카페,디저트>카페",
+        "naverName": "폴 바셋 광화문 디타워점",
+        "lat": 37.570996,
+        "lon": 126.978915
+      }
+    },
+    {
+      "id": "3000000-121-2026-00086",
+      "name": "폴(PAUL)",
+      "address": "서울특별시 종로구 종로3길 17, D타워 306,307호 (청진동)",
+      "district": "종로구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "100.95",
+      "lat": 37.571052,
+      "lon": 126.978929,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://www.baristapaulbassett.co.kr/Index.pb",
+        "category": "카페,디저트>카페",
+        "naverName": "폴 바셋 광화문 디타워점",
+        "lat": 37.570996,
+        "lon": 126.978915
+      }
+    },
+    {
+      "id": "3050000-101-2026-00414",
+      "name": "포요",
+      "address": "서울특별시 동대문구 한천로 115, 1층 2호 (답십리동)",
+      "district": "동대문구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "29.70",
+      "lat": 37.571566,
+      "lon": 127.065346,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00843",
+      "name": "파란곳간",
+      "address": "서울특별시 중구 통일로 1, 서울역(본옥) (봉래동2가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.555941,
+      "lon": 126.971583,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3180000-101-2026-00908",
+      "name": "토실감자탕 여의도국회점",
+      "address": "서울특별시 영등포구 국회대로70길 15-1, 극동브이아이피빌딩 106호 일부호, 107호 (여의도동)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "173.07",
+      "lat": 37.529561,
+      "lon": 126.92028,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3200000-104-2026-00181",
+      "name": "코벨커피",
+      "address": "서울특별시 관악구 남부순환로216길 16, 그레이스빌 제1층 제101호 (봉천동)",
+      "district": "관악구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "17.07",
+      "lat": 37.480798,
+      "lon": 126.948856,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00847",
+      "name": "커피앤시가렛",
+      "address": "서울특별시 중구 통일로 1, 서울역(본옥) (봉래동2가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.555941,
+      "lon": 126.971583,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3050000-101-2026-00415",
+      "name": "청량 순두부",
+      "address": "서울특별시 동대문구 고산자로34길 70, 청량리역 해링턴플레이스 1층 119호 (용두동)",
+      "district": "동대문구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "49.63",
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3100000-101-2026-00452",
+      "name": "청년피자 노원점",
+      "address": "서울특별시 노원구 덕릉로 721, 105호 (중계동, 정진아트리움)",
+      "district": "노원구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "35.10",
+      "lat": 37.662016,
+      "lon": 127.075496,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-104-2026-00306",
+      "name": "청23[청이삼]",
+      "address": "서울특별시 마포구 양화로 188, 애경타워 5층 일부호 (동교동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "8.04",
+      "lat": 37.55951,
+      "lon": 126.924795,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3180000-101-2026-00909",
+      "name": "차백도 생각공장 당산점",
+      "address": "서울특별시 영등포구 영등포로 150, 생각공장 당산 1층 비113호 (당산동1가)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "43.57",
+      "lat": 37.520327,
+      "lon": 126.898302,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00840",
+      "name": "진도집",
+      "address": "서울특별시 중구 세종대로14길 26, 2층 (북창동)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "144.46",
+      "lat": 37.562688,
+      "lon": 126.978108,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00845",
+      "name": "지구커리(모우)",
+      "address": "서울특별시 중구 을지로 281 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3040000-101-2026-00415",
+      "name": "정선푸드",
+      "address": "서울특별시 광진구 자양로28길 12, 1층 2호 (구의동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "5.76",
+      "lat": 37.542219,
+      "lon": 127.084873,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3090000-101-2026-00180",
+      "name": "육회한백정",
+      "address": "서울특별시 도봉구 덕릉로60다길 43, 지상1층 (창동)",
+      "district": "도봉구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "42.00",
+      "lat": 37.637088,
+      "lon": 127.038942,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3210000-121-2026-00095",
+      "name": "웨이크랩 (WAKE LAB)",
+      "address": "서울특별시 서초구 강남대로 305, 현대렉시온 지하1층 B125호 (서초동)",
+      "district": "서초구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "14.56",
+      "lat": 37.490164,
+      "lon": 127.030626,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3210000-107-2026-00815",
+      "name": "웨이크랩 (WAKE LAB)",
+      "address": "서울특별시 서초구 강남대로 305, 현대렉시온 지하1층 B125호 (서초동)",
+      "district": "서초구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "29.16",
+      "lat": 37.490164,
+      "lon": 127.030626,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3230000-104-2026-00556",
+      "name": "우지커피 문정사옥점",
+      "address": "서울특별시 송파구 동남로 92, 1층 (문정동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "165.29",
+      "lat": 37.488766,
+      "lon": 127.121691,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-107-2026-00610",
+      "name": "오페퍼",
+      "address": "서울특별시 중구 을지로 281, 동대문디자인플라자 디자인랩 4층 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3030000-101-2026-00405",
+      "name": "오디디(ODD)",
+      "address": "서울특별시 성동구 뚝섬로5길 15, 대성빌딩 1층 (성수동1가)",
+      "district": "성동구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "161.47",
+      "lat": 37.541241,
+      "lon": 127.05068,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3110000-107-2026-00215",
+      "name": "영미네 반찬",
+      "address": "서울특별시 은평구 응암로14길 15-5, 1층 (응암동)",
+      "district": "은평구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "13.20",
+      "lat": 37.590371,
+      "lon": 126.918846,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3180000-104-2026-00617",
+      "name": "영등포시니어클럽(라면상회)",
+      "address": "서울특별시 영등포구 영중로 119, 리마크빌 영등포 1층 공공기여시설호 (영등포동8가)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "일반조리판매",
+      "phone": "",
+      "area": "52.68",
+      "lat": 37.52673,
+      "lon": 126.905036,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3220000-104-2026-00890",
+      "name": "아롱이네 디저트",
+      "address": "서울특별시 강남구 테헤란로13길 8-5, 블루-b 지상1층 (역삼동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.500463,
+      "lon": 127.032892,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-101-2026-00901",
+      "name": "스쿨푸드연희점",
+      "address": "서울특별시 마포구 동교로38길 35, 2층 (연남동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "분식",
+      "phone": "",
+      "area": "85.00",
+      "lat": 37.561318,
+      "lon": 126.925792,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00841",
+      "name": "스쿠퍼",
+      "address": "서울특별시 중구 퇴계로76길 66, 1층 (신당동)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "28.00",
+      "lat": 37.562508,
+      "lon": 127.014413,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3120000-101-2026-00421",
+      "name": "순간",
+      "address": "서울특별시 서대문구 세무서길 53, 1층 (홍제동)",
+      "district": "서대문구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "9.20",
+      "lat": 37.590313,
+      "lon": 126.946073,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-101-2026-00900",
+      "name": "생마차 합정점",
+      "address": "서울특별시 마포구 독막로 56, 1층 일부호 (합정동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "125.62",
+      "lat": 37.547547,
+      "lon": 126.919435,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "",
+        "category": "술집>이자카야",
+        "naverName": "생마차 합정점",
+        "lat": 37.547714,
+        "lon": 126.919463
+      }
+    },
+    {
+      "id": "3010000-107-2026-00609",
+      "name": "뺑드빱바",
+      "address": "서울특별시 중구 을지로 281, 동대문디자인플라자 디자인랩 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-107-2026-00611",
+      "name": "비스킷 플로어",
+      "address": "서울특별시 중구 을지로 281, 동대문디자인플라자 디자인랩 4층 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-104-2026-00418",
+      "name": "브루잉 세레모니",
+      "address": "서울특별시 중구 을지로 281, 동대문디자인플라자 디자인랩 4층 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3230000-104-2026-00555",
+      "name": "붕어로94",
+      "address": "서울특별시 송파구 올림픽로 300, 롯데월드타워앤드롯데월드몰 지하1층 (신천동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.513085,
+      "lon": 127.103431,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3220000-101-2026-01329",
+      "name": "뱅새",
+      "address": "서울특별시 강남구 도산대로75길 25, 지하1층 (청담동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "02-515-7525",
+      "area": "105.90",
+      "lat": 37.525709,
+      "lon": 127.04535,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3040000-104-2026-00190",
+      "name": "바나프레소 자양사거리점",
+      "address": "서울특별시 광진구 자양로15길 6, 1층 (자양동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "23.00",
+      "lat": 37.536042,
+      "lon": 127.083193,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00848",
+      "name": "밀집",
+      "address": "서울특별시 중구 을지로 281 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00839",
+      "name": "미학당",
+      "address": "서울특별시 중구 을지로 281 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-101-2026-00899",
+      "name": "미나미소",
+      "address": "서울특별시 마포구 와우산로29바길 24, 1층 101호 (서교동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "64.31",
+      "lat": 37.55547,
+      "lon": 126.925581,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3040000-101-2026-00417",
+      "name": "미가",
+      "address": "서울특별시 광진구 뚝섬로54길 7, 1층 (자양동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "65.34",
+      "lat": 37.531195,
+      "lon": 127.080922,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://www.instagram.com/miga_zip",
+        "category": "쇼핑,유통>반찬가게",
+        "naverName": "미가집 프리미엄 반찬 편집샵",
+        "lat": 37.531213,
+        "lon": 127.080924
+      }
+    },
+    {
+      "id": "3130000-101-2026-00897",
+      "name": "무재보시",
+      "address": "서울특별시 마포구 월드컵로25길 98, 1층 일부호 (망원동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "26.40",
+      "lat": 37.557449,
+      "lon": 126.902365,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3070000-121-2026-00031",
+      "name": "무드 앤 커피(mood n coffee)",
+      "address": "서울특별시 성북구 보문로32길 84, 지하1층 (동선동2가)",
+      "district": "성북구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "3.99",
+      "lat": 37.590385,
+      "lon": 127.020762,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://www.instagram.com/mood_n_coffee",
+        "category": "음식점>카페,디저트",
+        "naverName": "무드앤커피",
+        "lat": 37.590423,
+        "lon": 127.020748
+      }
+    },
+    {
+      "id": "3150000-101-2026-00650",
+      "name": "모네모네",
+      "address": "서울특별시 강서구 월정로28길 10, 1층 101호 (화곡동)",
+      "district": "강서구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "15.00",
+      "lat": 37.532903,
+      "lon": 126.837268,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3190000-121-2026-00024",
+      "name": "메가번",
+      "address": "서울특별시 동작구 사당로 지하 310, 이수역(7호선) 736-310호 (사당동)",
+      "district": "동작구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "27.22",
+      "lat": 37.485153,
+      "lon": 126.98116,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3020000-107-2026-00196",
+      "name": "머스타드 한남",
+      "address": "서울특별시 용산구 한남대로27가길 13, 5층 (한남동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.537405,
+      "lon": 127.003028,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-121-2026-00062",
+      "name": "리암스",
+      "address": "서울특별시 중구 남대문로 81, 롯데백화점 본점 지하1층 (소공동)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.564792,
+      "lon": 126.981089,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3000000-107-2026-00193",
+      "name": "르피노 베이크 하우스(LePino Bake Haus)",
+      "address": "서울특별시 종로구 북촌로4길 12, 1층 (재동)",
+      "district": "종로구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.579092,
+      "lon": 126.985888,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://www.instagram.com/lepinobakehaus_official/",
+        "category": "카페,디저트>베이커리",
+        "naverName": "르피노베이크하우스",
+        "lat": 37.579168,
+        "lon": 126.985884
+      }
+    },
+    {
+      "id": "3130000-101-2026-00898",
+      "name": "떡의작품 합정역점",
+      "address": "서울특별시 마포구 독막로 4, 1층 좌측호 (합정동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "분식",
+      "phone": "",
+      "area": "36.00",
+      "lat": 37.548644,
+      "lon": 126.913964,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3150000-101-2026-00652",
+      "name": "듬뿍피자",
+      "address": "서울특별시 강서구 가로공원로 233, 1층 101호 (화곡동, 뉴파인아파트)",
+      "district": "강서구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "47.76",
+      "lat": 37.538504,
+      "lon": 126.841441,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://www.instagram.com/deumppuck_pizza_official?igsh=ZGRscG02ZGp4Y3Jy",
+        "category": "음식점>피자",
+        "naverName": "치즈듬뿍토핑듬뿍듬뿍피자 본점",
+        "lat": 37.538423,
+        "lon": 126.841387
+      }
+    },
+    {
+      "id": "3020000-101-2026-00539",
+      "name": "데이오프데이 로스터스",
+      "address": "서울특별시 용산구 한강대로48길 25, 리슈빌딩 1층 103호 (한강로2가)",
+      "district": "용산구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "30.03",
+      "lat": 37.531277,
+      "lon": 126.971882,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3050000-107-2026-00203",
+      "name": "더원씨푸드주식회사",
+      "address": "서울특별시 동대문구 고미술로 49, 이마트에브리데이 답십리점 지하1층 (답십리동)",
+      "district": "동대문구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.567554,
+      "lon": 127.053291,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3040000-101-2026-00416",
+      "name": "다이닝랩스F&B",
+      "address": "서울특별시 광진구 광나루로 438, 1층 (화양동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "일식",
+      "phone": "",
+      "area": "50.00",
+      "lat": 37.545515,
+      "lon": 127.078017,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3210000-107-2026-00816",
+      "name": "농업회사법인두래유한회사",
+      "address": "서울특별시 서초구 잠원로 51, 킴스클럽 식품관 지하1층 (잠원동)",
+      "district": "서초구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.50938,
+      "lon": 127.007309,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-101-2026-00846",
+      "name": "녹기전에",
+      "address": "서울특별시 중구 통일로 1, 서울역(본옥) (봉래동2가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.555941,
+      "lon": 126.971583,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-121-2026-00061",
+      "name": "네모네",
+      "address": "서울특별시 중구 남대문로 81, 롯데백화점 본점 식품관 지하1층 (소공동)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.564792,
+      "lon": 126.981089,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3230000-101-2026-00820",
+      "name": "낙원타코 잠실",
+      "address": "서울특별시 송파구 올림픽로 269, 캐슬플라자 1층 (신천동, 롯데캐슬골드)",
+      "district": "송파구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "외국음식전문점(인도,태국등)",
+      "phone": "02-420-1540",
+      "area": "166.31",
+      "lat": 37.514438,
+      "lon": 127.100733,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3220000-101-2026-01331",
+      "name": "나카마",
+      "address": "서울특별시 강남구 강남대로156길 31-8, 지상 1층 (신사동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "53.99",
+      "lat": 37.519261,
+      "lon": 127.021523,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3000000-101-2026-00389",
+      "name": "나인원세븐(nine.one.seven)",
+      "address": "서울특별시 종로구 율곡로19길 33-13, 1층 102호 (이화동)",
+      "district": "종로구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "66.12",
+      "lat": 37.577133,
+      "lon": 127.006265,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3200000-104-2026-00180",
+      "name": "나따오비까",
+      "address": "서울특별시 관악구 봉천로 209, 롯데백화점 B2층 (봉천동)",
+      "district": "관악구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "백화점",
+      "phone": "",
+      "area": "2.12",
+      "lat": 37.490521,
+      "lon": 126.925049,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-107-2026-00612",
+      "name": "꼭지농원",
+      "address": "서울특별시 중구 을지로 281 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3110000-101-2026-00408",
+      "name": "깨복이 연신내점",
+      "address": "서울특별시 은평구 연서로 225, 1층 (갈현동)",
+      "district": "은평구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "157.92",
+      "lat": 37.618623,
+      "lon": 126.91999,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3010000-104-2026-00417",
+      "name": "궁떡 이마트 청계천점",
+      "address": "서울특별시 중구 청계천로 400, 메가몰동 지하2층 (황학동, 롯데캐슬베네치아)",
+      "district": "중구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.570961,
+      "lon": 127.021434,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3140000-101-2026-00423",
+      "name": "국밥백서 목동점",
+      "address": "서울특별시 양천구 목동중앙본로 49, 1층 103호,105호 (목동, 해피빌(Happyville))",
+      "district": "양천구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "냉면집",
+      "phone": "",
+      "area": "39.28",
+      "lat": 37.54032,
+      "lon": 126.868668,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-107-2026-00343",
+      "name": "경기떡집",
+      "address": "서울특별시 마포구 동교로9길 24, 1층 (망원동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "118.30",
+      "lat": 37.555039,
+      "lon": 126.910302,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3030000-101-2026-00406",
+      "name": "37.5시그니처 신금호점",
+      "address": "서울특별시 성동구 금호산길 63, 금호새마을금고 회관 6층 (금호동2가)",
+      "district": "성동구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "02-711-3705",
+      "area": "95.30",
+      "lat": 37.553983,
+      "lon": 127.019328,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
+    {
+      "id": "3130000-101-2026-00896",
+      "name": "231호프",
+      "address": "서울특별시 마포구 방울내로 68, 1층 일부호 (망원동)",
+      "district": "마포구",
+      "licenseDate": "2026-12-10",
+      "modifiedDate": "2026-12-10",
+      "category": "일반음식점",
+      "bizType": "호프/통닭",
+      "phone": "",
+      "area": "82.47",
+      "lat": 37.559972,
+      "lon": 126.903114,
+      "src": "sn",
+      "firstSeen": "2026-12-12",
+      "updatedSeen": "2026-12-12",
+      "naver": {}
+    },
     {
       "id": "3120000-104-2026-00214",
       "name": "후쿠사야 카스테라",
@@ -19,10 +1355,9 @@
       "area": "6.00",
       "lat": 37.556139,
       "lon": 126.935884,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00598",
@@ -37,10 +1372,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3070000-101-2026-00464",
@@ -57,8 +1391,7 @@
       "lon": 127.014659,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3080000-101-2026-00380",
@@ -75,8 +1408,7 @@
       "lon": 127.024457,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3000000-121-2026-00085",
@@ -115,10 +1447,9 @@
       "area": "5.80",
       "lat": 37.477542,
       "lon": 126.932963,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3220000-101-2026-01325",
@@ -135,8 +1466,7 @@
       "lon": 127.036497,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3190000-101-2026-00237",
@@ -153,8 +1483,7 @@
       "lon": 126.980463,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00600",
@@ -169,10 +1498,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3150000-101-2026-00649",
@@ -189,8 +1517,7 @@
       "lon": 126.839694,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-101-2026-00838",
@@ -207,8 +1534,7 @@
       "lon": 127.007732,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3180000-104-2026-00614",
@@ -223,10 +1549,9 @@
       "area": "422.70",
       "lat": 37.517057,
       "lon": 126.90334,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00607",
@@ -241,10 +1566,9 @@
       "area": "3.00",
       "lat": 37.560405,
       "lon": 126.981025,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3080000-101-2026-00379",
@@ -261,8 +1585,7 @@
       "lon": 127.027018,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-104-2026-00416",
@@ -277,10 +1600,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3180000-101-2026-00906",
@@ -297,8 +1619,7 @@
       "lon": 126.900531,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3000000-107-2026-00191",
@@ -313,7 +1634,7 @@
       "area": "15.52",
       "lat": 37.572546,
       "lon": 126.981823,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
       "updatedSeen": "2026-12-11",
       "naver": {
@@ -337,10 +1658,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3220000-104-2026-00884",
@@ -355,10 +1675,9 @@
       "area": "153.07",
       "lat": 37.509031,
       "lon": 127.060891,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3230000-101-2026-00819",
@@ -375,8 +1694,7 @@
       "lon": 127.103431,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-104-2026-00411",
@@ -391,10 +1709,9 @@
       "area": "3.00",
       "lat": 37.556013,
       "lon": 126.969436,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3180000-104-2026-00615",
@@ -409,10 +1726,9 @@
       "area": "3.30",
       "lat": 37.515905,
       "lon": 126.907372,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3170000-101-2026-00256",
@@ -429,8 +1745,7 @@
       "lon": 126.901641,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3140000-101-2026-00422",
@@ -447,8 +1762,7 @@
       "lon": 126.858007,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-101-2026-00835",
@@ -465,8 +1779,7 @@
       "lon": 126.99164,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00601",
@@ -481,10 +1794,9 @@
       "area": "3.00",
       "lat": 37.569366,
       "lon": 127.009377,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00605",
@@ -499,10 +1811,9 @@
       "area": "3.00",
       "lat": 37.569366,
       "lon": 127.009377,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3200000-101-2026-00548",
@@ -519,8 +1830,7 @@
       "lon": 126.938048,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3050000-104-2026-00198",
@@ -535,10 +1845,9 @@
       "area": "99.91",
       "lat": 37.603075,
       "lon": 127.061725,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3110000-101-2026-00406",
@@ -555,8 +1864,7 @@
       "lon": 126.915111,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3130000-101-2026-00894",
@@ -573,8 +1881,7 @@
       "lon": 126.923695,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-101-2026-00836",
@@ -591,8 +1898,7 @@
       "lon": 126.968807,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3220000-101-2026-01326",
@@ -609,8 +1915,7 @@
       "lon": 127.040988,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-104-2026-00412",
@@ -625,10 +1930,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00604",
@@ -643,10 +1947,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3040000-104-2026-00188",
@@ -659,10 +1962,9 @@
       "bizType": "기타 휴게음식점",
       "phone": "",
       "area": "3.30",
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00599",
@@ -677,10 +1979,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3060000-104-2026-00111",
@@ -695,10 +1996,9 @@
       "area": "25.00",
       "lat": 37.609871,
       "lon": 127.076345,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3110000-101-2026-00405",
@@ -715,8 +2015,7 @@
       "lon": 126.920745,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3200000-107-2026-00194",
@@ -731,10 +2030,9 @@
       "area": "6.00",
       "lat": 37.488083,
       "lon": 126.925835,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3200000-101-2026-00549",
@@ -751,8 +2049,7 @@
       "lon": 126.938048,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-101-2026-00832",
@@ -769,8 +2066,7 @@
       "lon": 127.009913,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00606",
@@ -785,10 +2081,9 @@
       "area": "3.00",
       "lat": 37.564792,
       "lon": 126.981089,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3090000-104-2026-00086",
@@ -803,10 +2098,9 @@
       "area": "23.00",
       "lat": 37.648648,
       "lon": 127.034323,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3180000-101-2026-00905",
@@ -823,8 +2117,7 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3060000-101-2026-00330",
@@ -841,8 +2134,7 @@
       "lon": 127.08669,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00603",
@@ -857,10 +2149,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3030000-107-2026-00325",
@@ -875,10 +2166,9 @@
       "area": "45.36",
       "lat": 37.547189,
       "lon": 127.041119,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00602",
@@ -893,10 +2183,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3130000-104-2026-00305",
@@ -911,7 +2200,7 @@
       "area": "30.01",
       "lat": 37.555438,
       "lon": 126.931356,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
       "updatedSeen": "2026-12-11",
       "naver": {
@@ -937,8 +2226,7 @@
       "lon": 126.947722,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3040000-107-2026-00268",
@@ -951,10 +2239,9 @@
       "bizType": "즉석판매제조가공업",
       "phone": "",
       "area": "3.30",
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3070000-104-2026-00241",
@@ -969,7 +2256,7 @@
       "area": "36.00",
       "lat": 37.593496,
       "lon": 127.000481,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
       "updatedSeen": "2026-12-11",
       "naver": {
@@ -979,24 +2266,6 @@
         "lat": 37.593495,
         "lon": 127.000427
       }
-    },
-    {
-      "id": "3190000-107-2026-00147",
-      "name": "믿음식품",
-      "address": "서울특별시 동작구 상도로30길 40, 상도2차두산위브트레지움아파트 상가 GS더프레시 동작구청점 1층 (상도동, 상도2차두산위브트레지움아파트)",
-      "district": "동작구",
-      "licenseDate": "2026-12-09",
-      "modifiedDate": "2026-12-09",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.30",
-      "lat": 37.503862,
-      "lon": 126.942774,
-      "src": "n",
-      "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
     },
     {
       "id": "3220000-107-2026-00692",
@@ -1011,10 +2280,26 @@
       "area": "3.30",
       "lat": 37.523489,
       "lon": 127.025301,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
+    },
+    {
+      "id": "3190000-107-2026-00147",
+      "name": "믿음식품",
+      "address": "서울특별시 동작구 상도로30길 40, 상도2차두산위브트레지움아파트 상가 GS더프레시 동작구청점 1층 (상도동, 상도2차두산위브트레지움아파트)",
+      "district": "동작구",
+      "licenseDate": "2026-12-09",
+      "modifiedDate": "2026-12-09",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.503862,
+      "lon": 126.942774,
+      "src": "sn",
+      "firstSeen": "2026-12-11",
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3130000-101-2026-00893",
@@ -1031,8 +2316,7 @@
       "lon": 126.919239,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3140000-101-2026-00421",
@@ -1049,8 +2333,7 @@
       "lon": 126.870436,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-101-2026-00837",
@@ -1067,8 +2350,7 @@
       "lon": 127.009913,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00608",
@@ -1083,10 +2365,9 @@
       "area": "3.36",
       "lat": 37.565921,
       "lon": 127.017425,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-104-2026-00413",
@@ -1101,10 +2382,9 @@
       "area": "31.13",
       "lat": 37.566103,
       "lon": 126.988011,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3220000-107-2026-00693",
@@ -1119,10 +2399,9 @@
       "area": "47.03",
       "lat": 37.520108,
       "lon": 127.051405,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3200000-107-2026-00196",
@@ -1137,7 +2416,7 @@
       "area": "5.00",
       "lat": 37.481208,
       "lon": 126.942359,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
       "updatedSeen": "2026-12-11",
       "naver": {
@@ -1163,8 +2442,7 @@
       "lon": 127.009913,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-107-2026-00597",
@@ -1179,10 +2457,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3120000-101-2026-00420",
@@ -1199,8 +2476,7 @@
       "lon": 126.929065,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-104-2026-00415",
@@ -1215,10 +2491,9 @@
       "area": "3.00",
       "lat": 37.566883,
       "lon": 127.009913,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3020000-101-2026-00536",
@@ -1235,8 +2510,7 @@
       "lon": 126.995492,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3140000-101-2026-00420",
@@ -1253,8 +2527,7 @@
       "lon": 126.862318,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3010000-101-2026-00834",
@@ -1271,8 +2544,7 @@
       "lon": 127.009913,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3220000-101-2026-01328",
@@ -1313,8 +2585,7 @@
       "lon": 126.900531,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3220000-107-2026-00694",
@@ -1329,7 +2600,7 @@
       "area": "30.20",
       "lat": 37.50621,
       "lon": 127.049558,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-12-11",
       "updatedSeen": "2026-12-11",
       "naver": {
@@ -1355,8 +2626,7 @@
       "lon": 126.833939,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3200000-101-2026-00547",
@@ -1373,8 +2643,7 @@
       "lon": 126.938048,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3240000-101-2026-00425",
@@ -1389,8 +2658,7 @@
       "area": "16.77",
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3110000-101-2026-00407",
@@ -1407,8 +2675,7 @@
       "lon": 126.929005,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3180000-101-2026-00898",
@@ -1425,7 +2692,8 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3010000-104-2026-00410",
@@ -1442,7 +2710,8 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00902",
@@ -1459,7 +2728,8 @@
       "lon": 126.893918,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3090000-104-2026-00083",
@@ -1476,7 +2746,8 @@
       "lon": 127.014897,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00613",
@@ -1493,7 +2764,8 @@
       "lon": 126.919076,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00612",
@@ -1510,7 +2782,8 @@
       "lon": 126.919076,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3120000-101-2026-00419",
@@ -1527,7 +2800,8 @@
       "lon": 126.915382,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00403",
@@ -1544,7 +2818,8 @@
       "lon": 126.913535,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00404",
@@ -1561,7 +2836,8 @@
       "lon": 126.912317,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3050000-101-2026-00413",
@@ -1602,7 +2878,8 @@
       "lon": 127.024635,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3240000-101-2026-00422",
@@ -1619,7 +2896,8 @@
       "lon": 127.169816,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3240000-101-2026-00423",
@@ -1636,7 +2914,8 @@
       "lon": 127.141954,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3090000-104-2026-00085",
@@ -1653,7 +2932,8 @@
       "lon": 127.044736,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00385",
@@ -1670,7 +2950,8 @@
       "lon": 126.975934,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3150000-104-2026-00289",
@@ -1687,7 +2968,8 @@
       "lon": 126.823089,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3020000-101-2026-00535",
@@ -1704,8 +2986,7 @@
       "lon": 126.992996,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3150000-101-2026-00646",
@@ -1722,7 +3003,8 @@
       "lon": 126.844586,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3150000-101-2026-00645",
@@ -1739,7 +3021,8 @@
       "lon": 126.836056,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3010000-107-2026-00596",
@@ -1756,7 +3039,8 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00386",
@@ -1773,7 +3057,8 @@
       "lon": 126.985668,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3010000-101-2026-00831",
@@ -1790,7 +3075,8 @@
       "lon": 127.005717,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00402",
@@ -1807,7 +3093,8 @@
       "lon": 126.916493,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00387",
@@ -1824,7 +3111,8 @@
       "lon": 126.980866,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-107-2026-00187",
@@ -1841,8 +3129,7 @@
       "lon": 126.980866,
       "src": "sn",
       "firstSeen": "2026-12-11",
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3150000-101-2026-00647",
@@ -1859,7 +3146,8 @@
       "lon": 126.832098,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00900",
@@ -1876,7 +3164,8 @@
       "lon": 126.930731,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00899",
@@ -1893,7 +3182,8 @@
       "lon": 126.930731,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-107-2026-00188",
@@ -1934,7 +3224,8 @@
       "lon": 127.100157,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3240000-104-2026-00288",
@@ -1951,7 +3242,8 @@
       "lon": 127.123452,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3210000-104-2026-00536",
@@ -1968,7 +3260,8 @@
       "lon": 127.010575,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3210000-104-2026-00535",
@@ -1985,7 +3278,8 @@
       "lon": 127.011513,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3200000-104-2026-00178",
@@ -2002,7 +3296,8 @@
       "lon": 126.947086,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00880",
@@ -2043,7 +3338,8 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3160000-101-2026-00354",
@@ -2060,7 +3356,8 @@
       "lon": 126.872656,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-104-2026-00239",
@@ -2077,7 +3374,8 @@
       "lon": 127.028725,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00904",
@@ -2094,7 +3392,8 @@
       "lon": 126.902942,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3200000-101-2026-00546",
@@ -2111,7 +3410,8 @@
       "lon": 126.965085,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01323",
@@ -2128,7 +3428,14 @@
       "lon": 127.050934,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {
+        "link": "",
+        "category": "음식점>한식",
+        "naverName": "아센",
+        "lat": 37.511189,
+        "lon": 127.050838
+      }
     },
     {
       "id": "3210000-101-2026-00570",
@@ -2145,7 +3452,8 @@
       "lon": 127.028552,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3090000-107-2026-00250",
@@ -2162,7 +3470,8 @@
       "lon": 127.034698,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3010000-107-2026-00595",
@@ -2179,7 +3488,8 @@
       "lon": 127.009913,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00901",
@@ -2196,7 +3506,8 @@
       "lon": 126.894891,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00402",
@@ -2213,7 +3524,8 @@
       "lon": 127.05514,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00892",
@@ -2230,7 +3542,8 @@
       "lon": 126.949975,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3150000-101-2026-00648",
@@ -2247,7 +3560,39 @@
       "lon": 126.825022,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
+    },
+    {
+      "id": "3020000-104-2026-00264",
+      "name": "사진으로그리는내세상",
+      "address": "서울특별시 용산구 만리재로 152-1, 2층 (서계동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-08",
+      "modifiedDate": "2026-12-10",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "35.00",
+      "lat": 37.552514,
+      "lon": 126.96397,
+      "src": "sn",
+      "firstSeen": "2026-12-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "링거"
+        }
+      ],
+      "updatedSeen": "2026-12-12",
+      "naver": {
+        "link": "https://smartstore.naver.com/bitbaraen",
+        "category": "지원,대행>전시,행사대행",
+        "naverName": "링거",
+        "lat": 37.552545,
+        "lon": 126.963979
+      }
     },
     {
       "id": "3010000-107-2026-00594",
@@ -2264,7 +3609,8 @@
       "lon": 127.009913,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3200000-107-2026-00192",
@@ -2305,7 +3651,8 @@
       "lon": 127.053085,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3090000-101-2026-00179",
@@ -2322,7 +3669,8 @@
       "lon": 127.032633,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3130000-107-2026-00341",
@@ -2363,7 +3711,8 @@
       "lon": 127.031142,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-104-2026-00170",
@@ -2380,7 +3729,8 @@
       "lon": 127.001474,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3100000-101-2026-00451",
@@ -2397,31 +3747,8 @@
       "lon": 127.077806,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
-    },
-    {
-      "id": "3020000-104-2026-00264",
-      "name": "링거",
-      "address": "서울특별시 용산구 만리재로 152-1, 2층 (서계동)",
-      "district": "용산구",
-      "licenseDate": "2026-12-08",
-      "modifiedDate": "2026-12-08",
-      "category": "휴게음식점",
-      "bizType": "기타 휴게음식점",
-      "phone": "",
-      "area": "35.00",
-      "lat": 37.552514,
-      "lon": 126.96397,
-      "src": "sn",
-      "firstSeen": "2026-12-10",
       "updatedSeen": "2026-12-10",
-      "naver": {
-        "link": "https://smartstore.naver.com/bitbaraen",
-        "category": "지원,대행>전시,행사대행",
-        "naverName": "링거",
-        "lat": 37.552545,
-        "lon": 126.963979
-      }
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00329",
@@ -2438,7 +3765,8 @@
       "lon": 127.083341,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-121-2026-00030",
@@ -2455,7 +3783,8 @@
       "lon": 127.028725,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3210000-101-2026-00571",
@@ -2472,7 +3801,8 @@
       "lon": 127.027091,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3040000-104-2026-00185",
@@ -2489,7 +3819,8 @@
       "lon": 127.067885,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3040000-104-2026-00187",
@@ -2506,7 +3837,8 @@
       "lon": 127.067885,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3040000-104-2026-00186",
@@ -2523,7 +3855,8 @@
       "lon": 127.067885,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3080000-101-2026-00377",
@@ -2540,7 +3873,8 @@
       "lon": 127.026161,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3050000-101-2026-00412",
@@ -2557,7 +3891,8 @@
       "lon": 127.056074,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3190000-104-2026-00110",
@@ -2574,7 +3909,8 @@
       "lon": 126.920663,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01322",
@@ -2591,7 +3927,8 @@
       "lon": 127.054651,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3080000-101-2026-00378",
@@ -2608,7 +3945,8 @@
       "lon": 127.025001,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00404",
@@ -2625,7 +3963,8 @@
       "lon": 127.054489,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00403",
@@ -2642,7 +3981,8 @@
       "lon": 127.020409,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3080000-101-2026-00376",
@@ -2659,7 +3999,8 @@
       "lon": 127.026161,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-104-2026-00238",
@@ -2676,7 +4017,8 @@
       "lon": 127.028725,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3020000-104-2026-00265",
@@ -2693,7 +4035,8 @@
       "lon": 126.959846,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3090000-101-2026-00177",
@@ -2710,8 +4053,7 @@
       "lon": 127.046898,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3230000-101-2026-00818",
@@ -2728,8 +4070,7 @@
       "lon": 127.117345,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3090000-107-2026-00247",
@@ -2746,7 +4087,8 @@
       "lon": 127.039305,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00896",
@@ -2763,8 +4105,7 @@
       "lon": 126.924913,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3140000-104-2026-00258",
@@ -2781,7 +4122,8 @@
       "lon": 126.864603,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3000000-104-2026-00169",
@@ -2822,8 +4164,7 @@
       "lon": 127.055394,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3050000-107-2026-00201",
@@ -2840,7 +4181,8 @@
       "lon": 127.053291,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3130000-104-2026-00304",
@@ -2857,7 +4199,8 @@
       "lon": 126.890778,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00610",
@@ -2874,7 +4217,8 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3010000-104-2026-00408",
@@ -2891,7 +4235,8 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00327",
@@ -2908,8 +4253,7 @@
       "lon": 127.082673,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3200000-101-2026-00545",
@@ -2926,8 +4270,7 @@
       "lon": 126.953358,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3080000-104-2026-00137",
@@ -2944,7 +4287,8 @@
       "lon": 127.038378,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3080000-104-2026-00138",
@@ -2961,7 +4305,8 @@
       "lon": 127.027262,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3130000-104-2026-00302",
@@ -2978,7 +4323,8 @@
       "lon": 126.919176,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00897",
@@ -2995,8 +4341,7 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3130000-104-2026-00301",
@@ -3013,7 +4358,8 @@
       "lon": 126.925977,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-101-2026-00463",
@@ -3030,8 +4376,7 @@
       "lon": 127.041608,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3080000-107-2026-00223",
@@ -3048,7 +4393,8 @@
       "lon": 127.029772,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01317",
@@ -3065,8 +4411,7 @@
       "lon": 127.057467,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3160000-101-2026-00353",
@@ -3083,8 +4428,7 @@
       "lon": 126.846195,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3010000-104-2026-00409",
@@ -3125,8 +4469,7 @@
       "lon": 127.06253,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3210000-104-2026-00534",
@@ -3143,7 +4486,8 @@
       "lon": 126.992855,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3210000-104-2026-00533",
@@ -3160,7 +4504,8 @@
       "lon": 127.005876,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-107-2026-00271",
@@ -3177,7 +4522,8 @@
       "lon": 127.015057,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00535",
@@ -3194,7 +4540,8 @@
       "lon": 127.103431,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00815",
@@ -3211,8 +4558,7 @@
       "lon": 127.126281,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3060000-101-2026-00328",
@@ -3229,8 +4575,7 @@
       "lon": 127.084654,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3200000-101-2026-00544",
@@ -3247,8 +4592,7 @@
       "lon": 126.92964,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3090000-101-2026-00176",
@@ -3265,8 +4609,7 @@
       "lon": 127.038617,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3010000-101-2026-00829",
@@ -3283,8 +4626,7 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3080000-104-2026-00136",
@@ -3301,7 +4643,8 @@
       "lon": 127.028839,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-107-2026-00272",
@@ -3318,7 +4661,8 @@
       "lon": 127.020035,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00533",
@@ -3383,7 +4727,8 @@
       "lon": 126.928589,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3200000-104-2026-00177",
@@ -3400,7 +4745,8 @@
       "lon": 126.928021,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00817",
@@ -3417,8 +4763,7 @@
       "lon": 127.082646,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3030000-107-2026-00324",
@@ -3435,7 +4780,8 @@
       "lon": 127.055857,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01314",
@@ -3452,8 +4798,7 @@
       "lon": 127.086028,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3210000-101-2026-00568",
@@ -3470,8 +4815,7 @@
       "lon": 127.025275,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3230000-101-2026-00816",
@@ -3512,7 +4856,8 @@
       "lon": 127.040284,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3130000-104-2026-00299",
@@ -3553,7 +4898,8 @@
       "lon": 126.936392,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00895",
@@ -3570,8 +4916,7 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3150000-104-2026-00288",
@@ -3588,7 +4933,8 @@
       "lon": 126.864981,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3210000-101-2026-00569",
@@ -3629,8 +4975,7 @@
       "lon": 127.04864,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3080000-101-2026-00375",
@@ -3671,7 +5016,8 @@
       "lon": 127.038256,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00401",
@@ -3688,8 +5034,7 @@
       "lon": 126.927118,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3010000-101-2026-00830",
@@ -3706,8 +5051,7 @@
       "lon": 126.98423,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3220000-101-2026-01316",
@@ -3772,8 +5116,7 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09",
-      "naver": {}
+      "updatedSeen": "2026-12-09"
     },
     {
       "id": "3180000-104-2026-00611",
@@ -3790,7 +5133,8 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3010000-107-2026-00592",
@@ -3807,7 +5151,8 @@
       "lon": 127.021434,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3110000-104-2026-00168",
@@ -3822,7 +5167,8 @@
       "area": "353.33",
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3110000-107-2026-00212",
@@ -3839,7 +5185,8 @@
       "lon": 126.929005,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-107-2026-00683",
@@ -3854,8 +5201,7 @@
       "area": "6.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-101-2026-00811",
@@ -3870,8 +5216,7 @@
       "area": "75.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3240000-107-2026-00576",
@@ -3886,8 +5231,7 @@
       "area": "8.91",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3180000-104-2026-00608",
@@ -3902,8 +5246,7 @@
       "area": "60.90",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3200000-104-2026-00175",
@@ -3918,8 +5261,7 @@
       "area": "85.80",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-107-2026-00685",
@@ -3934,8 +5276,7 @@
       "area": "6.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3150000-101-2026-00643",
@@ -3972,8 +5313,7 @@
       "area": "7.50",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3200000-101-2026-00543",
@@ -3988,8 +5328,7 @@
       "area": "23.43",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3200000-101-2026-00542",
@@ -4004,8 +5343,7 @@
       "area": "23.43",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3050000-101-2026-00411",
@@ -4020,8 +5358,7 @@
       "area": "16.50",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01311",
@@ -4036,8 +5373,7 @@
       "area": "28.50",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3240000-101-2026-00419",
@@ -4074,8 +5410,7 @@
       "area": "249.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3210000-101-2026-00566",
@@ -4112,8 +5447,7 @@
       "area": "42.55",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3150000-101-2026-00641",
@@ -4128,8 +5462,7 @@
       "area": "30.60",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-101-2026-00813",
@@ -4144,8 +5477,7 @@
       "area": "88.81",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3180000-104-2026-00609",
@@ -4160,8 +5492,7 @@
       "area": "59.28",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-107-2026-00681",
@@ -4176,8 +5507,7 @@
       "area": "11.16",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3030000-107-2026-00320",
@@ -4192,8 +5522,7 @@
       "area": "9.90",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-104-2026-00875",
@@ -4208,8 +5537,7 @@
       "area": "18.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01313",
@@ -4224,8 +5552,7 @@
       "area": "121.20",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-107-2026-00532",
@@ -4240,8 +5567,7 @@
       "area": "2.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3020000-107-2026-00192",
@@ -4256,8 +5582,7 @@
       "area": "32.14",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01309",
@@ -4272,8 +5597,7 @@
       "area": "25.80",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-104-2026-00550",
@@ -4288,8 +5612,7 @@
       "area": "18.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3180000-101-2026-00893",
@@ -4304,8 +5627,7 @@
       "area": "50.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3010000-101-2026-00827",
@@ -4320,8 +5642,7 @@
       "area": "111.62",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3030000-107-2026-00323",
@@ -4336,8 +5657,7 @@
       "area": "11.20",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01310",
@@ -4352,8 +5672,7 @@
       "area": "101.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3240000-121-2026-00049",
@@ -4368,8 +5687,7 @@
       "area": "110.82",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3150000-121-2026-00041",
@@ -4406,8 +5724,7 @@
       "area": "6.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3210000-101-2026-00567",
@@ -4422,8 +5739,7 @@
       "area": "46.20",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3150000-101-2026-00642",
@@ -4438,8 +5754,7 @@
       "area": "80.70",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3180000-101-2026-00894",
@@ -4476,8 +5791,7 @@
       "area": "111.76",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3210000-104-2026-00532",
@@ -4492,8 +5806,7 @@
       "area": "54.28",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3120000-101-2026-00418",
@@ -4508,8 +5821,7 @@
       "area": "51.66",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3050000-104-2026-00197",
@@ -4526,15 +5838,7 @@
       "lon": 127.044915,
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "changes": [
-        {
-          "field": "name",
-          "label": "상호",
-          "before": "바나커피 청량리역점"
-        }
-      ],
-      "updatedSeen": "2026-12-11",
-      "naver": {}
+      "updatedSeen": "2026-12-11"
     },
     {
       "id": "3030000-107-2026-00321",
@@ -4571,8 +5875,7 @@
       "area": "307.70",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3010000-107-2026-00591",
@@ -4587,8 +5890,7 @@
       "area": "8.10",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-121-2026-00124",
@@ -4603,8 +5905,7 @@
       "area": "87.90",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3090000-101-2026-00174",
@@ -4619,8 +5920,7 @@
       "area": "90.40",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-101-2026-00810",
@@ -4635,8 +5935,7 @@
       "area": "59.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3210000-101-2026-00565",
@@ -4651,8 +5950,7 @@
       "area": "232.47",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3030000-101-2026-00401",
@@ -4667,8 +5965,7 @@
       "area": "79.34",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3070000-101-2026-00462",
@@ -4683,8 +5980,7 @@
       "area": "33.92",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3060000-107-2026-00165",
@@ -4699,8 +5995,7 @@
       "area": "29.50",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3090000-101-2026-00175",
@@ -4737,8 +6032,7 @@
       "area": "11.57",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3010000-101-2026-00828",
@@ -4753,8 +6047,7 @@
       "area": "3.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3240000-104-2026-00284",
@@ -4769,8 +6062,7 @@
       "area": "26.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3200000-101-2026-00541",
@@ -4785,8 +6077,7 @@
       "area": "29.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3050000-101-2026-00410",
@@ -4827,7 +6118,8 @@
       "lon": 126.923695,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3020000-121-2026-00047",
@@ -4868,7 +6160,8 @@
       "lon": 126.917309,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00606",
@@ -4885,7 +6178,8 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3120000-101-2026-00416",
@@ -4902,7 +6196,8 @@
       "lon": 126.924366,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3150000-104-2026-00286",
@@ -4919,7 +6214,8 @@
       "lon": 126.830428,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3140000-101-2026-00418",
@@ -4936,7 +6232,8 @@
       "lon": 126.851621,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3080000-101-2026-00374",
@@ -4953,7 +6250,8 @@
       "lon": 127.026102,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3200000-101-2026-00540",
@@ -4970,7 +6268,8 @@
       "lon": 126.943125,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00806",
@@ -4987,7 +6286,8 @@
       "lon": 127.121019,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00607",
@@ -5004,7 +6304,8 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00891",
@@ -5021,7 +6322,8 @@
       "lon": 126.90334,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3170000-101-2026-00253",
@@ -5060,8 +6362,7 @@
       "area": "31.40",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-104-2026-00872",
@@ -5078,7 +6379,8 @@
       "lon": 127.060891,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3070000-101-2026-00461",
@@ -5095,7 +6397,8 @@
       "lon": 127.01706,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-104-2026-00546",
@@ -5112,7 +6415,8 @@
       "lon": 127.10407,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00805",
@@ -5129,7 +6433,8 @@
       "lon": 127.141563,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00892",
@@ -5146,7 +6451,8 @@
       "lon": 126.90876,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3010000-101-2026-00825",
@@ -5163,7 +6469,8 @@
       "lon": 127.003125,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00399",
@@ -5180,7 +6487,8 @@
       "lon": 126.934433,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-104-2026-00297",
@@ -5221,7 +6529,8 @@
       "lon": 126.975934,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00808",
@@ -5238,7 +6547,8 @@
       "lon": 127.100733,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3020000-101-2026-00531",
@@ -5255,7 +6565,8 @@
       "lon": 126.990662,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00870",
@@ -5272,7 +6583,8 @@
       "lon": 127.040589,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3030000-121-2026-00031",
@@ -5287,7 +6599,8 @@
       "area": "29.90",
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00807",
@@ -5328,7 +6641,8 @@
       "lon": 127.038619,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3030000-104-2026-00176",
@@ -5345,7 +6659,8 @@
       "lon": 127.059259,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01306",
@@ -5362,7 +6677,8 @@
       "lon": 127.032643,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00809",
@@ -5377,7 +6693,8 @@
       "area": "37.20",
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-121-2026-00122",
@@ -5394,7 +6711,8 @@
       "lon": 127.058869,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3010000-101-2026-00824",
@@ -5411,7 +6729,8 @@
       "lon": 126.981139,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3210000-121-2026-00093",
@@ -5428,7 +6747,8 @@
       "lon": 126.983735,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3020000-101-2026-00530",
@@ -5445,7 +6765,8 @@
       "lon": 126.964156,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00326",
@@ -5462,7 +6783,8 @@
       "lon": 127.085929,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3240000-101-2026-00418",
@@ -5479,7 +6801,8 @@
       "lon": 127.123307,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3120000-101-2026-00415",
@@ -5496,7 +6819,8 @@
       "lon": 126.930772,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3120000-104-2026-00211",
@@ -5537,7 +6861,8 @@
       "lon": 127.074606,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01308",
@@ -5554,7 +6879,8 @@
       "lon": 127.055394,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3010000-101-2026-00826",
@@ -5571,7 +6897,8 @@
       "lon": 126.984669,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3150000-101-2026-00640",
@@ -5588,7 +6915,8 @@
       "lon": 126.810785,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3240000-121-2026-00048",
@@ -5629,7 +6957,8 @@
       "lon": 127.003713,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00400",
@@ -5646,7 +6975,8 @@
       "lon": 126.937728,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-107-2026-00339",
@@ -5687,7 +7017,8 @@
       "lon": 126.877426,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3080000-104-2026-00134",
@@ -5704,7 +7035,8 @@
       "lon": 127.025596,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3010000-101-2026-00823",
@@ -5721,7 +7053,8 @@
       "lon": 126.981089,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3170000-101-2026-00254",
@@ -5738,7 +7071,8 @@
       "lon": 126.901294,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00891",
@@ -5755,7 +7089,8 @@
       "lon": 126.923695,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3050000-107-2026-00199",
@@ -5772,7 +7107,8 @@
       "lon": 127.048226,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01307",
@@ -5789,7 +7125,8 @@
       "lon": 127.055394,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3190000-101-2026-00236",
@@ -5806,7 +7143,14 @@
       "lon": 126.98085,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {
+        "link": "",
+        "category": "술집>이자카야",
+        "naverName": "갓포시라",
+        "lat": 37.486503,
+        "lon": 126.980894
+      }
     },
     {
       "id": "3130000-101-2026-00887",
@@ -5823,8 +7167,7 @@
       "lon": 126.924552,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3130000-101-2026-00884",
@@ -5889,8 +7232,7 @@
       "lon": 127.127837,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3170000-101-2026-00252",
@@ -5907,8 +7249,7 @@
       "lon": 126.892602,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3020000-101-2026-00529",
@@ -5925,7 +7266,8 @@
       "lon": 126.991672,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3110000-104-2026-00165",
@@ -5942,7 +7284,8 @@
       "lon": 126.91853,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3240000-107-2026-00572",
@@ -5959,8 +7302,7 @@
       "lon": 127.134675,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3210000-101-2026-00562",
@@ -5977,7 +7319,8 @@
       "lon": 127.037559,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00800",
@@ -5994,8 +7337,7 @@
       "lon": 127.125153,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-101-2026-00822",
@@ -6012,7 +7354,8 @@
       "lon": 127.002538,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00378",
@@ -6029,7 +7372,8 @@
       "lon": 126.971685,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3150000-101-2026-00639",
@@ -6046,8 +7390,7 @@
       "lon": 126.825606,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3050000-104-2026-00195",
@@ -6064,8 +7407,7 @@
       "lon": 127.041895,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3220000-101-2026-01303",
@@ -6082,8 +7424,7 @@
       "lon": 127.036089,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3230000-101-2026-00802",
@@ -6100,8 +7441,7 @@
       "lon": 127.125024,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3180000-101-2026-00889",
@@ -6118,8 +7458,7 @@
       "lon": 126.931153,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3120000-104-2026-00209",
@@ -6136,8 +7475,7 @@
       "lon": 126.929151,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-101-2026-00821",
@@ -6154,7 +7492,8 @@
       "lon": 126.989867,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3010000-104-2026-00403",
@@ -6171,8 +7510,7 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-107-2026-00590",
@@ -6189,8 +7527,7 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3050000-104-2026-00194",
@@ -6207,8 +7544,7 @@
       "lon": 127.048773,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3000000-101-2026-00383",
@@ -6249,7 +7585,8 @@
       "lon": 127.022072,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00604",
@@ -6266,7 +7603,8 @@
       "lon": 126.907372,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00886",
@@ -6283,8 +7621,7 @@
       "lon": 126.889217,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-104-2026-00404",
@@ -6301,8 +7638,7 @@
       "lon": 126.969436,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3180000-121-2026-00061",
@@ -6319,8 +7655,7 @@
       "lon": 126.907372,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3140000-101-2026-00416",
@@ -6337,8 +7672,7 @@
       "lon": 126.853085,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3020000-104-2026-00259",
@@ -6355,8 +7689,7 @@
       "lon": 126.990136,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3040000-107-2026-00267",
@@ -6373,8 +7706,7 @@
       "lon": 127.071135,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3170000-101-2026-00251",
@@ -6391,8 +7723,7 @@
       "lon": 126.899123,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-104-2026-00406",
@@ -6409,8 +7740,7 @@
       "lon": 126.996248,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3060000-101-2026-00324",
@@ -6427,7 +7757,8 @@
       "lon": 127.102119,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3210000-104-2026-00529",
@@ -6442,8 +7773,7 @@
       "area": "128.73",
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3200000-101-2026-00539",
@@ -6460,8 +7790,7 @@
       "lon": 126.957415,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3230000-101-2026-00804",
@@ -6478,8 +7807,7 @@
       "lon": 127.108124,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3190000-101-2026-00235",
@@ -6496,8 +7824,7 @@
       "lon": 126.937942,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3060000-101-2026-00325",
@@ -6514,7 +7841,8 @@
       "lon": 127.089128,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00889",
@@ -6579,7 +7907,8 @@
       "lon": 127.048773,
       "src": "sn",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00885",
@@ -6596,8 +7925,7 @@
       "lon": 126.913784,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3210000-101-2026-00563",
@@ -6612,8 +7940,7 @@
       "area": "165.29",
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3070000-121-2026-00029",
@@ -6630,8 +7957,7 @@
       "lon": 127.034879,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3000000-101-2026-00382",
@@ -6672,7 +7998,8 @@
       "lon": 126.975934,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00890",
@@ -6689,8 +8016,7 @@
       "lon": 126.907762,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3090000-101-2026-00172",
@@ -6731,8 +8057,7 @@
       "lon": 127.04149,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-104-2026-00405",
@@ -6773,8 +8098,7 @@
       "lon": 127.125153,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3230000-104-2026-00542",
@@ -6815,8 +8139,7 @@
       "lon": 126.897261,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3200000-104-2026-00172",
@@ -6833,8 +8156,7 @@
       "lon": 126.925049,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3000000-101-2026-00381",
@@ -6851,7 +8173,8 @@
       "lon": 127.015353,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3090000-101-2026-00171",
@@ -6868,7 +8191,8 @@
       "lon": 127.038256,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00888",
@@ -6885,8 +8209,7 @@
       "lon": 126.916789,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3230000-101-2026-00803",
@@ -6903,8 +8226,7 @@
       "lon": 127.128486,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3010000-104-2026-00407",
@@ -6921,8 +8243,7 @@
       "lon": 126.981025,
       "src": "sn",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04",
-      "naver": {}
+      "updatedSeen": "2026-12-04"
     },
     {
       "id": "3110000-104-2026-00164",
@@ -6939,7 +8260,8 @@
       "lon": 126.924667,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3040000-101-2026-00414",
@@ -6956,7 +8278,8 @@
       "lon": 127.077967,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00526",
@@ -6973,7 +8296,8 @@
       "lon": 127.134894,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00525",
@@ -6990,7 +8314,8 @@
       "lon": 127.123656,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3120000-101-2026-00413",
@@ -7007,7 +8332,8 @@
       "lon": 126.92367,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3100000-101-2026-00449",
@@ -7024,7 +8350,8 @@
       "lon": 127.057603,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00323",
@@ -7041,7 +8368,8 @@
       "lon": 127.08693,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00861",
@@ -7058,7 +8386,8 @@
       "lon": 127.025716,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3200000-104-2026-00170",
@@ -7075,7 +8404,8 @@
       "lon": 126.960651,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3070000-107-2026-00268",
@@ -7092,7 +8422,8 @@
       "lon": 127.05095,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00868",
@@ -7109,7 +8440,8 @@
       "lon": 127.058818,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00867",
@@ -7126,7 +8458,8 @@
       "lon": 127.058818,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3070000-101-2026-00460",
@@ -7143,7 +8476,8 @@
       "lon": 127.02123,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00865",
@@ -7160,7 +8494,14 @@
       "lon": 127.026847,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {
+        "link": "",
+        "category": "음식점>카페,디저트",
+        "naverName": "카페필로스",
+        "lat": 37.502041,
+        "lon": 127.026853
+      }
     },
     {
       "id": "3220000-101-2026-01299",
@@ -7177,7 +8518,8 @@
       "lon": 127.02199,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00524",
@@ -7194,7 +8536,8 @@
       "lon": 127.111501,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3050000-101-2026-00409",
@@ -7235,8 +8578,7 @@
       "lon": 126.930526,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3010000-104-2026-00402",
@@ -7253,8 +8595,7 @@
       "lon": 126.981089,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3000000-101-2026-00375",
@@ -7271,8 +8612,7 @@
       "lon": 126.981823,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3180000-101-2026-00888",
@@ -7289,8 +8629,7 @@
       "lon": 126.903936,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3030000-101-2026-00400",
@@ -7307,8 +8646,7 @@
       "lon": 127.046924,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3000000-104-2026-00164",
@@ -7325,8 +8663,7 @@
       "lon": 126.98701,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3000000-121-2026-00082",
@@ -7343,8 +8680,7 @@
       "lon": 126.971013,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3000000-121-2026-00084",
@@ -7361,8 +8697,7 @@
       "lon": 126.968446,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3000000-121-2026-00083",
@@ -7379,8 +8714,7 @@
       "lon": 126.968446,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3030000-101-2026-00399",
@@ -7421,8 +8755,7 @@
       "lon": 126.928295,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3190000-104-2026-00109",
@@ -7463,8 +8796,7 @@
       "lon": 127.011136,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3140000-101-2026-00414",
@@ -7505,8 +8837,7 @@
       "lon": 127.019064,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3130000-101-2026-00883",
@@ -7523,8 +8854,7 @@
       "lon": 126.911659,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3210000-101-2026-00561",
@@ -7541,8 +8871,7 @@
       "lon": 127.009171,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3110000-101-2026-00396",
@@ -7559,8 +8888,7 @@
       "lon": 126.92204,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3220000-121-2026-00120",
@@ -7601,8 +8929,7 @@
       "lon": 127.084186,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3110000-104-2026-00163",
@@ -7619,8 +8946,7 @@
       "lon": 126.909298,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3180000-101-2026-00885",
@@ -7661,8 +8987,7 @@
       "lon": 126.926075,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3200000-101-2026-00538",
@@ -7679,26 +9004,7 @@
       "lon": 126.950518,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
-    },
-    {
-      "id": "3010000-107-2026-00589",
-      "name": "박상혜음식연구소",
-      "address": "서울특별시 중구 을지로 281 (을지로7가)",
-      "district": "중구",
-      "licenseDate": "2026-12-01",
-      "modifiedDate": "2026-12-01",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.566883,
-      "lon": 127.009913,
-      "src": "s",
-      "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3180000-101-2026-00886",
@@ -7715,8 +9021,7 @@
       "lon": 126.898947,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3220000-101-2026-01300",
@@ -7757,8 +9062,7 @@
       "lon": 127.007199,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3170000-101-2026-00250",
@@ -7775,8 +9079,7 @@
       "lon": 126.901182,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3240000-104-2026-00279",
@@ -7793,8 +9096,7 @@
       "lon": 127.124921,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3010000-104-2026-00401",
@@ -7811,8 +9113,7 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3150000-101-2026-00638",
@@ -7829,8 +9130,7 @@
       "lon": 126.851901,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3210000-101-2026-00559",
@@ -7847,8 +9147,7 @@
       "lon": 126.985807,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3030000-101-2026-00398",
@@ -7865,8 +9164,7 @@
       "lon": 127.050153,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3230000-101-2026-00799",
@@ -7883,8 +9181,7 @@
       "lon": 127.122746,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3200000-101-2026-00537",
@@ -7973,8 +9270,7 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3150000-107-2026-00295",
@@ -8015,8 +9311,7 @@
       "lon": 126.842619,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3130000-104-2026-00296",
@@ -8033,8 +9328,7 @@
       "lon": 126.906574,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3190000-101-2026-00234",
@@ -8051,8 +9345,7 @@
       "lon": 126.980504,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3130000-101-2026-00880",
@@ -8069,8 +9362,7 @@
       "lon": 126.955806,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3160000-101-2026-00352",
@@ -8111,8 +9403,7 @@
       "lon": 127.017434,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3220000-101-2026-01301",
@@ -8129,8 +9420,7 @@
       "lon": 127.075118,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3040000-101-2026-00413",
@@ -8147,8 +9437,7 @@
       "lon": 127.08181,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3180000-104-2026-00601",
@@ -8165,8 +9454,7 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3010000-104-2026-00400",
@@ -8183,8 +9471,7 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3180000-104-2026-00600",
@@ -8201,8 +9488,7 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03",
-      "naver": {}
+      "updatedSeen": "2026-12-03"
     },
     {
       "id": "3050000-107-2026-00198",
@@ -8219,8 +9505,7 @@
       "lon": 127.04139,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3230000-107-2026-00519",
@@ -8237,8 +9522,7 @@
       "lon": 127.118556,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3030000-101-2026-00397",
@@ -8279,8 +9563,7 @@
       "lon": 126.912433,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3110000-104-2026-00162",
@@ -8297,8 +9580,7 @@
       "lon": 126.929076,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3110000-101-2026-00393",
@@ -8315,8 +9597,7 @@
       "lon": 126.918889,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3230000-101-2026-00797",
@@ -8357,8 +9638,7 @@
       "lon": 126.95512,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-05",
-      "naver": {}
+      "updatedSeen": "2026-12-05"
     },
     {
       "id": "3120000-104-2026-00207",
@@ -8375,8 +9655,7 @@
       "lon": 126.930772,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3220000-101-2026-01298",
@@ -8393,8 +9672,7 @@
       "lon": 127.052727,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3030000-101-2026-00396",
@@ -8411,8 +9689,7 @@
       "lon": 127.065273,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3140000-101-2026-00413",
@@ -8453,8 +9730,7 @@
       "lon": 127.035493,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3110000-101-2026-00394",
@@ -8471,8 +9747,7 @@
       "lon": 126.926855,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3090000-101-2026-00169",
@@ -8489,8 +9764,7 @@
       "lon": 127.046682,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3190000-101-2026-00233",
@@ -8531,8 +9805,7 @@
       "lon": 126.952228,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-10",
-      "naver": {}
+      "updatedSeen": "2026-12-10"
     },
     {
       "id": "3210000-104-2026-00525",
@@ -8549,8 +9822,7 @@
       "lon": 127.003619,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3200000-101-2026-00531",
@@ -8567,8 +9839,7 @@
       "lon": 126.94616,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3200000-101-2026-00532",
@@ -8585,8 +9856,7 @@
       "lon": 126.947829,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3230000-107-2026-00520",
@@ -8627,8 +9897,7 @@
       "lon": 126.955439,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3130000-101-2026-00875",
@@ -8645,8 +9914,7 @@
       "lon": 126.926199,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3020000-101-2026-00526",
@@ -8663,8 +9931,7 @@
       "lon": 126.971273,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3150000-104-2026-00282",
@@ -8681,8 +9948,7 @@
       "lon": 126.853189,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3230000-101-2026-00796",
@@ -8699,8 +9965,7 @@
       "lon": 127.109591,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3180000-104-2026-00599",
@@ -8717,8 +9982,7 @@
       "lon": 126.906235,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3160000-101-2026-00351",
@@ -8735,8 +9999,7 @@
       "lon": 126.887776,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3050000-104-2026-00192",
@@ -8753,8 +10016,7 @@
       "lon": 127.048773,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3030000-104-2026-00175",
@@ -8771,8 +10033,7 @@
       "lon": 127.038381,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3180000-101-2026-00883",
@@ -8789,8 +10050,7 @@
       "lon": 126.904611,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3160000-101-2026-00350",
@@ -8807,8 +10067,7 @@
       "lon": 126.863209,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3240000-121-2026-00046",
@@ -8825,8 +10084,7 @@
       "lon": 127.125366,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3100000-101-2026-00448",
@@ -8867,26 +10125,7 @@
       "lon": 127.17066,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
-    },
-    {
-      "id": "3010000-107-2026-00588",
-      "name": "송주당",
-      "address": "서울특별시 중구 을지로 281 (을지로7가)",
-      "district": "중구",
-      "licenseDate": "2026-11-30",
-      "modifiedDate": "2026-11-30",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.566883,
-      "lon": 127.009913,
-      "src": "s",
-      "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3210000-101-2026-00557",
@@ -8903,8 +10142,7 @@
       "lon": 127.01263,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3040000-101-2026-00412",
@@ -8921,8 +10159,7 @@
       "lon": 127.076753,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3090000-101-2026-00170",
@@ -8939,8 +10176,7 @@
       "lon": 127.049618,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3230000-104-2026-00539",
@@ -8957,8 +10193,7 @@
       "lon": 127.108793,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3230000-107-2026-00521",
@@ -8975,8 +10210,7 @@
       "lon": 127.108793,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3130000-101-2026-00878",
@@ -8993,8 +10227,7 @@
       "lon": 126.93522,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3010000-104-2026-00399",
@@ -9011,8 +10244,7 @@
       "lon": 126.981139,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3020000-107-2026-00189",
@@ -9053,8 +10285,7 @@
       "lon": 126.94214,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3030000-104-2026-00174",
@@ -9071,8 +10302,7 @@
       "lon": 127.04355,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3220000-101-2026-01295",
@@ -9089,8 +10319,7 @@
       "lon": 127.042687,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3040000-104-2026-00182",
@@ -9107,8 +10336,7 @@
       "lon": 127.071135,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3220000-101-2026-01297",
@@ -9125,8 +10353,7 @@
       "lon": 127.036328,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3020000-101-2026-00527",
@@ -9143,8 +10370,7 @@
       "lon": 126.965506,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3000000-101-2026-00373",
@@ -9161,8 +10387,7 @@
       "lon": 126.966497,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3040000-101-2026-00410",
@@ -9179,8 +10404,7 @@
       "lon": 127.094,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3070000-104-2026-00233",
@@ -9197,8 +10421,7 @@
       "lon": 127.016162,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3210000-101-2026-00555",
@@ -9215,8 +10438,7 @@
       "lon": 126.995218,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3210000-107-2026-00796",
@@ -9233,8 +10455,7 @@
       "lon": 126.995218,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3130000-101-2026-00876",
@@ -9275,8 +10496,7 @@
       "lon": 126.988277,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3020000-107-2026-00190",
@@ -9317,8 +10537,7 @@
       "lon": 127.020568,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3040000-104-2026-00183",
@@ -9335,8 +10554,7 @@
       "lon": 127.071135,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3240000-104-2026-00277",
@@ -9353,8 +10571,7 @@
       "lon": 127.127034,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3130000-101-2026-00879",
@@ -9371,8 +10588,7 @@
       "lon": 126.921508,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3180000-101-2026-00882",
@@ -9389,8 +10605,7 @@
       "lon": 126.90334,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3180000-101-2026-00884",
@@ -9407,8 +10622,7 @@
       "lon": 126.921965,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3130000-101-2026-00877",
@@ -9425,26 +10639,7 @@
       "lon": 126.934911,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
-    },
-    {
-      "id": "3040000-107-2026-00266",
-      "name": "나린",
-      "address": "서울특별시 광진구 능동로13길 39, 지에스 더 프레시 광진화양점 1층 (화양동)",
-      "district": "광진구",
-      "licenseDate": "2026-11-30",
-      "modifiedDate": "2026-11-30",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.30",
-      "lat": 37.543486,
-      "lon": 127.069899,
-      "src": "s",
-      "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3040000-101-2026-00411",
@@ -9461,8 +10656,7 @@
       "lon": 127.067673,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3050000-104-2026-00193",
@@ -9479,8 +10673,7 @@
       "lon": 127.057433,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3220000-104-2026-00855",
@@ -9497,8 +10690,7 @@
       "lon": 127.040589,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3110000-101-2026-00395",
@@ -9515,8 +10707,7 @@
       "lon": 126.919276,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3010000-104-2026-00398",
@@ -9557,8 +10748,7 @@
       "lon": 126.970838,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
+      "updatedSeen": "2026-12-02"
     },
     {
       "id": "3240000-104-2026-00276",
@@ -9573,24 +10763,6 @@
       "area": "53.95",
       "lat": 37.526194,
       "lon": 127.124323,
-      "src": "sn",
-      "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02",
-      "naver": {}
-    },
-    {
-      "id": "3050000-107-2026-00197",
-      "name": "(주)티제이푸드",
-      "address": "서울특별시 동대문구 사가정로 148, 롯데슈퍼 1층 (전농동, 전농 SK아파트)",
-      "district": "동대문구",
-      "licenseDate": "2026-11-30",
-      "modifiedDate": "2026-11-30",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.30",
-      "lat": 37.576625,
-      "lon": 127.060465,
       "src": "sn",
       "firstSeen": "2026-12-02",
       "updatedSeen": "2026-12-02"
@@ -9610,7 +10782,8 @@
       "lon": 127.048773,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02"
+      "updatedSeen": "2026-12-02",
+      "naver": {}
     },
     {
       "id": "3220000-104-2026-00857",
@@ -9627,7 +10800,8 @@
       "lon": 127.043656,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02"
+      "updatedSeen": "2026-12-02",
+      "naver": {}
     },
     {
       "id": "3140000-101-2026-00412",
@@ -9644,7 +10818,8 @@
       "lon": 126.855955,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00390",
@@ -9661,7 +10836,8 @@
       "lon": 126.914971,
       "src": "sn",
       "firstSeen": "2026-12-03",
-      "updatedSeen": "2026-12-03"
+      "updatedSeen": "2026-12-03",
+      "naver": {}
     },
     {
       "id": "3100000-101-2026-00444",
@@ -9678,7 +10854,8 @@
       "lon": 127.066959,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00393",
@@ -9695,7 +10872,8 @@
       "lon": 127.053778,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3050000-101-2026-00407",
@@ -9712,7 +10890,8 @@
       "lon": 127.037199,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00881",
@@ -9729,7 +10908,8 @@
       "lon": 126.912982,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3040000-101-2026-00409",
@@ -9746,7 +10926,8 @@
       "lon": 127.084782,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01289",
@@ -9787,7 +10968,8 @@
       "lon": 127.015116,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3160000-101-2026-00349",
@@ -9804,7 +10986,14 @@
       "lon": 126.899258,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {
+        "link": "",
+        "category": "음식점>베트남음식",
+        "naverName": "포26",
+        "lat": 37.484286,
+        "lon": 126.899282
+      }
     },
     {
       "id": "3180000-104-2026-00598",
@@ -9821,7 +11010,8 @@
       "lon": 126.899061,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3180000-104-2026-00597",
@@ -9838,7 +11028,8 @@
       "lon": 126.899044,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3050000-104-2026-00190",
@@ -9855,7 +11046,8 @@
       "lon": 127.032287,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01292",
@@ -9896,7 +11088,8 @@
       "lon": 127.043068,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00371",
@@ -9913,7 +11106,8 @@
       "lon": 126.981985,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01293",
@@ -9930,7 +11124,8 @@
       "lon": 127.036374,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00394",
@@ -9971,7 +11166,8 @@
       "lon": 126.93086,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3060000-104-2026-00109",
@@ -9988,7 +11184,8 @@
       "lon": 127.086274,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00395",
@@ -10005,7 +11202,8 @@
       "lon": 127.050464,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00322",
@@ -10022,7 +11220,8 @@
       "lon": 127.084764,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3160000-101-2026-00347",
@@ -10039,7 +11238,8 @@
       "lon": 126.863836,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3040000-104-2026-00181",
@@ -10056,7 +11256,8 @@
       "lon": 127.077972,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00370",
@@ -10073,7 +11274,8 @@
       "lon": 126.973565,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00793",
@@ -10090,39 +11292,14 @@
       "lon": 127.121737,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
-    },
-    {
-      "id": "3060000-107-2026-00163",
-      "name": "오에스푸드",
-      "address": "서울특별시 중랑구 동일로129길 35, 1층 (중화동, 태능에셈빌)",
-      "district": "중랑구",
-      "licenseDate": "2026-11-27",
-      "modifiedDate": "2026-11-27",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.30",
-      "lat": 37.599276,
-      "lon": 127.077464,
-      "src": "sn",
-      "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
-    },
-    {
-      "id": "3050000-107-2026-00194",
-      "name": "오에스푸드",
-      "address": "경상남도 창원시 의창구 대산면 봉강가술로537번길 40",
-      "district": "의창구",
-      "licenseDate": "2026-11-27",
-      "modifiedDate": "2026-11-27",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.30",
-      "src": "s",
-      "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-04",
+      "naver": {
+        "link": "",
+        "category": "한식>게요리",
+        "naverName": "옥돌",
+        "lat": 37.498467,
+        "lon": 127.121714
+      }
     },
     {
       "id": "3150000-101-2026-00635",
@@ -10139,7 +11316,8 @@
       "lon": 126.834199,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00794",
@@ -10156,7 +11334,14 @@
       "lon": 127.111749,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {
+        "link": "",
+        "category": "술집>포장마차",
+        "naverName": "여수밤포차",
+        "lat": 37.512446,
+        "lon": 127.111804
+      }
     },
     {
       "id": "3110000-101-2026-00392",
@@ -10173,7 +11358,8 @@
       "lon": 126.912391,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3200000-101-2026-00530",
@@ -10214,7 +11400,8 @@
       "lon": 127.031153,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3100000-101-2026-00446",
@@ -10231,7 +11418,8 @@
       "lon": 127.055783,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3080000-101-2026-00371",
@@ -10248,7 +11436,8 @@
       "lon": 127.025653,
       "src": "sn",
       "firstSeen": "2026-12-02",
-      "updatedSeen": "2026-12-02"
+      "updatedSeen": "2026-12-02",
+      "naver": {}
     },
     {
       "id": "3090000-104-2026-00081",
@@ -10289,7 +11478,8 @@
       "lon": 126.942893,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3020000-121-2026-00045",
@@ -10306,7 +11496,14 @@
       "lon": 127.010259,
       "src": "sn",
       "firstSeen": "2026-11-29",
-      "updatedSeen": "2026-12-02"
+      "updatedSeen": "2026-12-02",
+      "naver": {
+        "link": "",
+        "category": "카페,디저트>케이크전문",
+        "naverName": "블루오븐",
+        "lat": 37.534775,
+        "lon": 127.010295
+      }
     },
     {
       "id": "3190000-104-2026-00108",
@@ -10323,7 +11520,8 @@
       "lon": 126.927202,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3060000-107-2026-00162",
@@ -10340,7 +11538,8 @@
       "lon": 127.094265,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3090000-101-2026-00167",
@@ -10381,7 +11580,14 @@
       "lon": 127.110164,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {
+        "link": "https://www.instagram.com/bokhodu_songpa",
+        "category": "음식점>카페,디저트>호두과자",
+        "naverName": "복호두 송파역점",
+        "lat": 37.501448,
+        "lon": 127.110227
+      }
     },
     {
       "id": "3070000-101-2026-00457",
@@ -10398,7 +11604,8 @@
       "lon": 127.02359,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3050000-101-2026-00408",
@@ -10415,7 +11622,8 @@
       "lon": 127.069152,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3160000-101-2026-00348",
@@ -10432,7 +11640,8 @@
       "lon": 126.883897,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3220000-121-2026-00116",
@@ -10449,7 +11658,8 @@
       "lon": 127.056231,
       "src": "sn",
       "firstSeen": "2026-11-29",
-      "updatedSeen": "2026-11-29"
+      "updatedSeen": "2026-11-29",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01290",
@@ -10466,7 +11676,8 @@
       "lon": 127.024008,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3150000-101-2026-00636",
@@ -10483,7 +11694,8 @@
       "lon": 126.85836,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3010000-101-2026-00819",
@@ -10500,7 +11712,8 @@
       "lon": 127.012695,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3020000-101-2026-00524",
@@ -10541,7 +11754,8 @@
       "lon": 127.081131,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3120000-104-2026-00205",
@@ -10558,7 +11772,8 @@
       "lon": 126.935884,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3000000-101-2026-00372",
@@ -10575,7 +11790,8 @@
       "lon": 126.985289,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00873",
@@ -10592,7 +11808,8 @@
       "lon": 126.911758,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3200000-101-2026-00527",
@@ -10609,7 +11826,8 @@
       "lon": 126.966883,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00321",
@@ -10626,7 +11844,8 @@
       "lon": 127.083133,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3060000-101-2026-00320",
@@ -10643,7 +11862,8 @@
       "lon": 127.083133,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3110000-101-2026-00391",
@@ -10660,7 +11880,8 @@
       "lon": 126.921039,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3100000-101-2026-00445",
@@ -10677,7 +11898,8 @@
       "lon": 127.067708,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3030000-101-2026-00392",
@@ -10694,7 +11916,8 @@
       "lon": 127.059007,
       "src": "n",
       "firstSeen": "2026-12-05",
-      "updatedSeen": "2026-12-05"
+      "updatedSeen": "2026-12-05",
+      "naver": {}
     },
     {
       "id": "3130000-101-2026-00874",
@@ -10711,7 +11934,8 @@
       "lon": 126.909003,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3050000-107-2026-00195",
@@ -10728,7 +11952,8 @@
       "lon": 127.061895,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3150000-101-2026-00637",
@@ -10745,7 +11970,8 @@
       "lon": 126.824789,
       "src": "n",
       "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
+      "updatedSeen": "2026-12-04",
+      "naver": {}
     },
     {
       "id": "3010000-107-2026-00587",
@@ -10762,7 +11988,8 @@
       "lon": 127.021434,
       "src": "sn",
       "firstSeen": "2026-12-01",
-      "updatedSeen": "2026-12-01"
+      "updatedSeen": "2026-12-01",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00516",
@@ -11082,11 +12309,11 @@
     },
     {
       "id": "3090000-101-2026-00165",
-      "name": "제철한상 제철안주",
+      "name": "제철한상 대방어 굴찜 석화회",
       "address": "서울특별시 도봉구 도봉로 591, 지상1층 (쌍문동)",
       "district": "도봉구",
       "licenseDate": "2026-11-26",
-      "modifiedDate": "2026-11-26",
+      "modifiedDate": "2026-12-10",
       "category": "일반음식점",
       "bizType": "한식",
       "phone": "",
@@ -11095,7 +12322,14 @@
       "lon": 127.039691,
       "src": "sn",
       "firstSeen": "2026-11-28",
-      "updatedSeen": "2026-11-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "제철한상 제철안주"
+        }
+      ],
+      "updatedSeen": "2026-12-12",
       "naver": {
         "link": "",
         "category": "음식점>한식",
@@ -13700,23 +14934,6 @@
       "updatedSeen": "2026-11-26"
     },
     {
-      "id": "3010000-107-2026-00572",
-      "name": "별떡달청",
-      "address": "서울특별시 중구 을지로 281 (을지로7가)",
-      "district": "중구",
-      "licenseDate": "2026-11-24",
-      "modifiedDate": "2026-11-24",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.566883,
-      "lon": 127.009913,
-      "src": "s",
-      "firstSeen": "2026-11-26",
-      "updatedSeen": "2026-11-26"
-    },
-    {
       "id": "3040000-101-2026-00404",
       "name": "백옥양꼬치",
       "address": "서울특별시 광진구 뚝섬로23길 97, 1층 (자양동)",
@@ -13921,23 +15138,6 @@
       "lat": 37.564792,
       "lon": 126.981089,
       "src": "sn",
-      "firstSeen": "2026-11-26",
-      "updatedSeen": "2026-11-26"
-    },
-    {
-      "id": "3010000-107-2026-00573",
-      "name": "농업회사법인 주식회사 농노리",
-      "address": "서울특별시 중구 을지로 281 (을지로7가)",
-      "district": "중구",
-      "licenseDate": "2026-11-24",
-      "modifiedDate": "2026-11-24",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.566883,
-      "lon": 127.009913,
-      "src": "s",
       "firstSeen": "2026-11-26",
       "updatedSeen": "2026-11-26"
     },
@@ -14372,23 +15572,6 @@
         "why": "national"
       },
       "updatedSeen": "2026-11-23"
-    },
-    {
-      "id": "3010000-107-2026-00561",
-      "name": "철이푸드",
-      "address": "서울특별시 중구 한강대로 405, 경부고속철도서울민자역사 (봉래동2가)",
-      "district": "중구",
-      "licenseDate": "2026-11-23",
-      "modifiedDate": "2026-11-23",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.556013,
-      "lon": 126.969436,
-      "src": "s",
-      "firstSeen": "2026-11-25",
-      "updatedSeen": "2026-11-25"
     },
     {
       "id": "3100000-101-2026-00441",
@@ -15191,23 +16374,6 @@
         "why": "national"
       },
       "updatedSeen": "2026-11-23"
-    },
-    {
-      "id": "3040000-107-2026-00261",
-      "name": "(주)부산축산 부산점",
-      "address": "서울특별시 광진구 광나루로56길 85, 롯데마트 강변점 지하2층 (구의동)",
-      "district": "광진구",
-      "licenseDate": "2026-11-23",
-      "modifiedDate": "2026-11-23",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.30",
-      "lat": 37.535683,
-      "lon": 127.095763,
-      "src": "sn",
-      "firstSeen": "2026-11-25",
-      "updatedSeen": "2026-11-25"
     },
     {
       "id": "3010000-107-2026-00562",
@@ -18573,7 +19739,7 @@
       "address": "서울특별시 강동구 진황도로47길 58, 1층 102호 (길동)",
       "district": "강동구",
       "licenseDate": "2026-11-18",
-      "modifiedDate": "2026-11-24",
+      "modifiedDate": "2026-12-10",
       "category": "즉석판매제조가공업",
       "bizType": "즉석판매제조가공업",
       "phone": "",
@@ -18582,7 +19748,7 @@
       "lon": 127.140658,
       "src": "sn",
       "firstSeen": "2026-11-20",
-      "updatedSeen": "2026-11-26"
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3150000-101-2026-00613",
@@ -18881,24 +20047,31 @@
     },
     {
       "id": "3210000-101-2026-00542",
-      "name": "퍼부어 쌀국수",
+      "name": "퍼부어 (신논현점)",
       "address": "서울특별시 서초구 사평대로55길 19, 1층 102호 (반포동)",
       "district": "서초구",
       "licenseDate": "2026-11-17",
-      "modifiedDate": "2026-11-17",
+      "modifiedDate": "2026-12-10",
       "category": "일반음식점",
       "bizType": "외국음식전문점(인도,태국등)",
       "phone": "",
       "area": "27.00",
       "lat": 37.504904,
       "lon": 127.0224,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-11-17",
       "recovered": {
         "on": "2026-12-04",
         "why": "national"
       },
-      "updatedSeen": "2026-11-17"
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "퍼부어 쌀국수"
+        }
+      ],
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3030000-101-2026-00383",
@@ -20231,23 +21404,6 @@
         "lat": 37.47468,
         "lon": 126.963962
       }
-    },
-    {
-      "id": "3180000-104-2026-00580",
-      "name": "카페칸",
-      "address": "서울특별시 영등포구 영중로 15, 타임스퀘어 4층 (영등포동4가)",
-      "district": "영등포구",
-      "licenseDate": "2026-11-16",
-      "modifiedDate": "2026-11-16",
-      "category": "휴게음식점",
-      "bizType": "백화점",
-      "phone": "",
-      "area": "3.30",
-      "lat": 37.517057,
-      "lon": 126.90334,
-      "src": "s",
-      "firstSeen": "2026-11-18",
-      "updatedSeen": "2026-11-18"
     },
     {
       "id": "3050000-101-2026-00388",
@@ -24988,54 +26144,6 @@
         "why": "national"
       },
       "updatedSeen": "2026-11-10"
-    },
-    {
-      "id": "3030000-104-2026-00167",
-      "name": "카드캡터 사쿠라 콜라보 카페",
-      "address": "서울특별시 성동구 서울숲2길 43, 2층 (성수동1가)",
-      "district": "성동구",
-      "licenseDate": "2026-11-10",
-      "modifiedDate": "2026-11-10",
-      "category": "휴게음식점",
-      "bizType": "기타 휴게음식점",
-      "phone": "",
-      "area": "89.50",
-      "lat": 37.546438,
-      "lon": 127.043519,
-      "src": "s",
-      "firstSeen": "2026-11-13",
-      "updatedSeen": "2026-11-13",
-      "naver": {
-        "link": "",
-        "category": "팝업스토어",
-        "naverName": "카드캡터 사쿠라 콜라보 카페",
-        "lat": 37.54648,
-        "lon": 127.043466
-      }
-    },
-    {
-      "id": "3030000-104-2026-00166",
-      "name": "카드캡터 사쿠라 콜라보 카페",
-      "address": "서울특별시 성동구 서울숲2길 43, 1층 (성수동1가)",
-      "district": "성동구",
-      "licenseDate": "2026-11-10",
-      "modifiedDate": "2026-11-10",
-      "category": "휴게음식점",
-      "bizType": "기타 휴게음식점",
-      "phone": "",
-      "area": "90.64",
-      "lat": 37.546438,
-      "lon": 127.043519,
-      "src": "s",
-      "firstSeen": "2026-11-13",
-      "updatedSeen": "2026-11-13",
-      "naver": {
-        "link": "",
-        "category": "팝업스토어",
-        "naverName": "카드캡터 사쿠라 콜라보 카페",
-        "lat": 37.54648,
-        "lon": 127.043466
-      }
     },
     {
       "id": "3230000-101-2026-00748",
@@ -32143,19 +33251,31 @@
     {
       "id": "3230000-104-2026-00481",
       "name": "포타마 오니기리 코리아 롯데월드점",
-      "address": "서울특별시 송파구 올림픽로 240, B1F층 17호 (잠실동)",
+      "address": "서울특별시 송파구 올림픽로 240, 롯데월드 쇼핑몰 B1F층 23호 (잠실동)",
       "district": "송파구",
       "licenseDate": "2026-11-02",
-      "modifiedDate": "2026-11-02",
+      "modifiedDate": "2026-12-09",
       "category": "휴게음식점",
       "bizType": "기타 휴게음식점",
       "phone": "",
-      "area": "35.10",
+      "area": "57.90",
       "lat": 37.51127,
       "lon": 127.097937,
       "src": "sn",
       "firstSeen": "2026-11-04",
-      "updatedSeen": "2026-11-04"
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 송파구 올림픽로 240, B1F층 17호 (잠실동)"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "35.10"
+        }
+      ],
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3070000-101-2026-00434",
@@ -32302,19 +33422,31 @@
     {
       "id": "3230000-104-2026-00480",
       "name": "찬란한 분식 떡볶이 롯데월드점",
-      "address": "서울특별시 송파구 올림픽로 240, B1층 23호 (잠실동)",
+      "address": "서울특별시 송파구 올림픽로 240, 롯데월드 쇼핑몰 B1F층 17호 (잠실동)",
       "district": "송파구",
       "licenseDate": "2026-11-02",
-      "modifiedDate": "2026-11-02",
+      "modifiedDate": "2026-12-09",
       "category": "휴게음식점",
       "bizType": "기타 휴게음식점",
       "phone": "",
-      "area": "57.90",
+      "area": "35.10",
       "lat": 37.51127,
       "lon": 127.097937,
       "src": "sn",
       "firstSeen": "2026-11-04",
-      "updatedSeen": "2026-11-04"
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 송파구 올림픽로 240, B1층 23호 (잠실동)"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "57.90"
+        }
+      ],
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3220000-101-2026-01172",
@@ -40181,7 +41313,7 @@
       "address": "서울특별시 마포구 와우산로13길 49-13, 지1층 우측호 (상수동)",
       "district": "마포구",
       "licenseDate": "2026-10-23",
-      "modifiedDate": "2026-10-23",
+      "modifiedDate": "2026-12-10",
       "category": "일반음식점",
       "bizType": "감성주점",
       "phone": "",
@@ -40190,7 +41322,7 @@
       "lon": 126.921427,
       "src": "sn",
       "firstSeen": "2026-10-25",
-      "updatedSeen": "2026-10-25"
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3080000-101-2026-00313",
@@ -40533,23 +41665,6 @@
       "lat": 37.487642,
       "lon": 126.994552,
       "src": "sn",
-      "firstSeen": "2026-10-25",
-      "updatedSeen": "2026-10-25"
-    },
-    {
-      "id": "3010000-104-2026-00352",
-      "name": "(주)제스트네트웍스",
-      "address": "서울특별시 중구 소공로 63, 신세계백화점건물 지하1층 (충무로1가)",
-      "district": "중구",
-      "licenseDate": "2026-10-23",
-      "modifiedDate": "2026-10-23",
-      "category": "휴게음식점",
-      "bizType": "기타 휴게음식점",
-      "phone": "",
-      "area": "8.28",
-      "lat": 37.560905,
-      "lon": 126.981139,
-      "src": "s",
       "firstSeen": "2026-10-25",
       "updatedSeen": "2026-10-25"
     },
@@ -44825,11 +45940,11 @@
     },
     {
       "id": "3040000-121-2026-00026",
-      "name": "온도(ON DOUGH)",
+      "name": "온도우 230(ON DOUGH 230)",
       "address": "서울특별시 광진구 아차산로25길 48, 1층 (화양동)",
       "district": "광진구",
       "licenseDate": "2026-10-19",
-      "modifiedDate": "2026-10-19",
+      "modifiedDate": "2026-12-10",
       "category": "제과점영업",
       "bizType": "제과점영업",
       "phone": "",
@@ -44838,7 +45953,14 @@
       "lon": 127.067623,
       "src": "sn",
       "firstSeen": "2026-10-21",
-      "updatedSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "온도(ON DOUGH)"
+        }
+      ],
+      "updatedSeen": "2026-12-12",
       "naver": {
         "link": "https://www.instagram.com/on_dough_",
         "category": "카페,디저트>베이커리",
@@ -44849,11 +45971,11 @@
     },
     {
       "id": "3040000-107-2026-00229",
-      "name": "온도(ON DOUGH)",
+      "name": "온도우 230(ON DOUGH 230)",
       "address": "서울특별시 광진구 아차산로25길 48, 1층 (화양동)",
       "district": "광진구",
       "licenseDate": "2026-10-19",
-      "modifiedDate": "2026-10-19",
+      "modifiedDate": "2026-12-10",
       "category": "즉석판매제조가공업",
       "bizType": "즉석판매제조가공업",
       "phone": "",
@@ -44862,7 +45984,14 @@
       "lon": 127.067623,
       "src": "sn",
       "firstSeen": "2026-10-21",
-      "updatedSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "온도(ON DOUGH)"
+        }
+      ],
+      "updatedSeen": "2026-12-12",
       "naver": {
         "link": "https://www.instagram.com/on_dough_",
         "category": "카페,디저트>베이커리",
@@ -48290,11 +49419,11 @@
     },
     {
       "id": "3210000-121-2026-00073",
-      "name": "코코호두",
+      "name": "코코호도 청계산입구역점",
       "address": "서울특별시 서초구 청계산로 217, 104-1호 (신원동)",
       "district": "서초구",
       "licenseDate": "2026-10-14",
-      "modifiedDate": "2026-10-14",
+      "modifiedDate": "2026-12-10",
       "category": "제과점영업",
       "bizType": "제과점영업",
       "phone": "",
@@ -48303,7 +49432,14 @@
       "lon": 127.057324,
       "src": "sn",
       "firstSeen": "2026-10-16",
-      "updatedSeen": "2026-10-16"
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "코코호두"
+        }
+      ],
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3200000-121-2026-00027",
@@ -55484,19 +56620,31 @@
     {
       "id": "3010000-104-2026-00318",
       "name": "(주)카페고고스",
-      "address": "서울특별시 중구 장충단로 247, 굿모닝시티쇼핑몰 지하1층 82호~87호 (을지로6가)",
+      "address": "서울특별시 중구 장충단로 247, 굿모닝시티쇼핑몰 지하1층 82,83,86~93,96호 (을지로6가)",
       "district": "중구",
       "licenseDate": "2026-10-06",
-      "modifiedDate": "2026-10-06",
+      "modifiedDate": "2026-12-09",
       "category": "휴게음식점",
       "bizType": "기타 휴게음식점",
       "phone": "",
-      "area": "46.03",
+      "area": "39.68",
       "lat": 37.566856,
       "lon": 127.007281,
       "src": "sn",
       "firstSeen": "2026-10-08",
-      "updatedSeen": "2026-10-08"
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 중구 장충단로 247, 굿모닝시티쇼핑몰 지하1층 82호~87호 (을지로6가)"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "46.03"
+        }
+      ],
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3220000-107-2026-00550",
@@ -64534,18 +65682,6 @@
       "lon": 127.03017,
       "src": "sn",
       "firstSeen": "2026-09-23",
-      "changes": [
-        {
-          "field": "address",
-          "label": "주소",
-          "before": "서울특별시 강북구 오패산로67길 39, 1층 B호 (번동)"
-        },
-        {
-          "field": "area",
-          "label": "면적",
-          "before": "25.00"
-        }
-      ],
       "updatedSeen": "2026-12-11"
     },
     {
@@ -66156,13 +67292,6 @@
       "lon": 127.078486,
       "src": "sn",
       "firstSeen": "2026-09-19",
-      "changes": [
-        {
-          "field": "name",
-          "label": "상호",
-          "before": "고기백서"
-        }
-      ],
       "updatedSeen": "2026-12-11"
     },
     {
@@ -67238,23 +68367,6 @@
       "updatedSeen": "2026-09-19"
     },
     {
-      "id": "3160000-107-2026-00117",
-      "name": "가신면관",
-      "address": "서울특별시 구로구 구로동로26길 33, 101호 (구로동)",
-      "district": "구로구",
-      "licenseDate": "2026-09-17",
-      "modifiedDate": "2026-09-17",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "34.10",
-      "lat": 37.49029,
-      "lon": 126.885947,
-      "src": "sn",
-      "firstSeen": "2026-09-17",
-      "updatedSeen": "2026-09-17"
-    },
-    {
       "id": "3180000-101-2026-00690",
       "name": "NO.9(넘버나인)",
       "address": "서울특별시 영등포구 경인로78길 4, 제1호 2층 (문래동1가)",
@@ -68147,11 +69259,11 @@
     },
     {
       "id": "3210000-101-2026-00438",
-      "name": "메모",
+      "name": "메모 반포점",
       "address": "서울특별시 서초구 신반포로 20, B161호 (반포동, 반포래미안트리니원)",
       "district": "서초구",
       "licenseDate": "2026-09-16",
-      "modifiedDate": "2026-09-16",
+      "modifiedDate": "2026-12-10",
       "category": "일반음식점",
       "bizType": "기타",
       "phone": "",
@@ -68160,7 +69272,14 @@
       "lon": 126.986913,
       "src": "sn",
       "firstSeen": "2026-09-18",
-      "updatedSeen": "2026-09-18"
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "메모"
+        }
+      ],
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3180000-104-2026-00497",
@@ -68996,7 +70115,7 @@
       "address": "서울특별시 강남구 논현로149길 8 (논현동)",
       "district": "강남구",
       "licenseDate": "2026-09-15",
-      "modifiedDate": "2026-09-15",
+      "modifiedDate": "2026-12-10",
       "category": "일반음식점",
       "bizType": "복어취급",
       "phone": "",
@@ -69005,7 +70124,7 @@
       "lon": 127.027647,
       "src": "sn",
       "firstSeen": "2026-09-17",
-      "updatedSeen": "2026-09-17"
+      "updatedSeen": "2026-12-12"
     },
     {
       "id": "3130000-104-2026-00235",
@@ -70463,10 +71582,11 @@
       "updatedSeen": "2026-10-25"
     }
   ],
-  "changedCount": 3890,
+  "changedCount": 3937,
   "changedFirstSeen": {
-    "2026-12-11": 271,
-    "2026-12-10": 89,
+    "2026-12-12": 55,
+    "2026-12-11": 268,
+    "2026-12-10": 88,
     "2026-12-08": 3,
     "2026-12-06": 12,
     "2026-12-05": 12,
@@ -70507,13 +71627,13 @@
     "2026-10-31": 47,
     "2026-10-29": 53,
     "2026-10-27": 2,
-    "2026-10-28": 49,
+    "2026-10-28": 48,
     "2026-10-26": 7,
     "2026-10-25": 53,
     "2026-10-23": 128,
     "2026-10-24": 49,
     "2026-10-22": 2,
-    "2026-10-21": 68,
+    "2026-10-21": 67,
     "2026-10-20": 1,
     "2026-10-19": 4,
     "2026-10-16": 134,
@@ -70528,7 +71648,7 @@
     "2026-10-09": 72,
     "2026-10-07": 5,
     "2026-10-06": 9,
-    "2026-10-04": 55,
+    "2026-10-04": 54,
     "2026-10-05": 1,
     "2026-10-02": 84,
     "2026-10-03": 41,
@@ -70545,7 +71665,7 @@
     "2026-09-21": 8,
     "2026-09-20": 74,
     "2026-09-18": 34,
-    "2026-09-19": 53,
+    "2026-09-19": 52,
     "2026-09-17": 75,
     "2026-09-16": 59,
     "2026-09-15": 5,
