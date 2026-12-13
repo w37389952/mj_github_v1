@@ -102,5 +102,22 @@
     "newPosts": 120,
     "searches": 39,
     "blind": 9
+  },
+  {
+    "at": "2026-12-13T07:50:09+00:00",
+    "model": "HCX-005",
+    "calls": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "wonGuess": 0.0,
+    "budgetWon": 7237,
+    "errors": 0,
+    "rateLimited": 0,
+    "stopped": null,
+    "minutes": 12,
+    "keywords": 0,
+    "newPosts": 0,
+    "searches": 16,
+    "blind": 8
   }
 ]
