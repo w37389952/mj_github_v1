@@ -225,6 +225,7 @@
     padding: 14px 16px 6px; border-radius: var(--radius);
     border: 1.5px solid var(--accent); background: var(--accent-soft);
   }
+  .found-by { font-size: 11.5px; color: var(--ink-soft); margin-top: 6px; }
   .pinned-why { font-size: 12.5px; color: var(--ink-soft); margin: -4px 0 10px; line-height: 1.5; }
   .day-group h2 {
     font-size: 15px; color: var(--ink-soft); font-weight: 700;
@@ -426,6 +427,9 @@
     <button type="button" class="tab" id="tabBlog" role="tab" aria-selected="false">
       블로그 <span class="dot" id="dotBlog" hidden></span>
     </button>
+    <button type="button" class="tab" id="tabInsta" role="tab" aria-selected="false">
+      인스타 <span class="dot" id="dotInsta" hidden></span>
+    </button>
   </div>
   <div class="subtabs" id="subtabs" hidden>
     <span class="subtab" aria-selected="true">신상 검색</span>
@@ -566,6 +570,20 @@ const TABS = {
     hint: "네이버 블로그에 최근 올라온 신상 가게 글입니다. " +
           "인허가보다 빠른 대신 광고 글이 섞일 수 있습니다.",
     dateField: "date", dateLabel: "블로그 글",
+    places: null, baseline: null, page: 1,
+  },
+  /* 구글에 잡힌 최근 1주일 인스타그램 글 중 가오픈·공사 중·새 공간 소식(2026-12-14).
+     Claude가 로그아웃된 브라우저로 검색어 몇 개를 띄엄띄엄 찾아 골라 적는다(자동 수집 아님).
+     글 본문·사진은 담지 않고 가게명·짧은 요약·링크만 둔다. 블로그 탭과 같은 카드를 쓴다. */
+  insta: {
+    kind: "blog",
+    file: "data/insta.json",
+    tabId: "tabInsta", dotId: "dotInsta",
+    baselineKey: "seoul-radar:baseline:insta", lastDayKey: "seoul-radar:lastDay:insta",
+    hint: "인스타그램에 올라온 서울 가게의 공사 중·디데이·가오픈·새 공간 소식입니다(최근 30일). "
+        + "인허가·지도·블로그보다 먼저 잡힐 때가 많아요. ‘레이더에 없음’은 다른 탭 어디에도 아직 없는 곳이에요. "
+        + "요약은 글을 보고 새로 적은 것이라, 자세한 건 ‘글 보기’로 확인하세요.",
+    dateField: "date", dateLabel: "인스타 글",
     places: null, baseline: null, page: 1,
   },
 };
@@ -1757,6 +1775,14 @@ function blogCard(post) {
   card.querySelector(".blog-desc").innerHTML = markUp(post.description, hits);
   card.querySelector(".blogger").textContent = post.blogger;
   card.querySelector(".area").textContent = post.area;
+  card.querySelector(".area").hidden = !post.area;
+  // 인스타 탭: 레이더의 다른 탭에 이미 있는 가게인지
+  if (post.radar !== undefined) {
+    const b = document.createElement("span");
+    b.className = post.radar ? "badge plain" : "badge new";
+    b.textContent = post.radar ? `레이더에 있음 · ${post.radar}` : "레이더에 없음";
+    card.querySelector(".meta").appendChild(b);
+  }
   // 협찬 글도 버리지 않는다. 초대받아 가오픈 전에 다녀온 글일 수 있어서다.
   // 대신 표시해 두어 가려 볼 수 있게 한다.
   if (post.promo) {
@@ -1765,6 +1791,13 @@ function blogCard(post) {
     badge.textContent = "협찬 언급";
     badge.title = "협찬·체험단 문구가 있습니다. 초대받아 미리 다녀온 글일 수도 있습니다.";
     card.querySelector(".meta").appendChild(badge);
+  }
+  // 인스타 탭: 이 글을 찾은 구글 검색어를 작게 적는다(2026-12-14 사용자 요청).
+  if (post.queries && post.queries.length) {
+    const q = document.createElement("div");
+    q.className = "found-by";
+    q.textContent = "찾은 검색어 · " + post.queries.join(" / ");
+    card.querySelector(".meta").after(q);
   }
   card.querySelector(".map-link").href = post.link;
   card.querySelector(".hide-btn").addEventListener("click", () => hidePost(post.link));
@@ -1787,7 +1820,7 @@ function currentFilters() {
 function matchesPost(post, f) {
   const day = post.date || "";
   if (hiddenPosts.has(post.link)) return false;
-  if (onlyStrongNew && !isStrongNew(post)) return false;
+  if (onlyStrongNew && activeTab === "blog" && !isStrongNew(post)) return false;
   if (f.q && !(post.title + post.description).toLowerCase().includes(f.q)) return false;
   if (f.month && !day.startsWith(f.month)) return false;
   if (f.from && day < f.from) return false;
@@ -1899,12 +1932,18 @@ function render() {
 
   // 블로그 탭: 오픈 소식 글은 맨 위에 따로 모으고 아래 목록에서는 뺀다(두 번 안 보이게).
   let pinned = [];
-  if (t.kind === "blog") {
+  if (t.kind === "blog" && activeTab === "blog") {
     pinned = filtered.filter(isOpeningNews)
       .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
       .slice(0, PIN_MAX);
     const pinnedLinks = new Set(pinned.map(p => p.link));
     filtered = filtered.filter(p => !pinnedLinks.has(p.link));
+  }
+
+  // 인스타 탭: 레이더에 없는 곳을 먼저 세우고, 그 안에서는 최근 글부터(2026-12-14 사용자 요청).
+  if (activeTab === "insta") {
+    filtered = filtered.slice().sort((a, b) =>
+      (!!a.radar - !!b.radar) || (b.date || "").localeCompare(a.date || ""));
   }
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -1945,7 +1984,20 @@ function render() {
     });
     list.appendChild(box);
   }
-  dates.forEach(date => {
+  if (activeTab === "insta") {
+    [["", "🆕 레이더에 없는 곳", "인허가·지도·블로그 탭 어디에도 아직 없는 곳이에요. 여기부터 보세요."],
+     ["y", "레이더에 이미 있는 곳", "다른 탭에도 있는 곳이에요. 가오픈·정식 오픈 날짜를 확인할 때 쓰세요."]]
+      .forEach(([on, title, why]) => {
+        const posts = page.filter(p => (p.radar ? "y" : "") === on);
+        if (!posts.length) return;
+        const group = document.createElement("section");
+        group.className = "day-group";
+        group.innerHTML = `<h2>${title} <span class="count">${posts.length}${unit}</span></h2>
+          <div class="pinned-why">${why}</div>`;
+        posts.forEach(p => group.appendChild(blogCard(p)));
+        list.appendChild(group);
+      });
+  } else dates.forEach(date => {
     const group = document.createElement("section");
     group.className = "day-group";
     group.innerHTML = `<h2>${fmtDate(date)} ${t.dateLabel} <span class="count">${byDate[date].length}${unit}</span></h2>`;
@@ -2193,7 +2245,8 @@ function drawRecoveredNote(places) {
   // 자료가 비었던 날 신고한(간판 교체 탭: 바뀐) 곳을 버튼 하나로 모아 본다(2026-12-11 사용자 요청).
   const gaps = (HEALTH && HEALTH.problems || []).filter(g => g.kind === "gap");
   const gapCount = places.filter(p => gapOf(p)).length;
-  const showGap = gaps.length && !seen.includes(pre + "gap");
+  // 블로그·지도·인스타 탭은 빈 목록을 넘긴다. 그때는 띄우지 않는다.
+  const showGap = places.length && gaps.length && !seen.includes(pre + "gap");
   box.hidden = !fresh.length && !freshNational && !recoveredBatch && !showGap;
   if (box.hidden) return;
   box.innerHTML = "";
@@ -2468,8 +2521,8 @@ function refreshForTab() {
 
   // 블로그 글에는 지역·업종·구분이 없다. 쓸 수 없는 조건은 감춘다.
   const isBlog = t.kind === "blog";
-  $("blogNote").hidden = !isBlog;
-  if (isBlog) {
+  $("blogNote").hidden = activeTab !== "blog";
+  if (activeTab === "blog") {
     const strong = places.filter(isStrongNew).length;
     $("onlyStrong").textContent = onlyStrongNew
       ? `← 전체 ${places.length.toLocaleString("ko-KR")}건 보기`
@@ -2496,7 +2549,7 @@ function refreshForTab() {
     cat.value = "";
   }
 
-  $("subtabs").hidden = !isBlog;
+  $("subtabs").hidden = activeTab !== "blog";
   [$("districtMulti"), $("bizTypeMulti"), $("categoryFilter")]
     .forEach(el => { el.hidden = isBlog; });
   if (isBlog) { selected.district.clear(); selected.bizType.clear(); }
@@ -2519,11 +2572,12 @@ function refreshForTab() {
     : `${t.baseline} 이후 새로 든 곳 없음`;
   $("statTotal").textContent = places.length.toLocaleString("ko-KR");
   if (isBlog) {
-    $("statTotal").nextElementSibling.textContent = "블로그 글";
+    const insta = activeTab === "insta";
+    $("statTotal").nextElementSibling.textContent = insta ? "인스타 글" : "블로그 글";
     $("statDistricts").textContent = countBy(places, "area").size;
     $("statDistricts").nextElementSibling.textContent = "동네";
     $("statBiz").textContent = countBy(places, "blogger").size;
-    $("statBiz").nextElementSibling.textContent = "블로거";
+    $("statBiz").nextElementSibling.textContent = insta ? "올린 계정" : "블로거";
   } else {
     $("statTotal").nextElementSibling.textContent = t.kind === "map" ? "지도 새 가게" : "신규 음식점";
     $("statDistricts").textContent = countBy(places, "district").size;
