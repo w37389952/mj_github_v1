@@ -2679,7 +2679,56 @@ async function loadMapPlaces(files) {
     } catch (e) { return []; }
   };
   const [naver, kakao] = await Promise.all(files.map(read));
-  return mergeMapPlaces(naver, kakao);
+  const all = mergeMapPlaces(naver, kakao);
+  const kept = dropChainStores(all);
+  const dropped = all.length - kept.length;
+  if (dropped) TABS.map.hint += ` 브랜드 체인점(탐앤탐스·텐퍼센트·공차 등) ${dropped.toLocaleString("ko-KR")}곳은 뺐습니다.`;
+  return kept;
+}
+
+/* 지도 신상에서 브랜드 체인점을 뺀다(2026-12-14 사용자 요청: "탐앤탐스, 텐퍼센트, 공차 등등").
+   두 가지로 가린다.
+   1) 잘 알려진 프랜차이즈 이름으로 시작하는 곳.
+   2) 지도 자료 안에서 'OO 강남점'처럼 같은 첫 낱말로 지점이 세 곳 넘게 잡힌 곳(우지커피·바나프레소 등).
+      지점이 둘뿐인 곳(위클리베이글 망원·역촌)은 작은 가게의 2호점일 때가 많아 남긴다. */
+const CHAIN_BRANDS = [
+  "스타벅스", "투썸플레이스", "이디야", "메가MGC", "메가커피", "컴포즈커피", "빽다방", "더벤티", "커피빈",
+  "탐앤탐스", "할리스", "파스쿠찌", "엔제리너스", "폴바셋", "텐퍼센트", "공차", "매머드", "바나프레소",
+  "우지커피", "커피베이", "더리터", "백억커피", "카페인24", "요거프레소", "하삼동커피", "감성커피",
+  "커피에반하다", "셀렉토커피", "블루샥", "쥬씨", "팔공티", "설빙", "디저트39", "요거트아이스크림의정석",
+  "요아정", "요거트월드", "픽미픽미", "배스킨라빈스", "던킨", "크리스피크림", "파리바게뜨", "뚜레쥬르",
+  "이삭토스트", "써브웨이", "서브웨이", "에그드랍", "맘스터치", "버거킹", "맥도날드", "롯데리아", "KFC",
+  "노브랜드버거", "프랭크버거", "파파존스", "도미노피자", "피자헛", "피자스쿨", "반올림피자", "오구피자",
+  "BBQ", "bhc", "BHC", "교촌", "굽네", "처갓집", "노랑통닭", "60계", "자담치킨", "푸라닭", "보드람치킨",
+  "호식이", "네네치킨", "멕시카나", "본죽", "김가네", "김밥천국", "한솥", "본도시락", "샐러디",
+  "동대문엽기떡볶이", "엽기떡볶이", "신전떡볶이", "국대떡볶이", "청년다방", "두끼", "홍콩반점",
+  "역전할머니맥주", "투다리", "원할머니", "땅스부대찌개", "박가부대", "일품양평해장국", "신의주찹쌀순대",
+  "탕화쿵푸", "라화쿵부", "명랑핫도그", "앤티앤스",
+];
+// 첫 낱말이 이런 말이면 브랜드가 아니다('혼술바 모호 홍대점', '이자카야 고코 선릉점').
+const CHAIN_NOT_BRAND = new Set(["혼술바", "이자카야", "카페", "커피", "서울", "더", "the", "The"]);
+const CHAIN_MIN_BRANCHES = 3;
+
+function chainHead(name) {
+  return (name || "").trim().split(/\s+/)[0].replace(/[(（].*$/, "");
+}
+
+function dropChainStores(places) {
+  const branches = {};
+  places.forEach(p => {
+    const name = (p.name || "").trim();
+    if (!/\s/.test(name) || !/점$/.test(name)) return;
+    const head = chainHead(name);
+    if (head.length < 2 || CHAIN_NOT_BRAND.has(head)) return;
+    (branches[head] = branches[head] || new Set()).add(name);
+  });
+  const auto = new Set(Object.keys(branches).filter(h => branches[h].size >= CHAIN_MIN_BRANCHES));
+  return places.filter(p => {
+    const name = (p.name || "").trim();
+    if (CHAIN_BRANDS.some(b => name.startsWith(b))) return false;
+    if (/\s/.test(name) && auto.has(chainHead(name))) return false;
+    return true;
+  });
 }
 
 /** 지도 신상 카드. 신고 자료가 아니라서 면적·신고 구분이 없다. */
