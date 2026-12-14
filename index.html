@@ -225,6 +225,7 @@
     padding: 14px 16px 6px; border-radius: var(--radius);
     border: 1.5px solid var(--accent); background: var(--accent-soft);
   }
+  .found-by { font-size: 11.5px; color: var(--ink-soft); margin-top: 6px; }
   .pinned-why { font-size: 12.5px; color: var(--ink-soft); margin: -4px 0 10px; line-height: 1.5; }
   .day-group h2 {
     font-size: 15px; color: var(--ink-soft); font-weight: 700;
@@ -1791,6 +1792,13 @@ function blogCard(post) {
     badge.title = "협찬·체험단 문구가 있습니다. 초대받아 미리 다녀온 글일 수도 있습니다.";
     card.querySelector(".meta").appendChild(badge);
   }
+  // 인스타 탭: 이 글을 찾은 구글 검색어를 작게 적는다(2026-12-14 사용자 요청).
+  if (post.queries && post.queries.length) {
+    const q = document.createElement("div");
+    q.className = "found-by";
+    q.textContent = "찾은 검색어 · " + post.queries.join(" / ");
+    card.querySelector(".meta").after(q);
+  }
   card.querySelector(".map-link").href = post.link;
   card.querySelector(".hide-btn").addEventListener("click", () => hidePost(post.link));
   return card;
@@ -1932,6 +1940,12 @@ function render() {
     filtered = filtered.filter(p => !pinnedLinks.has(p.link));
   }
 
+  // 인스타 탭: 레이더에 없는 곳을 먼저 세우고, 그 안에서는 최근 글부터(2026-12-14 사용자 요청).
+  if (activeTab === "insta") {
+    filtered = filtered.slice().sort((a, b) =>
+      (!!a.radar - !!b.radar) || (b.date || "").localeCompare(a.date || ""));
+  }
+
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   if (t.page > totalPages) t.page = totalPages;
   const start = (t.page - 1) * PAGE_SIZE;
@@ -1970,7 +1984,20 @@ function render() {
     });
     list.appendChild(box);
   }
-  dates.forEach(date => {
+  if (activeTab === "insta") {
+    [["", "🆕 레이더에 없는 곳", "인허가·지도·블로그 탭 어디에도 아직 없는 곳이에요. 여기부터 보세요."],
+     ["y", "레이더에 이미 있는 곳", "다른 탭에도 있는 곳이에요. 가오픈·정식 오픈 날짜를 확인할 때 쓰세요."]]
+      .forEach(([on, title, why]) => {
+        const posts = page.filter(p => (p.radar ? "y" : "") === on);
+        if (!posts.length) return;
+        const group = document.createElement("section");
+        group.className = "day-group";
+        group.innerHTML = `<h2>${title} <span class="count">${posts.length}${unit}</span></h2>
+          <div class="pinned-why">${why}</div>`;
+        posts.forEach(p => group.appendChild(blogCard(p)));
+        list.appendChild(group);
+      });
+  } else dates.forEach(date => {
     const group = document.createElement("section");
     group.className = "day-group";
     group.innerHTML = `<h2>${fmtDate(date)} ${t.dateLabel} <span class="count">${byDate[date].length}${unit}</span></h2>`;
