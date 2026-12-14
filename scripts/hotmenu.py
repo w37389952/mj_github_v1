@@ -12,6 +12,13 @@ MJ: "요즘 뜨고 있는 메뉴나 주제들. 이런 게 있어야 찾아서 �
 
 하이퍼클로바X는 부르지 않는다. 크레딧 분석이 뽑은 '신상 글에 많이 나온 말'(analysis/trend)이 있으면 후보에 더할 뿐이다.
 결과: analysis/hotmenu/summary.json (분석 탭 '찾아갈 메뉴'가 읽는다)
+
+2026-12-14 더함(MJ: "데이터랩·검색광고 키워드를 써서 더 유의미한 결과를 내보자", 둘 다 무료):
+  4. 실제 검색 수  검색광고 키워드 도구(searchad.py). 지난 30일 PC·모바일 검색 수, 광고 경쟁, 연관 검색어.
+                   키가 없으면 건너뛴다.
+  5. 글 ÷ 검색     '{메뉴} 맛집'에 쌓인 블로그 글 수 ÷ 한 달 검색 수. 작을수록 글에 견줘 찾는 사람이 많다.
+  6. 누가 늘었나   데이터랩을 20대·30대 여성/남성, 40대 이상으로 걸러 최근 4주가 그 앞 8주보다 몇 배인지.
+                   데이터랩은 걸러도 상대값이라 '여성 비중'은 알 수 없다. 어느 층에서 오르는지만 본다.
 """
 
 import json
@@ -30,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collect_keywords as ck  # noqa: E402
 import naver  # noqa: E402
+import searchad  # noqa: E402
 import serp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +47,10 @@ N_SEARCH = int(os.environ.get("HOTMENU_SEARCH", "60"))       # 통합검색을 �
 MIN_DEMAND = float(os.environ.get("HOTMENU_MIN_DEMAND", "10"))
 TIME_LIMIT = float(os.environ.get("HOTMENU_MINUTES", "50")) * 60
 SMALL = 1000                                                # 하루 방문자 이 아래면 '작은 블로그'
+N_DEEP = int(os.environ.get("HOTMENU_DEEP", "20"))         # 연관 검색어·글 수·누가 늘었나를 볼 메뉴 수
+SEGMENTS = [("20대 여성", "f", ["3", "4"]), ("30대 여성", "f", ["5", "6"]),
+            ("20대 남성", "m", ["3", "4"]), ("30대 남성", "m", ["5", "6"]),
+            ("40대 이상", None, ["7", "8", "9", "10", "11"])]
 MY_BLOGS = [b.strip().lower() for b in os.environ.get("MY_BLOG_IDS", "").split(",") if b.strip()]
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -189,6 +201,59 @@ def is_rising(hot, week, trend):
     return bool((week and week >= 1.2) or (hot and hot >= 1.3) or (trend and trend >= 2))
 
 
+def who_rises(words):
+    """층마다 최근 4주가 그 앞 8주보다 몇 배인지. 월요일 아침에 돌므로 어제(일요일)까지가 꽉 찬 주다."""
+    end = date.today() - timedelta(days=1)
+    start = end - timedelta(weeks=12) + timedelta(days=1)
+    out = {w: {} for w in words}
+    for label, gender, ages in SEGMENTS:
+        for i in range(0, len(words), 5):
+            series = naver.search_trend(words[i:i + 5], start.isoformat(), end.isoformat(), "week",
+                                        gender=gender, ages=ages)
+            for w, vals in series.items():
+                vals = [v for v in vals if v is not None]
+                if len(vals) < 8 or w not in out:
+                    continue
+                before = statistics.mean(vals[:-4])
+                if before > 0:
+                    out[w][label] = round(statistics.mean(vals[-4:]) / before, 2)
+            time.sleep(0.15)
+    return out
+
+
+def enrich(items):
+    """실제 검색 수·연관 검색어(검색광고)와 글 ÷ 검색·누가 늘었나(블로그 검색·데이터랩)를 붙인다."""
+    deep = [i for i in items if i["room"] != "큰 블로그 판"][:N_DEEP]
+    note = {"searchad": searchad.enabled(), "error": ""}
+    if searchad.enabled():
+        st = searchad.stats([i["menu"] for i in items] + [i["query"] for i in items if i["query"]])
+        for it in items:
+            for field, word in (("ad", it["menu"]), ("adQuery", it["query"])):
+                r = st.get(word) if word else None
+                if r:
+                    it[field] = {k: r[k] for k in ("monthly", "mobileShare", "comp")}
+        for it in deep:
+            it["related"] = [{"keyword": r["keyword"], "monthly": r["monthly"]} for r in searchad.related(it["menu"])]
+            time.sleep(0.4)
+        note["measured"] = sum(1 for i in items if i.get("ad"))
+        note["error"] = searchad.last_error if not note["measured"] else ""
+    if naver.enabled():
+        for it in deep:
+            q = it["query"] or f"{it['menu']} 맛집"
+            total = naver.total_count("blog", q)
+            if total is not None:
+                it["blogTotal"] = total
+                base = (it.get("adQuery") or {}).get("monthly")
+                if base:
+                    it["saturation"] = round(total / base, 1)
+            time.sleep(0.1)
+        who = who_rises([i["menu"] for i in deep])
+        for it in deep:
+            if who.get(it["menu"]):
+                it["who"] = who[it["menu"]]
+    return note
+
+
 def main():
     started = time.time()
     words = candidates()
@@ -281,6 +346,11 @@ def main():
         if len(it["examples"]) < 3:
             it["examples"] = more_examples(it["menu"], it["examples"])
 
+    extra = enrich(items)
+    print(f"검색광고 키워드 도구: {'켜짐' if extra['searchad'] else '키 없음'}"
+          + (f", 실제 검색 수 {extra.get('measured', 0)}개" if extra["searchad"] else "")
+          + (f" (오류: {extra['error']})" if extra.get("error") else ""), flush=True)
+
     OUT.mkdir(parents=True, exist_ok=True)
     summary = {
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -292,6 +362,8 @@ def main():
         "searched": len(sections),
         "blind": blind_total,
         "minutes": round((time.time() - started) / 60, 1),
+        "searchad": extra,
+        "segments": [s[0] for s in SEGMENTS],
         "items": items,
     }
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

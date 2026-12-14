@@ -97,7 +97,8 @@ def total_count(kind, query, attempts=3):
 TREND_URL = "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
 
 
-def search_trend(keywords, start, end, time_unit="month", attempts=3):
+def search_trend(keywords, start, end, time_unit="month", attempts=3,
+                 gender=None, ages=None, device=None):
     """검색어별 관심도를 받는다. 한 번에 다섯 개까지.
 
     2026-09-05 실제 호출로 확인한 사양이다. POST에 JSON 본문을 싣는다.
@@ -106,15 +107,26 @@ def search_trend(keywords, start, end, time_unit="month", attempts=3):
     돌려주는 값은 절대 검색량이 아니라 **이번 요청 안에서의 상대값**이다.
     같이 보낸 것들 중 가장 큰 것이 100이 된다. 그래서 여러 번 나눠 부르면
     서로 견줄 수 없다. 부르는 쪽에서 기준 검색어를 매번 끼워 넣어야 한다.
+
+    gender("f"·"m")·ages(["3","4"] = 19~29세, 데이터랩 연령 코드)·device("pc"·"mo")로
+    그 사람들만의 흐름을 볼 수 있다(2026-12-14). 값은 그 안에서 다시 상대값이라
+    '여성 비중'은 알 수 없고, '20대 여성 사이에서 오르는 중인가'만 알 수 있다.
     """
-    body = json.dumps({
+    req = {
         "startDate": start,
         "endDate": end,
         "timeUnit": time_unit,
         "keywordGroups": [
             {"groupName": k, "keywords": [k]} for k in keywords[:5]
         ],
-    }).encode("utf-8")
+    }
+    if gender:
+        req["gender"] = gender
+    if ages:
+        req["ages"] = list(ages)
+    if device:
+        req["device"] = device
+    body = json.dumps(req).encode("utf-8")
     headers = dict(HEADERS)
     headers["Content-Type"] = "application/json"
 
