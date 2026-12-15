@@ -201,24 +201,6 @@
       "status": "할 일"
     },
     {
-      "project": "tistory",
-      "title": "사진 찍어 보내기: 뽁뽁이·문풍지 (창문에 붙인 모습)",
-      "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "tistory",
-      "title": "사진 찍어 보내기: 전기요·온수매트 (깔린 모습 + 조절기 1장)",
-      "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "tistory",
-      "title": "사진 찍어 보내기: 가습기 (켜져서 김 나오는 모습, 물통 쪽 1장)",
-      "owner": "MJ",
-      "status": "할 일"
-    },
-    {
       "project": "radar",
       "title": "검색광고 개인 광고주 가입 → API 키 세 개를 GitHub Secrets에 넣기",
       "owner": "MJ",
