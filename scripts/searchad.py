@@ -123,6 +123,48 @@ def stats(words, pause=0.4):
     return out
 
 
+def family(word, areas=(), limit=4):
+    """그 말을 품은 검색어를 모두 더한다 (2026-12-16).
+
+    MJ: "ㅇㅇ동 (키워드)처럼 꼭 키워드만 검색하지 않는다고 해도 옆에 붙는 키워드들 있잖아. 그런 것도 다 포함된 건가?"
+    키워드 도구의 한 달 검색 수는 그 말 그대로 친 것만 센다. '연남동머랭롤'·'머랭롤맛집'은 따로 센다.
+    그래서 연관 검색어 가운데 그 말을 품은 것을 모두 더해 '붙여 찾은 것까지'를 만든다.
+    도구가 돌려주는 연관 검색어 안에서만 더하므로 아주 드문 조합은 빠질 수 있다(실제보다 조금 적게 나온다).
+    """
+    me = key(word)
+    if not me:
+        return None
+    rows = [row_of(i) for i in keyword_tool([word])]
+    if not rows:
+        return None
+    seen, mine = set(), []
+    for r in rows:
+        k = key(r["keyword"])
+        if me in k and k not in seen:
+            seen.add(k)
+            mine.append(r)
+    own = next((r["monthly"] for r in mine if key(r["keyword"]) == me), 0)
+    others = sorted((r for r in mine if key(r["keyword"]) != me), key=lambda r: -r["monthly"])
+    area_keys = set()
+    for a in list(areas) + ["서울"]:
+        a = key(a)
+        area_keys.add(a)
+        if a.endswith("동") and len(a) >= 3:
+            area_keys.add(a[:-1])                 # 연남동 → 연남
+    def is_local(k):
+        head = k[:k.find(me)]
+        return bool(head) and (head in area_keys or re.fullmatch(r"[가-힣]{1,4}(동|역|길)", head) is not None)
+    local = [r for r in others if is_local(key(r["keyword"]))]
+    pick = lambda rs: [{"keyword": r["keyword"], "monthly": r["monthly"]} for r in rs[:limit]]
+    return {
+        "monthly": own + sum(r["monthly"] for r in others),
+        "variants": len(others),
+        "local": sum(r["monthly"] for r in local),
+        "localTop": pick(local),
+        "related": pick(others),
+    }
+
+
 def related(word, limit=4, must_contain=True):
     """연관 검색어 중 검색이 많은 것. 기본은 그 말을 품은 것만(‘소금빵’→‘성수소금빵’)."""
     me = key(word)
