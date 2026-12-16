@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T01:35:00+09:00",
+  "updated": "2026-12-16 12:29",
   "projects": [
     {
       "id": "band",
@@ -93,6 +93,10 @@
         {
           "label": "플리 사이트 분석 문서",
           "url": "https://claude.ai/artifact/3VhP4PyRLjfnztboFcKaow"
+        },
+        {
+          "label": "영상 연구소 (부탁서 만들기)",
+          "url": "https://claude.ai/artifact/LSWYFkTBKnbn7ZKq2mfACB"
         }
       ]
     },
@@ -1307,6 +1311,11 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-16",
+      "project": "suno",
+      "text": "영상 연구소 페이지를 수노 방 링크에 달았다. 리서치 탭의 '특히 볼 것'은 비워 두면 키워드에 맞춰 PC가 알아서 정하게 바꿨다."
+    },
     {
       "date": "2026-12-16",
       "project": "tistory",
