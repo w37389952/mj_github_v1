@@ -13,9 +13,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 1,
-   "newFinds": 3,
-   "lastRun": "2026-12-14"
+   "runs": 2,
+   "newFinds": 4,
+   "lastRun": "2026-12-16",
+   "dryRuns": 0
   },
   {
    "label": "\"가오픈\"",
@@ -23,9 +24,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 1,
-   "newFinds": 1,
-   "lastRun": "2026-12-14"
+   "runs": 2,
+   "newFinds": 2,
+   "lastRun": "2026-12-16",
+   "dryRuns": 0
   },
   {
    "label": "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
@@ -33,9 +35,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 1,
+   "runs": 2,
    "newFinds": 1,
-   "lastRun": "2026-12-14"
+   "lastRun": "2026-12-16",
+   "dryRuns": 1
   },
   {
    "label": "\"오픈까지\" OR \"오픈 D\" OR 디데이",
@@ -43,9 +46,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 1,
+   "runs": 2,
    "newFinds": 1,
-   "lastRun": "2026-12-14"
+   "lastRun": "2026-12-16",
+   "dryRuns": 1
   },
   {
    "label": "공사중 \"오픈 예정\"",
@@ -55,7 +59,8 @@
    "from": "처음 목록(12/14엔 지방·애견카페가 많아 '서울'을 붙임)",
    "runs": 1,
    "newFinds": 0,
-   "lastRun": "2026-12-14"
+   "lastRun": "2026-12-14",
+   "dryRuns": 0
   },
   {
    "label": "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바",
@@ -65,7 +70,8 @@
    "from": "처음 목록",
    "runs": 1,
    "newFinds": 2,
-   "lastRun": "2026-12-14"
+   "lastRun": "2026-12-14",
+   "dryRuns": 0
   },
   {
    "label": "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
@@ -73,9 +79,10 @@
    "core": false,
    "added": "2026-12-14",
    "from": "12/14 버티 샌드위치하우스·아이덴티티커피랩 글의 말",
-   "runs": 0,
+   "runs": 1,
    "newFinds": 0,
-   "lastRun": ""
+   "lastRun": "2026-12-16",
+   "dryRuns": 1
   },
   {
    "label": "\"확장 이전\" OR \"확장이전\" 오픈",
@@ -83,9 +90,10 @@
    "core": false,
    "added": "2026-12-14",
    "from": "12/14 결과 속 '확장이전 오픈' 글",
-   "runs": 0,
+   "runs": 1,
    "newFinds": 0,
-   "lastRun": ""
+   "lastRun": "2026-12-16",
+   "dryRuns": 1
   },
   {
    "label": "\"정식 오픈\" OR \"정식오픈\" D-",
@@ -93,9 +101,10 @@
    "core": false,
    "added": "2026-12-14",
    "from": "12/14 P261 '정식오픈 D-1' 글",
-   "runs": 0,
+   "runs": 1,
    "newFinds": 0,
-   "lastRun": ""
+   "lastRun": "2026-12-16",
+   "dryRuns": 1
   }
  ]
 }
