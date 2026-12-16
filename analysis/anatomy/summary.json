@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-15T16:05:37+00:00",
+ "generatedAt": "2026-12-16T08:58:35+00:00",
  "postsSeen": 4203,
  "postsRead": 2548,
  "photosRead": 10103,
  "keywords": 353,
- "keywordsInPool": 450,
+ "keywordsInPool": 427,
  "nights": 6,
  "firstDay": "2026-12-09",
  "compared": {
@@ -1275,8 +1275,8 @@
   }
  ],
  "tonight": {
-  "keywords": 80,
-  "newPosts": 978,
-  "won": 7666
+  "keywords": 0,
+  "newPosts": 0,
+  "won": 0
  }
 }
