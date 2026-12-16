@@ -183,6 +183,9 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .card .next { font-size: 12.5px; color: var(--text-2); border-top: 1px solid var(--line-soft); padding-top: 8px; margin-top: auto; }
 .card .next b { color: var(--text); font-weight: 600; }
 .links { display: flex; flex-wrap: wrap; gap: 6px; }
+.homelinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; margin-top: 12px; }
+.hl-t { font-weight: 700; font-size: 13.5px; }
+.hl-n { font-size: 12.5px; color: var(--text-2); }
 .go { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 12.5px; font-weight: 600; text-decoration: none; }
 .go:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .go.primary { background: var(--mustard); border-color: var(--mustard); color: var(--mustard-ink); }
@@ -702,6 +705,8 @@ tr.done td.title { text-decoration: line-through; }
         ${step("운영 중", projects.filter(p => p.status === "운영 중").length, "돌아가는 중")}
         ${step("대표님 차례", mine.length, "내가 할 일", mine.length > 0)}
       </div>
+
+      ${(data.homeLinks || []).length ? `<div class="panel homelinks"><span class="hl-t">🧰 공용 도구</span>${data.homeLinks.map(l => `<a class="go primary" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.note || "")}">${esc(l.label || "열기")} ↗</a>${l.note ? `<span class="hl-n">${esc(l.note)}</span>` : ""}`).join("")}</div>` : ""}
 
       <div class="section-title"><h2>🏢 MJ 오피스</h2><span class="hint">층마다 최근 작업한 방부터 · 방을 누르면 그 방 페이지로 가요</span></div>
       ${projects.filter(urgentOf).map(p => `<div class="alarm-banner" role="alert"><span>🚨 비상 · <a href="?room=${encodeURIComponent(p.id)}">${esc(emojiOf(p))} ${esc(p.name)}</a> — ${esc(urgentOf(p))}</span></div>`).join("")}

@@ -1,5 +1,12 @@
 {
-  "updated": "2026-12-16 12:33",
+  "updated": "2026-12-16T12:45:00+09:00",
+  "homeLinks": [
+    {
+      "label": "🎬 영상 연구소",
+      "note": "영상 리서치·소리 검사·타이틀 제작 부탁서",
+      "url": "https://claude.ai/artifact/LSWYFkTBKnbn7ZKq2mfACB"
+    }
+  ],
   "projects": [
     {
       "id": "band",
@@ -93,10 +100,6 @@
         {
           "label": "플리 사이트 분석 문서",
           "url": "https://claude.ai/artifact/3VhP4PyRLjfnztboFcKaow"
-        },
-        {
-          "label": "영상 연구소 (부탁서 만들기)",
-          "url": "https://claude.ai/artifact/LSWYFkTBKnbn7ZKq2mfACB"
         }
       ]
     },
