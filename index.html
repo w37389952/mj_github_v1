@@ -2209,9 +2209,21 @@ function drawHealthNote(show) {
   const gaps = show && HEALTH && HEALTH.status === "alert" && open.length;
   // 장기 문제(이틀 넘게 수집 실패, 사흘째 안 풀리는 문제)는 어느 탭에서든 맨 위에 띄운다.
   const longTerm = NOTICE && NOTICE.active;
-  box.hidden = !gaps && !longTerm;
+  /* 2026-12-18: 실렸어야 할 평일 인허가가 서울시·전국 모두 비었을 때(원본 늦음). 신규 오픈·간판 교체 탭에서.
+     late-check.yml이 그날 몇 번 더 보고 이 글을 고친다. */
+  const late = HEALTH && HEALTH.late && HEALTH.late.date && ["opened", "changed"].includes(activeTab) ? HEALTH.late : null;
+  box.hidden = !gaps && !longTerm && !late;
   if (box.hidden) return;
   box.innerHTML = "";
+  if (late) {
+    const lt = document.createElement("div");
+    const checks = late.checks || [];
+    const last = checks.length ? checks[checks.length - 1].at : late.firstSeenAt;
+    lt.textContent = (late.found ? "✓ " : "⏳ ") + late.message
+      + (!late.found && last ? ` (마지막 확인 ${new Date(last).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })})` : "");
+    box.append(lt);
+    if (!gaps && !longTerm) return;
+  }
   if (longTerm) {
     const lt = document.createElement("div");
     lt.className = "notice-long";
@@ -2512,7 +2524,7 @@ function refreshForTab() {
      값을 남기기 시작한 것이 2026-07-21이라 그 전에 바뀐 것은 알 길이 없다.
      지금은 몇 건 안 되므로 3,500장 사이에서 찾을 수가 없다. 그래서 따로 센다. */
   // 수집 경고와 '되찾은 곳' 안내는 신규 오픈 탭에만 띄운다.
-  drawHealthNote(activeTab === "opened");
+  drawHealthNote(activeTab === "opened");   // 빈칸 경고는 신규 오픈에서만, 원본 늦음은 간판 교체에서도
   drawRecoveredNote(activeTab === "opened" || activeTab === "changed" ? places : []);
 
   // 새 목록을 막 더했을 때만 '그동안 놓친 곳' 안내를 띄운다(ADDITIONS 참고).

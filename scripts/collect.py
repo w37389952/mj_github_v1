@@ -810,8 +810,11 @@ def main():
             unresolved_pages=UNRESOLVED_PAGES, national=national_stats,
             dropped=dropped, excluded=excluded,
         )
+        report["late"] = health.late(opened, counts)   # 그날 실렸어야 할 평일이 두 출처 모두 비었나
         write_json(DATA_DIR / "health.json", report)
         health.print_report(report)
+        if report["late"]:
+            print(f"원본 늦음: {report['late']['message']}")
     except Exception as exc:                # pragma: no cover
         print(f"건강 점검 중 넘어졌습니다(수집 결과는 그대로 둡니다): {exc}", file=sys.stderr)
 
