@@ -242,6 +242,24 @@
       "status": "할 일"
     },
     {
+      "project": "tistory",
+      "title": "사진 찍어 보내기(외출): 무인민원발급기 화면, 교통카드 단말기, 주유소 가격판",
+      "owner": "MJ",
+      "status": "할 일"
+    },
+    {
+      "project": "tistory",
+      "title": "사진 찍어 보내기(외출): 마트 귤·고구마·김·채소 코너 가격표, 백화점 패딩·부츠 진열(얼굴 X)",
+      "owner": "MJ",
+      "status": "할 일"
+    },
+    {
+      "project": "tistory",
+      "title": "사진 찍어 보내기(외출): 거리·백화점 연말 장식, 카페 텀블러·컵 (다음 글감용)",
+      "owner": "MJ",
+      "status": "할 일"
+    },
+    {
       "project": "radar",
       "title": "검색광고 개인 광고주 가입 → API 키 세 개를 GitHub Secrets에 넣기",
       "owner": "MJ",
