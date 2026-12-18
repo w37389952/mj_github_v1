@@ -56,7 +56,12 @@
   }
   header h1 { font-size: 28px; margin-top: 4px; letter-spacing: -0.02em; }
   header .period { color: var(--ink-soft); margin-top: 6px; font-size: 15px; }
-  header .updated { color: var(--ink-faint); font-size: 13px; margin-top: 2px; }
+  /* 2026-12-18 MJ: "업데이트한 시각도 상위 오른쪽에 작게". 지금 보는 탭의 자료가 언제 모였는지. */
+  header { position: relative; }
+  header .updated {
+    position: absolute; top: 0; right: 0; color: var(--ink-faint); font-size: 11.5px;
+    text-align: right; line-height: 1.4; max-width: 46%;
+  }
   .sync-bar {
     display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
     margin-top: 8px; font-size: 13px; color: var(--ink-soft);
@@ -2479,9 +2484,24 @@ function countBy(places, key) {
 }
 
 /** 활성 탭의 목록에 맞춰 통계·필터 선택지를 다시 채운다. */
+/* 탭마다 그 자료가 모인 시각. 신규 오픈·간판 교체는 서울시 원본이 매일 밤 22:50쯤 올라오고,
+   신고한 날보다 2~3일 늦게 실린다는 것도 같이 알려 준다(마우스를 올리면). */
+function showUpdated(t) {
+  const el = $("updated");
+  if (!t.updatedAt) { el.textContent = ""; el.title = ""; return; }
+  const d = new Date(t.updatedAt);
+  const wd = "일월화수목금토"[d.getDay()];
+  const hm = d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+  el.textContent = `업데이트 ${d.getMonth() + 1}/${d.getDate()}(${wd}) ${hm}`;
+  el.title = t.kind === "map" || t.kind === "blog"
+    ? "이 탭의 자료를 마지막으로 모은 시각"
+    : "서울시 원본은 매일 밤 10시 50분쯤 올라오고, 신고한 날보다 2~3일 늦게 실립니다. 그 뒤에 모은 시각이에요.";
+}
+
 function refreshForTab() {
   const t = tab();
   const places = t.places || [];
+  showUpdated(t);
 
   $("tabHint").textContent = t.hint + (t.chainDropped
     ? ` 브랜드 체인점 ${t.chainDropped.toLocaleString("ko-KR")}${t.kind === "blog" ? "건" : "곳"}은 뺐어요(탐앤탐스·텐퍼센트·공차 등).`
@@ -2677,7 +2697,10 @@ async function loadMapPlaces(files) {
   const read = async file => {
     try {
       const res = await fetch(file);
-      return res.ok ? ((await res.json()).places || []) : [];
+      if (!res.ok) return [];
+      const body = await res.json();
+      if (body.generatedAt && (!TABS.map.updatedAt || new Date(body.generatedAt) > new Date(TABS.map.updatedAt))) TABS.map.updatedAt = body.generatedAt;
+      return body.places || [];
     } catch (e) { return []; }
   };
   const [naver, kakao] = await Promise.all(files.map(read));
@@ -2815,6 +2838,7 @@ async function openTab(key) {
       const res = await fetch(t.file);
       if (!res.ok) throw new Error(res.status);
       const body = await res.json();
+      t.updatedAt = body.generatedAt || "";
       // 블로그 파일은 posts로 오고, 가게 목록은 places로 온다.
       t.places = withoutChains(key, t.kind === "blog"
         ? (body.posts || []).map(p => ({ ...p, id: p.link, firstSeen: p.date }))
@@ -2839,10 +2863,7 @@ function init(data) {
   if (data.period) {
     $("period").textContent = `최근 90일 · ${data.period.from} ~ ${data.period.to}`;
   }
-  if (data.generatedAt) {
-    $("updated").textContent =
-      `마지막 업데이트: ${new Date(data.generatedAt).toLocaleString("ko-KR")}`;
-  }
+  TABS.opened.updatedAt = data.generatedAt || "";
   if (data.source === "sample") $("sampleBanner").classList.add("show");
 
   // 아직 열지 않은 '간판 교체' 탭에 몇 건이 쌓였는지 뱃지로 알린다.
