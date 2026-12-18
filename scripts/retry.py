@@ -19,9 +19,19 @@ def gh(*args):
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=True).stdout
 
 
+def _skipped(r):
+    if r["status"] != "completed" or r["conclusion"] != "success":
+        return False
+    c = datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))
+    u = datetime.fromisoformat(r["updatedAt"].replace("Z", "+00:00"))
+    return u - c < timedelta(minutes=10)
+
+
 def main():
-    runs = json.loads(gh("run", "list", "--workflow", "collect.yml", "--limit", "5",
-                         "--json", "status,conclusion,createdAt,event"))
+    runs = json.loads(gh("run", "list", "--workflow", "collect.yml", "--limit", "15",
+                         "--json", "status,conclusion,createdAt,updatedAt,event"))
+    # 2026-12-18: 예비 예약 시각이 '이미 최신'으로 보고 1~2분 만에 끝낸 실행은 수집이 아니다. 뺀다.
+    runs = [r for r in runs if not _skipped(r)]
     if not runs:
         print("수집 기록이 없어요.")
         return
