@@ -135,6 +135,21 @@ def _fetch(service, params, attempts=5):
 UPDATED_MAX = 4000
 
 
+def _note_update_time(st, value):
+    """전국 원본이 하루 중 몇 시에 갱신되는지 남긴다 (2026-12-18).
+
+    MJ: "우리 또 다른 데이터도 수집하기로 했잖아. 그건 언제 새 원본이 들어와?"
+    서울시 목록은 22:17~22:48에 갱신된다고 재 두었지만 전국 API는 아직 안 쟀다.
+    DAT_UPDT_PNT('자료를 고친 때')의 시각을 세어 health.json(national.services)에 남긴다.
+    """
+    text = str(value or "").replace("-", "").replace(":", "").replace(" ", "").replace(".", "")
+    if len(text) < 10 or not text[:10].isdigit():
+        return
+    st["latestUpdate"] = max(st.get("latestUpdate", ""), text[:14])
+    hours = st.setdefault("updateHours", {})
+    hours[text[8:10]] = hours.get(text[8:10], 0) + 1
+
+
 def fetch_since(category, since, stats, cond="LCPMT_YMD", value=None, limit=None):
     """since(포함) 뒤로 인허가가 난 서울 가게를 영업 상태와 상관없이 모두 준다.
 
@@ -169,6 +184,7 @@ def fetch_since(category, since, stats, cond="LCPMT_YMD", value=None, limit=None
             st["rows"] += len(rows)
             for row in rows:
                 row["_code"] = code
+                _note_update_time(st, row.get("DAT_UPDT_PNT"))
                 yield row
             if not rows or page * PAGE >= total:
                 break
