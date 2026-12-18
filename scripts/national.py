@@ -150,6 +150,21 @@ def _note_update_time(st, value):
     hours[text[8:10]] = hours.get(text[8:10], 0) + 1
 
 
+def count_since(category, day):
+    """서울 자치구 전체에서 인허가일이 day 이후인 건수만 센다(한 자치구에 한 번, 1건만 받는다).
+    원본이 늦은 날 '들어왔나'만 가볍게 보려고 쓴다(late_check.py)."""
+    total = 0
+    for code in SEOUL_CODES:
+        t, _ = _fetch(SERVICES[category], {
+            "pageNo": 1, "numOfRows": 1, "returnType": "json",
+            "cond[LCPMT_YMD::GTE]": day.strftime("%Y%m%d"),
+            "cond[OPN_ATMY_GRP_CD::EQ]": code,
+        })
+        total += t
+        time.sleep(0.1)
+    return total
+
+
 def fetch_since(category, since, stats, cond="LCPMT_YMD", value=None, limit=None):
     """since(포함) 뒤로 인허가가 난 서울 가게를 영업 상태와 상관없이 모두 준다.
 

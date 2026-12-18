@@ -18,7 +18,7 @@
 """
 
 import statistics
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 LAG_DAYS = 5         # 이보다 최근 날짜는 아직 덜 들어왔을 수 있어 보지 않는다
 LOW_RATIO = 0.3      # 평소의 이 비율도 안 되면 빈칸이다
@@ -221,6 +221,47 @@ def check(today, cutoff, opened, counts, unresolved_pages, national, dropped, ex
         "recovered": dict(sorted(recovered.items())),
         "dropped": dropped,
         "excluded": excluded,
+    }
+
+
+KST = timezone(timedelta(hours=9))
+LATE_MIN = 5          # 평일 하루 인허가가 이보다 적으면 '아직 안 실렸다'로 본다(평소 40~75곳)
+WEEKDAY = "월화수목금토일"
+
+
+def late(opened, counts, now=None):
+    """오늘 원본에 실렸어야 할 평일 인허가가 서울시·전국 어디에도 없는지 (2026-12-18).
+
+    MJ: "이번에는 둘 다 안 올라왔다는 거지? 이런 날은 올라오는지 안 올라오는지 그날에 확인을 해줘야 할 것 같아."
+    서울시 원본은 밤 22:17~22:48에 한 번 실리고, 그 밤에는 전날 인허가가 들어온다(12/16 밤 → 12/15 신고분).
+    12/17 밤에는 12/16(수) 인허가가 두 출처 모두 비었다. 위 check()는 최근 5일을 보지 않으므로
+    이런 날을 그날 알리지 못한다. 그래서 '가장 최근 밤에 실렸어야 할 날' 하나만 따로 본다.
+    한 출처만 비고 다른 출처에 있으면 문제로 치지 않는다(합친 목록이 멀쩡하다).
+    """
+    now = (now or datetime.now(KST)).astimezone(KST)
+    batch = now.replace(hour=22, minute=50, second=0, microsecond=0)
+    if now < batch:
+        batch -= timedelta(days=1)
+    want = (batch - timedelta(days=1)).date()
+    if want.weekday() >= 5:
+        return None                      # 주말 신고는 원래 거의 없다
+    key = want.isoformat()
+    total = lambda by_cat: sum((by or {}).get(key, 0) for by in (by_cat or {}).values())
+    union = total(_union_counts(opened))
+    if union >= LATE_MIN:
+        return None
+    label = f"{_md(key)}({WEEKDAY[want.weekday()]})"
+    return {
+        "date": key,
+        "label": label,
+        "union": union,
+        "seoul": total(counts.get("seoul")),
+        "national": total(counts.get("national")),
+        "firstSeenAt": now.isoformat(timespec="minutes"),
+        "checks": [],
+        "found": False,
+        "message": (f"{label} 인허가가 서울시·전국 원본 모두에 아직 없어요. 원본이 늦는 날이에요"
+                    "(공휴일이면 원래 없어요). 오늘 몇 번 더 확인하고, 들어오면 바로 받아요."),
     }
 
 

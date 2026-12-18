@@ -208,6 +208,18 @@ jobs:
           done
           echo "커밋 푸시에 실패했지만 배포는 계속합니다."
 
+      - name: 원본이 늦은 날이면 오늘 몇 번 더 확인
+        # 2026-12-18: 실렸어야 할 평일 인허가가 서울시·전국 모두 비면(health.json late)
+        # late-check.yml이 70분마다 다섯 번 전국 원본을 보고, 들어오면 수집을 다시 부른다.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -c "import json,sys;d=json.load(open('data/health.json',encoding='utf-8')).get('late') or {};sys.exit(0 if d.get('date') and not d.get('found') else 1)"; then
+            gh workflow run late-check.yml || echo "확인 작업을 부르지 못했습니다."
+          else
+            echo "원본이 늦지 않았어요."
+          fi
+
       - name: 수집 실패 알림
         # 앞 단계가 넘어지면 기록한다. retry.yml이 6시간 뒤 한 번만 다시 돌린다.
         # 이틀 밤 연속 실패면 장기 문제 알림(notice.json·현황판 비상등)을 켜고,

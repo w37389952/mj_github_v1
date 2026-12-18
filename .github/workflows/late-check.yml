@@ -1,0 +1,30 @@
+name: 늦은 원본 다시 확인 (원본이 늦은 날만)
+
+# 2026-12-18 MJ: "이런 날은 올라오는지 안 올라오는지 그날에 확인을 해줘야."
+# 밤 수집(collect.yml)이 '실렸어야 할 평일 인허가가 서울시·전국 모두 비었다'고 보면 이걸 부른다.
+# 70분마다 다섯 번 전국 API를 가볍게 보고, 들어오면 밤 수집을 바로 다시 부른다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: late-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 들어왔는지 보기
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python -u scripts/late_check.py
