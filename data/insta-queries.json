@@ -13,10 +13,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 2,
+   "runs": 3,
    "newFinds": 4,
-   "lastRun": "2026-12-16",
-   "dryRuns": 0
+   "lastRun": "2026-12-18",
+   "dryRuns": 1
   },
   {
    "label": "\"가오픈\"",
@@ -24,9 +24,9 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 2,
-   "newFinds": 2,
-   "lastRun": "2026-12-16",
+   "runs": 3,
+   "newFinds": 4,
+   "lastRun": "2026-12-18",
    "dryRuns": 0
   },
   {
@@ -35,10 +35,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 2,
+   "runs": 3,
    "newFinds": 1,
-   "lastRun": "2026-12-16",
-   "dryRuns": 1
+   "lastRun": "2026-12-18",
+   "dryRuns": 2
   },
   {
    "label": "\"오픈까지\" OR \"오픈 D\" OR 디데이",
@@ -46,10 +46,10 @@
    "core": true,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 2,
+   "runs": 3,
    "newFinds": 1,
-   "lastRun": "2026-12-16",
-   "dryRuns": 1
+   "lastRun": "2026-12-18",
+   "dryRuns": 2
   },
   {
    "label": "공사중 \"오픈 예정\"",
@@ -57,9 +57,9 @@
    "core": false,
    "added": "2026-12-14",
    "from": "처음 목록(12/14엔 지방·애견카페가 많아 '서울'을 붙임)",
-   "runs": 1,
-   "newFinds": 0,
-   "lastRun": "2026-12-14",
+   "runs": 2,
+   "newFinds": 1,
+   "lastRun": "2026-12-18",
    "dryRuns": 0
   },
   {
@@ -68,10 +68,10 @@
    "core": false,
    "added": "2026-12-14",
    "from": "처음 목록",
-   "runs": 1,
+   "runs": 2,
    "newFinds": 2,
-   "lastRun": "2026-12-14",
-   "dryRuns": 0
+   "lastRun": "2026-12-18",
+   "dryRuns": 1
   },
   {
    "label": "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
@@ -79,10 +79,10 @@
    "core": false,
    "added": "2026-12-14",
    "from": "12/14 버티 샌드위치하우스·아이덴티티커피랩 글의 말",
-   "runs": 1,
+   "runs": 2,
    "newFinds": 0,
-   "lastRun": "2026-12-16",
-   "dryRuns": 1
+   "lastRun": "2026-12-18",
+   "dryRuns": 2
   },
   {
    "label": "\"확장 이전\" OR \"확장이전\" 오픈",
@@ -105,6 +105,28 @@
    "newFinds": 0,
    "lastRun": "2026-12-16",
    "dryRuns": 1
+  },
+  {
+   "label": "\"정식으로 문을 엽니다\" OR \"문을 엽니다\"",
+   "q": "site:instagram.com \"정식으로 문을 엽니다\" OR \"문을 엽니다\" 서울 카페 OR 베이커리 OR 식당",
+   "core": false,
+   "added": "2026-12-18",
+   "from": "12/18 AC 글의 말",
+   "runs": 0,
+   "newFinds": 0,
+   "lastRun": "",
+   "dryRuns": 0
+  },
+  {
+   "label": "\"Coming soon\" OR 커밍순 공사중",
+   "q": "site:instagram.com \"Coming soon\" OR 커밍순 공사중 서울 카페 OR 베이커리 OR 식당",
+   "core": false,
+   "added": "2026-12-18",
+   "from": "12/18 몬스터 인 필름 커피 글의 말",
+   "runs": 0,
+   "newFinds": 0,
+   "lastRun": "",
+   "dryRuns": 0
   }
  ]
 }

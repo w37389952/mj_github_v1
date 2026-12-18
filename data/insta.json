@@ -1,16 +1,16 @@
 {
- "generatedAt": "2026-12-16T11:58:29+09:00",
+ "generatedAt": "2026-12-18T10:50:51+09:00",
  "lastRun": {
-  "at": "2026-12-16T11:58:29+09:00",
+  "at": "2026-12-18T10:50:51+09:00",
   "queries": 7,
   "blocked": false,
   "range": "1주일",
-  "added": 8,
+  "added": 7,
   "by": "예약 검색"
  },
  "period": {
-  "from": "2026-11-16",
-  "to": "2026-12-16"
+  "from": "2026-11-18",
+  "to": "2026-12-18"
  },
  "posts": [
   {
@@ -97,7 +97,8 @@
    "area": "",
    "radar": "",
    "queries": [
-    "가오픈 베이커리·디저트·빵집"
+    "가오픈 베이커리·디저트·빵집",
+    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
    ]
   },
   {
@@ -111,7 +112,8 @@
    "queries": [
     "\"가오픈\" 서울",
     "\"가오픈을 시작\" OR \"가오픈합니다\"",
-    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
+    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
+    "\"가오픈\""
    ]
   },
   {
@@ -214,7 +216,8 @@
    "area": "마포 망원",
    "radar": "베이커스트",
    "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\""
+    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
+    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
    ]
   },
   {
@@ -309,6 +312,93 @@
    "date": "2026-12-16",
    "area": "종로 서촌",
    "radar": "엠엔에이 서촌",
+   "queries": [
+    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
+   ]
+  },
+  {
+   "title": "파티스리 애니브 새 공간으로 이전, 가오픈",
+   "description": "연희동 파티스리 애니브가 연희맛로로 자리를 옮겨 12/18부터 가오픈한다. 이전과 다른 분위기로 꾸민 새 매장.",
+   "link": "https://www.instagram.com/anniv.official/",
+   "blogger": "@anniv.official",
+   "date": "2026-12-17",
+   "area": "서대문 연희",
+   "radar": "애니브(Anniv)",
+   "queries": [
+    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
+    "\"가오픈\"",
+    "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
+    "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+   ]
+  },
+  {
+   "title": "로시(Rossy) 한남동 빈티지 카페 가오픈",
+   "description": "한남동 대사관로 골목 지하에 유럽 작은 바 느낌의 빈티지 카페가 가오픈 중이다. 가오픈 기간 영업시간은 유동적.",
+   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22Rossy 한남%22",
+   "blogger": "@soy_online",
+   "date": "2026-12-17",
+   "area": "용산 한남",
+   "radar": "",
+   "queries": [
+    "\"가오픈\""
+   ]
+  },
+  {
+   "title": "AC 바, 크리스마스에 정식 오픈",
+   "description": "가오픈으로 운영하던 바 AC가 크리스마스 주간에 정식으로 문을 연다. 위치 확인 필요.",
+   "link": "https://www.instagram.com/ac_bar_seoul/",
+   "blogger": "@ac_bar_seoul",
+   "date": "2026-12-18",
+   "area": "",
+   "radar": "",
+   "queries": [
+    "\"가오픈\""
+   ]
+  },
+  {
+   "title": "몬스터 인 필름 커피 성내동 공사 중",
+   "description": "필름 현상소와 브루잉 커피를 함께 하는 가게가 올림픽공원 근처 성내동에서 공사 중이며 곧 연다.",
+   "link": "https://www.instagram.com/monster.hnm.coffee_official/",
+   "blogger": "@monster.hnm.coffee_official",
+   "date": "2026-12-18",
+   "area": "강동 성내",
+   "radar": "",
+   "queries": [
+    "공사중 \"오픈 예정\""
+   ]
+  },
+  {
+   "title": "크리크 새 자리에서 영업 재개",
+   "description": "7월에 문을 닫았던 대흥동 빵집 크리크가 신수동 새 위치에서 다시 문을 열었다.",
+   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22크리크 빵집%22",
+   "blogger": "@dobomapo",
+   "date": "2026-12-18",
+   "area": "마포 신수",
+   "radar": "크리크",
+   "queries": [
+    "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+   ]
+  },
+  {
+   "title": "파네(PANE) 가로수길 이탈리안 베이커리 오픈",
+   "description": "이탈리아인 사장이 연 이탈리안 베이커리 카페가 신사동 가로수길에 새로 문을 열었다.",
+   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22파네 가로수길%22",
+   "blogger": "@daldal__hani",
+   "date": "2026-12-18",
+   "area": "강남 신사",
+   "radar": "빠네(Pane)",
+   "queries": [
+    "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+   ]
+  },
+  {
+   "title": "턴다운서비스 연희점 오픈",
+   "description": "연남동 LP 카페에서 이어진 턴다운서비스가 연희동에 새 매장을 열었다.",
+   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22턴다운서비스 연희%22",
+   "blogger": "인스타그램",
+   "date": "2026-12-12",
+   "area": "서대문 연희",
+   "radar": "턴다운서비스 연희",
    "queries": [
     "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
    ]
