@@ -1,132 +1,132 @@
 {
- "about": "인스타 가오픈 찾기(월·수·금·토 06시)에 쓰는 구글 검색어. core는 매번 돌리고, 나머지는 오래 안 돌린 것부터 돌려 한 번에 7개까지만 찾는다. newFinds는 그 검색어로 찾은 '레이더에 없던 곳' 수다. 찾은 글에서 새로 쓸 만한 말이 보이면 from에 출처를 적고 더한다.",
- "rules": {
-  "perRun": 7,
-  "maxQueries": 14,
-  "dropAfterRunsWithoutFinds": 4,
-  "addPerRunMax": 2
- },
- "queries": [
-  {
-   "label": "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
-   "q": "site:instagram.com \"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈 서울 카페 OR 베이커리 OR 식당",
-   "core": true,
-   "added": "2026-12-14",
-   "from": "처음 목록",
-   "runs": 3,
-   "newFinds": 4,
-   "lastRun": "2026-12-18",
-   "dryRuns": 1
+  "about": "인스타 가오픈 찾기(월·수·금·토 06시)에 쓰는 구글 검색어. core는 매번 돌리고, 나머지는 오래 안 돌린 것부터 돌려 한 번에 7개까지만 찾는다. newFinds는 그 검색어로 찾은 '레이더에 없던 곳' 수다. 찾은 글에서 새로 쓸 만한 말이 보이면 from에 출처를 적고 더한다.",
+  "rules": {
+    "perRun": 7,
+    "maxQueries": 14,
+    "dropAfterRunsWithoutFinds": 4,
+    "addPerRunMax": 2
   },
-  {
-   "label": "\"가오픈\"",
-   "q": "site:instagram.com \"가오픈\" 서울",
-   "core": true,
-   "added": "2026-12-14",
-   "from": "처음 목록",
-   "runs": 3,
-   "newFinds": 4,
-   "lastRun": "2026-12-18",
-   "dryRuns": 0
-  },
-  {
-   "label": "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
-   "q": "site:instagram.com \"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
-   "core": true,
-   "added": "2026-12-14",
-   "from": "처음 목록",
-   "runs": 3,
-   "newFinds": 1,
-   "lastRun": "2026-12-18",
-   "dryRuns": 2
-  },
-  {
-   "label": "\"오픈까지\" OR \"오픈 D\" OR 디데이",
-   "q": "site:instagram.com \"오픈까지\" OR \"오픈 D\" OR 디데이 서울 카페 OR 베이커리 OR 식당",
-   "core": true,
-   "added": "2026-12-14",
-   "from": "처음 목록",
-   "runs": 3,
-   "newFinds": 1,
-   "lastRun": "2026-12-18",
-   "dryRuns": 2
-  },
-  {
-   "label": "공사중 \"오픈 예정\"",
-   "q": "site:instagram.com 공사중 \"오픈 예정\" 서울 카페 OR 베이커리 OR 식당",
-   "core": false,
-   "added": "2026-12-14",
-   "from": "처음 목록(12/14엔 지방·애견카페가 많아 '서울'을 붙임)",
-   "runs": 2,
-   "newFinds": 1,
-   "lastRun": "2026-12-18",
-   "dryRuns": 0
-  },
-  {
-   "label": "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바",
-   "q": "site:instagram.com 가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바",
-   "core": false,
-   "added": "2026-12-14",
-   "from": "처음 목록",
-   "runs": 2,
-   "newFinds": 2,
-   "lastRun": "2026-12-18",
-   "dryRuns": 1
-  },
-  {
-   "label": "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
-   "q": "site:instagram.com \"두 번째 매장\" OR \"두 번째 공간\" 오픈 서울 카페 OR 베이커리 OR 식당",
-   "core": false,
-   "added": "2026-12-14",
-   "from": "12/14 버티 샌드위치하우스·아이덴티티커피랩 글의 말",
-   "runs": 2,
-   "newFinds": 0,
-   "lastRun": "2026-12-18",
-   "dryRuns": 2
-  },
-  {
-   "label": "\"확장 이전\" OR \"확장이전\" 오픈",
-   "q": "site:instagram.com \"확장 이전\" OR \"확장이전\" 오픈 서울 카페 OR 베이커리 OR 식당",
-   "core": false,
-   "added": "2026-12-14",
-   "from": "12/14 결과 속 '확장이전 오픈' 글",
-   "runs": 1,
-   "newFinds": 0,
-   "lastRun": "2026-12-16",
-   "dryRuns": 1
-  },
-  {
-   "label": "\"정식 오픈\" OR \"정식오픈\" D-",
-   "q": "site:instagram.com \"정식 오픈\" OR \"정식오픈\" D- 서울 카페 OR 베이커리 OR 식당",
-   "core": false,
-   "added": "2026-12-14",
-   "from": "12/14 P261 '정식오픈 D-1' 글",
-   "runs": 1,
-   "newFinds": 0,
-   "lastRun": "2026-12-16",
-   "dryRuns": 1
-  },
-  {
-   "label": "\"정식으로 문을 엽니다\" OR \"문을 엽니다\"",
-   "q": "site:instagram.com \"정식으로 문을 엽니다\" OR \"문을 엽니다\" 서울 카페 OR 베이커리 OR 식당",
-   "core": false,
-   "added": "2026-12-18",
-   "from": "12/18 AC 글의 말",
-   "runs": 0,
-   "newFinds": 0,
-   "lastRun": "",
-   "dryRuns": 0
-  },
-  {
-   "label": "\"Coming soon\" OR 커밍순 공사중",
-   "q": "site:instagram.com \"Coming soon\" OR 커밍순 공사중 서울 카페 OR 베이커리 OR 식당",
-   "core": false,
-   "added": "2026-12-18",
-   "from": "12/18 몬스터 인 필름 커피 글의 말",
-   "runs": 0,
-   "newFinds": 0,
-   "lastRun": "",
-   "dryRuns": 0
-  }
- ]
+  "queries": [
+    {
+      "label": "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
+      "q": "site:instagram.com \"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈 서울 카페 OR 베이커리 OR 식당",
+      "core": true,
+      "added": "2026-12-14",
+      "from": "처음 목록",
+      "runs": 4,
+      "newFinds": 5,
+      "lastRun": "2026-12-19",
+      "dryRuns": 0
+    },
+    {
+      "label": "\"가오픈\"",
+      "q": "site:instagram.com \"가오픈\" 서울",
+      "core": true,
+      "added": "2026-12-14",
+      "from": "처음 목록",
+      "runs": 4,
+      "newFinds": 4,
+      "lastRun": "2026-12-19",
+      "dryRuns": 1
+    },
+    {
+      "label": "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
+      "q": "site:instagram.com \"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
+      "core": true,
+      "added": "2026-12-14",
+      "from": "처음 목록",
+      "runs": 4,
+      "newFinds": 2,
+      "lastRun": "2026-12-19",
+      "dryRuns": 0
+    },
+    {
+      "label": "\"오픈까지\" OR \"오픈 D\" OR 디데이",
+      "q": "site:instagram.com \"오픈까지\" OR \"오픈 D\" OR 디데이 서울 카페 OR 베이커리 OR 식당",
+      "core": true,
+      "added": "2026-12-14",
+      "from": "처음 목록",
+      "runs": 4,
+      "newFinds": 1,
+      "lastRun": "2026-12-19",
+      "dryRuns": 3
+    },
+    {
+      "label": "공사중 \"오픈 예정\"",
+      "q": "site:instagram.com 공사중 \"오픈 예정\" 서울 카페 OR 베이커리 OR 식당",
+      "core": false,
+      "added": "2026-12-14",
+      "from": "처음 목록(12/14엔 지방·애견카페가 많아 '서울'을 붙임)",
+      "runs": 2,
+      "newFinds": 1,
+      "lastRun": "2026-12-18",
+      "dryRuns": 0
+    },
+    {
+      "label": "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바",
+      "q": "site:instagram.com 가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바",
+      "core": false,
+      "added": "2026-12-14",
+      "from": "처음 목록",
+      "runs": 2,
+      "newFinds": 2,
+      "lastRun": "2026-12-18",
+      "dryRuns": 1
+    },
+    {
+      "label": "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
+      "q": "site:instagram.com \"두 번째 매장\" OR \"두 번째 공간\" 오픈 서울 카페 OR 베이커리 OR 식당",
+      "core": false,
+      "added": "2026-12-14",
+      "from": "12/14 버티 샌드위치하우스·아이덴티티커피랩 글의 말",
+      "runs": 2,
+      "newFinds": 0,
+      "lastRun": "2026-12-18",
+      "dryRuns": 2
+    },
+    {
+      "label": "\"확장 이전\" OR \"확장이전\" 오픈",
+      "q": "site:instagram.com \"확장 이전\" OR \"확장이전\" 오픈 서울 카페 OR 베이커리 OR 식당",
+      "core": false,
+      "added": "2026-12-14",
+      "from": "12/14 결과 속 '확장이전 오픈' 글",
+      "runs": 2,
+      "newFinds": 0,
+      "lastRun": "2026-12-19",
+      "dryRuns": 2
+    },
+    {
+      "label": "\"정식 오픈\" OR \"정식오픈\" D-",
+      "q": "site:instagram.com \"정식 오픈\" OR \"정식오픈\" D- 서울 카페 OR 베이커리 OR 식당",
+      "core": false,
+      "added": "2026-12-14",
+      "from": "12/14 P261 '정식오픈 D-1' 글",
+      "runs": 1,
+      "newFinds": 0,
+      "lastRun": "2026-12-16",
+      "dryRuns": 1
+    },
+    {
+      "label": "\"정식으로 문을 엽니다\" OR \"문을 엽니다\"",
+      "q": "site:instagram.com \"정식으로 문을 엽니다\" OR \"문을 엽니다\" 서울 카페 OR 베이커리 OR 식당",
+      "core": false,
+      "added": "2026-12-18",
+      "from": "12/18 AC 글의 말",
+      "runs": 1,
+      "newFinds": 0,
+      "lastRun": "2026-12-19",
+      "dryRuns": 1
+    },
+    {
+      "label": "\"Coming soon\" OR 커밍순 공사중",
+      "q": "site:instagram.com \"Coming soon\" OR 커밍순 공사중 서울 카페 OR 베이커리 OR 식당",
+      "core": false,
+      "added": "2026-12-18",
+      "from": "12/18 몬스터 인 필름 커피 글의 말",
+      "runs": 1,
+      "newFinds": 0,
+      "lastRun": "2026-12-19",
+      "dryRuns": 1
+    }
+  ]
 }

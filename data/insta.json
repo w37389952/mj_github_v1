@@ -1,415 +1,499 @@
 {
- "generatedAt": "2026-12-18T10:50:51+09:00",
- "lastRun": {
-  "at": "2026-12-18T10:50:51+09:00",
-  "queries": 7,
-  "blocked": false,
-  "range": "1주일",
-  "added": 7,
-  "by": "예약 검색"
- },
- "period": {
-  "from": "2026-11-18",
-  "to": "2026-12-18"
- },
- "posts": [
-  {
-   "title": "파자마델리 로스팅룸 오픈",
-   "description": "효창공원 샌드위치집 파자마델리가 본점 옆에 로스팅룸을 새로 열었다는 소개 글. 12/10(목) 오픈. 아직 구청 신고가 안 돼 인허가 자료에는 없음.",
-   "link": "https://www.instagram.com/pajama.roasting.room/",
-   "blogger": "@cafe__editor",
-   "date": "2026-12-10",
-   "area": "용산 효창",
-   "radar": "",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
-   ]
+  "generatedAt": "2026-12-19T15:44:59+09:00",
+  "lastRun": {
+    "at": "2026-12-19T15:44:59+09:00",
+    "queries": 7,
+    "blocked": false,
+    "range": "1주일",
+    "added": 7,
+    "by": "예약 검색"
   },
-  {
-   "title": "Avant Bakery 서초점(밸런티 하우스) 가오픈",
-   "description": "서초구 테트리스 빌딩 1층. 12/9 가오픈, 12/10 하루 쉬고 12/11 정식 오픈한다는 가게 공지.",
-   "link": "https://www.instagram.com/_balanty/",
-   "blogger": "@_balanty",
-   "date": "2026-12-09",
-   "area": "서초",
-   "radar": "",
-   "queries": [
-    "\"가오픈\" 서울",
-    "가오픈 베이커리·디저트·빵집",
-    "\"정식 오픈\" OR \"정식오픈\" D-"
-   ]
+  "period": {
+    "from": "2026-11-19",
+    "to": "2026-12-19"
   },
-  {
-   "title": "우시하 오픈 준비 중",
-   "description": "성북동에서 오픈을 앞둔 곳. 한옥풍 인테리어 사진에 축하 댓글이 달림. 오픈 날짜는 글에 없음.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site%3Ainstagram.com%20%22%EC%9A%B0%EC%8B%9C%ED%95%98%22%20%EC%84%B1%EB%B6%81%EB%8F%99",
-   "blogger": "인스타그램",
-   "date": "2026-12-14",
-   "area": "성북동",
-   "radar": "",
-   "queries": [
-    "\"오픈까지\" OR \"오픈 D\" OR 디데이"
-   ]
-  },
-  {
-   "title": "세컨하우스 신당 2호점",
-   "description": "청구역 1번 출구 근처(청구로17길 15, 2층) 브런치 카페의 2호점 소개 글.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site%3Ainstagram.com%20%22%EC%84%B8%EC%BB%A8%ED%95%98%EC%9A%B0%EC%8A%A4%22%20%EC%8B%A0%EB%8B%B9%202%ED%98%B8%EC%A0%90",
-   "blogger": "인스타그램",
-   "date": "2026-12-14",
-   "area": "중구 신당",
-   "radar": "",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\""
-   ]
-  },
-  {
-   "title": "JS카페 아일랜드 2호점",
-   "description": "송파 잠실 쪽 베이커리 카페의 2호점(올림픽로35가길 10, 1층 112호) 안내 글.",
-   "link": "https://www.instagram.com/jscafeisland2/",
-   "blogger": "@jscafeisland2",
-   "date": "2026-12-14",
-   "area": "송파 잠실",
-   "radar": "",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\""
-   ]
-  },
-  {
-   "title": "구씨베이글 새 공간에서 가오픈",
-   "description": "새로운 공간으로 옮겨 오늘부터 가오픈을 시작한다는 가게 공지. 위치는 글에 없어 확인이 필요함.",
-   "link": "https://www.instagram.com/goosy_bagel/",
-   "blogger": "@goosy_bagel",
-   "date": "2026-12-14",
-   "area": "",
-   "radar": "",
-   "queries": [
-    "\"가오픈을 시작\" OR \"가오픈합니다\""
-   ]
-  },
-  {
-   "title": "서울호랭이 팥 디저트 카페 오픈 소개",
-   "description": "노희영이 기획한 팥 디저트 카페 소개 글. 명동점(2024)은 레이더에 있음. 이번 글이 새 지점인지는 확인이 필요함.",
-   "link": "https://www.instagram.com/my_season___/",
-   "blogger": "@my_season___",
-   "date": "2026-12-12",
-   "area": "",
-   "radar": "",
-   "queries": [
-    "가오픈 베이커리·디저트·빵집",
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
-   ]
-  },
-  {
-   "title": "버티 샌드위치하우스 도산 가오픈",
-   "description": "성수 본점에 이은 두 번째 매장. 오늘(12/14) 도산에서 가오픈한다는 가게 공지.",
-   "link": "https://www.instagram.com/butty_sandwich/",
-   "blogger": "@butty_sandwich",
-   "date": "2026-12-14",
-   "area": "강남 신사",
-   "radar": "버티샌드위치하우스 도산",
-   "queries": [
+  "posts": [
+    {
+      "title": "3층다락빵 2호점 '인더스윗' 오픈",
+      "description": "3층다락빵이 디저트에 맞춘 두 번째 공간 인더스윗을 열었다는 소식. 위치 확인 필요.",
+      "link": "https://www.instagram.com/darakbbang_cafe/",
+      "blogger": "@darakbbang_cafe",
+      "date": "2026-12-19",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "서브플롯 망원 가오픈",
+      "description": "망원동 카페 겸 바 서브플롯이 가오픈 중. 오후 3시부터 11시까지 연다.",
+      "link": "https://www.instagram.com/subplot.mw/",
+      "blogger": "@subplot.mw",
+      "date": "2026-12-19",
+      "area": "마포 망원",
+      "radar": "서브플롯",
+      "queries": [
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "메테리얼 스튜디오 바 가오픈",
+      "description": "메테리얼 스튜디오가 와인·샴페인·맥주를 내는 바를 가오픈했다. 위치 확인 필요.",
+      "link": "https://www.instagram.com/material.studio.01/",
+      "blogger": "@material.studio.01",
+      "date": "2026-12-19",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\""
+      ]
+    },
+    {
+      "title": "레벨포커피 충정로점 오픈",
+      "description": "로스터리 카페 레벨포커피가 충정로점을 새로 연다(D-1 공지).",
+      "link": "https://www.instagram.com/level.4coffee/",
+      "blogger": "@level.4coffee",
+      "date": "2026-12-19",
+      "area": "서대문 충정로",
+      "radar": "레벨포커피",
+      "queries": [
+        "\"정식으로 문을 엽니다\" OR \"문을 엽니다\""
+      ]
+    },
+    {
+      "title": "포스트텍스트 안국점 오픈",
+      "description": "패션 매장과 함께 쓰는 카페 포스트텍스트가 안국에 12월 18일 문을 열었다. 20일까지 오픈 행사.",
+      "link": "https://www.instagram.com/happicker/",
+      "blogger": "@happicker",
+      "date": "2026-12-18",
+      "area": "종로 안국",
+      "radar": "포스트텍스트 안국점",
+      "queries": [
+        "\"정식으로 문을 엽니다\" OR \"문을 엽니다\""
+      ]
+    },
+    {
+      "title": "고로커피로스터스 확장 이전 오픈",
+      "description": "서울대입구 고로커피로스터스가 12월 4일 근처 넓은 자리로 옮겨 다시 열었다.",
+      "link": "https://www.instagram.com/deardamyu/",
+      "blogger": "@deardamyu",
+      "date": "2026-12-16",
+      "area": "관악 봉천",
+      "radar": "고로커피로스터스",
+      "queries": [
+        "\"확장 이전\" OR \"확장이전\" 오픈"
+      ]
+    },
+    {
+      "title": "화지베이커리 석촌 확장 이전",
+      "description": "석촌역 근처 화지베이커리가 더 넓은 곳으로 옮겨 영업 중.",
+      "link": "https://www.instagram.com/cocoenvy_sj/",
+      "blogger": "@cocoenvy_sj",
+      "date": "2026-12-19",
+      "area": "송파 석촌",
+      "radar": "화지베이커리",
+      "queries": [
+        "\"확장 이전\" OR \"확장이전\" 오픈"
+      ]
+    },
+    {
+      "title": "파자마델리 로스팅룸 오픈",
+      "description": "효창공원 샌드위치집 파자마델리가 본점 옆에 로스팅룸을 새로 열었다는 소개 글. 12/10(목) 오픈. 아직 구청 신고가 안 돼 인허가 자료에는 없음.",
+      "link": "https://www.instagram.com/pajama.roasting.room/",
+      "blogger": "@cafe__editor",
+      "date": "2026-12-10",
+      "area": "용산 효창",
+      "radar": "",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "Avant Bakery 서초점(밸런티 하우스) 가오픈",
+      "description": "서초구 테트리스 빌딩 1층. 12/9 가오픈, 12/10 하루 쉬고 12/11 정식 오픈한다는 가게 공지.",
+      "link": "https://www.instagram.com/_balanty/",
+      "blogger": "@_balanty",
+      "date": "2026-12-09",
+      "area": "서초",
+      "radar": "",
+      "queries": [
+        "\"가오픈\" 서울",
+        "가오픈 베이커리·디저트·빵집",
+        "\"정식 오픈\" OR \"정식오픈\" D-"
+      ]
+    },
+    {
+      "title": "우시하 오픈 준비 중",
+      "description": "성북동에서 오픈을 앞둔 곳. 한옥풍 인테리어 사진에 축하 댓글이 달림. 오픈 날짜는 글에 없음.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site%3Ainstagram.com%20%22%EC%9A%B0%EC%8B%9C%ED%95%98%22%20%EC%84%B1%EB%B6%81%EB%8F%99",
+      "blogger": "인스타그램",
+      "date": "2026-12-14",
+      "area": "성북동",
+      "radar": "",
+      "queries": [
+        "\"오픈까지\" OR \"오픈 D\" OR 디데이"
+      ]
+    },
+    {
+      "title": "세컨하우스 신당 2호점",
+      "description": "청구역 1번 출구 근처(청구로17길 15, 2층) 브런치 카페의 2호점 소개 글.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site%3Ainstagram.com%20%22%EC%84%B8%EC%BB%A8%ED%95%98%EC%9A%B0%EC%8A%A4%22%20%EC%8B%A0%EB%8B%B9%202%ED%98%B8%EC%A0%90",
+      "blogger": "인스타그램",
+      "date": "2026-12-14",
+      "area": "중구 신당",
+      "radar": "",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\""
+      ]
+    },
+    {
+      "title": "JS카페 아일랜드 2호점",
+      "description": "송파 잠실 쪽 베이커리 카페의 2호점(올림픽로35가길 10, 1층 112호) 안내 글.",
+      "link": "https://www.instagram.com/jscafeisland2/",
+      "blogger": "@jscafeisland2",
+      "date": "2026-12-14",
+      "area": "송파 잠실",
+      "radar": "",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\""
+      ]
+    },
+    {
+      "title": "구씨베이글 새 공간에서 가오픈",
+      "description": "새로운 공간으로 옮겨 오늘부터 가오픈을 시작한다는 가게 공지. 위치는 글에 없어 확인이 필요함.",
+      "link": "https://www.instagram.com/goosy_bagel/",
+      "blogger": "@goosy_bagel",
+      "date": "2026-12-14",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "\"가오픈을 시작\" OR \"가오픈합니다\""
+      ]
+    },
+    {
+      "title": "서울호랭이 팥 디저트 카페 오픈 소개",
+      "description": "노희영이 기획한 팥 디저트 카페 소개 글. 명동점(2024)은 레이더에 있음. 이번 글이 새 지점인지는 확인이 필요함.",
+      "link": "https://www.instagram.com/my_season___/",
+      "blogger": "@my_season___",
+      "date": "2026-12-12",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "가오픈 베이커리·디저트·빵집",
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "버티 샌드위치하우스 도산 가오픈",
+      "description": "성수 본점에 이은 두 번째 매장. 오늘(12/14) 도산에서 가오픈한다는 가게 공지.",
+      "link": "https://www.instagram.com/butty_sandwich/",
+      "blogger": "@butty_sandwich",
+      "date": "2026-12-14",
+      "area": "강남 신사",
+      "radar": "버티샌드위치하우스 도산",
+      "queries": [
+        "\"가오픈\" 서울",
+        "\"가오픈을 시작\" OR \"가오픈합니다\"",
+        "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "아이덴티티커피랩 연희 가오픈",
+      "description": "서교점에 이은 2호점. 12/9~16 가오픈, 12/19 정식 오픈.",
+      "link": "https://www.instagram.com/identity_coffeelab/",
+      "blogger": "@identity_coffeelab",
+      "date": "2026-12-09",
+      "area": "서대문 연희",
+      "radar": "아이덴티티커피랩",
+      "queries": [
+        "\"가오픈\" 서울",
+        "\"가오픈을 시작\" OR \"가오픈합니다\"",
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
+        "\"가오픈\"",
+        "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
+        "\"정식 오픈\" OR \"정식오픈\" D-"
+      ]
+    },
+    {
+      "title": "P261 정식 오픈 D-1",
+      "description": "가오픈을 마치고 다음 날 정식 오픈한다는 가게 공지.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site%3Ainstagram.com%20%22P261%22%20%EC%A0%95%EC%8B%9D%EC%98%A4%ED%94%88",
+      "blogger": "인스타그램",
+      "date": "2026-12-14",
+      "area": "성북 동선동",
+      "radar": "피이육일(P261)",
+      "queries": [
+        "\"오픈까지\" OR \"오픈 D\" OR 디데이",
+        "\"정식 오픈\" OR \"정식오픈\" D-"
+      ]
+    },
+    {
+      "title": "기브미어세컨 가오픈",
+      "description": "문래동 카페. 12/7~11 가오픈, 방문하면 작은 선물을 준다는 공지.",
+      "link": "https://www.instagram.com/give_me_a_second_offcial/",
+      "blogger": "@give_me_a_second_offcial",
+      "date": "2026-12-08",
+      "area": "영등포 문래",
+      "radar": "기브미어세컨 (GIVE ME A SECOND)",
+      "queries": [
+        "\"가오픈을 시작\" OR \"가오픈합니다\""
+      ]
+    },
+    {
+      "title": "이모나리 서울숲 본점 가오픈",
+      "description": "고구마 디저트 가게. 12/3~9 가오픈, 12/10 정식 오픈.",
+      "link": "https://www.instagram.com/imonari_kr/",
+      "blogger": "@all.about.seoul.trip",
+      "date": "2026-12-11",
+      "area": "성동 서울숲",
+      "radar": "이모나리 서울숲본점",
+      "queries": [
+        "\"가오픈\" 서울"
+      ]
+    },
+    {
+      "title": "오스테리아 소띠 도곡 12월 말 오픈",
+      "description": "양재역 근처 이탈리안 식당. 12월 말 오픈을 앞두고 직원을 모집 중.",
+      "link": "https://www.instagram.com/osteria_sotti_official/",
+      "blogger": "@osteria_sotti_official",
+      "date": "2026-12-14",
+      "area": "강남 도곡",
+      "radar": "오스테리아 소띠 도곡(OSTERIA SOTTI DOGOK)",
+      "queries": [
+        "공사중 \"오픈 예정\""
+      ]
+    },
+    {
+      "title": "프롤라 신당점 가오픈",
+      "description": "12/1~6 가오픈, 12/8 정식 오픈. 신당역 6번 출구 쪽.",
+      "link": "https://www.instagram.com/seungtravel/",
+      "blogger": "@seungtravel",
+      "date": "2026-12-14",
+      "area": "중구 신당",
+      "radar": "프롤라 신당점",
+      "queries": [
+        "\"가오픈\" 서울"
+      ]
+    },
+    {
+      "title": "테라로사 여의도한강공원점",
+      "description": "11/27 문을 연 한강공원 안 테라로사 소개 글.",
+      "link": "https://www.instagram.com/cjaezero/",
+      "blogger": "@cjaezero",
+      "date": "2026-12-14",
+      "area": "영등포 여의도",
+      "radar": "테라로사 여의도한강공원점",
+      "queries": [
+        "\"오픈까지\" OR \"오픈 D\" OR 디데이"
+      ]
+    },
+    {
+      "title": "더베이커스트 망원 2호점",
+      "description": "강남 베이커리가 망원시장에 낸 3층 단독 건물 2호점 소개 글.",
+      "link": "https://www.instagram.com/lug260260/",
+      "blogger": "@lug260260",
+      "date": "2026-12-09",
+      "area": "마포 망원",
+      "radar": "베이커스트",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "크레페보이 연희 2호점 오픈",
+      "description": "서촌에 이은 크레페 가게 두 번째 매장이 연희동에 문을 열었다.",
+      "link": "https://www.instagram.com/_nong_e/",
+      "blogger": "@_nong_e",
+      "date": "2026-12-16",
+      "area": "서대문 연희",
+      "radar": "크레페보이 연희",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "오우드(OUDE) 성수 2호점",
+      "description": "베이커리 카페 오우드가 성수에 2호점을 냈다. 정확한 주소와 오픈일은 확인 필요.",
+      "link": "https://www.instagram.com/withluv_cafe/",
+      "blogger": "@withluv_cafe",
+      "date": "2026-12-16",
+      "area": "성동 성수",
+      "radar": "",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "버질스퀘어 성수 2호점 오픈",
+      "description": "낮엔 카페, 저녁엔 와인바인 버질스퀘어가 서울숲 근처 팝콘D스퀘어 1층에 2호점을 열었다(광고 글).",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+\"버질스퀘어\"",
+      "blogger": "인스타그램",
+      "date": "2026-12-16",
+      "area": "성동 성수",
+      "radar": "버질스퀘어 성수",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
+      ]
+    },
+    {
+      "title": "모네도넛 연남동 가오픈 뒤 자리 잡음",
+      "description": "협업과 생도넛으로 알려진 모네도넛이 가오픈을 거쳐 연남동에 문을 열었다.",
+      "link": "https://www.instagram.com/plateau.magazine/",
+      "blogger": "@plateau.magazine",
+      "date": "2026-12-16",
+      "area": "마포 연남",
+      "radar": "모네도넛",
+      "queries": [
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "까사다루아 가오픈 중",
+      "description": "가오픈 기간이라 그날그날 영업 여부를 인스타로 알린다. 위치 확인 필요.",
+      "link": "https://www.instagram.com/casadalua_seoul/",
+      "blogger": "@casadalua_seoul",
+      "date": "2026-12-16",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "헤리티지클럽 청계점 가오픈",
+      "description": "종로5가역 근처 청계천로에 새 매장을 내고 가오픈을 시작했다.",
+      "link": "https://www.instagram.com/chaedus/",
+      "blogger": "@chaedus",
+      "date": "2026-12-16",
+      "area": "종로 종로5가",
+      "radar": "헤리티지클럽 청계천점",
+      "queries": [
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "제이클레프 커피 개화산역 앞으로 이전 가오픈",
+      "description": "매장을 개화산역 2번 출구 앞으로 옮겨 가오픈한다. 메뉴는 차차 늘린다고 했다.",
+      "link": "https://www.instagram.com/jclef_coffee/",
+      "blogger": "@jclef_coffee",
+      "date": "2026-12-16",
+      "area": "강서 방화",
+      "radar": "제이클레프",
+      "queries": [
+        "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\""
+      ]
+    },
+    {
+      "title": "엠엔에이 서촌 2호점 오픈",
+      "description": "삼각지의 붉은 벽돌집 카페 엠엔에이가 서촌에 두 번째 공간을 열었다.",
+      "link": "https://www.instagram.com/picchul_/",
+      "blogger": "@picchul_",
+      "date": "2026-12-16",
+      "area": "종로 서촌",
+      "radar": "엠엔에이 서촌",
+      "queries": [
+        "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
+      ]
+    },
+    {
+      "title": "파티스리 애니브 새 공간으로 이전, 가오픈",
+      "description": "연희동 파티스리 애니브가 연희맛로로 자리를 옮겨 12/18부터 가오픈한다. 이전과 다른 분위기로 꾸민 새 매장.",
+      "link": "https://www.instagram.com/anniv.official/",
+      "blogger": "@anniv.official",
+      "date": "2026-12-17",
+      "area": "서대문 연희",
+      "radar": "애니브(Anniv)",
+      "queries": [
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
+        "\"가오픈\"",
+        "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
+        "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+      ]
+    },
+    {
+      "title": "로시(Rossy) 한남동 빈티지 카페 가오픈",
+      "description": "한남동 대사관로 골목 지하에 유럽 작은 바 느낌의 빈티지 카페가 가오픈 중이다. 가오픈 기간 영업시간은 유동적.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22Rossy 한남%22",
+      "blogger": "@soy_online",
+      "date": "2026-12-17",
+      "area": "용산 한남",
+      "radar": "",
+      "queries": [
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "AC 바, 크리스마스에 정식 오픈",
+      "description": "가오픈으로 운영하던 바 AC가 크리스마스 주간에 정식으로 문을 연다. 위치 확인 필요.",
+      "link": "https://www.instagram.com/ac_bar_seoul/",
+      "blogger": "@ac_bar_seoul",
+      "date": "2026-12-18",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "\"가오픈\""
+      ]
+    },
+    {
+      "title": "몬스터 인 필름 커피 성내동 공사 중",
+      "description": "필름 현상소와 브루잉 커피를 함께 하는 가게가 올림픽공원 근처 성내동에서 공사 중이며 곧 연다.",
+      "link": "https://www.instagram.com/monster.hnm.coffee_official/",
+      "blogger": "@monster.hnm.coffee_official",
+      "date": "2026-12-18",
+      "area": "강동 성내",
+      "radar": "",
+      "queries": [
+        "공사중 \"오픈 예정\""
+      ]
+    },
+    {
+      "title": "크리크 새 자리에서 영업 재개",
+      "description": "7월에 문을 닫았던 대흥동 빵집 크리크가 신수동 새 위치에서 다시 문을 열었다.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22크리크 빵집%22",
+      "blogger": "@dobomapo",
+      "date": "2026-12-18",
+      "area": "마포 신수",
+      "radar": "크리크",
+      "queries": [
+        "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+      ]
+    },
+    {
+      "title": "파네(PANE) 가로수길 이탈리안 베이커리 오픈",
+      "description": "이탈리아인 사장이 연 이탈리안 베이커리 카페가 신사동 가로수길에 새로 문을 열었다.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22파네 가로수길%22",
+      "blogger": "@daldal__hani",
+      "date": "2026-12-18",
+      "area": "강남 신사",
+      "radar": "빠네(Pane)",
+      "queries": [
+        "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+      ]
+    },
+    {
+      "title": "턴다운서비스 연희점 오픈",
+      "description": "연남동 LP 카페에서 이어진 턴다운서비스가 연희동에 새 매장을 열었다.",
+      "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22턴다운서비스 연희%22",
+      "blogger": "인스타그램",
+      "date": "2026-12-12",
+      "area": "서대문 연희",
+      "radar": "턴다운서비스 연희",
+      "queries": [
+        "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
+      ]
+    }
+  ],
+  "queries": [
     "\"가오픈\" 서울",
     "\"가오픈을 시작\" OR \"가오픈합니다\"",
-    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
-    "\"가오픈\""
-   ]
-  },
-  {
-   "title": "아이덴티티커피랩 연희 가오픈",
-   "description": "서교점에 이은 2호점. 12/9~16 가오픈, 12/19 정식 오픈.",
-   "link": "https://www.instagram.com/identity_coffeelab/",
-   "blogger": "@identity_coffeelab",
-   "date": "2026-12-09",
-   "area": "서대문 연희",
-   "radar": "아이덴티티커피랩",
-   "queries": [
-    "\"가오픈\" 서울",
-    "\"가오픈을 시작\" OR \"가오픈합니다\"",
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
-    "\"가오픈\"",
-    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
-    "\"정식 오픈\" OR \"정식오픈\" D-"
-   ]
-  },
-  {
-   "title": "P261 정식 오픈 D-1",
-   "description": "가오픈을 마치고 다음 날 정식 오픈한다는 가게 공지.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site%3Ainstagram.com%20%22P261%22%20%EC%A0%95%EC%8B%9D%EC%98%A4%ED%94%88",
-   "blogger": "인스타그램",
-   "date": "2026-12-14",
-   "area": "성북 동선동",
-   "radar": "피이육일(P261)",
-   "queries": [
+    "공사중 \"오픈 예정\"",
     "\"오픈까지\" OR \"오픈 D\" OR 디데이",
-    "\"정식 오픈\" OR \"정식오픈\" D-"
-   ]
-  },
-  {
-   "title": "기브미어세컨 가오픈",
-   "description": "문래동 카페. 12/7~11 가오픈, 방문하면 작은 선물을 준다는 공지.",
-   "link": "https://www.instagram.com/give_me_a_second_offcial/",
-   "blogger": "@give_me_a_second_offcial",
-   "date": "2026-12-08",
-   "area": "영등포 문래",
-   "radar": "기브미어세컨 (GIVE ME A SECOND)",
-   "queries": [
-    "\"가오픈을 시작\" OR \"가오픈합니다\""
-   ]
-  },
-  {
-   "title": "이모나리 서울숲 본점 가오픈",
-   "description": "고구마 디저트 가게. 12/3~9 가오픈, 12/10 정식 오픈.",
-   "link": "https://www.instagram.com/imonari_kr/",
-   "blogger": "@all.about.seoul.trip",
-   "date": "2026-12-11",
-   "area": "성동 서울숲",
-   "radar": "이모나리 서울숲본점",
-   "queries": [
-    "\"가오픈\" 서울"
-   ]
-  },
-  {
-   "title": "오스테리아 소띠 도곡 12월 말 오픈",
-   "description": "양재역 근처 이탈리안 식당. 12월 말 오픈을 앞두고 직원을 모집 중.",
-   "link": "https://www.instagram.com/osteria_sotti_official/",
-   "blogger": "@osteria_sotti_official",
-   "date": "2026-12-14",
-   "area": "강남 도곡",
-   "radar": "오스테리아 소띠 도곡(OSTERIA SOTTI DOGOK)",
-   "queries": [
-    "공사중 \"오픈 예정\""
-   ]
-  },
-  {
-   "title": "프롤라 신당점 가오픈",
-   "description": "12/1~6 가오픈, 12/8 정식 오픈. 신당역 6번 출구 쪽.",
-   "link": "https://www.instagram.com/seungtravel/",
-   "blogger": "@seungtravel",
-   "date": "2026-12-14",
-   "area": "중구 신당",
-   "radar": "프롤라 신당점",
-   "queries": [
-    "\"가오픈\" 서울"
-   ]
-  },
-  {
-   "title": "테라로사 여의도한강공원점",
-   "description": "11/27 문을 연 한강공원 안 테라로사 소개 글.",
-   "link": "https://www.instagram.com/cjaezero/",
-   "blogger": "@cjaezero",
-   "date": "2026-12-14",
-   "area": "영등포 여의도",
-   "radar": "테라로사 여의도한강공원점",
-   "queries": [
-    "\"오픈까지\" OR \"오픈 D\" OR 디데이"
-   ]
-  },
-  {
-   "title": "더베이커스트 망원 2호점",
-   "description": "강남 베이커리가 망원시장에 낸 3층 단독 건물 2호점 소개 글.",
-   "link": "https://www.instagram.com/lug260260/",
-   "blogger": "@lug260260",
-   "date": "2026-12-09",
-   "area": "마포 망원",
-   "radar": "베이커스트",
-   "queries": [
     "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
-   ]
-  },
-  {
-   "title": "크레페보이 연희 2호점 오픈",
-   "description": "서촌에 이은 크레페 가게 두 번째 매장이 연희동에 문을 열었다.",
-   "link": "https://www.instagram.com/_nong_e/",
-   "blogger": "@_nong_e",
-   "date": "2026-12-16",
-   "area": "서대문 연희",
-   "radar": "크레페보이 연희",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
-   ]
-  },
-  {
-   "title": "오우드(OUDE) 성수 2호점",
-   "description": "베이커리 카페 오우드가 성수에 2호점을 냈다. 정확한 주소와 오픈일은 확인 필요.",
-   "link": "https://www.instagram.com/withluv_cafe/",
-   "blogger": "@withluv_cafe",
-   "date": "2026-12-16",
-   "area": "성동 성수",
-   "radar": "",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
-   ]
-  },
-  {
-   "title": "버질스퀘어 성수 2호점 오픈",
-   "description": "낮엔 카페, 저녁엔 와인바인 버질스퀘어가 서울숲 근처 팝콘D스퀘어 1층에 2호점을 열었다(광고 글).",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+\"버질스퀘어\"",
-   "blogger": "인스타그램",
-   "date": "2026-12-16",
-   "area": "성동 성수",
-   "radar": "버질스퀘어 성수",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
-   ]
-  },
-  {
-   "title": "모네도넛 연남동 가오픈 뒤 자리 잡음",
-   "description": "협업과 생도넛으로 알려진 모네도넛이 가오픈을 거쳐 연남동에 문을 열었다.",
-   "link": "https://www.instagram.com/plateau.magazine/",
-   "blogger": "@plateau.magazine",
-   "date": "2026-12-16",
-   "area": "마포 연남",
-   "radar": "모네도넛",
-   "queries": [
-    "\"가오픈\""
-   ]
-  },
-  {
-   "title": "까사다루아 가오픈 중",
-   "description": "가오픈 기간이라 그날그날 영업 여부를 인스타로 알린다. 위치 확인 필요.",
-   "link": "https://www.instagram.com/casadalua_seoul/",
-   "blogger": "@casadalua_seoul",
-   "date": "2026-12-16",
-   "area": "",
-   "radar": "",
-   "queries": [
-    "\"가오픈\""
-   ]
-  },
-  {
-   "title": "헤리티지클럽 청계점 가오픈",
-   "description": "종로5가역 근처 청계천로에 새 매장을 내고 가오픈을 시작했다.",
-   "link": "https://www.instagram.com/chaedus/",
-   "blogger": "@chaedus",
-   "date": "2026-12-16",
-   "area": "종로 종로5가",
-   "radar": "헤리티지클럽 청계천점",
-   "queries": [
-    "\"가오픈\""
-   ]
-  },
-  {
-   "title": "제이클레프 커피 개화산역 앞으로 이전 가오픈",
-   "description": "매장을 개화산역 2번 출구 앞으로 옮겨 가오픈한다. 메뉴는 차차 늘린다고 했다.",
-   "link": "https://www.instagram.com/jclef_coffee/",
-   "blogger": "@jclef_coffee",
-   "date": "2026-12-16",
-   "area": "강서 방화",
-   "radar": "제이클레프",
-   "queries": [
-    "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\""
-   ]
-  },
-  {
-   "title": "엠엔에이 서촌 2호점 오픈",
-   "description": "삼각지의 붉은 벽돌집 카페 엠엔에이가 서촌에 두 번째 공간을 열었다.",
-   "link": "https://www.instagram.com/picchul_/",
-   "blogger": "@picchul_",
-   "date": "2026-12-16",
-   "area": "종로 서촌",
-   "radar": "엠엔에이 서촌",
-   "queries": [
-    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
-   ]
-  },
-  {
-   "title": "파티스리 애니브 새 공간으로 이전, 가오픈",
-   "description": "연희동 파티스리 애니브가 연희맛로로 자리를 옮겨 12/18부터 가오픈한다. 이전과 다른 분위기로 꾸민 새 매장.",
-   "link": "https://www.instagram.com/anniv.official/",
-   "blogger": "@anniv.official",
-   "date": "2026-12-17",
-   "area": "서대문 연희",
-   "radar": "애니브(Anniv)",
-   "queries": [
-    "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
-    "\"가오픈\"",
-    "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
-    "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
-   ]
-  },
-  {
-   "title": "로시(Rossy) 한남동 빈티지 카페 가오픈",
-   "description": "한남동 대사관로 골목 지하에 유럽 작은 바 느낌의 빈티지 카페가 가오픈 중이다. 가오픈 기간 영업시간은 유동적.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22Rossy 한남%22",
-   "blogger": "@soy_online",
-   "date": "2026-12-17",
-   "area": "용산 한남",
-   "radar": "",
-   "queries": [
-    "\"가오픈\""
-   ]
-  },
-  {
-   "title": "AC 바, 크리스마스에 정식 오픈",
-   "description": "가오픈으로 운영하던 바 AC가 크리스마스 주간에 정식으로 문을 연다. 위치 확인 필요.",
-   "link": "https://www.instagram.com/ac_bar_seoul/",
-   "blogger": "@ac_bar_seoul",
-   "date": "2026-12-18",
-   "area": "",
-   "radar": "",
-   "queries": [
-    "\"가오픈\""
-   ]
-  },
-  {
-   "title": "몬스터 인 필름 커피 성내동 공사 중",
-   "description": "필름 현상소와 브루잉 커피를 함께 하는 가게가 올림픽공원 근처 성내동에서 공사 중이며 곧 연다.",
-   "link": "https://www.instagram.com/monster.hnm.coffee_official/",
-   "blogger": "@monster.hnm.coffee_official",
-   "date": "2026-12-18",
-   "area": "강동 성내",
-   "radar": "",
-   "queries": [
-    "공사중 \"오픈 예정\""
-   ]
-  },
-  {
-   "title": "크리크 새 자리에서 영업 재개",
-   "description": "7월에 문을 닫았던 대흥동 빵집 크리크가 신수동 새 위치에서 다시 문을 열었다.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22크리크 빵집%22",
-   "blogger": "@dobomapo",
-   "date": "2026-12-18",
-   "area": "마포 신수",
-   "radar": "크리크",
-   "queries": [
-    "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
-   ]
-  },
-  {
-   "title": "파네(PANE) 가로수길 이탈리안 베이커리 오픈",
-   "description": "이탈리아인 사장이 연 이탈리안 베이커리 카페가 신사동 가로수길에 새로 문을 열었다.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22파네 가로수길%22",
-   "blogger": "@daldal__hani",
-   "date": "2026-12-18",
-   "area": "강남 신사",
-   "radar": "빠네(Pane)",
-   "queries": [
-    "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
-   ]
-  },
-  {
-   "title": "턴다운서비스 연희점 오픈",
-   "description": "연남동 LP 카페에서 이어진 턴다운서비스가 연희동에 새 매장을 열었다.",
-   "link": "https://www.google.com/search?tbs=qdr:w&q=site:instagram.com+%22턴다운서비스 연희%22",
-   "blogger": "인스타그램",
-   "date": "2026-12-12",
-   "area": "서대문 연희",
-   "radar": "턴다운서비스 연희",
-   "queries": [
-    "\"두 번째 매장\" OR \"두 번째 공간\" 오픈"
-   ]
-  }
- ],
- "queries": [
-  "\"가오픈\" 서울",
-  "\"가오픈을 시작\" OR \"가오픈합니다\"",
-  "공사중 \"오픈 예정\"",
-  "\"오픈까지\" OR \"오픈 D\" OR 디데이",
-  "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
-  "가오픈 베이커리·디저트·빵집"
- ]
+    "가오픈 베이커리·디저트·빵집"
+  ]
 }
