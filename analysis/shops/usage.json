@@ -214,5 +214,29 @@
     },
     "posts": 1082,
     "cards": 489
+  },
+  {
+    "at": "2026-12-18T21:54:24+00:00",
+    "model": "HCX-005",
+    "calls": 452,
+    "promptTokens": 872639,
+    "completionTokens": 93183,
+    "wonGuess": 1556.7,
+    "budgetWon": 12000,
+    "errors": 6,
+    "rateLimited": 6,
+    "stopped": null,
+    "minutes": 20,
+    "lastError": "429 {\"status\":{\"code\":\"42901\",\"message\":\"Too many requests: rate exceeded. Check response headers for current limits and retry information.\"},\"result\":null}",
+    "limits": {
+      "x-ratelimit-limit-requests": "60",
+      "x-ratelimit-remaining-requests": "59",
+      "x-ratelimit-reset-requests": "60s",
+      "x-ratelimit-limit-tokens": "60000",
+      "x-ratelimit-remaining-tokens": "57460",
+      "x-ratelimit-reset-tokens": "60s"
+    },
+    "posts": 937,
+    "cards": 405
   }
 ]
