@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T15:09+09:00",
+  "updated": "2026-12-21T19:01:10+09:00",
   "homeLinks": [
     {
       "label": "🎬 영상 연구소",
@@ -10,6 +10,11 @@
       "label": "💬 드립 사전",
       "note": "릴스·캐러셀용 드립 찾기·고양이 짤 부탁서",
       "url": "https://claude.ai/artifact/SH6tvcxDtPpNVr8pKxTrqE"
+    },
+    {
+      "label": "📚 크리에이터 공부 노트",
+      "note": "매일 아침 잘 된 쇼츠·릴스 분석 브리핑",
+      "url": "https://claude.ai/artifact/E3FJJMyAqwfQiEWf6J1Ag1"
     }
   ],
   "projects": [
