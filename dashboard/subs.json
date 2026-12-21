@@ -6,13 +6,19 @@
       "url": "https://suno.com/create",
       "status": "구독 중",
       "renewDay": 30,
-      "note": "매달 30일 갱신"
+      "lastPaid": "2026-11-30",
+      "credits": {
+        "left": 2420,
+        "max": 2500,
+        "note": "Pro · 비주얼 300 · 다운로드 3"
+      }
     },
     {
       "name": "Claude",
       "url": "https://claude.ai",
       "status": "구독 중",
-      "note": "갱신일은 claude.ai 설정 > 결제에서 확인"
+      "renewDay": 18,
+      "lastPaid": "2026-12-18"
     },
     {
       "name": "vidIQ",
@@ -27,6 +33,15 @@
       "connected": true
     },
     {
+      "name": "Adobe",
+      "url": "https://account.adobe.com/plans",
+      "status": "구독 중",
+      "renewDay": 9,
+      "lastPaid": "2026-12-09",
+      "cancelBy": "2027-09-06",
+      "note": "연간 약정을 매달 결제"
+    },
+    {
       "name": "Midjourney",
       "url": "https://www.midjourney.com/imagine",
       "status": "중단"
@@ -37,7 +52,7 @@
       "status": "중단",
       "credits": {
         "left": 0,
-        "note": "무료 플랜 · 크레딧 0"
+        "note": "지금은 무료 플랜"
       },
       "connected": true
     }
@@ -45,7 +60,8 @@
   "ai": [
     {
       "name": "ChatGPT",
-      "url": "https://chatgpt.com"
+      "url": "https://chatgpt.com",
+      "free": true
     },
     {
       "name": "Claude",
@@ -53,15 +69,18 @@
     },
     {
       "name": "Gemini",
-      "url": "https://gemini.google.com"
+      "url": "https://gemini.google.com",
+      "free": true
     },
     {
       "name": "AI Studio",
-      "url": "https://aistudio.google.com"
+      "url": "https://aistudio.google.com",
+      "free": true
     },
     {
       "name": "Flow",
-      "url": "https://labs.google/fx/tools/flow"
+      "url": "https://labs.google/fx/tools/flow",
+      "free": true
     },
     {
       "name": "Suno",
@@ -70,6 +89,32 @@
     {
       "name": "Midjourney",
       "url": "https://www.midjourney.com/imagine"
+    }
+  ],
+  "sns": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com"
+    },
+    {
+      "name": "Threads",
+      "url": "https://www.threads.com"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com"
     }
   ],
   "helpers": [

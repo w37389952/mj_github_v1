@@ -205,6 +205,6 @@ MJ가 이 프로젝트 밖의 창(코드 앱의 다른 채팅 등)에서 못 한
 
 오피스 첫 화면 맨 위에 뜬다. 구독은 갱신까지 남은 날(D-n)과 남은 크레딧을, 메인 AI·AI 보조·Claude와 연결된 프로그램은 아이콘 링크로 보여 준다.
 
-- `subs`: `{ name, url, status: "구독 중"|"중단", renewDay: 매달 n일 | renewDate: "YYYY-MM-DD", credits: { left, max, note }, note }`. 갱신 3일 전부터 빨갛게 표시된다.
-- `ai`, `helpers`, `connected`: `{ name, url }` 목록. 아이콘은 사이트 파비콘을 쓴다.
+- `subs`: `{ name, url, status: "구독 중"|"중단", renewDay: 매달 n일 | renewDate: "YYYY-MM-DD", credits: { left, max, note }, lastPaid: "YYYY-MM-DD", cancelBy: "YYYY-MM-DD"(이날 전에 해지해야 하면), note }`. 갱신 3일 전부터 빨갛게 표시된다.
+- `ai`, `sns`, `helpers`, `connected`: `{ name, url, free }` 목록. `free: true`면 "무료" 표시. 아이콘은 사이트 파비콘을 쓴다.
 - 공개 페이지다. 금액·계정 이메일·키는 적지 않는다. 크레딧 숫자를 바꾸면 `updated`도 오늘 날짜로 고친다.
