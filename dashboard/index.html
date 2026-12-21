@@ -778,15 +778,16 @@ tr.done td.title { text-decoration: line-through; }
   }
   function subCard(s) {
     const off = s.status === "중단";
-    const r = off ? null : nextRenew(s);
+    const free = s.status === "무료";
+    const r = off ? null : nextRenew(free ? { renewDate: s.resetDate } : s);
     const c = s.credits;
     const pct = c && c.max ? Math.max(0, Math.min(100, Math.round(c.left / c.max * 100))) : null;
     const soon = r && r.days <= 3;
     const cancel = !off && s.cancelBy ? nextRenew({ renewDate: s.cancelBy }) : null;
     const url = safeUrl(s.url);
     return `<a class="sub${off ? " off" : ""}${soon ? " soon" : ""}" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ""}>
-      <div class="top">${icoHtml(s)}<span class="nm">${esc(s.name)}</span><span class="badge ${off ? "muted" : "good"}">${esc(s.status || "구독 중")}</span></div>
-      ${off ? "" : r ? `<div class="dd">${r.days === 0 ? "오늘 갱신" : `D-${r.days}`}<small>${r.date.getMonth() + 1}/${r.date.getDate()} 갱신</small></div>` : `<div class="dd" style="font-size:14px;color:var(--text-3)">갱신일 미확인</div>`}
+      <div class="top">${icoHtml(s)}<span class="nm">${esc(s.name)}</span><span class="badge ${off ? "muted" : free ? "warn" : "good"}">${esc(s.status || "구독 중")}</span></div>
+      ${off ? "" : r ? `<div class="dd">${r.days === 0 ? "오늘" : `D-${r.days}`}<small>${r.date.getMonth() + 1}/${r.date.getDate()}${s.payHour ? ` ${esc(s.payHour)}` : ""} ${free ? "크레딧 리셋" : "결제"}</small></div>` : `<div class="dd" style="font-size:14px;color:var(--text-3)">결제일 미확인</div>`}
       ${c ? `<div class="cr">남은 크레딧 <b>${esc(Number(c.left).toLocaleString())}</b>${c.max ? ` / ${esc(Number(c.max).toLocaleString())}` : ""}</div>${pct !== null ? `<div class="bar${pct < 20 ? " low" : ""}"><i style="width:${pct}%"></i></div>` : ""}` : ""}
       ${s.lastPaid ? `<div class="nt">지난 결제 ${esc(s.lastPaid.slice(5).replace("-", "/"))}</div>` : ""}
       ${cancel ? `<div class="cancel">⚠️ ${esc(s.cancelBy.replace(/-/g, "."))}까지 구독 취소 · D-${cancel.days}</div>` : ""}
@@ -796,7 +797,7 @@ tr.done td.title { text-decoration: line-through; }
   const linkOf = it => { const u = safeUrl(it.url); return u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ""; };
   function dockHtml() {
     if (!subs || !(subs.subs || subs.ai || subs.helpers)) return "";
-    const order = { "구독 중": 0, "중단": 1 };
+    const order = { "구독 중": 0, "무료": 1, "중단": 2 };
     const list = (subs.subs || []).slice().sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0) || ((nextRenew(a) || { days: 999 }).days - (nextRenew(b) || { days: 999 }).days));
     const iconRow = (title, arr) => arr && arr.length ? `<h3>${title}</h3><div class="ai-row">${arr.map(it => `<a class="ai-btn" ${linkOf(it)} title="${esc(it.name)} 열기">${it.free ? `<span class="free">무료</span>` : ""}${icoHtml(it)}<span>${esc(it.name)}</span></a>`).join("")}</div>` : "";
     const mini = (title, arr) => arr && arr.length ? `<h3>${title}</h3><div class="mini-list">${arr.map(it => `<a ${linkOf(it)}>${icoHtml(it)}${esc(it.name)}</a>`).join("")}</div>` : "";
