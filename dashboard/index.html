@@ -425,7 +425,7 @@ tr.done td.title { text-decoration: line-through; }
 .dock .panel { padding: 12px 14px; }
 .dock h3 { margin: 0 0 8px; font-size: 13px; color: var(--text-2); font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
 .dock h3 small { font-weight: 500; color: var(--text-3); }
-.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; margin-bottom: 12px; }
 .sub { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; background: var(--panel-2); }
 .sub:hover { border-color: var(--accent); }
 .sub.off { opacity: .55; }
@@ -440,10 +440,13 @@ tr.done td.title { text-decoration: line-through; }
 .sub .bar { height: 6px; border-radius: 3px; background: var(--muted-soft); overflow: hidden; margin-top: 4px; }
 .sub .bar i { display: block; height: 100%; background: var(--accent); }
 .sub .bar.low i { background: var(--bad); }
+.sub .cancel { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--bad); background: var(--bad-soft); border-radius: 6px; padding: 3px 6px; }
+.ai-btn { position: relative; }
+.ai-btn .free { position: absolute; top: 2px; right: 6px; font-size: 9.5px; font-weight: 700; padding: 1px 4px; border-radius: 5px; background: var(--good-soft); color: var(--good); }
 .sub .nt { margin-top: 5px; font-size: 11px; color: var(--text-3); line-height: 1.35; }
 .ico { width: 20px; height: 20px; border-radius: 5px; flex: none; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; overflow: hidden; }
 .ico img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.ai-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .ai-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; padding: 8px 4px; border-radius: 12px; text-decoration: none; color: var(--text); font-size: 11.5px; text-align: center; border: 1px solid transparent; }
 .ai-btn:hover { background: var(--accent-soft); border-color: var(--line); }
 .ai-btn .ico { width: 34px; height: 34px; border-radius: 9px; font-size: 15px; }
@@ -779,11 +782,14 @@ tr.done td.title { text-decoration: line-through; }
     const c = s.credits;
     const pct = c && c.max ? Math.max(0, Math.min(100, Math.round(c.left / c.max * 100))) : null;
     const soon = r && r.days <= 3;
+    const cancel = !off && s.cancelBy ? nextRenew({ renewDate: s.cancelBy }) : null;
     const url = safeUrl(s.url);
     return `<a class="sub${off ? " off" : ""}${soon ? " soon" : ""}" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ""}>
       <div class="top">${icoHtml(s)}<span class="nm">${esc(s.name)}</span><span class="badge ${off ? "muted" : "good"}">${esc(s.status || "구독 중")}</span></div>
       ${off ? "" : r ? `<div class="dd">${r.days === 0 ? "오늘 갱신" : `D-${r.days}`}<small>${r.date.getMonth() + 1}/${r.date.getDate()} 갱신</small></div>` : `<div class="dd" style="font-size:14px;color:var(--text-3)">갱신일 미확인</div>`}
-      ${c ? `<div class="cr">남은 크레딧 <b>${esc(String(c.left))}</b>${c.max ? ` / ${esc(String(c.max))}` : ""}</div>${pct !== null ? `<div class="bar${pct < 20 ? " low" : ""}"><i style="width:${pct}%"></i></div>` : ""}` : ""}
+      ${c ? `<div class="cr">남은 크레딧 <b>${esc(Number(c.left).toLocaleString())}</b>${c.max ? ` / ${esc(Number(c.max).toLocaleString())}` : ""}</div>${pct !== null ? `<div class="bar${pct < 20 ? " low" : ""}"><i style="width:${pct}%"></i></div>` : ""}` : ""}
+      ${s.lastPaid ? `<div class="nt">지난 결제 ${esc(s.lastPaid.slice(5).replace("-", "/"))}</div>` : ""}
+      ${cancel ? `<div class="cancel">⚠️ ${esc(s.cancelBy.replace(/-/g, "."))}까지 구독 취소 · D-${cancel.days}</div>` : ""}
       ${s.note || (c && c.note) ? `<div class="nt">${esc([c && c.note, s.note].filter(Boolean).join(" · "))}</div>` : ""}
     </a>`;
   }
@@ -792,12 +798,14 @@ tr.done td.title { text-decoration: line-through; }
     if (!subs || !(subs.subs || subs.ai || subs.helpers)) return "";
     const order = { "구독 중": 0, "중단": 1 };
     const list = (subs.subs || []).slice().sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0) || ((nextRenew(a) || { days: 999 }).days - (nextRenew(b) || { days: 999 }).days));
+    const iconRow = (title, arr) => arr && arr.length ? `<h3>${title}</h3><div class="ai-row">${arr.map(it => `<a class="ai-btn" ${linkOf(it)} title="${esc(it.name)} 열기">${it.free ? `<span class="free">무료</span>` : ""}${icoHtml(it)}<span>${esc(it.name)}</span></a>`).join("")}</div>` : "";
     const mini = (title, arr) => arr && arr.length ? `<h3>${title}</h3><div class="mini-list">${arr.map(it => `<a ${linkOf(it)}>${icoHtml(it)}${esc(it.name)}</a>`).join("")}</div>` : "";
     return `<div class="dock">
       <div class="panel">
         <h3>💳 구독 · 갱신<small>${subs.updated ? `크레딧 ${esc(subs.updated)} 기준` : ""}</small></h3>
         <div class="subs">${list.map(subCard).join("")}</div>
-        ${(subs.ai || []).length ? `<h3>🤖 메인 AI</h3><div class="ai-row">${subs.ai.map(it => `<a class="ai-btn" ${linkOf(it)} title="${esc(it.name)} 열기">${icoHtml(it)}<span>${esc(it.name)}</span></a>`).join("")}</div>` : ""}
+        ${iconRow("🤖 메인 AI<small>무료 = 구독 없이 쓰는 것</small>", subs.ai)}
+        ${iconRow("📱 SNS", subs.sns)}
       </div>
       <div class="panel">
         ${mini("🧰 AI 보조", subs.helpers)}
