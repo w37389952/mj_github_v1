@@ -1,0 +1,123 @@
+{
+  "updated": "2026-12-21",
+  "subs": [
+    {
+      "name": "Suno",
+      "url": "https://suno.com/create",
+      "status": "구독 중",
+      "renewDay": 30,
+      "note": "매달 30일 갱신"
+    },
+    {
+      "name": "Claude",
+      "url": "https://claude.ai",
+      "status": "구독 중",
+      "note": "갱신일은 claude.ai 설정 > 결제에서 확인"
+    },
+    {
+      "name": "vidIQ",
+      "url": "https://app.vidiq.com",
+      "status": "구독 중",
+      "renewDate": "2027-01-16",
+      "credits": {
+        "left": 5,
+        "max": 150,
+        "note": "월 크레딧 0/150 · 보너스 5"
+      },
+      "connected": true
+    },
+    {
+      "name": "Midjourney",
+      "url": "https://www.midjourney.com/imagine",
+      "status": "중단"
+    },
+    {
+      "name": "Higgsfield",
+      "url": "https://higgsfield.ai",
+      "status": "중단",
+      "credits": {
+        "left": 0,
+        "note": "무료 플랜 · 크레딧 0"
+      },
+      "connected": true
+    }
+  ],
+  "ai": [
+    {
+      "name": "ChatGPT",
+      "url": "https://chatgpt.com"
+    },
+    {
+      "name": "Claude",
+      "url": "https://claude.ai"
+    },
+    {
+      "name": "Gemini",
+      "url": "https://gemini.google.com"
+    },
+    {
+      "name": "AI Studio",
+      "url": "https://aistudio.google.com"
+    },
+    {
+      "name": "Flow",
+      "url": "https://labs.google/fx/tools/flow"
+    },
+    {
+      "name": "Suno",
+      "url": "https://suno.com/create"
+    },
+    {
+      "name": "Midjourney",
+      "url": "https://www.midjourney.com/imagine"
+    }
+  ],
+  "helpers": [
+    {
+      "name": "카카오 디벨로퍼스",
+      "url": "https://developers.kakao.com/console/app"
+    },
+    {
+      "name": "Meta 개발자",
+      "url": "https://developers.facebook.com/apps"
+    },
+    {
+      "name": "서치어드바이저",
+      "url": "https://searchadvisor.naver.com"
+    },
+    {
+      "name": "네이버 클라우드",
+      "url": "https://console.ncloud.com"
+    },
+    {
+      "name": "서치콘솔",
+      "url": "https://search.google.com/search-console"
+    },
+    {
+      "name": "Supabase",
+      "url": "https://supabase.com/dashboard"
+    }
+  ],
+  "connected": [
+    {
+      "name": "Notion",
+      "url": "https://www.notion.so"
+    },
+    {
+      "name": "Google Drive",
+      "url": "https://drive.google.com"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com"
+    },
+    {
+      "name": "vidIQ",
+      "url": "https://app.vidiq.com"
+    },
+    {
+      "name": "Higgsfield",
+      "url": "https://higgsfield.ai"
+    }
+  ]
+}
