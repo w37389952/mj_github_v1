@@ -21,5 +21,28 @@
     },
     "used": "HCX-007",
     "ok": true
+  },
+  {
+    "at": "2026-12-21T03:52:00+00:00",
+    "model": "HCX-007",
+    "calls": 1,
+    "promptTokens": 4647,
+    "completionTokens": 3151,
+    "wonGuess": 21.6,
+    "budgetWon": 1500,
+    "errors": 0,
+    "rateLimited": 0,
+    "stopped": null,
+    "minutes": 1,
+    "limits": {
+      "x-ratelimit-limit-requests": "60",
+      "x-ratelimit-remaining-requests": "59",
+      "x-ratelimit-reset-requests": "60s",
+      "x-ratelimit-limit-tokens": "60000",
+      "x-ratelimit-remaining-tokens": "49353",
+      "x-ratelimit-reset-tokens": "60s"
+    },
+    "used": "HCX-007",
+    "ok": true
   }
 ]
