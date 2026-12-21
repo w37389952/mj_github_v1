@@ -418,6 +418,41 @@ tr.done td.title { text-decoration: line-through; }
   table { min-width: 640px; }
   .log-day .date small { display: inline; margin-left: 6px; }
 }
+
+/* 구독·AI 바로가기 (subs.json). 오피스 첫 화면 맨 위 */
+.dock { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 12px; margin-bottom: 14px; }
+@media (max-width: 760px) { .dock { grid-template-columns: 1fr; } }
+.dock .panel { padding: 12px 14px; }
+.dock h3 { margin: 0 0 8px; font-size: 13px; color: var(--text-2); font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+.dock h3 small { font-weight: 500; color: var(--text-3); }
+.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.sub { display: block; text-decoration: none; color: inherit; border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; background: var(--panel-2); }
+.sub:hover { border-color: var(--accent); }
+.sub.off { opacity: .55; }
+.sub.soon { border-color: var(--bad); background: var(--bad-soft); }
+.sub .top { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 14px; }
+.sub .top .badge { margin-left: auto; flex: none; }
+.sub .top .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub .dd { font-size: 20px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.sub.soon .dd { color: var(--bad); }
+.sub .dd small { font-size: 12px; font-weight: 500; color: var(--text-3); margin-left: 4px; }
+.sub .cr { margin-top: 6px; font-size: 12px; color: var(--text-2); }
+.sub .bar { height: 6px; border-radius: 3px; background: var(--muted-soft); overflow: hidden; margin-top: 4px; }
+.sub .bar i { display: block; height: 100%; background: var(--accent); }
+.sub .bar.low i { background: var(--bad); }
+.sub .nt { margin-top: 5px; font-size: 11px; color: var(--text-3); line-height: 1.35; }
+.ico { width: 20px; height: 20px; border-radius: 5px; flex: none; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; overflow: hidden; }
+.ico img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.ai-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 68px; padding: 8px 4px; border-radius: 12px; text-decoration: none; color: var(--text); font-size: 11.5px; text-align: center; border: 1px solid transparent; }
+.ai-btn:hover { background: var(--accent-soft); border-color: var(--line); }
+.ai-btn .ico { width: 34px; height: 34px; border-radius: 9px; font-size: 15px; }
+.mini-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.mini-list:last-child { margin-bottom: 0; }
+.mini-list a { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 12.5px; }
+.mini-list a:hover { background: var(--accent-soft); }
+.mini-list .ico { width: 16px; height: 16px; border-radius: 4px; font-size: 9px; }
+@media (max-width: 760px) { .mini-list { flex-direction: row; flex-wrap: wrap; } }
 </style>
 </head>
 <body>
@@ -492,6 +527,7 @@ tr.done td.title { text-decoration: line-through; }
   const REQ_PATH = "dashboard/requests.json";
   let videos = [];
   let requests = [];
+  let subs = null; // subs.json: 구독·AI 바로가기
   // 요청 칸에 쓰던 글. 칸마다(오피스 첫 화면 "main", 방 id) 따로 둔다.
   let reqDraft = {};
   let group = "all";
@@ -699,6 +735,7 @@ tr.done td.title { text-decoration: line-through; }
     const rankOf = recentRank();
 
     root.innerHTML = `
+      ${dockHtml()}
       <div class="panel steps">
         ${step("기획", projects.filter(p => p.status === "기획").length, "준비 중인 채널")}
         ${step("진행 중", projects.filter(p => p.status === "진행 중").length, "만드는 중")}
@@ -714,6 +751,59 @@ tr.done td.title { text-decoration: line-through; }
     `;
 
     // 홈은 오피스만 둔다. 할 일·요청·루틴·기록은 각 방 페이지에서 본다(MJ 요청).
+  }
+
+
+  // ── 구독 · AI 바로가기 (subs.json) ── 오피스 첫 화면 맨 위. 구독은 갱신까지 남은 날과 크레딧을 보여 준다.
+  // renewDay(매달 n일) 또는 renewDate(YYYY-MM-DD) 중 하나. credits { left, max, note }.
+  const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ""; } };
+  function icoHtml(it) {
+    const h = hostOf(it.url), letter = esc((it.name || "?").trim().charAt(0).toUpperCase());
+    return `<span class="ico">${h ? `<img src="https://www.google.com/s2/favicons?domain=${esc(h)}&sz=64" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${letter}'))">` : letter}</span>`;
+  }
+  function nextRenew(s) {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    let d = null;
+    if (s.renewDate) d = new Date(s.renewDate + "T00:00:00");
+    else if (s.renewDay) {
+      const at = (y, m) => new Date(y, m, Math.min(s.renewDay, new Date(y, m + 1, 0).getDate()));
+      d = at(t.getFullYear(), t.getMonth());
+      if (d < t) d = at(t.getFullYear(), t.getMonth() + 1);
+    }
+    if (!d || isNaN(d)) return null;
+    return { date: d, days: Math.round((d - t) / 864e5) };
+  }
+  function subCard(s) {
+    const off = s.status === "중단";
+    const r = off ? null : nextRenew(s);
+    const c = s.credits;
+    const pct = c && c.max ? Math.max(0, Math.min(100, Math.round(c.left / c.max * 100))) : null;
+    const soon = r && r.days <= 3;
+    const url = safeUrl(s.url);
+    return `<a class="sub${off ? " off" : ""}${soon ? " soon" : ""}" ${url ? `href="${esc(url)}" target="_blank" rel="noopener"` : ""}>
+      <div class="top">${icoHtml(s)}<span class="nm">${esc(s.name)}</span><span class="badge ${off ? "muted" : "good"}">${esc(s.status || "구독 중")}</span></div>
+      ${off ? "" : r ? `<div class="dd">${r.days === 0 ? "오늘 갱신" : `D-${r.days}`}<small>${r.date.getMonth() + 1}/${r.date.getDate()} 갱신</small></div>` : `<div class="dd" style="font-size:14px;color:var(--text-3)">갱신일 미확인</div>`}
+      ${c ? `<div class="cr">남은 크레딧 <b>${esc(String(c.left))}</b>${c.max ? ` / ${esc(String(c.max))}` : ""}</div>${pct !== null ? `<div class="bar${pct < 20 ? " low" : ""}"><i style="width:${pct}%"></i></div>` : ""}` : ""}
+      ${s.note || (c && c.note) ? `<div class="nt">${esc([c && c.note, s.note].filter(Boolean).join(" · "))}</div>` : ""}
+    </a>`;
+  }
+  const linkOf = it => { const u = safeUrl(it.url); return u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ""; };
+  function dockHtml() {
+    if (!subs || !(subs.subs || subs.ai || subs.helpers)) return "";
+    const order = { "구독 중": 0, "중단": 1 };
+    const list = (subs.subs || []).slice().sort((a, b) => (order[a.status] ?? 0) - (order[b.status] ?? 0) || ((nextRenew(a) || { days: 999 }).days - (nextRenew(b) || { days: 999 }).days));
+    const mini = (title, arr) => arr && arr.length ? `<h3>${title}</h3><div class="mini-list">${arr.map(it => `<a ${linkOf(it)}>${icoHtml(it)}${esc(it.name)}</a>`).join("")}</div>` : "";
+    return `<div class="dock">
+      <div class="panel">
+        <h3>💳 구독 · 갱신<small>${subs.updated ? `크레딧 ${esc(subs.updated)} 기준` : ""}</small></h3>
+        <div class="subs">${list.map(subCard).join("")}</div>
+        ${(subs.ai || []).length ? `<h3>🤖 메인 AI</h3><div class="ai-row">${subs.ai.map(it => `<a class="ai-btn" ${linkOf(it)} title="${esc(it.name)} 열기">${icoHtml(it)}<span>${esc(it.name)}</span></a>`).join("")}</div>` : ""}
+      </div>
+      <div class="panel">
+        ${mini("🧰 AI 보조", subs.helpers)}
+        ${mini("🔗 Claude와 연결", subs.connected)}
+      </div>
+    </div>`;
   }
 
   function byDue(a, b) {
@@ -1449,9 +1539,11 @@ tr.done td.title { text-decoration: line-through; }
     loadChecks(),
     fetch("videos.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     (token ? readJson(REQ_PATH, { requests: [] }).then(x => x.obj) : Promise.reject())
-      .catch(() => fetch("requests.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})))
+      .catch(() => fetch("requests.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({}))),
+    fetch("subs.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)
   ])
-    .then(([json, ch, vj, rj]) => {
+    .then(([json, ch, vj, rj, sj]) => {
+      subs = sj;
       data = json;
       checks = ch;
       videos = Array.isArray(vj && vj.videos) ? vj.videos : [];
