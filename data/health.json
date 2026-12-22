@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-20",
-  "checkedThrough": "2026-12-15",
+  "checkedAt": "2026-12-21",
+  "checkedThrough": "2026-12-16",
   "status": "warn",
   "problems": [
     {
@@ -58,71 +58,71 @@
     "services": {
       "휴게음식점": {
         "calls": 32,
-        "rows": 1855,
+        "rows": 1820,
         "failedCodes": [],
         "latestUpdate": "20261219224801",
         "updateHours": {
-          "22": 1855
+          "22": 1820
         }
       },
       "일반음식점": {
-        "calls": 49,
-        "rows": 3543,
+        "calls": 47,
+        "rows": 3471,
         "failedCodes": [],
-        "latestUpdate": "20261220224751",
+        "latestUpdate": "20261221221750",
         "updateHours": {
-          "22": 3543
+          "22": 3471
         }
       },
       "제과점영업": {
         "calls": 26,
-        "rows": 395,
+        "rows": 391,
         "failedCodes": [],
-        "latestUpdate": "20261219221739",
+        "latestUpdate": "20261221221610",
         "updateHours": {
-          "22": 390,
-          "18": 5
+          "22": 387,
+          "18": 4
         }
       },
       "즉석판매제조가공업": {
-        "calls": 34,
-        "rows": 2200,
+        "calls": 32,
+        "rows": 1907,
         "failedCodes": [],
-        "latestUpdate": "20261220221621",
+        "latestUpdate": "20261221224620",
         "updateHours": {
-          "22": 2200
+          "22": 1907
         }
       }
     },
-    "matchedById": 3373,
-    "matchedByName": 7,
+    "matchedById": 3248,
+    "matchedByName": 6,
     "added": 643,
     "errors": [],
     "changed": {
       "services": {
         "휴게음식점": {
-          "calls": 51,
-          "rows": 3440,
+          "calls": 50,
+          "rows": 3431,
           "failedCodes": [],
-          "latestUpdate": "20261219224801",
+          "latestUpdate": "20261221221800",
           "updateHours": {
-            "22": 3440
+            "22": 3431
           }
         },
         "일반음식점": {
-          "calls": 116,
-          "rows": 10284,
+          "calls": 115,
+          "rows": 10194,
           "failedCodes": [],
-          "latestUpdate": "20261220224751",
+          "latestUpdate": "20261221221750",
           "updateHours": {
-            "22": 10284
+            "22": 10194
           }
         },
         "제과점영업": {
           "calls": 26,
           "rows": 857,
           "failedCodes": [],
-          "latestUpdate": "20261219224611",
+          "latestUpdate": "20261221221610",
           "updateHours": {
             "22": 577,
             "18": 280
@@ -130,16 +130,16 @@
         },
         "즉석판매제조가공업": {
           "calls": 45,
-          "rows": 3388,
+          "rows": 3363,
           "failedCodes": [],
-          "latestUpdate": "20261220221621",
+          "latestUpdate": "20261221224620",
           "updateHours": {
-            "22": 3388
+            "22": 3363
           }
         }
       },
-      "matched": 2825,
-      "added": 1001,
+      "matched": 2761,
+      "added": 1004,
       "errors": []
     }
   },
@@ -168,12 +168,12 @@
     "2026-12-05": 175
   },
   "dropped": {
-    "영업 아님": 689180,
+    "영업 아님": 689183,
     "인허가일 없음": 0,
     "인허가일 깨짐": 0,
     "다른 지역": 0,
-    "면적 없음": 574
+    "면적 없음": 570
   },
-  "excluded": 635,
+  "excluded": 619,
   "late": null
 }
