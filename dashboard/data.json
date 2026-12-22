@@ -182,10 +182,18 @@
   "tasks": [
     {
       "project": "radar",
-      "title": "'메모 나누기 단추 + 인접 지역 상가동 빼기' PR 합치기",
+      "title": "'메모 나누기 단추' PR 합치기",
       "owner": "MJ",
       "status": "할 일",
       "term": "단기"
+    },
+    {
+      "project": "radar",
+      "title": "'인접 지역 상가동 빼기' PR 합치기",
+      "owner": "MJ",
+      "status": "완료",
+      "term": "단기",
+      "done": "2026-12-22"
     },
     {
       "project": "radar",
