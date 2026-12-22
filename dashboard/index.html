@@ -212,6 +212,14 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .floor.money .floor-head span:first-child { border-color: var(--g-money); background: var(--mustard-soft); }
 .floor.code .floor-head span:first-child { border-color: var(--g-code); background: var(--accent-soft); }
 .floor-head .cnt { color: var(--text-3); font-weight: 600; font-size: 12px; }
+.floor.ref .floor-head span:first-child { border-color: var(--accent); background: var(--accent-soft); }
+.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+.refcard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); border-top: 4px solid var(--accent); background: var(--panel); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .12s, border-color .12s; }
+.refcard:hover { transform: translateY(-2px); border-color: var(--accent); }
+.refcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.refcard .rt { font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.refcard .rn { font-size: 12.5px; color: var(--text-2); }
+.refcard .rtag { align-self: flex-start; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--mustard-soft); color: var(--mustard-ink); border: 1px solid var(--mustard); }
 .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
 .room { position: relative; min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
 .room:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -900,10 +908,29 @@ tr.done td.title { text-decoration: line-through; }
     const floors = FLOORS.map(f => ({ ...f, list: projects.filter(p => onFloor(p, f)) }));
     const rest = projects.filter(p => !FLOORS.some(f => onFloor(p, f)));
     if (rest.length) floors.push({ g: "", label: "📦 기타", list: rest });
-    return floors.filter(f => f.list.length).map(f => `<div class="floor ${GROUP_CLASS[f.g] || ""}">
+    const html = floors.filter(f => f.list.length).map(f => ({ f, html: `<div class="floor ${GROUP_CLASS[f.g] || ""}">
       <div class="floor-head"><span>${f.label}</span><span class="cnt">${f.list.length}개 방</span></div>
       <div class="rooms">${f.list.slice().sort((a, b) => (!urgentOf(a) - !urgentOf(b)) || rankOf(a.id) - rankOf(b.id)).map(p => room(p, n++)).join("")}</div>
-    </div>`).join("");
+    </div>` }));
+    // 참고자료 칸: 영상 층 바로 옆(아래)에 둔다. data.json의 refs에 적은 것만 보인다.
+    const refs = refsHtml();
+    const at = html.findIndex(x => x.f.f === "영상");
+    if (refs) html.splice(at >= 0 ? at + 1 : html.length, 0, { html: refs });
+    return html.map(x => x.html).join("");
+  }
+
+  // ── 참고자료 (data.json의 refs) ── 영상 만들 때 옆에 열어 두고 보는 정리 페이지로 가는 카드
+  function refsHtml() {
+    const rs = ((data && data.refs) || []).filter(r => /^(refs\/|https:\/\/)/.test(r.url || ""));
+    if (!rs.length) return "";
+    return `<div class="floor ref">
+      <div class="floor-head"><span>📚 참고자료</span><span class="cnt">${rs.length}개</span></div>
+      <div class="refs">${rs.map(r => `<a class="refcard" href="${esc(r.url)}">
+        ${r.tag ? `<span class="rtag">${esc(r.tag)}</span>` : ""}
+        <span class="rt">${esc(r.title || "참고자료")}</span>
+        ${r.note ? `<span class="rn">${esc(r.note)}</span>` : ""}
+      </a>`).join("")}</div>
+    </div>`;
   }
 
   function room(p, i) {

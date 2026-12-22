@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>영상 프롬프트 규칙 (힉스필드 전용)</title>
+<style>
+:root {
+  --bg: #f3f1f9; --panel: #fff; --panel-2: #f6f4fb; --line: #e2dfee; --line-soft: #ebe9f2;
+  --text: #25222f; --text-2: #5f5a73; --text-3: #8b879c;
+  --accent: #5b4fc4; --accent-soft: #ebe8fa;
+  --mustard: #f1c24b; --mustard-ink: #3a2c05; --mustard-soft: #fdf3d6;
+  --good: #0f7b5f; --good-soft: #e6f5ef; --bad: #b3261e; --bad-soft: #fbe4ea;
+  --code-bg: #1c1a24; --code-text: #ece9f5; --code-dim: #8e89a3; --code-key: #f1c24b;
+  --shadow: 0 1px 2px rgba(40,30,80,.04), 0 6px 18px rgba(40,30,80,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17151f; --panel: #211e2b; --panel-2: #282433; --line: #353044; --line-soft: #2c2838;
+    --text: #ece9f5; --text-2: #b0aac2; --text-3: #847e97;
+    --accent: #a99cf5; --accent-soft: #2d2848;
+    --mustard: #e9bb45; --mustard-ink: #2a2004; --mustard-soft: #3a3018;
+    --good: #5cc9a3; --good-soft: #17302a; --bad: #f08a80; --bad-soft: #3d2229;
+    --code-bg: #0f0e14; --code-text: #ece9f5; --code-dim: #7d778f; --code-key: #e9bb45;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+a { color: var(--accent); }
+.back { display: inline-flex; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none; margin-bottom: 14px; }
+h1 { font-size: 26px; letter-spacing: -.03em; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--mustard-soft); color: var(--mustard-ink); border: 1.5px solid var(--mustard); vertical-align: middle; }
+.dim { color: var(--text-3); font-size: 13px; }
+.lead { color: var(--text-2); margin: 0 0 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.card .ic { font-size: 22px; }
+.card b { display: block; margin: 4px 0 2px; }
+.card span { color: var(--text-2); font-size: 13.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.chips a { padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; }
+section { margin-top: 38px; scroll-margin-top: 12px; }
+.step { display: inline-block; padding: 3px 10px; margin-bottom: 8px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+body[data-theme] .step { color: #fff; }
+.rank { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.rank .lab { font-size: 12px; font-weight: 800; color: var(--mustard-ink); background: var(--mustard); padding: 2px 10px; border-radius: 999px; }
+.rank h3 { margin: 8px 0 2px; font-size: 18px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.stat { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.stat b { display: block; font-size: 19px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-3); }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.steps li { counter-increment: s; display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+ol.steps li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
+.key { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--mustard-soft); color: var(--mustard-ink); font-size: 14px; }
+body[data-theme] .key, .key b { color: inherit; }
+.num3 { display: grid; gap: 10px; counter-reset: n; padding: 0; margin: 0; list-style: none; }
+.num3 li { counter-increment: n; display: flex; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.num3 li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.badge { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; vertical-align: middle; }
+.code { position: relative; margin: 10px 0 14px; border-radius: 12px; background: var(--code-bg); color: var(--code-text); overflow: hidden; }
+.code .bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: 12px; color: var(--code-dim); border-bottom: 1px solid rgba(255,255,255,.08); }
+.code button { font: inherit; font-weight: 700; color: var(--mustard-ink); background: var(--mustard); border: 0; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.code .k { color: var(--code-key); font-weight: 700; }
+.code .g { color: var(--code-dim); }
+.fig { margin: 12px 0; }
+.fig svg { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.fig .cap { font-size: 13px; color: var(--text-3); margin-top: 6px; font-style: italic; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line-soft); vertical-align: top; }
+th { background: var(--panel-2); font-size: 12.5px; color: var(--text-2); border-top: 0; }
+.note { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.note ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; }
+.warn-box { border-color: var(--mustard); background: var(--mustard-soft); color: var(--mustard-ink); }
+.warn-box ul { color: inherit; }
+@media (max-width: 520px) { h1 { font-size: 22px; } .stat b { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 현황판으로</a>
+  <h1>영상 프롬프트 규칙 <span class="tag">힉스필드 전용</span></h1>
+  <p class="lead">Higgsfield 공모전 상위 3편이 영상을 어떻게 만들었는지 정리하고, 우리 작품에 쓰는 프롬프트 틀로 바꿨어요. 영상 만들 때 옆에 열어 두고 복사해서 쓰세요.</p>
+
+  <div class="cards">
+    <div class="card"><div class="ic">🎬</div><b>상위 3편의 방식</b><span>생성 횟수·크레딧·모델과 만든 순서</span></div>
+    <div class="card"><div class="ic">📝</div><b>프롬프트 틀</b><span>검정 칸을 복사해서 [ ]만 바꾸기</span></div>
+    <div class="card"><div class="ic">🎨</div><b>우리 작품에 적용</b><span>밴드·로맨스 룩 문장과 기존 규칙</span></div>
+  </div>
+  <div class="chips"><a href="#s1">상위 3편</a><a href="#s2">공통점</a><a href="#s3">프롬프트</a><a href="#s4">우리 작품</a><a href="#s5">알아 둘 것</a></div>
+
+  <section id="s1">
+    <span class="step">STEP 1</span>
+    <h2>상위 3편은 이렇게 만들었어요</h2>
+
+    <div class="rank">
+      <span class="lab">1위</span>
+      <h3>ANTHROPY</h3>
+      <div class="dim">7분 12초</div>
+      <div class="stats">
+        <div class="stat"><b>584번</b><span>생성 횟수</span></div>
+        <div class="stat"><b>6,540</b><span>쓴 크레딧</span></div>
+        <div class="stat"><b>Seedance 2.5</b><span>가장 많이 쓴 모델</span></div>
+      </div>
+      <ol class="steps">
+        <li>장소 이미지 168장을 폴더에 모으고, 의상 참고 이미지를 먼저 만듦</li>
+        <li>감정에 따라 색 규칙을 정함: 빨강은 회피·두려움, 파랑은 돌봄·사랑, 노랑·초록은 일상</li>
+        <li>장면 이미지는 Seedream 5.5와 Soul Cinematic으로 만듦</li>
+        <li>영상은 Seedance 2.5 480p로, 참고 이미지 4~6장을 넣고 같은 장면을 여러 번 뽑아 고름</li>
+        <li>몸싸움처럼 복잡한 동작은 마네킹으로 동작을 먼저 찍어 넣고 배우로 바꿈</li>
+      </ol>
+      <div class="key"><b>비결</b> · 색 규칙 하나로 의상·조명·미술을 묶었어요.</div>
+    </div>
+
+    <div class="rank">
+      <span class="lab">2위</span>
+      <h3>Googly</h3>
+      <div class="dim">4분 20초</div>
+      <div class="stats">
+        <div class="stat"><b>644번</b><span>생성 횟수</span></div>
+        <div class="stat"><b>33,131</b><span>쓴 크레딧</span></div>
+        <div class="stat"><b>Seedance 2.5</b><span>가장 많이 쓴 모델</span></div>
+      </div>
+      <ol class="steps">
+        <li>세계 규칙을 먼저 정함: 나무·바위·사람까지 손으로 만든 스톱모션 세트와 인형. 이 규칙을 프롬프트마다 넣음</li>
+        <li>시트를 폴더로 나눔: 캐릭터 22개, 소품 15개, 장소 13개</li>
+        <li>참고 이미지마다 역할을 문장으로 적음</li>
+        <li>21:9 480p 초안으로 뽑고, 고른 컷만 1080p로 올림</li>
+        <li>쓴 컷은 따로 59개를 모으고, 음악은 프롬프트에서 빼서 따로 관리</li>
+      </ol>
+      <div class="key"><b>비결</b> · 세계 규칙 한 줄을 모든 프롬프트에 반복했어요.</div>
+    </div>
+
+    <div class="rank">
+      <span class="lab">3위</span>
+      <h3>AI 공모전을 풍자한 작품</h3>
+      <div class="dim">7분 11초</div>
+      <div class="stats">
+        <div class="stat"><b>1,125번</b><span>생성 횟수</span></div>
+        <div class="stat"><b>28,909</b><span>쓴 크레딧</span></div>
+        <div class="stat"><b>Seedream 5.5</b><span>가장 많이 쓴 모델</span></div>
+      </div>
+      <ol class="steps">
+        <li>시트를 많이 만든 뒤 추림: 캐릭터 264개 중 30개, 장소 240개 중 14개, 소품 127개 중 7개</li>
+        <li>이미지 모델을 섞어 씀: GPT Image 2.6, Seedream 5.5, Nano Banana Flash</li>
+        <li>색은 독성 초록 하나만 장면 전체에 번지게 함</li>
+        <li>프롬프트 섹션 순서를 고정함</li>
+        <li>영상은 Seedance 2.5 480p 초안 위주로 뽑음</li>
+      </ol>
+      <div class="key"><b>비결</b> · 많이 만들고 확 추리는 방식, 그리고 섹션 순서 고정이에요.</div>
+    </div>
+    <div class="dim">숫자는 원문 해석본에 적힌 값이고 직접 확인하지는 않았어요.</div>
+  </section>
+
+  <section id="s2">
+    <span class="step">STEP 2</span>
+    <h2>세 작품의 공통점 3가지</h2>
+    <ol class="num3">
+      <li><div><b>생성 전에 준비해요.</b><br><span class="dim">인물·장소·소품 시트를 먼저 만들고 폴더로 나눠 둬요.</span></div></li>
+      <li><div><b>낮은 해상도로 여러 번 뽑아요.</b><br><span class="dim">480p로 같은 프롬프트를 여러 번 돌리고, 고른 컷만 1080p로 올려요.</span></div></li>
+      <li><div><b>프롬프트 틀을 고정해요.</b><br><span class="dim">룩·카메라·소리 문장을 컷마다 똑같이 반복해요.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="s3">
+    <span class="step">STEP 3</span>
+    <h2>프롬프트 가이드</h2>
+    <h3>✏️ 기본 틀 <span class="dim">(복사해서 [ ] 안만 바꾸기, 영어로)</span></h3>
+    <div class="code" data-copy>
+      <div class="bar"><span>PROMPT TEMPLATE</span><button type="button">복사</button></div>
+<pre><span class="k">REFERENCES</span>
+&lt;&lt;&lt;image_1&gt;&gt;&gt;: [인물] face, hair and clothes only. Do not take its plain background or lighting.
+&lt;&lt;&lt;image_2&gt;&gt;&gt;: [장소] mood and setting only. Do not take its composition or people.
+
+<span class="k">GOAL</span>
+[이 컷에서 일어나는 일을 한 문장으로]
+
+<span class="k">GLOBAL STYLE</span>
+[룩 문장: 화면비, 프레임, 질감]. NEVER [하면 안 되는 것].
+
+<span class="k">CHARACTERS</span>
+[이름] = image_1. [옷, 표정, 상태]
+
+<span class="k">CAMERA RULE</span>
+[핸드헬드 / 고정 / 천천히 다가가기 중 하나]. NEVER [금지할 움직임].
+
+<span class="k">AUDIO POLICY</span>
+No music. Only sounds that are visible or physically present. No narration, no subtitles.
+
+<span class="k">TIMELINE</span>
+0-3s: [첫 장면]
+HARD CUT
+3-8s: [다음 장면]</pre>
+    </div>
+    <div class="dim">이미지를 번호로 부르는 표기는 원문 해석본의 방식이에요. 힉스필드에서 맞는지 첫 컷으로 확인하세요.</div>
+
+    <table style="margin-top:12px">
+      <thead><tr><th>칸</th><th>하는 일</th><th>컷마다</th></tr></thead>
+      <tbody>
+        <tr><td><b>REFERENCES</b></td><td>이미지 역할 지정</td><td><b>바뀜</b></td></tr>
+        <tr><td><b>GOAL</b></td><td>이 컷의 한 문장</td><td><b>바뀜</b></td></tr>
+        <tr><td><b>GLOBAL STYLE</b></td><td>룩과 질감</td><td class="dim">고정 (복붙)</td></tr>
+        <tr><td><b>CHARACTERS</b></td><td>누가 나오고 어떤 상태인지</td><td><b>바뀜</b></td></tr>
+        <tr><td><b>CAMERA RULE</b></td><td>카메라 움직임</td><td class="dim">고정 (복붙)</td></tr>
+        <tr><td><b>AUDIO POLICY</b></td><td>소리 규칙</td><td class="dim">고정 (복붙)</td></tr>
+        <tr><td><b>TIMELINE</b></td><td>초 단위 장면 전환</td><td><b>바뀜</b></td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:22px">📎 참고 이미지 예시 <span class="dim">(이미지마다 역할을 정해 줘요)</span></h3>
+    <div class="fig">
+      <svg viewBox="0 0 900 300" role="img" aria-label="참고 이미지마다 가져올 것과 가져오지 않을 것">
+        <style>
+          .bx{fill:var(--panel-2);stroke:var(--line)}
+          .t1{fill:var(--text);font:700 18px system-ui,sans-serif}
+          .t2{fill:var(--text-3);font:13px system-ui,sans-serif}
+          .ok{fill:var(--good);font:600 14px system-ui,sans-serif}
+          .no{fill:var(--bad);font:600 14px system-ui,sans-serif}
+          .out{fill:var(--code-bg)}
+          .ot{fill:#fff;font:700 14px system-ui,sans-serif}
+          .ar{fill:var(--text-3);font:34px system-ui,sans-serif}
+        </style>
+        <rect class="bx" x="20" y="20" width="220" height="250" rx="12"/><text class="t2" x="38" y="52">image_1</text><text class="t1" x="38" y="80">인물 시트</text><text class="ok" x="38" y="122">✓ 얼굴 · 머리 · 옷</text><text class="no" x="38" y="150">✗ 회색 배경 · 평면 조명</text>
+        <rect class="bx" x="258" y="20" width="220" height="250" rx="12"/><text class="t2" x="276" y="52">image_2</text><text class="t1" x="276" y="80">장소 이미지</text><text class="ok" x="276" y="122">✓ 분위기 · 배경</text><text class="no" x="276" y="150">✗ 구도 · 그 안의 인물</text>
+        <rect class="bx" x="496" y="20" width="220" height="250" rx="12"/><text class="t2" x="514" y="52">image_3 (선택)</text><text class="t1" x="514" y="80">첫 장면 구도</text><text class="ok" x="514" y="122">✓ 첫 프레임의 구도</text><text class="no" x="514" y="150">✗ 그림체 · 색</text>
+        <text class="ar" x="732" y="160">→</text>
+        <rect class="out" x="780" y="100" width="100" height="100" rx="12"/><text class="ot" x="830" y="156" text-anchor="middle">영상 컷</text>
+      </svg>
+      <div class="cap">시트의 회색 배경과 평면 조명이 영상에 섞이는 걸 막아요. 참고 이미지는 보통 4~6장 넣어요.</div>
+    </div>
+
+    <ol class="num3" style="margin-top:20px">
+      <li><div><b>룩과 카메라를 못 박기</b> <span class="dim">(1위 방식)</span><br><span class="dim">하면 안 되는 것은 NEVER로 분명하게 적어요.</span>
+        <div class="code" data-copy>
+          <div class="bar"><span>GLOBAL STYLE + CAMERA RULE 예시</span><button type="button">복사</button></div>
+<pre><span class="k">GLOBAL STYLE</span>
+Shot on 35mm film, 24fps, visible grain, soft highlights. NEVER digital look, NEVER HDR, NEVER plastic skin.
+
+<span class="k">CAMERA RULE</span>
+Handheld, slow push in. NEVER gimbal-smooth, NEVER static tripod.</pre>
+        </div></div></li>
+      <li><div><b>참고 이미지에 역할 주기</b> <span class="dim">(2위 방식)</span><br><span class="dim">가져올 것과 가져오지 않을 것을 같이 적고, 세계 규칙 한 줄을 앞에 둬요.</span>
+        <div class="code" data-copy>
+          <div class="bar"><span>세계 규칙 + 역할 예시</span><button type="button">복사</button></div>
+<pre><span class="k">WORLD RULE</span>
+[세계 규칙 한 줄. 예) Everything here is a tiny hand-made clay set.]
+
+<span class="k">REFERENCES</span>
+&lt;&lt;&lt;image_2&gt;&gt;&gt;: use only for the boy puppet's look. Ignore the sheet's gray backdrop and studio lighting.</pre>
+        </div></div></li>
+      <li><div><b>소리와 시간표 정하기</b> <span class="dim">(3위 방식)</span><br><span class="dim">음악은 빼고, 컷이 바뀌는 지점은 초 단위로 적어요.</span>
+        <div class="code" data-copy>
+          <div class="bar"><span>AUDIO POLICY + TIMELINE 예시</span><button type="button">복사</button></div>
+<pre><span class="k">AUDIO POLICY</span>
+No music or score. Use only natural sounds that belong to what is on screen.
+
+<span class="k">TIMELINE</span>
+0-4s: [첫 장면]
+HARD CUT
+4-9s: [다음 장면]</pre>
+        </div></div></li>
+    </ol>
+  </section>
+
+  <section id="s4">
+    <span class="step">STEP 4</span>
+    <h2>우리 작품에 적용하기</h2>
+    <p class="dim">GLOBAL STYLE 칸에 작품별로 고정해 쓸 룩 문장 예시예요. 첫 컷을 뽑아 보고 고쳐 쓰세요.</p>
+    <div class="cols">
+      <div>
+        <b>🎸 애니메이션 밴드</b>
+        <div class="code" data-copy>
+          <div class="bar"><span>GLOBAL STYLE</span><button type="button">복사</button></div>
+<pre>2D cel-shaded school-band anime in a Kyoto Animation-style look, soft pastel colors, Korean high-school uniforms and a schoolyard, 24fps. NEVER photorealistic, NEVER 3D render.</pre>
+        </div>
+      </div>
+      <div>
+        <b>👑 남장여자 로맨스</b>
+        <div class="code" data-copy>
+          <div class="bar"><span>GLOBAL STYLE</span><button type="button">복사</button></div>
+<pre>Photorealistic live-action adaptation of a romance fantasy webtoon cover, soft dreamy lighting, flawless skin, 24fps. NEVER anime, NEVER painting, NEVER plastic skin.</pre>
+        </div>
+      </div>
+    </div>
+    <table style="margin-top:12px">
+      <thead><tr><th>이미 하던 규칙</th><th>이 틀과 함께 쓸 때</th></tr></thead>
+      <tbody>
+        <tr><td>시작 프레임(start_image) 필수</td><td><b>그대로 유지</b></td></tr>
+        <tr><td>10~15초씩 나눠 생성</td><td><b>그대로 유지</b></td></tr>
+        <tr><td>클립 오디오는 버리고 원곡을 통으로 얹기</td><td><b>그대로 유지</b> · AUDIO POLICY와 같은 방식</td></tr>
+        <tr><td>얼굴 고정은 캐릭터 시트로</td><td>REFERENCES에서 역할을 적으면 더 단단해져요</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s5">
+    <span class="step">NOTE</span>
+    <h2>알아 둘 것</h2>
+    <div class="note warn-box">
+      <ul>
+        <li><b>제3자가 해석한 글이에요.</b> 공식 자료가 아니라서 숫자와 순위는 직접 확인하지 않았어요.</li>
+        <li><b>원문은 구독 홍보 성격이 강해요.</b> 요금제와 가입 안내는 빼고 프롬프트 방식만 가져왔어요.</li>
+        <li><b>우승작 프롬프트 전문은 아니에요.</b> 구조와 규칙만 정리한 것이고, 위 예시 문장은 이 틀에 맞춰 새로 쓴 거예요.</li>
+        <li><b>예시 사진은 아직 없어요.</b> 우리 첫 컷이 나오면 여기에 예시로 넣어요.</li>
+      </ul>
+    </div>
+    <p class="dim" style="margin-top:14px">정리: 2026-12-22 · 같은 내용이 노션 '영상 프롬프트 규칙'에도 있어요.</p>
+  </section>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (box) {
+  var btn = box.querySelector("button");
+  btn.addEventListener("click", function () {
+    var text = box.querySelector("pre").innerText;
+    function done() { btn.textContent = "복사됨 ✓"; setTimeout(function () { btn.textContent = "복사"; }, 1500); }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
