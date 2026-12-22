@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 15:20",
+  "updated": "2026-12-22 15:23",
   "homeLinks": [
     {
       "label": "🎬 영상 연구소",
@@ -182,10 +182,18 @@
   "tasks": [
     {
       "project": "radar",
-      "title": "'추천 제목 + 메모 나누기 되살리기' PR 합치기",
+      "title": "'상가동 화면에서 바로 거르기' PR 합치기",
       "owner": "MJ",
       "status": "할 일",
       "term": "단기"
+    },
+    {
+      "project": "radar",
+      "title": "'추천 제목 + 메모 나누기 되살리기' PR 합치기",
+      "owner": "MJ",
+      "status": "완료",
+      "term": "단기",
+      "done": "2026-12-22"
     },
     {
       "project": "radar",
@@ -1369,6 +1377,11 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-22",
+      "project": "radar",
+      "text": "글쓰기 인접 지역의 '상가동'을 밤 수집을 기다리지 않고 화면에서 바로 거르게 했다."
+    },
     {
       "date": "2026-12-22",
       "project": "radar",
