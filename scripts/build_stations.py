@@ -71,6 +71,11 @@ def load_out():
 DONG = re.compile(r"[가-힣]{2,5}동\d*가?|[가-힣]{2,5}\d*(?:가|리)")
 
 
+# 'OO아파트 상가동 102호'의 상가동은 건물 이름이지 동네가 아니다(2026-12-22: 연희동 글의
+# 옆 동네로 '상가동 473m'가 떠서 알았다). '이안강동'은 아파트 이름이다.
+NOT_DONG = re.compile(r"(?:상가|관리|주민|주거|근생|근린|판매|업무|복리|부속|주차|아파트|오피스|빌딩|본관|별관|신관|구관)동|이안강동")
+
+
 def dongs_in(address):
     """주소에서 법정동 이름을 뽑는다.
 
@@ -84,7 +89,7 @@ def dongs_in(address):
     paren = re.search(r"\(([^)]+)\)\s*$", address)
     if paren:
         out = [p.strip() for p in paren.group(1).split(",")]
-        out = [d for d in out if DONG.fullmatch(d)]
+        out = [d for d in out if DONG.fullmatch(d) and not NOT_DONG.fullmatch(d)]
         if out:
             return out
     # 괄호가 없거나 쓸 만한 것이 없으면 주소를 훑는다. 구 이름은 빼야 한다.
@@ -92,7 +97,7 @@ def dongs_in(address):
     for word in address.replace(",", " ").split():
         if word.endswith("구") or word.endswith("시"):
             continue
-        if DONG.fullmatch(word):
+        if DONG.fullmatch(word) and not NOT_DONG.fullmatch(word):
             found.append(word)
     return found[:1]
 
