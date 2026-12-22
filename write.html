@@ -613,6 +613,7 @@ function load() {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return; }
   F.forEach(id => { if (saved[id] != null) $(id).value = saved[id]; });
+  if (NOT_DONG.test($("fNear").value.trim())) { $("fNear").value = ""; nearWasBad = true; }
   if (saved.fBar != null) $("fBar").checked = Boolean(saved.fBar);
   if (saved.fIntent != null) $("fIntent").checked = Boolean(saved.fIntent);
   if (Array.isArray(saved.spot) && saved.spot.length === 2) SHOP_SPOT = saved.spot;
@@ -2652,9 +2653,26 @@ function rememberAuto() {
 /* 지금 고른 가게의 좌표. 손으로 이름만 친 경우에는 없다. */
 let SHOP_SPOT = null;
 let PLACES = null;
+/* '아파트 상가동'의 상가동은 건물 이름이다. scripts/build_stations.py의 NOT_DONG과 같은 목록.
+   목록 파일은 밤에만 새로 만들어지므로 화면에서도 거른다(2026-12-22). */
+const NOT_DONG = /^(?:(?:상가|관리|주민|주거|근생|근린|판매|업무|복리|부속|주차|아파트|오피스|빌딩|본관|별관|신관|구관)동|이안강동)$/;
+let nearWasBad = false;               // 저장돼 있던 '상가동'을 지웠으면 가까운 동네로 다시 채운다
 fetch("data/places.json")
   .then(r => (r.ok ? r.json() : null))
-  .then(j => { PLACES = j; })
+  .then(j => {
+    if (j && j.areas) Object.keys(j.areas).forEach(k => { if (NOT_DONG.test(k)) delete j.areas[k]; });
+    PLACES = j;
+    const area = $("fArea").value.trim();
+    if (nearWasBad && !$("fNear").value.trim()) {
+      const best = (byDistance(SHOP_SPOT, PLACES && PLACES.areas, area) || [])[0];
+      if (best) {
+        $("fNear").value = autoFilled.near = best.name;
+        rememberAuto();
+        save();
+      }
+    }
+    if (area && SHOP_SPOT) drawAreaPicks(area);   // 좌표가 늦게 왔으니 거리 차례로 다시 그린다
+  })
   .catch(() => { PLACES = null; });
 
 function metresBetween(a, b) {
