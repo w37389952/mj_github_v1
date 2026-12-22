@@ -129,6 +129,7 @@
 
   section[hidden] { display: none; }
   .row[hidden], .field[hidden], .split-view[hidden], #dumpAI[hidden] { display: none; }
+  #titleApiRow[hidden] { display: none !important; }   /* 인라인 display:flex를 이겨야 한다 */
   .split-view {
     margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg);
     font-size: 13px; line-height: 1.6;
@@ -461,11 +462,12 @@
   </section>
 
   <div class="out" id="out">
-    <!-- 규칙으로 짓던 제목은 숨긴다(2026-11-27). 제목은 지시문을 받은 GPT가 짓는다. -->
-    <section hidden>
-      <h2>제목 후보 <span class="sub">내 글 120편의 꼴 — ‘동네 + 꾸밈말 + 업종 + 가게이름’ · 길이 30~45자 · 검색어 3~6개</span></h2>
+    <!-- 2026-11-27에 숨겼다가 2026-12-22 MJ가 찾아서 되살렸다. 숨긴 까닭(낱말만 쌓여 어색함)은
+         simpleTitles()로 새로 지어 풀었다. 지시문을 받은 GPT도 여전히 제목 셋을 지어 준다. -->
+    <section>
+      <h2>추천 제목 <span class="sub">바로 쓸 수 있는 꼴로 지었습니다 — 글 지시문을 ChatGPT에 붙이면 글에 맞춘 제목 세 개를 더 받습니다</span></h2>
       <div id="cands"></div>
-      <div class="chip-hint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+      <div class="chip-hint" id="titleApiRow" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
         <button type="button" class="btn ghost" id="askTitles">제목 API로 짓기</button>
         <span id="titleHint">초안을 먼저 만들면 그 글을 읽고 제목을 붙입니다.</span>
         <span id="titleStatus"></span>
@@ -628,7 +630,8 @@ function load() {
     try {
       const v = readForm();
       if (v.name && v.area) {
-        if (saved.titles && saved.titles.length) {
+        // API가 지은 제목만 되살린다. 규칙으로 지은 것은 지금 칸을 보고 다시 짓는다.
+        if (saved.titles && saved.titles.some(x => /API가 지음|에 지음/.test(x.why || ""))) {
           renderCands(saved.titles.map(x => measureTitle(x.title, x.why, v)), v);
           renderPicks(v); renderCompetition(v);
           $("prompt").textContent = buildPrompt(v, titleCandidates(v));
@@ -1144,7 +1147,7 @@ function titlePhrases(v) {
   const STOP = /(은|는|이|가|에|에서|도|의|로|으로|와|과|랑|이랑|하고|께|한테|보다)$/;
   const NOT_FOOD = /^(것|거|게|이것|그것|이게|그게|다|좀|제일|더|다들|모두)$/;
   text.split(/[.!?\n·]/).forEach(sent => {
-    const good = /((?:[가-힣A-Za-z0-9]+\s)?)([가-힣]+기)\s?(좋은|좋다|좋았다|좋았던|좋아서|좋고|좋을)/g;
+    const good = /((?:[가-힣A-Za-z0-9]+\s)?)([가-힣]+기)\s?(좋은|좋다|좋았다|좋았던|좋았음|좋음|좋아서|좋고|좋을)/g;
     let m;
     while ((m = good.exec(sent)) !== null) {
       const after = sent.slice(good.lastIndex, good.lastIndex + 10);
@@ -1154,7 +1157,7 @@ function titlePhrases(v) {
       else if (prev && STOP.test(prev)) prev = "";
       add(`${prev ? prev + " " : ""}${m[2]} 좋은`);
     }
-    const tasty = /([가-힣]{1,8})(이|가)\s?맛있(는|다|었|어)/g;
+    const tasty = /([가-힣]{1,8})(이|가)\s?맛있(는|다|음|었|어)/g;
     while ((m = tasty.exec(sent)) !== null) {
       const after = sent.slice(tasty.lastIndex, tasty.lastIndex + 10);
       if (NEGATION.test(after) || NOT_FOOD.test(m[1])) continue;
@@ -1314,6 +1317,64 @@ function titleOpp(title, ranked) {
   const flat = title.replace(/\s/g, "");
   const hit = ranked.find(r => flat.includes(r.query.replace(/\s/g, "")));
   return hit ? hit.opp : null;
+}
+
+/* 화면에 띄우는 추천 제목(2026-12-22). titleCandidates는 낱말을 길이가 찰 때까지 쌓아
+   '연희동 우드톤 통창 재즈 레드벨벳 베이커리 애니브'가 나왔다. 여기서는 지시문의 제목 꼴
+   '{동네} {꾸밈말} {업종} {가게이름}{이모지}ㅣ{한 줄}'에 한 자리 한 낱말만 넣는다.
+   칸과 메모에 있는 말만 쓴다. 재료가 없으면 길이를 채우지 않고 후보 수를 줄인다. */
+function simpleTitles(v) {
+  const t = v.type || "카페";
+  const name = v.name;
+  const menu = pickDistinctMenu(v.menus) || "";
+  const e = pickEmoji(v) || "";
+  const flat = x => x.replace(/[\s·]/g, "");
+  const short = x => x.length <= 8;
+  // 업종 앞 자리: '북카페'처럼 업종으로 끝나는 말이면 업종을 또 붙이지 않는다.
+  const kind = w => !w ? t : w.endsWith(t) ? w : `${w} ${t}`;
+  const phrases = titlePhrases(v);
+  const traits = v.traits.map(x => x.trim()).filter(x => x && short(x) && !phrases.includes(x));
+  const [t1 = "", t2 = "", t3 = ""] = traits;
+  const can = re => new RegExp(re + "\\s*(가능|됨|돼|되|있)").test(v.park || "") && !/불가/.test(v.park);
+  const food = menu ? `${menu} 맛집` : t;
+
+  // ㅣ 오른쪽에 올 한 줄. 앞에 있을수록 좋은 것이다.
+  const rights = [
+    ...phrases.map(p => kind(p)),
+    menu && t2 ? `${t2} ${food}` : "",
+    can("주차") ? `주차되는 ${food}` : "",
+    can("(반려동물|반려견|애견)( 동반)?") ? `반려동물 동반 ${t}` : "",
+    menu && t3 ? `${t3} ${food}` : "",
+    menu ? food : "",
+    t2 ? kind(t2) : "",
+  ].filter(Boolean);
+  const usedR = new Set();
+  // 왼쪽과 낱말이 겹치지 않는 것 가운데 아직 안 쓴 것부터 고른다.
+  const right = left => {
+    const words = left.split(/\s+/).filter(w => w !== t && w.length > 1);
+    const ok = rights.filter(r => !words.some(w => flat(r).includes(flat(w))));
+    const r = ok.find(x => !usedR.has(x)) || ok[0] || "";
+    usedR.add(r);
+    return r;
+  };
+  const out = [];
+  const add = (why, title) => {
+    const x = title.replace(/\s+/g, " ").trim();
+    if (x.length <= LEN_MAX + e.length && !out.some(o => flat(o.title) === flat(x))) out.push({ title: x, why });
+  };
+  const bar = (why, left) => {
+    const r = right(left);
+    if (r) add(why, `${left} ${name}${e}ㅣ${r}`);
+  };
+  bar("특징을 앞세움", `${v.area} ${kind(t1)}`);
+  if (menu) add("메뉴를 앞세움", `${v.area} ${food}${e} ${kind(t1)} ${name}`);
+  if (v.station) bar("역으로 찾는 사람", `${v.station} ${kind(t2)}`);
+  bar("‘동네+업종’ 붙여 쓰기", `${v.area} ${t}`);
+  if (v.near) bar("옆 동네까지", `${v.area} ${v.near} ${t}`);
+  if (!out.length) add("기본형", `${v.area} ${t}${e} ${name}`);
+
+  const spread = spreadEmoji(out.map(x => x.title), v, e);
+  return out.map((x, i) => measureTitle(spread[i], x.why, v));
 }
 
 function titleCandidates(v) {
@@ -2222,36 +2283,14 @@ function renderCompetition(v) {
    글자 수·검색어 개수·기회 점수는 어느 쪽이 지었든 똑같이 재야 견줄 수 있다. */
 function renderCands(cands, v) {
   $("cands").innerHTML = "";
-  /* 다들 짧게 나오면 제목 짓는 규칙 탓이 아니라 재료가 모자란 것이다.
-     '짧음'만 다섯 번 띄우지 말고 무엇을 채우면 되는지 말해 준다. */
-  /* 어느 칸의 어떤 말을 끌어다 썼는지 보이게 한다. 안 보이면 왜 이 말이
-     제목에 들어왔는지 알 수 없고, 안 들어온 말이 왜 빠졌는지도 모른다. */
-  const proven = measuredWords(v);
-  if (proven.length) {
+  // 재료가 모자라면 무엇을 채우면 되는지 말해 준다.
+  const lack = [v.menus.length ? "" : "대표 메뉴", v.traits.length ? "" : "특징"].filter(Boolean);
+  if (lack.length) {
     const note = document.createElement("div");
     note.className = "note";
     note.style.marginBottom = "10px";
-    note.innerHTML = "적어 두신 칸에서 <b>검색량이 확인된 말</b>을 끌어다 썼습니다 — "
-      + proven.slice(0, 6).map(x =>
-          `<b>${x.word}</b>(${x.from ? x.from + " 칸 · " : ""}관심도 ${Math.round(x.demand)})`
-        ).join(" · ")
-      + ". 그 칸에 적힌 말만 씁니다 — 뜻이 안 맞으면 그 칸을 고치세요.";
-    $("cands").append(note);
-  }
-
-  /* 규칙으로는 낱말을 고르고 쌓는 것까지가 끝이다. 내 제목의 핵심인
-     '천장에서 햇살이 내려오는' 같은 구절은 뜻을 알아야 쓸 수 있어 규칙이 못 쓴다.
-     그 사실을 숨기지 말고 적어 둔다. 여기서 고르든 API로 다시 짓든 내가 정한다. */
-  if (cands.length && cands[0].why !== "API가 지음"
-      && !String(cands[0].why).includes("에 지음")) {
-    const note = document.createElement("div");
-    note.className = "note";
-    note.style.marginBottom = "10px";
-    note.innerHTML = "여기까지가 규칙으로 되는 자리입니다 — 낱말을 고르고 쌓는 것. "
-      + "<b>‘천장에서 햇살이 내려오는’처럼 말이 이어지는 구절은 규칙이 못 씁니다.</b> "
-      + "그 구절이 내 제목의 핵심이므로, 마음에 안 들면 아래 "
-      + "<b>제목 API로 짓기</b>를 누르세요."
-      + (v.menus.length ? "" : " (<b>대표 메뉴</b>가 비어 있습니다. 채우면 재료가 늡니다.)");
+    note.textContent = `${lack.join("·")} 칸이 비어 있어 제목에 넣을 말이 적습니다. `
+      + "채우거나 ‘메모 나누기’를 누른 뒤 ‘만들기’를 다시 누르세요.";
     $("cands").append(note);
   }
   cands.forEach(c => {
@@ -2316,7 +2355,7 @@ function render(opts) {
     return;
   }
   const cands = titleCandidates(v);
-  renderCands(cands, v);
+  renderCands(simpleTitles(v), v);
   renderPicks(v);
   renderCompetition(v);
   $("prompt").textContent = buildPrompt(v, cands);
@@ -3137,6 +3176,7 @@ function splitByRules(text) {
 function refreshSplitCost() {
   const d = guessSplitCost(($("fDump").value || "").trim());
   $("dumpAI").textContent = "AI로 나누기" + (d == null ? "" : ` (약 ${won(d)}원)`);
+  $("titleApiRow").hidden = !$("apiKey").value.trim();
   $("dumpAI").hidden = !$("apiKey").value.trim();   // 키를 넣어 둔 브라우저에서만 보인다
 }
 $("fDump").addEventListener("input", refreshSplitCost);
