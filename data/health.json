@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-21",
-  "checkedThrough": "2026-12-16",
+  "checkedAt": "2026-12-22",
+  "checkedThrough": "2026-12-17",
   "status": "warn",
   "problems": [
     {
@@ -58,64 +58,64 @@
     "services": {
       "휴게음식점": {
         "calls": 32,
-        "rows": 1820,
+        "rows": 1798,
         "failedCodes": [],
-        "latestUpdate": "20261219224801",
+        "latestUpdate": "20261221221800",
         "updateHours": {
-          "22": 1820
+          "22": 1798
         }
       },
       "일반음식점": {
         "calls": 47,
-        "rows": 3471,
+        "rows": 3394,
         "failedCodes": [],
         "latestUpdate": "20261221221750",
         "updateHours": {
-          "22": 3471
+          "22": 3394
         }
       },
       "제과점영업": {
         "calls": 26,
-        "rows": 391,
+        "rows": 387,
         "failedCodes": [],
         "latestUpdate": "20261221221610",
         "updateHours": {
-          "22": 387,
-          "18": 4
+          "22": 384,
+          "18": 3
         }
       },
       "즉석판매제조가공업": {
-        "calls": 32,
-        "rows": 1907,
+        "calls": 34,
+        "rows": 2154,
         "failedCodes": [],
         "latestUpdate": "20261221224620",
         "updateHours": {
-          "22": 1907
+          "22": 2154
         }
       }
     },
-    "matchedById": 3248,
+    "matchedById": 3230,
     "matchedByName": 6,
     "added": 643,
     "errors": [],
     "changed": {
       "services": {
         "휴게음식점": {
-          "calls": 50,
-          "rows": 3431,
+          "calls": 48,
+          "rows": 3388,
           "failedCodes": [],
           "latestUpdate": "20261221221800",
           "updateHours": {
-            "22": 3431
+            "22": 3388
           }
         },
         "일반음식점": {
-          "calls": 115,
-          "rows": 10194,
+          "calls": 110,
+          "rows": 10015,
           "failedCodes": [],
           "latestUpdate": "20261221221750",
           "updateHours": {
-            "22": 10194
+            "22": 10015
           }
         },
         "제과점영업": {
@@ -130,16 +130,16 @@
         },
         "즉석판매제조가공업": {
           "calls": 45,
-          "rows": 3363,
+          "rows": 3309,
           "failedCodes": [],
           "latestUpdate": "20261221224620",
           "updateHours": {
-            "22": 3363
+            "22": 3309
           }
         }
       },
-      "matched": 2761,
-      "added": 1004,
+      "matched": 2711,
+      "added": 1005,
       "errors": []
     }
   },
@@ -168,12 +168,22 @@
     "2026-12-05": 175
   },
   "dropped": {
-    "영업 아님": 689183,
+    "영업 아님": 689185,
     "인허가일 없음": 0,
     "인허가일 깨짐": 0,
     "다른 지역": 0,
-    "면적 없음": 570
+    "면적 없음": 569
   },
-  "excluded": 619,
-  "late": null
+  "excluded": 610,
+  "late": {
+    "date": "2026-12-21",
+    "label": "12/21(월)",
+    "union": 0,
+    "seoul": 0,
+    "national": 0,
+    "firstSeenAt": "2026-12-23T06:48+09:00",
+    "checks": [],
+    "found": false,
+    "message": "12/21(월) 인허가가 서울시·전국 원본 모두에 아직 없어요. 원본이 늦는 날이에요(공휴일이면 원래 없어요). 오늘 몇 번 더 확인하고, 들어오면 바로 받아요."
+  }
 }
