@@ -146,12 +146,13 @@ def search_trend(keywords, start, end, time_unit="month", attempts=3,
                 out[result.get("title")] = [p.get("ratio") for p in points]
             return out
         except urllib.error.HTTPError as exc:
-            if exc.code in (400, 404):
+            if exc.code in (400, 404) or attempt == attempts - 1:
+                # 2026-12-24: 말없이 {}만 주어서 12/21에 왜 비었는지 알 길이 없었다. 까닭을 남긴다.
+                print(f"검색어트렌드 실패: HTTP {exc.code} ({keywords[1:2]} 묶음)", flush=True)
                 return {}
+        except Exception as exc:
             if attempt == attempts - 1:
-                return {}
-        except Exception:
-            if attempt == attempts - 1:
+                print(f"검색어트렌드 실패: {type(exc).__name__} ({keywords[1:2]} 묶음)", flush=True)
                 return {}
         time.sleep(delay)
         delay *= 2
