@@ -276,14 +276,18 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .floor-head .cnt { color: var(--text-3); font-weight: 600; font-size: 12px; }
 .refchip { padding: 3px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--text-2); font-size: 12px; font-weight: 600; text-decoration: none; }
 .refchip:hover { border-color: var(--accent); color: var(--accent); }
-.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px; }
 .room { position: relative; min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
 .room:hover { transform: translateY(-2px); border-color: var(--accent); }
 .room:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .room.code { border-top: 4px solid var(--g-code); }
 .room.money { border-top: 4px solid var(--g-money); }
-.room .rhead { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--text-3); letter-spacing: .06em; }
-.room .rhead .badge { margin-left: auto; letter-spacing: 0; }
+.room .rhead { display: flex; justify-content: flex-end; font-size: 11px; font-weight: 700; }
+/* 자동화 방 딱지: 반창고 모양 스티커. 종이 색이라 밝은·어두운 화면에서 같은 색을 쓴다 */
+.bandaid { position: absolute; left: -10px; top: -11px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 94px; height: 25px; border-radius: 13px; transform: rotate(-9deg);
+  background: radial-gradient(circle, #d9925f 1.1px, transparent 1.5px) 0 0 / 7px 7px, #f8c79c; border: 1.5px solid #c98352; box-shadow: 0 2px 4px rgba(70, 35, 10, .22); }
+.bandaid i { align-self: stretch; display: grid; place-items: center; padding: 0 8px; background: #fff1df; border-inline: 1.5px solid #e2a679; color: #7a3f16; font-style: normal; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+.hero-body .bandaid { position: relative; left: 6px; top: 0; transform: rotate(-4deg); }
 .room .rname { font-weight: 800; font-size: 15px; letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
 .room .stage { height: 122px; position: relative; display: flex; align-items: flex-end; justify-content: center; border-radius: 10px; border: 1px solid var(--line); margin-top: 2px; overflow: hidden; }
 /* 방 꾸미기: 벽지(방마다 --wall 색) + 바닥 띠, 그 위에 방 특성에 맞는 도트 소품 */
@@ -597,7 +601,7 @@ tr.done td.title { text-decoration: line-through; }
   const DAYS = 14;
   // data.json 프로젝트에 emoji가 없으면 이 기본값을 쓴다.
   const EMOJI = {
-    tistory: "📝", threads: "🛍️", shorts: "👻", suno: "🎵",
+    tistory: "📝", influencer: "🤳", shorts: "👻", suno: "🎵",
     radar: "🍽️", iljin: "🔮", talk: "💬", "cafe-alert": "☕", video: "🎬",
     band: "🎸", romance: "💘", contest: "🏆"
   };
@@ -679,7 +683,7 @@ tr.done td.title { text-decoration: line-through; }
   // 프로젝트마다 직원 한 명. data.json의 staff { name, role }로 이름을 바꿀 수 있다.
   const STAFF = {
     tistory: { name: "팁이", role: "블로그 담당", hair: "#3a2a22", shirt: "#f1c24b", long: true },
-    threads: { name: "쓰레", role: "쇼핑 담당", hair: "#7a4a2a", shirt: "#ef8fa8", long: true },
+    influencer: { name: "라멜", role: "인플루언서 담당", hair: "#7a4a2a", shirt: "#ef8fa8", long: true },
     shorts: { name: "오싹", role: "공포 쇼츠 담당", hair: "#1f1b2b", shirt: "#4a4560" },
     suno: { name: "노을", role: "음악 담당", hair: "#c06a3a", shirt: "#5bb3a6" },
     radar: { name: "레이", role: "맛집 레이더 담당", hair: "#2b2b2b", shirt: "#e46a4a" },
@@ -763,7 +767,7 @@ tr.done td.title { text-decoration: line-through; }
   };
   const DECOR = {
     video: { wall: "#d9645a", l: "camera", r: "softbox", w: "clapper" },
-    threads: { wall: "#ef8fa8", l: "rack", r: "bags", w: "mirror" },
+    influencer: { wall: "#ef8fa8", l: "rack", r: "bags", w: "mirror" },
     tistory: { wall: "#f1c24b", l: "shelf", r: "plant", w: "cork" },
     shorts: { wall: "#1e1a33", dark: true, l: "candle", r: "ghost", w: "moon", float: "r" },
     suno: { wall: "#5bb3a6", l: "speaker", r: "keys", w: "notes" },
@@ -1009,24 +1013,27 @@ tr.done td.title { text-decoration: line-through; }
     return { cls: "rest", text: p.status === "기획" ? "기획 중" : "대기 중", mineN, claudeN, idle: true };
   }
 
-  // 오피스는 층으로 나눈다: 수익화(자동화) → 수익화(영상) → 코드. 층 안은 최근 작업 순.
-  // 수익화 프로젝트는 data.json의 "floor"로 층을 고른다("영상"). 없으면 자동화 층.
+  // 오피스는 층으로 나눈다: SNS 키우기 → 수익화(영상) → 코드.
+  // 수익화 프로젝트는 data.json의 "floor"로 층을 고른다("영상"). 없으면 SNS 키우기 층.
+  // 층 안 순서: 자동화("auto": true, data.json에 적힌 순서) → 돌아가는 방 → 기획 → 중단. 같은 칸끼리는 최근 작업 순.
   const FLOORS = [
-    { g: "수익화", f: "자동화", label: "⚙️ 수익화 · 자동화" },
+    { g: "수익화", f: "SNS", label: "🌱 SNS 키우기" },
     { g: "수익화", f: "영상", label: "🎬 수익화 · 영상" },
     { g: "코드", label: "🛠️ 코드 층" }
   ];
-  const floorOf = p => p.group === "수익화" ? (p.floor || "자동화") : "";
+  const floorOf = p => p.group === "수익화" ? (p.floor || "SNS") : "";
+  const floorName = p => { const f = FLOORS.find(x => onFloor(p, x)); return f ? f.label.replace(/^\S+\s/, "") : p.group; };
+  const roomTier = p => isStopped(p) ? 3 : p.auto ? 0 : p.status === "기획" ? 2 : 1;
+  const bandHtml = p => p.auto ? `<span class="bandaid" title="정해진 시간에 알아서 돌아가는 방"><i>자동화</i></span>` : "";
   const onFloor = (p, f) => p.group === f.g && (!f.f || floorOf(p) === f.f);
   function officeHtml(projects, rankOf) {
     if (!projects.length) return `<div class="empty">프로젝트가 없어요.</div>`;
-    let n = 0;
     const floors = FLOORS.map(f => ({ ...f, list: projects.filter(p => onFloor(p, f)) }));
     const rest = projects.filter(p => !FLOORS.some(f => onFloor(p, f)));
     if (rest.length) floors.push({ g: "", label: "📦 기타", list: rest });
     const html = floors.filter(f => f.list.length).map(f => `<div class="floor ${GROUP_CLASS[f.g] || ""}">
       <div class="floor-head"><span>${f.label}</span><span class="cnt">${f.list.length}개 방</span>${refChips(f)}</div>
-      <div class="rooms">${f.list.slice().sort((a, b) => (!urgentOf(a) - !urgentOf(b)) || (isStopped(a) - isStopped(b)) || rankOf(a.id) - rankOf(b.id)).map(p => room(p, n++)).join("")}</div>
+      <div class="rooms">${f.list.slice().sort((a, b) => (!urgentOf(a) - !urgentOf(b)) || (roomTier(a) - roomTier(b)) || (a.auto && b.auto ? projects.indexOf(a) - projects.indexOf(b) : 0) || rankOf(a.id) - rankOf(b.id)).map(room).join("")}</div>
     </div>`);
     return html.join("");
   }
@@ -1037,7 +1044,7 @@ tr.done td.title { text-decoration: line-through; }
       .map(r => `<a class="refchip" href="${esc(r.url)}" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">📚 ${esc(r.title || "참고자료")}</a>`).join("");
   }
 
-  function room(p, i) {
+  function room(p) {
     const st = staffOf(p);
     const rs = roomState(p);
     const pr = progressOf(p);
@@ -1045,7 +1052,8 @@ tr.done td.title { text-decoration: line-through; }
     const why = urgentOf(p);
     return `<a class="room ${GROUP_CLASS[p.group] || ""}${rs.idle ? " idle" : ""}${isStopped(p) ? " stopped" : ""}${why ? " urgent" : ""}" href="?room=${encodeURIComponent(p.id)}" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 방 열기">
       ${rs.mineN ? `<span class="bang" title="미션 ${rs.mineN}개">${rs.mineN}</span>` : ""}
-      <div class="rhead">${String(i + 1).padStart(2, "0")} · ${esc(p.group)}<span class="badge ${tone(p.status)}">${esc(p.status)}</span></div>
+      ${bandHtml(p)}
+      <div class="rhead"><span class="badge ${tone(p.status)}">${esc(p.status)}</span></div>
       <div class="rname"><span class="em">${esc(emojiOf(p))}</span>${esc(p.name)}</div>
       ${stageHtml(p, "stage", rs, 4)}
       ${why ? `<div class="alarm-line">🚨 ${esc(why)}</div>` : ""}
@@ -1396,7 +1404,7 @@ tr.done td.title { text-decoration: line-through; }
       <div class="panel room-hero ${GROUP_CLASS[p.group] || ""}${urgentOf(p) ? " urgent" : ""}">
         ${stageHtml(p, "hero-stage", rs, 5)}
         <div class="hero-body">
-          <div class="rhead">${esc(p.group)} · <span class="badge ${tone(p.status)}">${esc(p.status)}</span></div>
+          <div class="rhead">${esc(floorName(p))} · <span class="badge ${tone(p.status)}">${esc(p.status)}</span>${bandHtml(p)}</div>
           <h2>${esc(emojiOf(p))} ${esc(p.name)}</h2>
           <div class="who-line"><b>${esc(st.name)}</b> · ${esc(st.role)}</div>
           <p class="ssum">${esc(p.summary)}</p>
