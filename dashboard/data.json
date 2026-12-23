@@ -333,21 +333,9 @@
         },
         {
           "kind": "프롬프트",
-          "title": "6편 게임 BGM 프롬프트",
-          "note": "장소별 38개 + 자장가·숲길 30개, 복사 단추",
+          "title": "수노 플리 프롬프트",
+          "note": "1~7편 탭, 곡·배경 이미지 프롬프트와 복사 단추",
           "url": "https://claude.ai/artifact/VRuDpPs7qGwuXcsuFHhe8W"
-        },
-        {
-          "kind": "프롬프트",
-          "title": "3편 수노 프롬프트",
-          "note": "겨울밤 수면 재즈",
-          "url": "https://claude.ai/artifact/F3m7ABMpCJ7gUvWJoo6Jvb"
-        },
-        {
-          "kind": "프롬프트",
-          "title": "12월 미드저니 프롬프트",
-          "note": "썸네일·배경 이미지용",
-          "url": "https://claude.ai/artifact/H9DM6Weh8ysTHYYQxDafqu"
         },
         {
           "kind": "가이드",
