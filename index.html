@@ -437,7 +437,7 @@
     </button>
   </div>
   <div class="subtabs" id="subtabs" hidden>
-    <span class="subtab" aria-selected="true">신상 검색</span>
+    <span class="subtab" aria-selected="true">웹검색</span>
     <a class="subtab" href="write.html" aria-selected="false">글쓰기</a>
     <a class="subtab" href="ranks.html" aria-selected="false">순위</a>
     <a class="subtab" href="analysis.html" aria-selected="false">분석</a>
@@ -2886,7 +2886,14 @@ function init(data) {
   }
 
   Object.entries(TABS).forEach(([key, t]) =>
-    $(t.tabId).addEventListener("click", () => { if (activeTab !== key) openTab(key); })
+    $(t.tabId).addEventListener("click", () => {
+      if (activeTab === key) return;
+      // 주소에 탭을 남겨 새로고침·뒤로 가기에도 보던 탭이 열리게 한다. 로그인 정보가 실린 주소는 건드리지 않는다.
+      if (!/access_token|error=/.test(location.hash)) {
+        history.replaceState(null, "", location.pathname + location.search + (key === "opened" ? "" : "#" + key));
+      }
+      openTab(key);
+    })
   );
   $("markSeenBtn").addEventListener("click", markAllSeen);
   $("onlyFreshBtn").addEventListener("click", () => {
@@ -2959,7 +2966,8 @@ function init(data) {
       .forEach(p => (p.hidden = true))
   );
 
-  openTab("opened");
+  const wantedTab = location.hash.slice(1);          // 글쓰기·순위·분석의 '웹검색'은 #blog로 온다
+  openTab(Object.hasOwn(TABS, wantedTab) ? wantedTab : "opened");
   loadMappedSignals();               // 목록을 먼저 띄우고, 지도 신호는 받아지는 대로 붙인다
 }
 
