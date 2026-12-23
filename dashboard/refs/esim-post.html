@@ -82,6 +82,8 @@ th { background: var(--panel-2); font-size: 12.5px; color: var(--text-2); border
 .warn-box ul { color: inherit; }
 @media (max-width: 520px) { h1 { font-size: 22px; } .stat b { font-size: 16px; } }
 .box { border: 2px solid var(--mustard); border-radius: 14px; background: var(--panel); padding: 14px 16px; margin: 0 0 14px; }
+.gbox { max-width: 420px; margin: 14px auto 6px; padding: 14px 16px; background: #ecfdf5; color: #222; border: 1px solid #a7d8c3; text-align: center; font-size: 14px; }
+.gbox b { color: #065f46; font-size: 15px; } .gbox p { margin: 4px 0; } .gbox i { font-style: normal; font-weight: 700; color: #c2401f; }
 .box p { margin: 4px 0; font-size: 14.5px; }
 td b.num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; white-space: nowrap; }
 .code pre { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; font-size: 14px; }
@@ -121,9 +123,12 @@ tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
         <li>구매법 → 링크 ①</li>
         <li>한 나라만 갈 때 / 여러 나라 갈 때 고르는 법</li>
         <li>가격과 데이터 양, 직접 써 보고 모자랐던 이야기</li>
-        <li>링크 ② → <b>같은 꿀팁 상자를 끝에 한 번 더</b></li>
+        <li>링크 ② → <b>똑같은 꿀팁 상자를 끝에 한 번 더</b></li>
       </ol>
-      <div class="key"><b>가져올 것</b> · 요약 상자를 글 앞과 끝에 두 번. 바쁜 사람은 상자만 봐도 고를 수 있어요.</div>
+      <div class="gbox"><b>📌 제목 한 줄</b><p>✔ 이런 여행 : <i>이 상품</i></p><p>✔ 꼭 확인할 것</p><p>💰 할인 안내</p></div>
+      <div class="dim" style="text-align:center">상자 모양: 표 한 칸, 연한 초록 바탕, 진한 초록 제목, 가운데 정렬. 중요한 말만 주황.</div>
+      <div class="key"><b>가져올 것</b> · 상자를 글 앞과 끝에 두 번. 이 글은 두 상자가 똑같으니, 우리는 <b>앞은 고르는 법, 끝은 떠나기 전 확인</b>으로 나눠요.</div>
+      <div class="key"><b>따라 하지 않을 것</b> · 제목과 본문의 '내돈내산'. 이 글은 상자 안에 '제휴링크'라고만 적었는데, 우리는 맨 첫 줄에 광고 표시를 해요.</div>
       <p style="margin:12px 0 0"><a href="https://blog.naver.com/gooridek/224348224659" target="_blank" rel="noopener">참고 글 열기 ↗</a></p>
     </div>
     <div class="dim">이 글에 따로 칸이 없는 것: 설치 순서, 도착해서 할 일, 안 될 때. 여기를 채우면 우리 글이 달라져요.</div>
@@ -135,12 +140,12 @@ tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
     <div class="code"><div class="bar"><span>블로그에 붙여 넣기</span><button type="button" data-copy="tpl">복사</button></div>
 <pre id="tpl">[광고] 이 글의 링크로 구매하면 판매수익의 일부를 지급받습니다.
 
-📌 30초 요약
-✔ 여행: [여행지] [며칠]
-✔ 고른 상품: [상품 이름] / 하루 [데이터 양]
-✔ 가격: [결제한 금액] ([날짜] 기준)
-✔ 설치: [출국 전 / 도착해서]
-✔ 추천: [이런 사람]
+📌 어떤 걸 사면 될까
+✔ [나라]만 간다: [상품 이름]
+✔ 여러 나라를 간다: [상품 이름]
+✔ 지도·카톡 위주: 하루 [데이터 양]
+✔ 영상·인스타 많이: 하루 [데이터 양]
+✔ 내가 산 것: [상품 이름] [금액] ([날짜] 기준)
 
 1. 이심 유심 로밍 차이
 [표: 가격 / 칩 교체 / 한국 번호]
@@ -171,7 +176,12 @@ tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
 이런 분께 추천
 [추천 / 아쉬운 점]
 
-📌 30초 요약 (위 상자 한 번 더)
+📌 떠나기 전 마지막 확인
+✔ 내 폰이 이심이 되는 기종인지
+✔ 설치는 [출국 전 / 도착해서], 와이파이 되는 곳에서
+✔ 도착하면 데이터만 이심으로, 로밍은 [켜기 / 끄기]
+✔ 안 되면 [비행기 모드 껐다 켜기 → 다시 시작 → 고객센터]
+✔ 할인: [쿠폰 이름] [언제까지]
 [링크 ②]</pre></div>
     <div class="code"><div class="bar"><span>제목 예</span><button type="button" data-copy="ttl">복사</button></div>
 <pre id="ttl">[여행지] 이심 추천 유심사 사용법ㅣ설치부터 안 될 때까지 총정리</pre></div>
@@ -185,7 +195,7 @@ tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
     <div class="tw"><table>
       <tr><th></th><th>칸</th><th>넣을 것</th><th>사진</th></tr>
       <tr><td><b class="num">광고</b></td><td><b>광고 표시</b></td><td>맨 첫 줄</td><td class="dim">없음</td></tr>
-      <tr><td><b class="num">📌</b></td><td><b>30초 요약</b></td><td>✔ 다섯 줄, 끝에 한 번 더</td><td>표지</td></tr>
+      <tr><td><b class="num">📌</b></td><td><b>앞뒤 상자</b></td><td>앞은 고르는 법, 끝은 떠나기 전 확인. ✔ 다섯 줄씩</td><td>표지</td></tr>
       <tr><td><b class="num">1</b></td><td><b>이심·유심·로밍</b></td><td>비교 표 하나</td><td class="dim">없음</td></tr>
       <tr><td><b class="num">2</b></td><td><b>사기 전 확인</b></td><td>아이폰은 설정 → 셀룰러에 'eSIM 추가'가 보이는지</td><td>설정 화면</td></tr>
       <tr><td><b class="num">3</b></td><td><b>고른 상품</b></td><td>고른 까닭과 링크 ①</td><td>상품 화면</td></tr>

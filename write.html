@@ -258,6 +258,11 @@
     margin-top: 10px; padding: 11px 14px; border-radius: 10px;
     background: var(--accent-soft); color: var(--accent); font-size: 13.5px;
   }
+  .brief-gap { margin-top: 16px; }
+  .brief-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
+  .brief-list b { color: var(--ink); }
+  .kw .grade { white-space: nowrap; flex: none; }
+  .chip:disabled { opacity: .6; cursor: default; }
   footer { margin-top: 44px; color: var(--ink-faint); font-size: 12.5px; }
   footer a { color: var(--ink-soft); }
 </style>
@@ -289,6 +294,12 @@
       <div class="chips" id="steadyChips"></div>
     </div>
     <div class="chip-hint">누르면 아래 ‘특징’ 칸에 담깁니다.</div>
+  </section>
+
+  <section id="menuBox" hidden>
+    <h2>많이 찾는 메뉴 <span class="sub">작은 블로그도 후기 칸에 들어가는 메뉴 · <span id="menuWhen"></span></span></h2>
+    <div class="chips" id="menuIdeas"></div>
+    <div class="chip-hint">글감을 고를 때 보세요. 전체 표는 <a href="analysis.html">분석 탭</a>에 있습니다.</div>
   </section>
 
   <section id="chanceBox" hidden>
@@ -462,6 +473,11 @@
   </section>
 
   <div class="out" id="out">
+    <section id="aimBox" hidden>
+      <h2>이 글의 방향 <span class="sub">분석 탭 자료를 이 가게에 맞춰 골랐습니다 — 제목과 지시문에 들어갑니다</span></h2>
+      <div id="aimBody"></div>
+    </section>
+
     <!-- 2026-11-27에 숨겼다가 2026-12-22 MJ가 찾아서 되살렸다. 숨긴 까닭(낱말만 쌓여 어색함)은
          simpleTitles()로 새로 지어 풀었다. 지시문을 받은 GPT도 여전히 제목 셋을 지어 준다. -->
     <section>
@@ -1382,6 +1398,8 @@ function simpleTitles(v) {
   const [t1 = "", t2 = "", t3 = ""] = traits;
   const can = re => new RegExp(re + "\\s*(가능|됨|돼|되|있)").test(v.park || "") && !/불가/.test(v.park);
   const food = menu ? `${menu} 맛집` : t;
+  // '대방어 맛집🍽️ 맛집 숙성회'처럼 겹치지 않게, 업종이 맛집이면 특징만 둔다.
+  const afterFood = own === "맛집" ? t1 : kind(t1, own);
 
   // ㅣ 오른쪽에 올 한 줄. 앞에 있을수록 좋은 것이다.
   const rights = [
@@ -1414,8 +1432,17 @@ function simpleTitles(v) {
     if (own !== t && left.endsWith(own)) r = r.replace(/ 카페$/, " 곳");
     if (r) add(why, `${left} ${name}${e}ㅣ${r}`);
   };
+  /* 고른 독자와 많이 찾는 메뉴를 맨 앞에 둔다(2026-12-23). 둘 다 메모에 근거가 있을 때만 나온다. */
+  const aim = pickedAim(v);
+  if (aim && aim.say) {
+    const r = kind(aim.say);
+    usedR.add(r);
+    add(`${aim.who}에게`, `${v.area} ${t} ${name}${e}ㅣ${r}`);
+  }
+  const wanted = openMenu(v);
+  if (wanted) add(`‘${wanted.menu}’ 한 달 검색 ${manCount(wanted.ad.monthly)}회`, `${v.area} ${wanted.menu} 맛집${e} ${afterFood} ${name}`);
   bar(own === t ? "특징을 앞세움" : "메모에 적은 업종으로", `${v.area} ${own === t ? kind(t1) : own}`);
-  if (menu) add("메뉴를 앞세움", `${v.area} ${food}${e} ${kind(t1, own)} ${name}`);
+  if (menu) add("메뉴를 앞세움", `${v.area} ${food}${e} ${afterFood} ${name}`);
   if (v.station) bar("역으로 찾는 사람", `${v.station} ${own === t ? kind(t2) : own}`);
   bar("‘동네+업종’ 붙여 쓰기", `${v.area} ${t}`);
   if (v.near) bar("옆 동네까지", `${v.area} ${v.near} ${t}`);
@@ -1784,8 +1811,10 @@ function titleKeywords(v) {
   measuredQueries(v).filter(r => !/추천$/.test(r.query)).slice(0, 2).forEach(r => add(r.query));
   if (v.station) add(`${v.station} ${t}`);
   measuredWords(v).slice(0, 3).forEach(x => add(x.word));
+  const wanted = openMenu(v);
+  if (wanted) out.splice(1, 0, `${wanted.menu} 맛집`);
   v.traits.slice(0, 2).forEach(add);
-  return out.slice(0, 7);
+  return [...new Set(out)].slice(0, 7);
 }
 
 /* ChatGPT에 붙일 지시문(2026-11-27).
@@ -1838,6 +1867,7 @@ function buildPrompt(v, cands) {
   ${kws.join(" · ") || `${v.area} ${t}`}
 - 공백 포함 30~45자. 메모에 없는 말은 넣지 않는다.
 
+${briefPrompt(v)}
 [글의 차례 — 이대로 따라라]
 1) 첫 줄: ※${v.visit} 방문
 2) 두세 줄 머리말: 꾸밈말 + 업종 + 가게 이름
@@ -1890,6 +1920,269 @@ ${memo || "(아직 아무것도 안 적었다. 글을 억지로 쓰지 말고, �
 - 방문 시각·햇살·웨이팅이 메모와 같은지 확인해라.
 - 메모에도 사진에도 없는 사실이 들어갔으면 지워라.`;
 }
+
+/* ── 이 글의 방향 (2026-12-23) ───────────────────────────────────────
+   분석 탭에만 있던 것(실제 한 달 검색 수, 후기 칸에 든 글과 못 든 글의 차이, 가게 카드)을
+   글쓰기로 가져온다. 독자 추천은 메모에 적힌 사실에서만 고른다. 근거가 없으면 추천하지 않는다.
+   사이트 사본은 늦을 수 있어 analysis.html처럼 저장소 원본을 먼저 읽는다. */
+const ANALYSIS_RAW = "https://raw.githubusercontent.com/w37389952/mj_github_v1/main/";
+let HOT = null, ANATOMY = null, CARDS = null, cardsLoading = false;
+
+async function loadAnalysis(path) {
+  for (const base of [ANALYSIS_RAW, ""]) {
+    try {
+      const r = await fetch(base + path, { cache: "no-cache" });
+      if (r.ok) return await r.json();
+    } catch (e) { /* 다음 곳에서 */ }
+  }
+  return null;
+}
+
+const escHtml = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const bare = s => String(s || "").replace(/[\s·()]/g, "").toLowerCase();
+const manCount = n => (n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1)}만` : n.toLocaleString("ko-KR"));
+
+/* 메모에 있는 메뉴 가운데 한 달 검색 수를 재어 둔 것. 많이 찾는 것이 앞이다.
+   메뉴 칸이 비었을 때만 메모 줄글에서 찾는다(옆집 메뉴 이야기까지 줍지 않으려고). */
+function hotMenus(v) {
+  if (!HOT || !HOT.items) return [];
+  const mine = v.menus.map(bare), notes = allNotes(v);
+  const big = x => (x.room === "큰 블로그 판" ? 1 : 0);
+  const got = HOT.items.filter(x => x.ad && x.ad.monthly
+    && (mine.length ? mine.some(m => m.includes(bare(x.menu))) : saysWord(notes, x.menu)));
+  // '말차라떼'와 '라떼'처럼 한 말이 다른 말에 들어 있으면 긴 쪽만 둔다.
+  return got.filter(x => !got.some(y => y !== x && bare(y.menu).includes(bare(x.menu))))
+    .sort((a, b) => big(a) - big(b) || b.ad.monthly - a.ad.monthly).slice(0, 3);
+}
+const openMenu = v => hotMenus(v).find(x => x.room !== "큰 블로그 판") || null;
+
+/* 독자 후보. say는 제목에 들어갈 꾸밈말, who는 지시문에 적을 사람, ask는 그 사람이 궁금해할 것. */
+const AIMS = [
+  ["work", "노트북·작업하는 사람", "작업하기 좋은", /콘센트|노트북|작업|카공|공부/, "콘센트, 자리 넓이, 소음, 머물기 편한지"],
+  ["date", "데이트할 곳을 찾는 사람", "데이트하기 좋은", /데이트|커플|연인|기념일/, "분위기, 둘이 앉을 자리, 붐비는 시간"],
+  ["kids", "아이와 함께 가는 가족", "아이와 가기 좋은", /아기의자|유모차|키즈|유아|아이(?=랑|와|들|\s?(?:동반|데리|의자))/, "아이 자리, 공간 넓이, 화장실"],
+  ["group", "여럿이 모일 곳을 찾는 사람", "모임하기 좋은", /단체|모임|회식|(?:큰|대형|긴|넓은)\s?테이블|[4-9]인석/, "큰 자리, 예약, 시끄러운 정도"],
+  ["pet", "반려동물과 함께 가는 사람", "반려동물 동반", /반려\s?(?:동물|견|묘)|강아지|애견/, "어디까지 함께 들어갈 수 있는지"],
+  ["solo", "혼자 가려는 사람", "혼자 가기 좋은", /혼자|혼밥|혼술|혼커|1인석|바\s?자리|책\s?(?:읽|보)/, "혼자 앉을 자리, 눈치 안 보이는지"],
+  ["quiet", "조용한 곳을 찾는 사람", "조용히 쉬기 좋은", /조용|한적|한산/, "소음, 음악 크기, 붐비는 시간"],
+  ["car", "차로 가는 사람", "주차되는", /주차/, "주차 자리, 요금, 근처 주차장"],
+];
+
+function aimText(v) {
+  return [v.dump, v.taste, v.mood, v.seat, v.sound, v.wait, v.who, v.memo,
+          v.park, v.traits.join(", "), v.proseBits.join(", ")].filter(Boolean).join("\n");
+}
+
+function aimList(v) {
+  const lines = aimText(v).split(/[.!?\n·]/).map(x => x.trim()).filter(Boolean);
+  const out = [];
+  AIMS.forEach(([id, who, say, re, ask]) => {
+    const hit = lines.find(line => {
+      const m = line.match(re);
+      if (!m || /노\s?키즈/.test(line)) return false;
+      return !NEGATION.test(line.slice(m.index + m[0].length).split(/[,/]/)[0].slice(0, 14));
+    });
+    // '주차'는 된다는 말이 있어야 한다. '주차 모름'만 있으면 추천하지 않는다.
+    if (!hit || (id === "car" && !/주차[^,/]{0,8}(가능|됨|돼|되|있|무료|유료)/.test(hit))) return;
+    if (id === "pet" && !/동반|가능|환영|입장|데리/.test(hit)) return;
+    out.push({ id, who, say, ask, from: hit.slice(0, 44) });
+  });
+  const m = `${v.hours}\n${v.dump}`.match(/(\d{1,2}):(\d{2})\s*[-~–]\s*(\d{1,2}):(\d{2})/);
+  if (m) {
+    const open = +m[1], close = +m[3];
+    if (open >= 5 && open < 9) out.push({ id: "early", who: "아침 일찍 갈 곳을 찾는 사람", say: "아침 일찍 여는", ask: "여는 시각, 아침 메뉴", from: m[0] });
+    if (close >= 23 || close <= 5) out.push({ id: "late", who: "늦은 시간에 갈 곳을 찾는 사람", say: "늦게까지 여는", ask: "닫는 시각, 마지막 주문", from: m[0] });
+  }
+  const menu = openMenu(v);
+  if (menu) {
+    const item = { id: "menu", who: `${menu.menu} 먹을 곳을 찾는 사람`, say: "", menu: menu.menu, ask: "값, 생김새, 맛",
+      from: `‘${menu.menu}’ 한 달 검색 ${manCount(menu.ad.monthly)}회` };
+    // 상황이 메모에 또렷하면 그쪽이 먼저, 시설·시간뿐이면 메뉴가 먼저다.
+    const at = out.findIndex(x => ["quiet", "car", "early", "late"].includes(x.id));
+    out.splice(at < 0 ? out.length : at, 0, item);
+  }
+  return out;
+}
+
+/* 고른 독자는 가게마다 기억한다. 안 고르면 맨 앞 추천을 쓴다. */
+const AIM_STORE = "seoul-radar:aim";
+const aimShop = v => bare(v.name + v.area);
+function pickedAim(v) {
+  const list = aimList(v);
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(AIM_STORE)); } catch (e) {}
+  if (saved && saved.shop === aimShop(v)) {
+    if (saved.id === "none") return null;
+    const hit = list.find(x => x.id === saved.id);
+    if (hit) return hit;
+  }
+  return list[0] || null;
+}
+
+/* 후기 칸에 든 글과 못 든 글의 차이 중 '쓰는 법'으로 바꿀 수 있는 것만. 하루 1천 명이 안 되는
+   작은 블로그끼리 견준 값을 쓴다. 차이가 작으면(5 미만) 우연일 수 있어 뺀다.
+   댓글·방문자·글 나이는 글로 바꿀 수 없고, 가격·영업시간 같은 정보는 줄이라고 하지 않는다. */
+const HABITS = {
+  bodyExact: ["본문에 검색어를 그대로 되풀이한 횟수", "번", "검색어를 통째로 본문에 되풀이하지 마라. 한 번이면 된다."],
+  titleKw: ["제목에 검색어를 다 넣은 글", "%", "제목에 검색어를 전부 욱여넣지 마라. 읽어서 자연스러운 만큼만."],
+  startGreet: ["인사·잡담으로 시작한 글", "%", "인사말이나 잡담으로 시작하지 마라. 가게 이야기로 바로 연다."],
+  tasteRich: ["맛을 길게 묘사한 글", "%", "맛 묘사를 부풀리지 마라. 메모에 적힌 맛만 짧게."],
+};
+function habits() {
+  if (!ANATOMY || !ANATOMY.features) return [];
+  return ANATOMY.features
+    .filter(f => HABITS[f.key] && f.smallGap != null && f.smallGap <= -5 && f.gap < 0)
+    .sort((a, b) => a.smallGap - b.smallGap)
+    .map(f => ({ label: HABITS[f.key][0], unit: HABITS[f.key][1], rule: HABITS[f.key][2], in: f.smallIn, out: f.smallOut }));
+}
+
+/* 지시문에 끼울 덩어리. 쓸 것이 없으면 빈 글자를 돌려줘 지시문이 그대로다. */
+function briefPrompt(v) {
+  const aim = pickedAim(v), menus = hotMenus(v).filter(x => x.room !== "큰 블로그 판"), rules = habits();
+  const out = [];
+  if (aim) {
+    out.push(`- 읽을 사람: ${aim.who}. 머리말, <요약> 첫 줄, 맺음에서 이 사람이 궁금해할 것(${aim.ask})을 먼저 말한다.`
+      + " 단, 메모에 있는 것만 말하고 없는 장점은 만들지 마라.");
+    if (aim.say) out.push(`- 세 번째 제목 후보에는 '${aim.say}'처럼 이 사람이 검색할 말을 넣는다.`);
+  }
+  if (menus.length) {
+    out.push(`- 사람들이 많이 찾는 메뉴: ${menus.map(x => `${x.menu}(한 달 검색 ${manCount(x.ad.monthly)}회)`).join(", ")}.`
+      + ` 제목 후보 하나와 메뉴 소제목에 '${menus[0].menu}'라는 말을 그대로 쓴다. 검색 횟수는 글에 적지 마라.`);
+  }
+  rules.forEach(r => out.push(`- ${r.rule}`));
+  return out.length ? `\n[이 글의 방향 — 검색 자료를 보고 정한 것. 메모와 어긋나면 메모가 먼저다]\n${out.join("\n")}\n` : "";
+}
+
+/* 밤마다 다른 블로그 글에서 읽어 둔 이 가게 정보. 남의 글에서 기계가 읽은 것이라 틀릴 수 있어
+   지시문에 저절로 넣지 않는다. 맞는 것만 눌러서 메모에 옮긴다. */
+function shopCard(v) {
+  if (!CARDS || !CARDS.shops) return null;
+  const n = bare(v.name);
+  if (n.length < 2) return null;
+  const near = s => !s.area || [v.area, v.near, v.station].some(a => a
+    && (bare(a).replace(/(동|역)$/, "").includes(bare(s.area).replace(/(동|역)$/, ""))
+        || String(s.address || "").includes(a)));
+  const same = CARDS.shops.filter(s => bare(s.name) === n);
+  return same.find(near) || (n.length >= 3 ? CARDS.shops.find(s => bare(s.name).startsWith(n) && near(s)) : null) || null;
+}
+function cardFacts(s) {
+  const ok = x => typeof x === "string" && x && !/^\[|모름|정보 없음/.test(x);
+  const out = [["영업시간", s.hours], ["쉬는 날", s.closed], ["주차", s.parking], ["예약", s.reserve], ["웨이팅", s.waiting]]
+    .filter(([, x]) => ok(x)).map(([k, x]) => `${k}: ${x}`);
+  (s.menus || []).filter(m => ok(m.price)).slice(0, 5).forEach(m => out.push(`${m.name} ${m.price}`));
+  return out;
+}
+
+function renderBrief(v) {
+  const list = aimList(v), aim = pickedAim(v), box = $("aimBody");
+  box.innerHTML = "";
+  const add = (tag, cls, html) => { const el = document.createElement(tag); el.className = cls; el.innerHTML = html; box.append(el); return el; };
+
+  add("div", "chip-label", "누구에게 쓸까 <span>누르면 제목과 지시문이 그 사람에 맞춰 바뀝니다</span>");
+  if (list.length) {
+    const chips = add("div", "chips", "");
+    [...list, { id: "none", who: "정하지 않음" }].forEach(x => {
+      const on = aim ? aim.id === x.id : x.id === "none";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (on ? " hot" : "");
+      b.setAttribute("aria-pressed", on);
+      b.textContent = (on ? "✓ " : "") + x.who;
+      b.addEventListener("click", () => {
+        try { localStorage.setItem(AIM_STORE, JSON.stringify({ shop: aimShop(v), id: x.id })); } catch (e) {}
+        refreshBrief(true);
+      });
+      chips.append(b);
+    });
+    if (aim) add("div", "chip-hint", `근거: ${escHtml(aim.from)}`);
+  } else {
+    add("div", "chip-hint", "메모에 누가 가면 좋은지 알 만한 말이 없습니다. ‘콘센트 있음’, ‘혼자 온 사람 많음’, ‘단체석’, ‘주차 가능’처럼 한 줄만 적으면 추천합니다.");
+  }
+
+  const menus = hotMenus(v);
+  if (menus.length) {
+    add("div", "chip-label brief-gap", "이 글의 메뉴를 찾는 사람 <span>네이버 실제 한 달 검색 수</span>");
+    menus.forEach(x => {
+      const bits = [`한 달 ${manCount(x.ad.monthly)}회`];
+      if (x.adQuery && x.adQuery.monthly) bits.push(`‘${escHtml(x.query)}’ ${manCount(x.adQuery.monthly)}회`);
+      const up = Object.entries(x.who || {}).filter(([, n]) => n >= 1.2).sort((a, b) => b[1] - a[1])[0];
+      if (up) bits.push(`요즘 늘어난 층: ${escHtml(up[0])}`);
+      const rel = (x.related || [])
+        .filter(r => !/만들기|레시피|생지|반죽|효능|칼로리|가격|선물|택배|밀키트|필렛|도매|프라이어/.test(r.keyword)).slice(0, 3).map(r => escHtml(r.keyword)).join(", ");
+      const big = x.room === "큰 블로그 판";
+      add("div", "kw", `<div><div class="q">${escHtml(x.menu)}</div><div class="n">${bits.join(" · ")}</div>`
+        + `${rel ? `<div class="n">함께 찾는 말: ${rel}</div>` : ""}</div>`
+        + (x.room && x.room !== "모름" ? `<span class="grade${x.room === "틈 있음" ? " easy" : big ? " unknown" : ""}">${big ? "큰 블로그가 많음" : escHtml(x.room)}</span>` : ""));
+    });
+  }
+
+  const rules = habits();
+  if (rules.length) {
+    add("div", "chip-label brief-gap", `후기 칸에 든 글의 버릇 <span>작은 블로그 글만, 든 글 ${ANATOMY.compared.smallIn.toLocaleString()}편과 못 든 ${ANATOMY.compared.smallOut.toLocaleString()}편 비교 · 지시문에 넣었습니다</span>`);
+    add("ul", "brief-list", rules.map(r => `<li>${r.label}: 든 글 <b>${r.in}${r.unit}</b>, 못 든 글 ${r.out}${r.unit}</li>`).join(""));
+  }
+
+  const card = shopCard(v), facts = card ? cardFacts(card) : [];
+  if (facts.length) {
+    const post = (card.posts || [])[0];
+    const link = post && /^https:\/\//.test(post.link || "") ? ` <a href="${escHtml(post.link)}" target="_blank" rel="noopener">읽은 글 ↗</a>` : "";
+    add("div", "chip-label brief-gap", `다른 글에 적힌 ${escHtml(card.name)} <span>틀릴 수 있으니 맞는 것만 눌러 메모에 넣으세요${link}</span>`);
+    const chips = add("div", "chips", "");
+    facts.forEach(f => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      const has = () => $("fDump").value.includes(f);
+      b.textContent = (has() ? "✓ " : "+ ") + f;
+      b.disabled = has();
+      b.addEventListener("click", () => {
+        if (!has()) $("fDump").value = `${$("fDump").value.trimEnd()}\n${f}`.trim();
+        save();
+        refreshBrief(false);
+      });
+      chips.append(b);
+    });
+  }
+  $("aimBox").hidden = false;
+}
+
+/* 분석 자료가 늦게 오거나 독자를 바꿨을 때. API로 돈 주고 받은 제목은 덮지 않는다. */
+function refreshBrief(titles) {
+  if (!$("out").classList.contains("show")) return;
+  const v = readForm();
+  if (!v.name || !v.area) return;
+  renderBrief(v);
+  $("prompt").textContent = buildPrompt(v, titleCandidates(v));
+  const paid = [...document.querySelectorAll("#cands .cand")].some(el => /지음$/.test(el.dataset.why || ""));
+  if (titles && !paid) renderCands(simpleTitles(v), v);
+  refreshCostGuess();
+  refreshTitleCost();
+  save();
+}
+
+/* 카드 파일은 2MB라 글을 만들 때 한 번만 받는다. */
+function loadCards() {
+  if (CARDS || cardsLoading) return;
+  cardsLoading = true;
+  loadAnalysis("analysis/shops/cards.json").then(j => { CARDS = j; cardsLoading = false; if (j) refreshBrief(false); });
+}
+
+function renderMenuIdeas() {
+  const rows = ((HOT && HOT.items) || []).filter(x => x.room === "틈 있음" && x.adQuery && x.adQuery.monthly >= 1000)
+    .sort((a, b) => Number(b.rising) - Number(a.rising) || b.adQuery.monthly - a.adQuery.monthly).slice(0, 10);
+  if (!rows.length) return;
+  $("menuIdeas").innerHTML = rows.map(x => `<span class="chip${x.rising ? " hot" : " steady"}">${escHtml(x.menu)}`
+    + `<span class="rate">‘${escHtml(x.query)}’ 한 달 ${manCount(x.adQuery.monthly)}회${x.rising ? " · 뜨는 중" : ""}</span></span>`).join("");
+  $("menuWhen").textContent = `${(HOT.generatedAt || "").slice(0, 10)} 기준`;
+  $("menuBox").hidden = false;
+}
+
+Promise.all([loadAnalysis("analysis/hotmenu/summary.json"), loadAnalysis("analysis/anatomy/summary.json")]).then(([h, a]) => {
+  HOT = h; ANATOMY = a;
+  renderMenuIdeas();
+  refreshBrief(false);
+  if ($("out").classList.contains("show")) loadCards();
+});
 
 /* 경쟁도는 수집기가 밤에 미리 재둔 값을 읽는다. 브라우저가 네이버를
    직접 부를 수 없어서(CORS) 이렇게 우회한다. 파일이 없어도 화면은 돌아간다. */
@@ -2403,6 +2696,8 @@ function render(opts) {
     return;
   }
   const cands = titleCandidates(v);
+  renderBrief(v);
+  loadCards();
   renderCands(simpleTitles(v), v);
   renderPicks(v);
   renderCompetition(v);
@@ -3842,6 +4137,7 @@ function titlePrompt(v) {
   const legacy = NOTE_FIELDS.map(([k, label]) => (v[k] ? `${label}: ${v[k]}` : "")).filter(Boolean).join("\n");
   const line = (label, val) => (val ? `${label}: ${val}\n` : "");
   const places = [v.area, v.near, v.station].filter(Boolean).join(" · ");
+  const aim = pickedAim(v);
   return `너는 네이버 블로그 "하란의 카페일지"의 제목을 짓는다. 서로 다른 제목 여덟 개를 써라.
 
 [메모 — 다녀온 사람이 적은 것. 제목거리는 여기서만 찾는다]
@@ -3867,7 +4163,7 @@ ${line("이름", v.name)}${line("동네", v.area)}${line("가까운 역", v.stat
 - 지명은 이것만 쓴다: ${places}. 한글로 쓴다.
 - 이 검색어를 자연스러운 만큼 나눠 넣는다: ${titleKeywords(v).join(" · ")}
 - 하나는 메뉴, 하나는 자리·분위기, 하나는 역 이름, 하나는 누가 언제 가면 좋은지(메모에 있을 때만)로 연다.
-
+${aim ? `- 이 글은 '${aim.who}'에게 쓴다. 두 개는 이 사람이 검색할 말${aim.say ? `('${aim.say}')` : `('${aim.menu} 맛집')`}을 넣는다.\n` : ""}
 [답 형식]
 제목 여덟 줄만 출력한다. 번호·따옴표·설명·빈 줄을 붙이지 마라.`;
 }
