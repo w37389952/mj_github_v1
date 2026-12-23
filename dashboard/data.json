@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T02:54:00+09:00",
+  "updated": "2026-12-24T02:55:00+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -511,7 +511,7 @@
     },
     {
       "id": "tools",
-      "name": "작업 도구 설치",
+      "name": "클로드Skill",
       "group": "코드",
       "status": "운영 중",
       "summary": "영상·소리·웹 작업에 쓰는 무료 Claude 도구 모음.",
@@ -535,7 +535,11 @@
           "note": "영상 리서치·소리 검사 부탁서",
           "url": "https://claude.ai/artifact/LSWYFkTBKnbn7ZKq2mfACB"
         }
-      ]
+      ],
+      "staff": {
+        "name": "스킬",
+        "role": "도구 담당"
+      }
     }
   ],
   "tasks": [
