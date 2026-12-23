@@ -1019,7 +1019,7 @@ tr.done td.title { text-decoration: line-through; }
 
   // 오피스는 층으로 나눈다: SNS 키우기 → 수익화(영상) → 코드.
   // 수익화 프로젝트는 data.json의 "floor"로 층을 고른다("영상"). 없으면 SNS 키우기 층.
-  // 층 안 순서: 자동화("auto": true, data.json에 적힌 순서) → 돌아가는 방 → 기획 → 중단. 같은 칸끼리는 최근 작업 순.
+  // 층 안 순서: 자동화("auto": true, data.json에 적힌 순서) → 돌아가는 방 → 기획 → 뒤로 미룬 방("last": true) → 중단. 같은 칸끼리는 최근 작업 순.
   const FLOORS = [
     { g: "수익화", f: "SNS", label: "🌱 SNS 키우기" },
     { g: "수익화", f: "영상", label: "🎬 수익화 · 영상" },
@@ -1027,7 +1027,7 @@ tr.done td.title { text-decoration: line-through; }
   ];
   const floorOf = p => p.group === "수익화" ? (p.floor || "SNS") : "";
   const floorName = p => { const f = FLOORS.find(x => onFloor(p, x)); return f ? f.label.replace(/^\S+\s/, "") : p.group; };
-  const roomTier = p => isStopped(p) ? 3 : p.auto ? 0 : p.status === "기획" ? 2 : 1;
+  const roomTier = p => isStopped(p) ? 4 : p.last ? 3 : p.auto ? 0 : p.status === "기획" ? 2 : 1;
   const bandHtml = p => p.auto ? `<span class="bandaid" title="정해진 시간에 알아서 돌아가는 방"><i>자동화</i></span>` : "";
   const onFloor = (p, f) => p.group === f.g && (!f.f || floorOf(p) === f.f);
   function officeHtml(projects, rankOf) {
