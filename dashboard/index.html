@@ -202,6 +202,22 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .step.hot { background: var(--mustard-soft); }
 .step.hot .n { background: var(--mustard); color: var(--mustard-ink); }
 
+/* 방 페이지: 미션 카드와 접는 칸 */
+.mission-tip { margin: 0 0 10px; color: var(--text-2); font-size: 13px; }
+.m-photo { cursor: pointer; }
+.now-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.now { display: flex; gap: 11px; align-items: flex-start; padding: 14px 16px; border-left: 4px solid var(--mustard); }
+.now .check { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+.now .body { flex: 1; min-width: 0; }
+.now .tt { font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.now .note { margin: 3px 0 0; color: var(--text-2); font-size: 13px; }
+.now .links { margin-top: 9px; }
+.now.done { opacity: .6; }
+.now.done .tt { text-decoration: line-through; }
+.fold { margin-top: 14px; }
+.fold > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 13.5px; color: var(--text-2); }
+.fold[open] > summary { border-bottom: 1px solid var(--line-soft); }
+
 /* 사무실 지도: 프로젝트마다 방 하나, 방마다 직원 하나 */
 .office { padding: 14px; background: var(--floor);
   background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
@@ -592,6 +608,12 @@ tr.done td.title { text-decoration: line-through; }
   const doneDate = t => checkOf(taskKey(t)) || t.done || "";
   // 장기 과제: term이 "장기"인 일, 그리고 아직 기획 단계인 프로젝트의 일. 나머지는 지금 할 일.
   const isLong = t => t.term === "장기" || (t.term !== "단기" && projOf(t.project).status === "기획");
+  // 미션: 대표님이 직접 하는 일(owner "MJ", 장기 아님). 적은 지(since) 2주가 지나면 '지난 미션'으로 내려가
+  // 개수와 말풍선에서 빠진다. 마감(due)이 아직 남았으면 그대로 둔다.
+  const MISSION_DAYS = 14;
+  const isStale = t => !!t.since && !(t.due && t.due >= kstToday()) && diffDays(kstToday(), t.since) > MISSION_DAYS;
+  const isMine = t => t.owner === "MJ" && !isLong(t);
+  const isMission = t => isMine(t) && !isDone(t) && !isStale(t);
   const emojiOf = p => p.emoji || EMOJI[p.id] || (p.group === "수익화" ? "💰" : "🛠️");
   const chip = p => `<span class="chip ${GROUP_CLASS[p.group] || ""}"><span class="em">${esc(emojiOf(p))}</span>${esc(p.name)}</span>`;
 
@@ -742,7 +764,7 @@ tr.done td.title { text-decoration: line-through; }
     const roomP = roomId && (data.projects || []).find(x => x.id === roomId);
     if (roomP) { renderRoomPage(root, roomP); return; }
     const projects = (data.projects || []).filter(p => group === "all" || p.group === group);
-    const mine = (data.tasks || []).filter(t => inGroup(t.project) && !isDone(t) && !isLong(t) && t.owner === "MJ");
+    const mine = (data.tasks || []).filter(t => inGroup(t.project) && isMission(t));
     const rankOf = recentRank();
 
     root.innerHTML = `
@@ -751,7 +773,7 @@ tr.done td.title { text-decoration: line-through; }
         ${step("기획", projects.filter(p => p.status === "기획").length, "준비 중인 채널")}
         ${step("진행 중", projects.filter(p => p.status === "진행 중").length, "만드는 중")}
         ${step("운영 중", projects.filter(p => p.status === "운영 중").length, "돌아가는 중")}
-        ${step("대표님 차례", mine.length, "내가 할 일", mine.length > 0)}
+        ${step("🎯 미션", mine.length, "내가 할 일", mine.length > 0)}
       </div>
 
       ${(data.homeLinks || []).length ? `<div class="panel homelinks"><span class="hl-t">🧰 공용 도구</span>${data.homeLinks.map(l => `<a class="go primary" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.note || "")}">${esc(l.label || "열기")} ↗</a>${l.note ? `<span class="hl-n">${esc(l.note)}</span>` : ""}`).join("")}</div>` : ""}
@@ -884,11 +906,11 @@ tr.done td.title { text-decoration: line-through; }
   }
   function baseRoomState(p) {
     const open = (data.tasks || []).filter(t => t.project === p.id && !isDone(t) && !isLong(t));
-    const mineN = open.filter(t => t.owner === "MJ").length;
+    const mineN = open.filter(isMission).length;
     const making = videosOf(p.id).filter(v => v.status === "제작 중").length;
-    const claudeN = open.length - mineN + reqOf(p.id).filter(r => r.status !== "완료").length + making;
+    const claudeN = open.filter(t => t.owner !== "MJ").length + reqOf(p.id).filter(r => r.status !== "완료").length + making;
     // 내 할 일이 있으면 말풍선에 그 할 일을 바로 적는다(맨 위 하나, 나머지 개수는 빨간 배지).
-    if (mineN) return { cls: "ask task", text: open.find(t => t.owner === "MJ").title, mineN, claudeN };
+    if (mineN) return { cls: "ask task", text: "🎯 " + open.find(isMission).title, mineN, claudeN };
     if (claudeN) return { cls: "work", text: "작업 중…", mineN, claudeN };
     return { cls: "rest", text: p.status === "기획" ? "기획 중" : "대기 중", mineN, claudeN, idle: true };
   }
@@ -940,7 +962,7 @@ tr.done td.title { text-decoration: line-through; }
     const color = p.group === "수익화" ? "var(--g-money)" : "var(--g-code)";
     const why = urgentOf(p);
     return `<a class="room ${GROUP_CLASS[p.group] || ""}${rs.idle ? " idle" : ""}${why ? " urgent" : ""}" href="?room=${encodeURIComponent(p.id)}" data-id="${esc(p.id)}" aria-label="${esc(p.name)} 방 열기">
-      ${rs.mineN ? `<span class="bang" title="내가 할 일 ${rs.mineN}개">${rs.mineN}</span>` : ""}
+      ${rs.mineN ? `<span class="bang" title="미션 ${rs.mineN}개">${rs.mineN}</span>` : ""}
       <div class="rhead">${String(i + 1).padStart(2, "0")} · ${esc(p.group)}<span class="badge ${tone(p.status)}">${esc(p.status)}</span></div>
       <div class="rname"><span class="em">${esc(emojiOf(p))}</span>${esc(p.name)}</div>
       ${stageHtml(p, "stage", rs, 4)}
@@ -1145,6 +1167,73 @@ tr.done td.title { text-decoration: line-through; }
   // ── 방 상세 페이지 (?room=프로젝트id) ──
   // 방마다 주소가 따로 있어서 즐겨찾기나 공유도 된다. 같은 index.html이 주소를 보고 그린다.
   const roomId = new URLSearchParams(location.search).get("room") || "";
+  // 할 일·자료에 붙인 링크. 현황판 안의 정리 페이지(refs/…)와 https 주소만 연다.
+  const okRef = r => r && /^(refs\/|https:\/\/)/.test(r.url || "");
+  const refLinks = list => (Array.isArray(list) ? list : []).filter(okRef);
+
+  const RECENT_DAYS = 3;
+  const foldHtml = (label, inner) => `<details class="panel fold"><summary>${label}</summary>${inner}</details>`;
+  const refBtns = (list, primary) => refLinks(list).map((r, i) => `<a class="go${primary && i === 0 ? " primary" : ""}" href="${esc(r.url)}"${/^https/.test(r.url) ? ` target="_blank" rel="noopener"` : ""}>${esc(r.label || "자료")}</a>`).join("");
+  // photo: true인 미션은 카드에서 바로 사진을 고른다. 고른 사진은 아래 요청 칸에 담기고, 보내면 비공개 저장소로 간다.
+  function missionHtml(t) {
+    const on = isDone(t), k = esc(taskKey(t));
+    return `<div class="panel now${on ? " done" : ""}">
+        <input type="checkbox" class="check" data-key="${k}" ${on ? "checked" : ""} ${t.status === "완료" ? "disabled" : ""} aria-label="${esc(t.title)} 끝냄">
+        <div class="body"><div class="tt">${esc(t.title)}</div>
+          ${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}
+          ${t.due ? `<div class="meta">${dueHtml(t.due)}</div>` : ""}
+          ${on ? "" : `<div class="links">${refBtns(t.refs, true)}${t.photo
+            ? `<label class="go primary m-photo">📷 사진 올리기<input type="file" accept="image/*" multiple hidden data-title="${esc(t.title)}"></label>`
+            : `<button type="button" class="go m-say" data-title="${esc(t.title)}">💬 결과 남기기</button>`}</div>`}
+        </div></div>`;
+  }
+
+  // 방 화면: 미션(대표님이 할 일) → 최근 한 일 → 참고자료 → 나머지는 접어 둔다(MJ 요청).
+  function roomWorkHtml(p, { list, doneOld, logs }) {
+    // 완료로 적힌 일은 바로 '끝낸 일'로 접는다. 방금 직접 체크한 것만 그날은 줄 그어 남긴다.
+    const live = list.filter(t => t.status !== "완료");
+    const closed = [...list.filter(t => t.status === "완료"), ...doneOld];
+    const mine = live.filter(isMine), now = mine.filter(t => isDone(t) || !isStale(t)), old = mine.filter(t => !isDone(t) && isStale(t));
+    const claude = live.filter(t => t.owner !== "MJ" && !isLong(t)), later = live.filter(isLong);
+    const dates = [...new Set(logs.map(l => l.date))];
+    const head = logs.filter(l => dates.indexOf(l.date) < RECENT_DAYS), rest = logs.filter(l => dates.indexOf(l.date) >= RECENT_DAYS);
+    const refs = refLinks(p.refs);
+    const ul = arr => `<ul class="todo-list">${arr.map(t => taskLi(t, false)).join("")}</ul>`;
+    return `
+      <div class="section-title"><h2>🎯 미션</h2><span class="hint">대표님이 직접 해 줄 일 · 끝나면 체크</span></div>
+      ${p.missionTip && now.length ? `<p class="mission-tip">💡 ${esc(p.missionTip)}</p>` : ""}
+      ${now.length ? `<div class="now-list">${now.map(missionHtml).join("")}</div>` : `<div class="panel empty">지금은 해 줄 일이 없어요.</div>`}
+      ${old.length ? foldHtml(`2주 넘은 미션 ${old.length}건 · 아직 필요한지 Claude가 확인해요`, ul(old)) : ""}
+
+      <div class="section-title"><h2>🕘 최근 한 일</h2><span class="hint">가장 최근 작업부터</span></div>
+      <div class="panel"><div class="log">${head.length ? logDays(head) : `<div class="empty">아직 기록이 없어요.</div>`}</div></div>
+      ${rest.length ? foldHtml(`지난 기록 ${rest.length}건 보기`, `<div class="log">${logDays(rest)}</div>`) : ""}
+
+      ${refs.length ? `<div class="section-title"><h2>📚 참고자료</h2></div>
+      <div class="now-list">${refs.map(r => `<div class="panel now"><div class="body"><div class="tt">${esc(r.title || "자료")}</div>${r.note ? `<p class="note">${esc(r.note)}</p>` : ""}
+        <div class="links">${refBtns([{ url: r.url, label: "열기" }])}</div></div></div>`).join("")}</div>` : ""}
+
+      ${claude.length ? foldHtml(`🤖 Claude가 맡은 일 ${claude.length}건 보기`, ul(claude)) : ""}
+      ${later.length ? foldHtml(`🗓️ 나중에 할 일 ${later.length}건 보기`, ul(later)) : ""}
+      ${closed.length ? foldHtml(`✅ 끝낸 일 ${closed.length}건 보기`, `<ul class="done-list">${closed.map(t => `<li><span class="tt">${esc(t.title)}</span><span class="meta">${doneDate(t) ? md(doneDate(t)) : ""}</span></li>`).join("")}</ul>`) : ""}`;
+  }
+
+  // 미션 카드의 버튼: 사진이나 결과를 이 방 요청 칸에 담아 주고 그리로 데려간다. 보내기는 대표님이 누른다.
+  function bindMissions(root, pid) {
+    const toForm = async (title, files) => {
+      const d = draftOf(pid), line = `[미션] ${title}`;
+      if (!d.text.includes(line)) d.text = (d.text.trim() ? d.text.trim() + "\n" : "") + line + "\n";
+      const pick = files.slice(0, MAX_PHOTOS - d.photos.length);
+      if (files.length > pick.length) toast(`사진은 한 번에 ${MAX_PHOTOS}장까지예요`);
+      for (const f of pick) { try { d.photos.push(await shrinkPhoto(f)); } catch (err) { toast(err.message); } }
+      render();
+      const box = root.querySelector(".req-box[data-req]");
+      if (box) { box.scrollIntoView({ block: "center" }); $(".req-text", box).focus({ preventScroll: true }); }
+    };
+    root.querySelectorAll(".m-photo input").forEach(i => { i.onchange = () => { if (i.files.length) toForm(i.dataset.title, [...i.files]); }; });
+    root.querySelectorAll(".m-say").forEach(b => { b.onclick = () => toForm(b.dataset.title, []); });
+  }
+
   function renderRoomPage(root, p) {
     const st = staffOf(p);
     const rs = roomState(p);
@@ -1154,8 +1243,6 @@ tr.done td.title { text-decoration: line-through; }
     const list = all.filter(t => !isDone(t) || doneDate(t) >= today)
       .sort((a, b) => (isDone(a) - isDone(b)) || (isLong(a) - isLong(b)) || byDue(a, b));
     const doneOld = all.filter(t => isDone(t) && doneDate(t) < today).sort((a, b) => doneDate(b).localeCompare(doneDate(a)));
-    const shortL = list.filter(t => !isLong(t)), longL = list.filter(isLong).sort((a, b) => (isDone(a) - isDone(b)) || byDue(a, b));
-    const mineL = shortL.filter(t => t.owner === "MJ"), claudeL = shortL.filter(t => t.owner !== "MJ");
     const links = (Array.isArray(p.links) ? p.links : p.link ? [{ label: "열기", url: p.link }] : [])
       .filter(l => l && /^(https?:\/\/|\.\.?\/)/.test(l.url || ""));
     const logs = (data.log || []).filter(l => l.project === p.id).slice().sort((a, b) => b.date.localeCompare(a.date));
@@ -1174,10 +1261,12 @@ tr.done td.title { text-decoration: line-through; }
           <p class="ssum">${esc(p.summary)}</p>
           <div class="bar-row" title="${esc(pr.title)}"><div class="bar"><i style="width:${pr.pct}%;background:${color}"></i></div><span class="pct">${esc(pr.label)}</span></div>
           ${p.goal ? `<div class="hint-line">${esc(p.goal.label)}</div>` : ""}
-          <div class="counts"><span class="${rs.mineN ? "hot" : ""}">대표님 차례 ${rs.mineN}건</span><span>Claude 작업 ${rs.claudeN}건</span><span>기록 ${logs.length}건</span></div>
+          <div class="counts"><span class="${rs.mineN ? "hot" : ""}">미션 ${rs.mineN}건</span><span>기록 ${logs.length}건</span></div>
           ${links.length ? `<div class="links">${links.map((l, i) => `<a class="go${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "열기")} ↗</a>`).join("")}</div>` : ""}
         </div>
       </div>
+
+      ${roomWorkHtml(p, { list, doneOld, logs })}
 
       <div class="section-title"><h2>💬 Claude에게 요청</h2><span class="hint">${isStudio(p) ? "만들 영상이나 고칠 점을 남기면 Claude가 힉스필드로 만들어 올려요" : "고칠 점이나 할 일을 남기면 Claude가 처리하고 결과를 적어요"}</span></div>
       <div class="panel studio-panel">${reqFormHtml(p.id, { select: isStudio(p) ? targetSelectHtml(p.id) : "", placeholder: `예) ${p.name}에서 바꾸고 싶은 점을 적어 주세요` })}
@@ -1190,29 +1279,12 @@ tr.done td.title { text-decoration: line-through; }
 
       ${postsHtml(p.id, today)}
 
-      <div class="section-title"><h2>⚡ 단기 할 일</h2><span class="hint">당장 할 일 · 체크하면 오늘은 줄 긋고 내일 사라져요</span></div>
-      <div class="todo-cols">
-        <div class="panel todo-col"><h3>🙋 내가 할 일 <span class="cnt">${mineL.filter(t => !isDone(t)).length}</span></h3>
-          ${mineL.length ? `<ul class="todo-list">${mineL.map(t => taskLi(t, false)).join("")}</ul>` : `<div class="empty">없어요.</div>`}</div>
-        <div class="panel todo-col"><h3>🤖 Claude가 할 일 <span class="cnt">${claudeL.filter(t => !isDone(t)).length}</span></h3>
-          ${claudeL.length ? `<ul class="todo-list">${claudeL.map(t => taskLi(t, false)).join("")}</ul>` : `<div class="empty">없어요.</div>`}</div>
-      </div>
-
-      <div class="section-title"><h2>🗓️ 장기 계획</h2><span class="hint">꾸준히 쌓아 가는 일, 때가 되면 할 일</span></div>
-      <div class="panel todo-col">
-        ${longL.length ? `<ul class="todo-list">${longL.map(t => taskLi(t, true)).join("")}</ul>` : `<div class="empty">아직 장기 계획이 없어요.</div>`}
-      </div>
-
       ${isStudio(p) ? `<div class="section-title"><h2>🎞️ 작업물</h2><span class="hint">Claude가 만든 영상</span></div>
       <div class="panel studio-panel">${galleryHtml(p.id)}</div>` : ""}
 
-      <div class="section-title"><h2>📒 한 일 기록</h2><span class="hint">이 방에서 한 일만</span></div>
-      <div class="panel"><div class="log">${logs.length ? logDays(logs) : `<div class="empty">아직 기록이 없어요.</div>`}</div></div>
-
-      ${doneOld.length ? `<div class="section-title"><h2>✅ 끝낸 일</h2></div>
-      <div class="panel"><ul class="done-list">${doneOld.map(t => `<li><span class="tt">${esc(t.title)}</span><span class="meta">${t.owner === "MJ" ? "나" : "Claude"} · ${doneDate(t) ? md(doneDate(t)) : ""}</span></li>`).join("")}</ul></div>` : ""}
     `;
     bindChecks(root);
+    bindMissions(root, p.id);
     bindPosts(root);
     bindReqForms(root);
   }

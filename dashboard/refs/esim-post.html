@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>여행 이심 글 구성</title>
+<style>
+:root {
+  --bg: #f3f1f9; --panel: #fff; --panel-2: #f6f4fb; --line: #e2dfee; --line-soft: #ebe9f2;
+  --text: #25222f; --text-2: #5f5a73; --text-3: #8b879c;
+  --accent: #5b4fc4; --accent-soft: #ebe8fa;
+  --mustard: #f1c24b; --mustard-ink: #3a2c05; --mustard-soft: #fdf3d6;
+  --good: #0f7b5f; --good-soft: #e6f5ef; --bad: #b3261e; --bad-soft: #fbe4ea;
+  --code-bg: #1c1a24; --code-text: #ece9f5; --code-dim: #8e89a3; --code-key: #f1c24b;
+  --shadow: 0 1px 2px rgba(40,30,80,.04), 0 6px 18px rgba(40,30,80,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17151f; --panel: #211e2b; --panel-2: #282433; --line: #353044; --line-soft: #2c2838;
+    --text: #ece9f5; --text-2: #b0aac2; --text-3: #847e97;
+    --accent: #a99cf5; --accent-soft: #2d2848;
+    --mustard: #e9bb45; --mustard-ink: #2a2004; --mustard-soft: #3a3018;
+    --good: #5cc9a3; --good-soft: #17302a; --bad: #f08a80; --bad-soft: #3d2229;
+    --code-bg: #0f0e14; --code-text: #ece9f5; --code-dim: #7d778f; --code-key: #e9bb45;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+a { color: var(--accent); }
+.back { display: inline-flex; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none; margin-bottom: 14px; }
+h1 { font-size: 26px; letter-spacing: -.03em; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--mustard-soft); color: var(--mustard-ink); border: 1.5px solid var(--mustard); vertical-align: middle; }
+.dim { color: var(--text-3); font-size: 13px; }
+.lead { color: var(--text-2); margin: 0 0 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.card .ic { font-size: 22px; }
+.card b { display: block; margin: 4px 0 2px; }
+.card span { color: var(--text-2); font-size: 13.5px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.chips a { padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; }
+section { margin-top: 38px; scroll-margin-top: 12px; }
+.step { display: inline-block; padding: 3px 10px; margin-bottom: 8px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+body[data-theme] .step { color: #fff; }
+.rank { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.rank .lab { font-size: 12px; font-weight: 800; color: var(--mustard-ink); background: var(--mustard); padding: 2px 10px; border-radius: 999px; }
+.rank h3 { margin: 8px 0 2px; font-size: 18px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.stat { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.stat b { display: block; font-size: 19px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-3); }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.steps li { counter-increment: s; display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+ol.steps li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
+.key { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--mustard-soft); color: var(--mustard-ink); font-size: 14px; }
+body[data-theme] .key, .key b { color: inherit; }
+.num3 { display: grid; gap: 10px; counter-reset: n; padding: 0; margin: 0; list-style: none; }
+.num3 li { counter-increment: n; display: flex; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.num3 li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.badge { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; vertical-align: middle; }
+.code { position: relative; margin: 10px 0 14px; border-radius: 12px; background: var(--code-bg); color: var(--code-text); overflow: hidden; }
+.code .bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: 12px; color: var(--code-dim); border-bottom: 1px solid rgba(255,255,255,.08); }
+.code button { font: inherit; font-weight: 700; color: var(--mustard-ink); background: var(--mustard); border: 0; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.code .k { color: var(--code-key); font-weight: 700; }
+.code .g { color: var(--code-dim); }
+.fig { margin: 12px 0; }
+.fig svg { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.fig .cap { font-size: 13px; color: var(--text-3); margin-top: 6px; font-style: italic; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line-soft); vertical-align: top; }
+th { background: var(--panel-2); font-size: 12.5px; color: var(--text-2); border-top: 0; }
+.note { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.note ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; }
+.warn-box { border-color: var(--mustard); background: var(--mustard-soft); color: var(--mustard-ink); }
+.warn-box ul { color: inherit; }
+@media (max-width: 520px) { h1 { font-size: 22px; } .stat b { font-size: 16px; } }
+.box { border: 2px solid var(--mustard); border-radius: 14px; background: var(--panel); padding: 14px 16px; margin: 0 0 14px; }
+.box p { margin: 4px 0; font-size: 14.5px; }
+td b.num { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 12px; white-space: nowrap; }
+.code pre { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; font-size: 14px; }
+tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
+.tw { overflow-x: auto; }
+.pill { display: inline-block; margin: 0 6px 6px 0; padding: 4px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../?room=radar">← 레이더 방으로</a>
+  <h1>여행 이심 글 구성 <span class="tag">유심사</span></h1>
+  <p class="lead">글 쓸 때 옆에 열어 두고 칸만 채우세요. 뼈대는 STEP 2에서 복사할 수 있어요.</p>
+
+  <div class="stats">
+    <div class="stat"><b>1,000~4,400자</b><span>후기 칸에 뜬 이심 글 (사진 0~45장)</span></div>
+    <div class="stat"><b>5~7번</b><span>설치 · 도착 · 안 될 때가 핵심</span></div>
+    <div class="stat"><b>2번</b><span>링크 넣는 자리</span></div>
+  </div>
+  <div class="chips"><a href="#s1">참고 글</a><a href="#s2">글 뼈대</a><a href="#s3">칸별 내용</a><a href="#s4">확인된 사실</a><a href="#s5">광고 표시</a></div>
+
+  <section id="s1">
+    <span class="step">STEP 1</span>
+    <h2>정리를 잘한 참고 글</h2>
+    <div class="rank">
+      <span class="lab">MJ가 고른 글</span>
+      <h3>말레이시아 랑카위 3주 살기 이심 후기</h3>
+      <div class="dim">네이버 블로그 gooridek · 2026-07-16</div>
+      <div class="stats">
+        <div class="stat"><b>1,697자</b><span>공백 뺀 글자 수</span></div>
+        <div class="stat"><b>10장</b><span>사진</span></div>
+        <div class="stat"><b>2번</b><span>요약 상자 · 링크</span></div>
+      </div>
+      <ol class="steps">
+        <li>짧은 인사와 여행 상황</li>
+        <li><b>📌 꿀팁 상자</b>: "이런 여행이면 이 상품"을 ✔ 줄로</li>
+        <li>구매법 → 링크 ①</li>
+        <li>한 나라만 갈 때 / 여러 나라 갈 때 고르는 법</li>
+        <li>가격과 데이터 양, 직접 써 보고 모자랐던 이야기</li>
+        <li>링크 ② → <b>같은 꿀팁 상자를 끝에 한 번 더</b></li>
+      </ol>
+      <div class="key"><b>가져올 것</b> · 요약 상자를 글 앞과 끝에 두 번. 바쁜 사람은 상자만 봐도 고를 수 있어요.</div>
+      <p style="margin:12px 0 0"><a href="https://blog.naver.com/gooridek/224348224659" target="_blank" rel="noopener">참고 글 열기 ↗</a></p>
+    </div>
+    <div class="dim">이 글에 따로 칸이 없는 것: 설치 순서, 도착해서 할 일, 안 될 때. 여기를 채우면 우리 글이 달라져요.</div>
+  </section>
+
+  <section id="s2">
+    <span class="step">STEP 2</span>
+    <h2>글 뼈대 <span class="dim">복사해서 [ ] 안만 바꾸기</span></h2>
+    <div class="code"><div class="bar"><span>블로그에 붙여 넣기</span><button type="button" data-copy="tpl">복사</button></div>
+<pre id="tpl">[광고] 이 글의 링크로 구매하면 판매수익의 일부를 지급받습니다.
+
+📌 30초 요약
+✔ 여행: [여행지] [며칠]
+✔ 고른 상품: [상품 이름] / 하루 [데이터 양]
+✔ 가격: [결제한 금액] ([날짜] 기준)
+✔ 설치: [출국 전 / 도착해서]
+✔ 추천: [이런 사람]
+
+1. 이심 유심 로밍 차이
+[표: 가격 / 칩 교체 / 한국 번호]
+
+2. 사기 전에 확인할 것
+[내 폰이 되는지 / 통신사 잠금 / 해외 출시 폰인지]
+
+3. 내가 고른 상품과 이유
+[로밍망·로컬망 / 데이터 양 / 고른 까닭]
+[링크 ①]
+
+4. 구매하고 할인받는 법
+[결제 화면 캡처]
+
+5. 설치 방법 (출국 전)
+[아이폰 캡처]
+[갤럭시 캡처]
+
+6. 도착해서 할 일
+[비행기 모드 켜기 → 데이터를 이심으로 → 로밍 설정 → 비행기 모드 끄기]
+
+7. 안 될 때
+[증상 → 해결]
+
+8. 자주 묻는 질문
+[핫스팟 / 환불 / 폰 변경 / 한국 문자]
+
+이런 분께 추천
+[추천 / 아쉬운 점]
+
+📌 30초 요약 (위 상자 한 번 더)
+[링크 ②]</pre></div>
+    <div class="code"><div class="bar"><span>제목 예</span><button type="button" data-copy="ttl">복사</button></div>
+<pre id="ttl">[여행지] 이심 추천 유심사 사용법ㅣ설치부터 안 될 때까지 총정리</pre></div>
+    <div><span class="dim">많이 찾는 말</span><br>
+      <span class="pill">유심사 이심 사용법</span><span class="pill">유심사 이심 설치방법</span><span class="pill">유심사 이심 안됨</span><span class="pill">유심사 이심 활성화</span><span class="pill">유심사 할인쿠폰</span><span class="pill">일본 이심 추천</span></div>
+  </section>
+
+  <section id="s3">
+    <span class="step">STEP 3</span>
+    <h2>칸마다 무엇을 넣나</h2>
+    <div class="tw"><table>
+      <tr><th></th><th>칸</th><th>넣을 것</th><th>사진</th></tr>
+      <tr><td><b class="num">광고</b></td><td><b>광고 표시</b></td><td>맨 첫 줄</td><td class="dim">없음</td></tr>
+      <tr><td><b class="num">📌</b></td><td><b>30초 요약</b></td><td>✔ 다섯 줄, 끝에 한 번 더</td><td>표지</td></tr>
+      <tr><td><b class="num">1</b></td><td><b>이심·유심·로밍</b></td><td>비교 표 하나</td><td class="dim">없음</td></tr>
+      <tr><td><b class="num">2</b></td><td><b>사기 전 확인</b></td><td>아이폰은 설정 → 셀룰러에 'eSIM 추가'가 보이는지</td><td>설정 화면</td></tr>
+      <tr><td><b class="num">3</b></td><td><b>고른 상품</b></td><td>고른 까닭과 링크 ①</td><td>상품 화면</td></tr>
+      <tr><td><b class="num">4</b></td><td><b>구매·할인</b></td><td>쿠폰 넣는 자리</td><td>결제 화면</td></tr>
+      <tr class="hot"><td><b class="num">5</b></td><td><b>설치</b></td><td>아이폰·갤럭시 따로</td><td>단계마다 1장</td></tr>
+      <tr class="hot"><td><b class="num">6</b></td><td><b>도착해서</b></td><td>네 단계로 짧게</td><td>설정 화면</td></tr>
+      <tr class="hot"><td><b class="num">7</b></td><td><b>안 될 때</b></td><td>증상별 해결 순서</td><td>오류 화면</td></tr>
+      <tr><td><b class="num">8</b></td><td><b>자주 묻는 질문</b></td><td>질문 4개</td><td class="dim">없음</td></tr>
+      <tr><td><b class="num">끝</b></td><td><b>추천 / 비추천</b></td><td>아쉬운 점과 링크 ②</td><td class="dim">없음</td></tr>
+    </table></div>
+    <div class="key"><b>순서</b> · 출국 전에 1~7번까지 써서 올리고, 다녀와서 속도와 실제 후기를 더해요. 써 보기 전에는 제목에 '후기'를 넣지 않아요.</div>
+  </section>
+
+  <section id="s4">
+    <span class="step">STEP 4</span>
+    <h2>공식 안내에서 확인한 사실</h2>
+    <div class="cards">
+      <div class="card"><div class="ic">📲</div><b>설치 시점이 상품마다 달라요</b><span>출국 전 설치 / 도착해서 설치. 설치하면 바로 시작되는 상품도 있어요.</span></div>
+      <div class="card"><div class="ic">💸</div><b>설치하면 환불이 안 돼요</b><span>다른 폰으로 옮길 수도 없어요.</span></div>
+      <div class="card"><div class="ic">📶</div><b>로밍망은 데이터 로밍 켜기</b><span>로컬망은 보통 안 켜도 돼요.</span></div>
+      <div class="card"><div class="ic">🛂</div><b>홍콩·대만은 여행자 인증</b><span>필요한 상품이 있어요. 여권 사진을 써요.</span></div>
+      <div class="card"><div class="ic">🔥</div><b>핫스팟은 기본으로 돼요</b><span>현지 통신사 사정으로 막힐 때가 있어요.</span></div>
+      <div class="card"><div class="ic">🎟️</div><b>쿠폰은 상품 1개에 1장</b><span>공식 홈페이지에서만 쓸 수 있어요.</span></div>
+    </div>
+    <div class="note warn-box"><b>⚠️ 아직 모르는 것 · 상품 상세 화면을 보고 적기</b>
+      <ul><li>일수를 세는 기준</li><li>데이터를 다 쓴 뒤 속도</li><li>한국 문자·전화 받기</li></ul></div>
+    <p class="dim">출처: <a href="https://docs.channel.io/usimsa-cx-guide/ko/articles/esim_pre_verification-90acf27f">설치 전 확인</a> · <a href="https://docs.channel.io/usimsa-cx-guide/ko/articles/esim_present-a8bf715c">환불·양도</a> · <a href="https://docs.channel.io/usimsa-cx-guide/ko/articles/esim_activating_roaming_ios-bb46c8b9">로밍 설정</a> · <a href="https://docs.channel.io/usimsa-cx-guide/ko/articles/usimsa_traveler_verification-633644b8">여행자 인증</a> · <a href="https://docs.channel.io/usimsa-cx-guide/ko/articles/usimsa_coupon-2d68a252">쿠폰</a> (2026-12-23 확인)</p>
+  </section>
+
+  <section id="s5">
+    <span class="step">STEP 5</span>
+    <h2>광고 표시</h2>
+    <div class="tw"><table>
+      <tr><th>⭕ 이렇게</th><th>❌ 이렇게는 안 돼요</th></tr>
+      <tr><td>제목이나 본문 <b>맨 앞</b>에</td><td>글 중간, 댓글, '더보기' 안</td></tr>
+      <tr><td>"판매수익의 일부를 <b>지급받습니다</b>"</td><td>"소정의 수수료를 지급받을 수 있음"</td></tr>
+      <tr><td><b>[광고]</b>라고 적기</td><td>'파트너스', '쇼핑커넥트'라고만 적기</td></tr>
+      <tr><td>잘 보이는 크기와 색</td><td>작은 글씨, 배경과 비슷한 색</td></tr>
+      <tr><td>내가 산 것이면 "직접 결제했다"고 사실만</td><td>제휴 링크를 넣고 '내돈내산'</td></tr>
+    </table></div>
+    <p class="dim">출처: <a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html">생활법령정보 (공정위 안내서 2025)</a></p>
+  </section>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
+  const pre = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "복사했어요"; }
+  catch (e) { getSelection().selectAllChildren(pre); b.textContent = "선택했어요 (Ctrl+C)"; }
+  setTimeout(() => { b.textContent = "복사"; }, 1800);
+});
+</script>
+</body>
+</html>
