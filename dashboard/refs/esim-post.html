@@ -90,6 +90,11 @@ td b.num { display: inline-grid; place-items: center; min-width: 24px; height: 2
 tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
 .tw { overflow-x: auto; }
 .pill { display: inline-block; margin: 0 6px 6px 0; padding: 4px 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.emo{margin:14px 0;padding:14px;border:1px solid rgba(128,128,128,.3);border-radius:12px}
+.emo .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.emo .row span{flex:0 0 74px;font-size:13px;opacity:.75}
+.emo button{width:42px;height:42px;padding:0;font-size:21px;line-height:1;border:1px solid rgba(128,128,128,.3);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.emo button:hover,.emo button:focus-visible{background:rgba(128,128,128,.16)}
 </style>
 </head>
 <body>
@@ -147,44 +152,53 @@ tr.hot td { background: var(--mustard-soft); color: var(--mustard-ink); }
 ✔ 영상·인스타 많이: 하루 [데이터 양]
 ✔ 내가 산 것: [상품 이름] [금액] ([날짜] 기준)
 
-1. 이심 유심 로밍 차이
+📱 1. 이심 유심 로밍 차이
 [표: 가격 / 칩 교체 / 한국 번호]
 
-2. 사기 전에 확인할 것
+🔍 2. 사기 전에 확인할 것
 [내 폰이 되는지 / 통신사 잠금 / 해외 출시 폰인지]
 
-3. 내가 고른 상품과 이유
+🛒 3. 내가 고른 상품과 이유
 [로밍망·로컬망 / 데이터 양 / 고른 까닭]
-[링크 ①]
+👉 [링크 ①]
 
-4. 구매하고 할인받는 법
+💳 4. 구매하고 할인받는 법
 [결제 화면 캡처]
 
-5. 설치 방법 (출국 전)
+📲 5. 설치 방법 (출국 전)
 [아이폰 캡처]
 [갤럭시 캡처]
 
-6. 도착해서 할 일
+🛬 6. 도착해서 할 일
 [비행기 모드 켜기 → 데이터를 이심으로 → 로밍 설정 → 비행기 모드 끄기]
 
-7. 안 될 때
+🚨 7. 안 될 때
 [증상 → 해결]
 
-8. 자주 묻는 질문
+💬 8. 자주 묻는 질문
 [핫스팟 / 환불 / 폰 변경 / 한국 문자]
 
-이런 분께 추천
-[추천 / 아쉬운 점]
+🙆‍♀️ 이런 분께 추천
+[추천]
+🤔 아쉬웠던 점
+[아쉬운 점]
 
 📌 떠나기 전 마지막 확인
 ✔ 내 폰이 이심이 되는 기종인지
 ✔ 설치는 [출국 전 / 도착해서], 와이파이 되는 곳에서
 ✔ 도착하면 데이터만 이심으로, 로밍은 [켜기 / 끄기]
 ✔ 안 되면 [비행기 모드 껐다 켜기 → 다시 시작 → 고객센터]
-✔ 할인: [쿠폰 이름] [언제까지]
-[링크 ②]</pre></div>
+🎟️ 할인: [쿠폰 이름] [언제까지]
+👉 [링크 ②]</pre></div>
+    <div class="emo"><div><b>더 쓸 이모티콘</b> <span class="dim" id="emoMsg" role="status">누르면 복사돼요. 소제목마다 하나면 충분해요.</span></div>
+      <div class="row"><span>여행</span><button type="button" data-emo="✈️" aria-label="✈️ 복사">✈️</button><button type="button" data-emo="🛫" aria-label="🛫 복사">🛫</button><button type="button" data-emo="🛬" aria-label="🛬 복사">🛬</button><button type="button" data-emo="🧳" aria-label="🧳 복사">🧳</button><button type="button" data-emo="🗺️" aria-label="🗺️ 복사">🗺️</button><button type="button" data-emo="🌏" aria-label="🌏 복사">🌏</button><button type="button" data-emo="🏝️" aria-label="🏝️ 복사">🏝️</button><button type="button" data-emo="🛂" aria-label="🛂 복사">🛂</button></div>
+      <div class="row"><span>폰·데이터</span><button type="button" data-emo="📱" aria-label="📱 복사">📱</button><button type="button" data-emo="📲" aria-label="📲 복사">📲</button><button type="button" data-emo="📶" aria-label="📶 복사">📶</button><button type="button" data-emo="🛜" aria-label="🛜 복사">🛜</button><button type="button" data-emo="🔋" aria-label="🔋 복사">🔋</button><button type="button" data-emo="🗨️" aria-label="🗨️ 복사">🗨️</button><button type="button" data-emo="📸" aria-label="📸 복사">📸</button><button type="button" data-emo="⚙️" aria-label="⚙️ 복사">⚙️</button></div>
+      <div class="row"><span>돈·할인</span><button type="button" data-emo="💰" aria-label="💰 복사">💰</button><button type="button" data-emo="💳" aria-label="💳 복사">💳</button><button type="button" data-emo="🎟️" aria-label="🎟️ 복사">🎟️</button><button type="button" data-emo="🛒" aria-label="🛒 복사">🛒</button><button type="button" data-emo="🎁" aria-label="🎁 복사">🎁</button></div>
+      <div class="row"><span>알림·확인</span><button type="button" data-emo="📌" aria-label="📌 복사">📌</button><button type="button" data-emo="✔" aria-label="✔ 복사">✔</button><button type="button" data-emo="✅" aria-label="✅ 복사">✅</button><button type="button" data-emo="⭐" aria-label="⭐ 복사">⭐</button><button type="button" data-emo="💡" aria-label="💡 복사">💡</button><button type="button" data-emo="⚠️" aria-label="⚠️ 복사">⚠️</button><button type="button" data-emo="🚨" aria-label="🚨 복사">🚨</button><button type="button" data-emo="👉" aria-label="👉 복사">👉</button></div>
+      <div class="row"><span>느낌</span><button type="button" data-emo="🙆‍♀️" aria-label="🙆‍♀️ 복사">🙆‍♀️</button><button type="button" data-emo="🤔" aria-label="🤔 복사">🤔</button><button type="button" data-emo="😊" aria-label="😊 복사">😊</button><button type="button" data-emo="😭" aria-label="😭 복사">😭</button><button type="button" data-emo="👍" aria-label="👍 복사">👍</button><button type="button" data-emo="💚" aria-label="💚 복사">💚</button></div>
+    </div>
     <div class="code"><div class="bar"><span>제목 예</span><button type="button" data-copy="ttl">복사</button></div>
-<pre id="ttl">[여행지] 이심 추천 유심사 사용법ㅣ설치부터 안 될 때까지 총정리</pre></div>
+<pre id="ttl">[여행지] 이심 추천 유심사 사용법📱ㅣ설치부터 안 될 때까지 총정리</pre></div>
     <div><span class="dim">많이 찾는 말</span><br>
       <span class="pill">유심사 이심 사용법</span><span class="pill">유심사 이심 설치방법</span><span class="pill">유심사 이심 안됨</span><span class="pill">유심사 이심 활성화</span><span class="pill">유심사 할인쿠폰</span><span class="pill">일본 이심 추천</span></div>
   </section>
@@ -245,6 +259,19 @@ document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => {
   try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "복사했어요"; }
   catch (e) { getSelection().selectAllChildren(pre); b.textContent = "선택했어요 (Ctrl+C)"; }
   setTimeout(() => { b.textContent = "복사"; }, 1800);
+});
+document.querySelectorAll("[data-emo]").forEach(b => b.onclick = async () => {
+  const msg = document.getElementById("emoMsg");
+  let ok = false;
+  try { await navigator.clipboard.writeText(b.dataset.emo); ok = true; }
+  catch (e) {
+    const t = document.createElement("textarea");
+    t.value = b.dataset.emo; t.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(t); t.select();
+    try { ok = document.execCommand("copy"); } catch (e2) {}
+    t.remove();
+  }
+  msg.textContent = ok ? b.dataset.emo + " 복사했어요. 글에 붙여 넣으세요." : "복사가 안 됐어요. 글 뼈대에 있는 걸 끌어서 복사하세요.";
 });
 </script>
 </body>
