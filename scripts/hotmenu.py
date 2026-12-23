@@ -64,6 +64,7 @@ MENUS = [
     "딸기케이크", "롤케이크", "슈톨렌", "붕어빵", "호떡", "국화빵", "계란빵", "군고구마", "찹쌀떡", "인절미",
     "빙수", "젤라또", "푸딩", "크림빵", "식빵", "깜빠뉴", "포카치아", "프레첼", "브라우니", "마들렌",
     "애플파이", "에클레어", "슈크림", "몽블랑", "크레페", "와플", "팬케이크", "프렌치토스트", "츄러스",
+    "레드벨벳", "카스테라", "치즈케이크", "생크림케이크", "밀푀유",
     "두바이 초콜릿", "버터떡", "버터바", "카이막", "요거트 아이스크림",
     # 마실 것
     "뱅쇼", "핫초코", "말차라떼", "호지차", "밀크티", "아인슈페너", "고구마라떼", "유자차", "쌍화차",
@@ -77,7 +78,7 @@ MENUS = [
 ]
 # 신상 글에서 셀 때 같이 찾는 다른 표기
 ALIASES = {
-    "돈까스": ["돈가스", "돈카츠"], "카눌레": ["까눌레"], "크루아상": ["크로와상"], "붕어빵": ["잉어빵"],
+    "돈까스": ["돈가스", "돈카츠"], "카눌레": ["까눌레"], "크루아상": ["크로와상", "크로아상"], "붕어빵": ["잉어빵"],
     "마카롱": ["뚱카롱"], "바스크 치즈케이크": ["바스크"], "수제버거": ["햄버거"], "스시": ["초밥"],
     "수제맥주": ["크래프트 맥주", "크래프트비어"], "두바이 초콜릿": ["두바이 쫀득", "두쫀쿠"],
     "함박스테이크": ["함박"], "꼬막비빔밥": ["꼬막"], "대방어": ["방어회"],
@@ -159,11 +160,32 @@ def count_posts(words):
     return out, blog.get("period") or {}
 
 
+def fill_missing(words, demand, hot, trend):
+    """2026-12-21에 첫 네 묶음(소금빵~르뱅쿠키 16개)이 통째로 비어, 한 달 29만 번 찾는 머랭롤이
+    통합검색 확인 순서에서 밀려났다. 빈 것만 한 번 더 묻고, 그래도 없으면 검색광고의 실제 검색 수로 메운다."""
+    missing = [w for w in words if w not in demand]
+    if not missing:
+        return
+    time.sleep(20)
+    for got, into in zip(ck.collect_demand(missing), (demand, hot, trend)):
+        into.update(got)
+    still = [w for w in missing if w not in demand]
+    if still and searchad.enabled():
+        st = searchad.stats([ck.ANCHOR] + still)
+        base = (st.get(ck.ANCHOR) or {}).get("monthly")
+        for w in still:
+            monthly = (st.get(w) or {}).get("monthly")
+            if base and monthly:
+                demand[w] = round(monthly / base * 100, 1)
+    print(f"처음에 비었던 메뉴 {len(missing)}개, 다시 채운 것 {sum(w in demand for w in missing)}개", flush=True)
+
+
 def demand_of(words):
     """찾는 사람 수와 흐름. 인증키가 없으면(내 PC 시험) 밤 수집이 재 둔 주제어 값만 쓴다."""
     if naver.enabled():
         demand, hot, trend = ck.collect_demand(words)
         week = ck.collect_weekly(words)
+        fill_missing(words, demand, hot, trend)
         return demand, hot, trend, week, "api"
     kw = load_json(ROOT / "data" / "keywords.json", {}) or {}
     th = {t["word"]: t for t in kw.get("themes") or []}
