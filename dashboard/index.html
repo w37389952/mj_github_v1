@@ -276,13 +276,15 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .floor-head .cnt { color: var(--text-3); font-weight: 600; font-size: 12px; }
 .refchip { padding: 3px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--text-2); font-size: 12px; font-weight: 600; text-decoration: none; }
 .refchip:hover { border-color: var(--accent); color: var(--accent); }
-.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px; }
+.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(164px, 100%), 1fr)); gap: 12px; }
 .room { position: relative; min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
 .room:hover { transform: translateY(-2px); border-color: var(--accent); }
 .room:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .room.code { border-top: 4px solid var(--g-code); }
 .room.money { border-top: 4px solid var(--g-money); }
 .room .rhead { display: flex; justify-content: flex-end; font-size: 11px; font-weight: 700; }
+.rsns { font-size: 12px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; line-height: 1.35; }
+.rsns small { color: var(--text-3); font-size: 11px; font-weight: 600; }
 /* 자동화 방 딱지: 반창고 모양 스티커. 종이 색이라 밝은·어두운 화면에서 같은 색을 쓴다 */
 .bandaid { position: absolute; left: -10px; top: -11px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 94px; height: 25px; border-radius: 13px; transform: rotate(-9deg);
   background: radial-gradient(circle, #d9925f 1.1px, transparent 1.5px) 0 0 / 7px 7px, #f8c79c; border: 1.5px solid #c98352; box-shadow: 0 2px 4px rgba(70, 35, 10, .22); }
@@ -601,7 +603,7 @@ tr.done td.title { text-decoration: line-through; }
   const DAYS = 14;
   // data.json 프로젝트에 emoji가 없으면 이 기본값을 쓴다.
   const EMOJI = {
-    tistory: "📝", influencer: "🤳", shorts: "👻", suno: "🎵",
+    tistory: "📝", influencer: "🤳", enter: "🎤", shorts: "👻", suno: "🎵",
     radar: "🍽️", iljin: "🔮", talk: "💬", "cafe-alert": "☕", video: "🎬",
     band: "🎸", romance: "💘", contest: "🏆"
   };
@@ -683,6 +685,7 @@ tr.done td.title { text-decoration: line-through; }
   // 프로젝트마다 직원 한 명. data.json의 staff { name, role }로 이름을 바꿀 수 있다.
   const STAFF = {
     tistory: { name: "팁이", role: "블로그 담당", hair: "#3a2a22", shirt: "#f1c24b", long: true },
+    enter: { name: "스타", role: "엔터 담당", hair: "#2b2b2b", shirt: "#8e80ea" },
     influencer: { name: "라멜", role: "인플루언서 담당", hair: "#7a4a2a", shirt: "#ef8fa8", long: true },
     shorts: { name: "오싹", role: "공포 쇼츠 담당", hair: "#1f1b2b", shirt: "#4a4560" },
     suno: { name: "노을", role: "음악 담당", hair: "#c06a3a", shirt: "#5bb3a6" },
@@ -767,6 +770,7 @@ tr.done td.title { text-decoration: line-through; }
   };
   const DECOR = {
     video: { wall: "#d9645a", l: "camera", r: "softbox", w: "clapper" },
+    enter: { wall: "#8e80ea", l: "speaker", r: "softbox", w: "notes" },
     influencer: { wall: "#ef8fa8", l: "rack", r: "bags", w: "mirror" },
     tistory: { wall: "#f1c24b", l: "shelf", r: "plant", w: "cork" },
     shorts: { wall: "#1e1a33", dark: true, l: "candle", r: "ghost", w: "moon", float: "r" },
@@ -1044,6 +1048,8 @@ tr.done td.title { text-decoration: line-through; }
       .map(r => `<a class="refchip" href="${esc(r.url)}" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">📚 ${esc(r.title || "참고자료")}</a>`).join("");
   }
 
+  // links에 sns·id가 있으면 운영 계정이다. 방 카드에 아이디를 적는다.
+  const snsOf = p => (Array.isArray(p.links) ? p.links : []).filter(l => l && l.sns && l.id);
   function room(p) {
     const st = staffOf(p);
     const rs = roomState(p);
@@ -1058,6 +1064,7 @@ tr.done td.title { text-decoration: line-through; }
       ${stageHtml(p, "stage", rs, 4)}
       ${why ? `<div class="alarm-line">🚨 ${esc(why)}</div>` : ""}
       <div class="rfoot"><span class="staff">${esc(st.name)}</span><span>${esc(st.role)}</span></div>
+      ${snsOf(p).map(l => `<div class="rsns" title="${esc(l.label)}"><small>${esc(l.sns)}</small> ${esc(l.id)}</div>`).join("")}
       ${p.schedule && !isStopped(p) ? `<div class="rroutine rsched">📅 ${esc(schedLine(p.schedule))}</div>` : ""}
       ${routinesOf(p.id).map(r => `<div class="rroutine" title="${esc(r.what || "")}">🔁 <b>${esc(r.name)}</b> · ${esc(r.when || "")}</div>`).join("")}
       <div class="rfoot" title="${esc(pr.title)}"><span class="mini"><i style="width:${pr.pct}%;background:${color}"></i></span><span class="pct">${esc(pr.label)}</span></div>
