@@ -1,5 +1,14 @@
 {
   "updated": "2026-12-23T21:40:00+09:00",
+  "refs": [
+    {
+      "title": "영상 프롬프트 규칙",
+      "tag": "힉스필드 전용",
+      "note": "공모전 상위 3편 방식 · 프롬프트 틀 · 룩 문장",
+      "url": "refs/higgsfield-prompts.html",
+      "floor": "영상"
+    }
+  ],
   "homeLinks": [
     {
       "label": "🎬 영상 연구소",
