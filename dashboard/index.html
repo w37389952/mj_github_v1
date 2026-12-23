@@ -276,7 +276,9 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
 .floor-head .cnt { color: var(--text-3); font-weight: 600; font-size: 12px; }
 .refchip { padding: 3px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--text-2); font-size: 12px; font-weight: 600; text-decoration: none; }
 .refchip:hover { border-color: var(--accent); color: var(--accent); }
-.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px; }
+/* 방 수가 몇이든 줄마다 끝까지 채운다(빈칸 없음) */
+.rooms { display: flex; flex-wrap: wrap; gap: 12px; }
+.rooms > * { flex: 1 1 190px; min-width: 0; }
 .room { position: relative; min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
 .room:hover { transform: translateY(-2px); border-color: var(--accent); }
 .room:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -481,7 +483,8 @@ tr.done td.title { text-decoration: line-through; }
 
 @media (max-width: 760px) {
   header.top h1 { font-size: 20px; }
-  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rooms { gap: 10px; }
+  .rooms > * { flex-basis: calc(50% - 5px); }
   .rroutine { white-space: normal; line-height: 1.35; font-size: 11px; }
   .room { padding: 10px 11px; }
   .room .rname { font-size: 13.5px; }
