@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T02:40+09:00",
+  "updated": "2026-12-24T02:50:00+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -157,7 +157,21 @@
           "url": "https://app.notion.com/p/40abc89c09d681058853f48d89214ae0"
         }
       ],
-      "auto": true
+      "auto": true,
+      "links": [
+        {
+          "label": "인스타 @bapsang_cheatkey",
+          "sns": "인스타",
+          "id": "@bapsang_cheatkey",
+          "url": "https://www.instagram.com/bapsang_cheatkey/"
+        },
+        {
+          "label": "쓰레드 @bapsang_cheatkey",
+          "sns": "쓰레드",
+          "id": "@bapsang_cheatkey",
+          "url": "https://www.threads.com/@bapsang_cheatkey"
+        }
+      ]
     },
     {
       "id": "tistory",
@@ -168,7 +182,9 @@
       "link": "https://yuyongtip.tistory.com/",
       "links": [
         {
-          "label": "티스토리 열기",
+          "label": "티스토리 yuyongtip",
+          "sns": "티스토리",
+          "id": "yuyongtip",
           "url": "https://yuyongtip.tistory.com/"
         }
       ],
@@ -208,7 +224,9 @@
       "summary": "일상을 올리며 키우는 인스타그램 계정. 레퍼런스를 모으며 방향을 잡는 중.",
       "links": [
         {
-          "label": "내 인스타 열기",
+          "label": "인스타 @caramel._.daily",
+          "sns": "인스타",
+          "id": "@caramel._.daily",
           "url": "https://www.instagram.com/caramel._.daily/"
         }
       ],
@@ -235,6 +253,17 @@
       ],
       "schedule": {
         "channel": "인스타그램",
+        "items": []
+      }
+    },
+    {
+      "id": "enter",
+      "name": "엔터",
+      "group": "수익화",
+      "status": "기획",
+      "summary": "새로 준비하는 방. 이름과 채널은 아직 정하는 중.",
+      "progress": 0,
+      "schedule": {
         "items": []
       }
     },
@@ -375,6 +404,14 @@
           "title": "수노 싱글 복사판",
           "note": "싱글용 복사 칸 모음",
           "url": "https://claude.ai/artifact/9Zsk2CeFHgBPkzRiECwmtt"
+        }
+      ],
+      "links": [
+        {
+          "label": "유튜브 @MillePlaylist",
+          "sns": "유튜브",
+          "id": "@MillePlaylist",
+          "url": "https://www.youtube.com/@MillePlaylist"
         }
       ]
     },
@@ -932,11 +969,12 @@
     },
     {
       "project": "shorts",
-      "title": "채널 개설, 이야기 포맷 정하기",
+      "title": "채널 개설하기",
       "owner": "MJ",
       "status": "할 일",
       "term": "단기",
-      "since": "2026-11-11"
+      "since": "2026-12-24",
+      "note": "11/11부터 남은 일"
     },
     {
       "project": "suno",
@@ -1665,9 +1703,32 @@
       "owner": "Claude",
       "status": "할 일",
       "due": "2026-12-25"
+    },
+    {
+      "project": "shorts",
+      "title": "이야기 포맷 정하기",
+      "owner": "MJ",
+      "status": "할 일",
+      "term": "장기"
+    },
+    {
+      "project": "romance",
+      "title": "채널 개설하기",
+      "owner": "MJ",
+      "status": "할 일",
+      "term": "단기",
+      "since": "2026-12-24",
+      "note": "영상을 올릴 채널 만들기"
     }
   ],
   "log": [
+    {
+      "date": "2026-12-24",
+      "project": "enter",
+      "short": "엔터 방 개설",
+      "text": "SNS 키우기 층에 엔터 방을 만들었다. 이름은 아직 정하지 않았다.",
+      "big": true
+    },
     {
       "date": "2026-12-24",
       "project": "tistory",
