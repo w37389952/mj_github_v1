@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23 20:38",
+  "updated": "2026-12-23T21:12:47+09:00",
   "homeLinks": [
     {
       "label": "🎬 영상 연구소",
@@ -138,7 +138,15 @@
           "url": "https://w37389952.github.io/mj_github_v1/analysis.html"
         }
       ],
-      "progress": 90
+      "progress": 90,
+      "view": "recent",
+      "refs": [
+        {
+          "title": "여행 이심 글 구성",
+          "note": "요약 상자, 글 뼈대, 확인된 사실, 광고 표시",
+          "url": "refs/esim-post.html"
+        }
+      ]
     },
     {
       "id": "iljin",
@@ -182,10 +190,36 @@
   "tasks": [
     {
       "project": "radar",
-      "title": "이심 글 구성에 맞춰 내용 채우기",
+      "title": "여행 이심(유심사) 글 쓰기",
       "owner": "MJ",
       "status": "할 일",
-      "term": "단기"
+      "term": "단기",
+      "note": "뼈대를 복사해 칸만 채우기. 출국 전에 올리고 다녀와서 후기 더하기.",
+      "refs": [
+        {
+          "label": "📝 글 구성·뼈대",
+          "url": "refs/esim-post.html"
+        },
+        {
+          "label": "참고 글 (gooridek) ↗",
+          "url": "https://blog.naver.com/gooridek/224348224659"
+        }
+      ]
+    },
+    {
+      "project": "radar",
+      "title": "새 글 제목과 앞 사진 4장을 통합검색 상위 글과 비교하기",
+      "owner": "Claude",
+      "status": "할 일",
+      "term": "단기",
+      "note": "검색어형 제목이 실제로 순위에 들었는지도 같이 봄 (Claude)"
+    },
+    {
+      "project": "radar",
+      "title": "여행 물품·옷 정리 글 쓰기 (쇼핑커넥트)",
+      "owner": "MJ",
+      "status": "할 일",
+      "term": "장기"
     },
     {
       "project": "radar",
@@ -239,15 +273,17 @@
       "project": "radar",
       "title": "검색광고 개인 광고주 가입 → API 키 세 개를 GitHub Secrets에 넣기",
       "owner": "MJ",
-      "status": "할 일",
-      "due": "2026-12-21"
+      "status": "완료",
+      "due": "2026-12-21",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
       "title": "'인스타 탭·체인점 빼기' 합치기 (비교 화면에서 Create PR → Merge)",
       "owner": "MJ",
-      "status": "할 일",
-      "due": "2026-12-15"
+      "status": "완료",
+      "due": "2026-12-15",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -716,12 +752,6 @@
     },
     {
       "project": "radar",
-      "title": "새 말투 지시로 API 글 다시 뽑아 보고 결과 알려주기",
-      "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
       "title": "API 글이 목표 분량(2,600자)에 못 미치는 문제 살피기",
       "owner": "Claude",
       "status": "완료",
@@ -738,8 +768,9 @@
       "project": "radar",
       "title": "다음 주 유입분석 엑셀 보내기 (서촌·명동 글이 실제로 사람을 데려왔는지 보려고)",
       "owner": "MJ",
-      "status": "할 일",
-      "due": "2026-10-13"
+      "status": "완료",
+      "due": "2026-10-13",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -752,7 +783,8 @@
       "project": "radar",
       "title": "다음 글을 메모 붙여넣기로 써 보고 칸이 잘 나뉘는지 알려주기",
       "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -801,7 +833,8 @@
       "project": "radar",
       "title": "'지도 신상' 탭 PR 합치고, 카페 이 메모로 다시 나눠 보기",
       "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -846,12 +879,6 @@
       "done": "2026-10-20"
     },
     {
-      "project": "radar",
-      "title": "인스타 해시태그 API용 메타 비즈니스 인증이 가능한지(사업자등록증 있는지) 알려주기",
-      "owner": "MJ",
-      "status": "할 일"
-    },
-    {
       "project": "tistory",
       "title": "블로그 이름·소개·소개 페이지 만들기",
       "owner": "Claude",
@@ -876,31 +903,22 @@
       "project": "radar",
       "title": "카카오맵 촘촘 수집 첫날 기록(lastRun)에서 못 본 곳이 0인지 확인",
       "owner": "Claude",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
       "title": "Supabase SQL Editor에서 radar-sync.sql 실행하기",
       "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
-      "title": "Supabase URL Configuration의 Redirect URLs에 레이더 주소 더하기",
-      "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
       "title": "로그인 동기화·로스터리 수집 PR 합치기",
       "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
-      "title": "Supabase Site URL을 일진일기 주소로 되돌리고, ** 주소는 Redirect URLs에 넣기",
-      "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -913,7 +931,8 @@
       "project": "radar",
       "title": "'신고 후 문 연 곳'·'새로 들어온 것만 보기' 개편 PR 합치기",
       "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "tistory",
@@ -932,13 +951,8 @@
       "project": "radar",
       "title": "되돌리기·끼어듦 표시·Claude 앱 버튼 PR 합치기",
       "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
-      "title": "다음 글 몇 편은 제목 끝 '추천·후기' 체크를 켜고 써 보기 (2주 뒤 순위 비교)",
-      "owner": "MJ",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "suno",
@@ -1207,14 +1221,8 @@
       "project": "radar",
       "title": "메이트 분석 반영(글쓰기 지시문) PR 합치고, 다음 글 2~3편을 검색어형 제목으로 써 보기",
       "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
-      "title": "검색어형 제목 글 순위 확인 + 메이트 분석 2차(연말 검색어와 함께)",
-      "owner": "Claude",
-      "status": "할 일",
-      "due": "2026-12-20"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -1242,12 +1250,6 @@
       "owner": "Claude",
       "status": "완료",
       "done": "2026-12-04"
-    },
-    {
-      "project": "radar",
-      "title": "PC 알림창(작업 스케줄러에 하루 한 번 등록) 해도 되는지 Claude에게 답하기",
-      "owner": "MJ",
-      "status": "할 일"
     },
     {
       "project": "radar",
@@ -1314,18 +1316,6 @@
     },
     {
       "project": "radar",
-      "title": "블로그 통계 10/19~12/6 엑셀 세 개(유입분석·조회수 주간·조회수 순위 주간) 보내기",
-      "owner": "MJ",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
-      "title": "본 회차 결과로 통합검색 상위 글 앞 사진 4장과 내 글 비교 정리",
-      "owner": "Claude",
-      "status": "할 일"
-    },
-    {
-      "project": "radar",
       "title": "지금 도는 크레딧 분석 취소 → '통합검색 칸별 읽기·주제 지도' PR 합치기 → 크레딧 분석 다시 Run(max_images 5000, token_budget 12000000) + 주제 지도 Run(기본값 그대로)",
       "owner": "MJ",
       "status": "완료",
@@ -1335,7 +1325,8 @@
       "project": "radar",
       "title": "주제 지도 결과로 메이트가 잘 나오는 분야·주제와 내 글 비교 정리, 글감 고르기에 반영",
       "owner": "Claude",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -1348,7 +1339,8 @@
       "project": "radar",
       "title": "주제 지도·사진 줄 결과를 읽고 결론을 분석 페이지 '한눈에'(analysis/notes.md)에 적기",
       "owner": "Claude",
-      "status": "할 일"
+      "status": "완료",
+      "done": "2026-12-23"
     },
     {
       "project": "radar",
@@ -1385,6 +1377,16 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-23",
+      "project": "radar",
+      "text": "여행 이심 글 참고자료 페이지를 만들었다. 복사해서 쓰는 글 뼈대, 칸별 내용, 확인된 사실, 광고 표시를 한 화면에 모으고 참고 글의 짜임도 넣었다."
+    },
+    {
+      "date": "2026-12-23",
+      "project": "radar",
+      "text": "밀린 할 일 23개를 실제 상태와 맞춰 정리했다. 13개는 이미 끝난 일이었고, 필요 없어진 것은 뺐다."
+    },
     {
       "date": "2026-12-23",
       "project": "radar",
