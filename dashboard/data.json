@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T02:55:00+09:00",
+  "updated": "2026-12-24T02:59:00+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -259,10 +259,10 @@
     },
     {
       "id": "enter",
-      "name": "엔터",
+      "name": "HARPH STUDIO",
       "group": "수익화",
       "status": "기획",
-      "summary": "새로 준비하는 방. 이름과 채널은 아직 정하는 중.",
+      "summary": "새로 준비하는 엔터 방. 채널은 아직 정하는 중.",
       "progress": 0,
       "schedule": {
         "items": []
@@ -1731,8 +1731,8 @@
     {
       "date": "2026-12-24",
       "project": "enter",
-      "short": "엔터 방 개설",
-      "text": "SNS 키우기 층에 엔터 방을 만들었다. 이름은 아직 정하지 않았다.",
+      "short": "HARPH STUDIO(엔터) 방 개설",
+      "text": "SNS 키우기 층에 엔터 방을 만들고, 이름을 HARPH STUDIO로 정했다.",
       "big": true
     },
     {
