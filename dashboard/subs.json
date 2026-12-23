@@ -162,5 +162,203 @@
       "name": "Higgsfield",
       "url": "https://higgsfield.ai"
     }
+  ],
+  "apis": [
+    {
+      "name": "네이버 검색",
+      "url": "https://console.ncloud.com",
+      "icon": "www.naver.com",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "블로그·가게 검색, 검색어 추이"
+        }
+      ]
+    },
+    {
+      "name": "네이버 검색광고",
+      "url": "https://manage.searchad.naver.com",
+      "icon": "searchad.naver.com",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "메뉴 월간 검색 수"
+        }
+      ]
+    },
+    {
+      "name": "하이퍼클로바X",
+      "url": "https://clovastudio.ncloud.com",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "블로그 글·썸네일 분석"
+        }
+      ]
+    },
+    {
+      "name": "카카오 지도",
+      "url": "https://developers.kakao.com/console/app",
+      "icon": "map.kakao.com",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "가게 위치·카테고리 찾기"
+        }
+      ]
+    },
+    {
+      "name": "카카오 로그인",
+      "url": "https://developers.kakao.com/console/app",
+      "icon": "developers.kakao.com",
+      "uses": [
+        {
+          "project": "iljin",
+          "for": "로그인"
+        },
+        {
+          "project": "radar",
+          "for": "본 기록 맞추기 로그인"
+        }
+      ]
+    },
+    {
+      "name": "서울 열린데이터",
+      "url": "https://data.seoul.go.kr",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "서울 음식점 인허가"
+        }
+      ]
+    },
+    {
+      "name": "공공데이터포털",
+      "url": "https://www.data.go.kr",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "전국 인허가 자료"
+        }
+      ]
+    },
+    {
+      "name": "Supabase",
+      "url": "https://supabase.com/dashboard",
+      "uses": [
+        {
+          "project": "iljin",
+          "for": "기기 간 기록 동기화"
+        },
+        {
+          "project": "radar",
+          "for": "기기끼리 본 기록 맞추기"
+        }
+      ]
+    },
+    {
+      "name": "Claude",
+      "url": "https://platform.claude.com/settings/keys",
+      "icon": "claude.ai",
+      "uses": [
+        {
+          "project": "radar",
+          "for": "블로그 글쓰기"
+        },
+        {
+          "project": "talk",
+          "for": "대화 요약 (선택)"
+        }
+      ]
+    },
+    {
+      "name": "Gemini",
+      "url": "https://aistudio.google.com/apikey",
+      "icon": "gemini.google.com",
+      "uses": [
+        {
+          "project": "talk",
+          "for": "대화 요약 (선택)"
+        },
+        {
+          "project": "shorts",
+          "for": "쇼츠 스튜디오 대본·이미지"
+        }
+      ]
+    },
+    {
+      "name": "YouTube",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "icon": "www.youtube.com",
+      "uses": [
+        {
+          "project": "suno",
+          "for": "새 댓글·구독자 알림"
+        },
+        {
+          "project": "shorts",
+          "for": "쇼츠 스튜디오 트렌드 순위"
+        }
+      ]
+    },
+    {
+      "name": "일레븐랩스",
+      "url": "https://elevenlabs.io/app/developers/api-keys",
+      "icon": "elevenlabs.io",
+      "uses": [
+        {
+          "project": "shorts",
+          "for": "쇼츠 스튜디오 음성·효과음"
+        }
+      ]
+    },
+    {
+      "name": "Threads",
+      "url": "https://developers.facebook.com/apps",
+      "icon": "www.threads.com",
+      "uses": [
+        {
+          "project": "food",
+          "for": "글 자동 게시·성과 보기"
+        }
+      ]
+    },
+    {
+      "name": "Instagram",
+      "url": "https://developers.facebook.com/apps",
+      "icon": "www.instagram.com",
+      "uses": [
+        {
+          "project": "food",
+          "for": "스토리 자동 게시"
+        }
+      ]
+    },
+    {
+      "name": "텔레그램 봇",
+      "url": "https://web.telegram.org",
+      "icon": "telegram.org",
+      "uses": [
+        {
+          "project": "food",
+          "for": "게시 결과 보고"
+        },
+        {
+          "project": "suno",
+          "for": "댓글·구독자 알림"
+        }
+      ]
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/settings/tokens",
+      "icon": "github.com",
+      "uses": [
+        {
+          "project": "",
+          "for": "오피스 체크·요청·사진 저장"
+        }
+      ]
+    }
   ]
 }

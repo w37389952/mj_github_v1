@@ -223,19 +223,13 @@ header.top .sub { color: var(--text-2); font-size: 13px; margin-top: 2px; }
   background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
   background-size: 24px 24px; }
 .floor + .floor { margin-top: 16px; padding-top: 14px; border-top: 2px dashed var(--line); }
-.floor-head { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; font-weight: 800; font-size: 13.5px; }
+.floor-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 2px 10px; font-weight: 800; font-size: 13.5px; }
 .floor-head span:first-child { padding: 3px 10px; border-radius: 999px; background: var(--panel); border: 1.5px solid var(--line); }
 .floor.money .floor-head span:first-child { border-color: var(--g-money); background: var(--mustard-soft); }
 .floor.code .floor-head span:first-child { border-color: var(--g-code); background: var(--accent-soft); }
 .floor-head .cnt { color: var(--text-3); font-weight: 600; font-size: 12px; }
-.floor.ref .floor-head span:first-child { border-color: var(--accent); background: var(--accent-soft); }
-.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
-.refcard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); border-top: 4px solid var(--accent); background: var(--panel); box-shadow: var(--shadow); text-decoration: none; color: var(--text); transition: transform .12s, border-color .12s; }
-.refcard:hover { transform: translateY(-2px); border-color: var(--accent); }
-.refcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.refcard .rt { font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
-.refcard .rn { font-size: 12.5px; color: var(--text-2); }
-.refcard .rtag { align-self: flex-start; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--mustard-soft); color: var(--mustard-ink); border: 1px solid var(--mustard); }
+.refchip { padding: 3px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--text-2); font-size: 12px; font-weight: 600; text-decoration: none; }
+.refchip:hover { border-color: var(--accent); color: var(--accent); }
 .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
 .room { position: relative; min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); transition: transform .12s, border-color .12s; }
 .room:hover { transform: translateY(-2px); border-color: var(--accent); }
@@ -478,6 +472,14 @@ tr.done td.title { text-decoration: line-through; }
 .mini-list:last-child { margin-bottom: 0; }
 .mini-list a { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 12.5px; }
 .mini-list a:hover { background: var(--accent-soft); }
+.api-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.api-row a { padding: 4px; border-radius: 8px; border: 1px solid transparent; line-height: 0; }
+.api-row a:hover, .api-row a:focus-visible { background: var(--accent-soft); border-color: var(--line); }
+.api-row .ico { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; line-height: 1; }
+.hovertip { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; max-width: 240px; padding: 7px 10px; border-radius: 9px; background: var(--panel); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 12px; line-height: 1.45; }
+.hovertip[hidden] { display: none; }
+.hovertip b { display: block; margin-bottom: 2px; }
+.hovertip small { color: var(--text-3); }
 .mini-list .ico { width: 16px; height: 16px; border-radius: 4px; font-size: 9px; }
 @media (max-width: 760px) { .mini-list { flex-direction: row; flex-wrap: wrap; } }
 </style>
@@ -783,6 +785,7 @@ tr.done td.title { text-decoration: line-through; }
       <div class="panel office">${officeHtml(projects, rankOf)}</div>
     `;
 
+    bindTips(root);
     // 홈은 오피스만 둔다. 할 일·요청·루틴·기록은 각 방 페이지에서 본다(MJ 요청).
   }
 
@@ -791,7 +794,7 @@ tr.done td.title { text-decoration: line-through; }
   // renewDay(매달 n일) 또는 renewDate(YYYY-MM-DD) 중 하나. credits { left, max, note }.
   const hostOf = u => { try { return new URL(u).hostname; } catch (e) { return ""; } };
   function icoHtml(it) {
-    const h = hostOf(it.url), letter = esc((it.name || "?").trim().charAt(0).toUpperCase());
+    const h = it.icon || hostOf(it.url), letter = esc((it.name || "?").trim().charAt(0).toUpperCase());
     return `<span class="ico">${h ? `<img src="https://www.google.com/s2/favicons?domain=${esc(h)}&sz=64" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${letter}'))">` : letter}</span>`;
   }
   function nextRenew(s) {
@@ -825,6 +828,39 @@ tr.done td.title { text-decoration: line-through; }
     </a>`;
   }
   const linkOf = it => { const u = safeUrl(it.url); return u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ""; };
+  // 방에서 쓰는 API. 아이콘만 두고, 커서를 대면 어느 방에서 무엇에 쓰는지 커서 옆에 뜬다(MJ 요청). uses의 project가 ""면 오피스 자체.
+  function apiRow(arr) {
+    if (!arr || !arr.length) return "";
+    const where = u => { const p = u.project && projOf(u.project); return p ? `${emojiOf(p)} ${p.name}` : "🏢 오피스"; };
+    return `<h3>🔌 API<small>커서를 대 보세요</small></h3><div class="api-row">${arr.map(it => {
+      const uses = it.uses || [];
+      return `<a ${linkOf(it)} data-tip="${esc(`<b>${esc(it.name)}</b>${uses.map(u => `<div>${esc(where(u))}${u.for ? ` <small>${esc(u.for)}</small>` : ""}</div>`).join("")}`)}" aria-label="${esc(`${it.name} API: ${uses.map(u => `${where(u)} ${u.for || ""}`).join(", ")}`)}">${icoHtml(it)}</a>`;
+    }).join("")}</div>`;
+  }
+  // 커서를 따라다니는 작은 설명. 터치 화면에서는 첫 번째 누름에 설명이 뜨고, 한 번 더 누르면 열린다.
+  function bindTips(root) {
+    let tip = $("#hovertip");
+    if (!tip) { tip = document.createElement("div"); tip.id = "hovertip"; tip.className = "hovertip"; tip.hidden = true; document.body.appendChild(tip); }
+    let cur = null, touch = false;
+    const hide = () => { tip.hidden = true; cur = null; };
+    const show = (el, x, y) => {
+      if (cur !== el) { tip.innerHTML = el.dataset.tip; tip.hidden = false; cur = el; }
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      const top = y + 16 + h > innerHeight ? y - h - 10 : y + 16;
+      tip.style.transform = `translate(${Math.max(8, Math.min(x + 12, innerWidth - w - 8))}px, ${Math.max(8, top)}px)`;
+    };
+    hide();
+    root.querySelectorAll("[data-tip]").forEach(el => {
+      const at = () => { const r = el.getBoundingClientRect(); show(el, r.left, r.bottom - 10); };
+      el.onpointerdown = e => { touch = e.pointerType === "touch"; };
+      el.onpointermove = e => { if (e.pointerType !== "touch") show(el, e.clientX, e.clientY); };
+      el.onpointerleave = e => { if (e.pointerType !== "touch") hide(); };
+      el.onfocus = () => { if (!touch) at(); };
+      el.onblur = hide;
+      el.onclick = e => { if (touch && cur !== el) { e.preventDefault(); at(); } };
+    });
+    if (!bindTips.on) { bindTips.on = true; addEventListener("scroll", () => { tip.hidden = true; }, { passive: true }); }
+  }
   function dockHtml() {
     if (!subs || !(subs.subs || subs.ai || subs.helpers)) return "";
     const order = { "구독 중": 0, "무료": 1, "중단": 2 };
@@ -841,6 +877,7 @@ tr.done td.title { text-decoration: line-through; }
       <div class="panel">
         ${mini("🧰 AI 보조", subs.helpers)}
         ${mini("🔗 Claude와 연결", subs.connected)}
+        ${apiRow(subs.apis)}
       </div>
     </div>`;
   }
@@ -930,29 +967,17 @@ tr.done td.title { text-decoration: line-through; }
     const floors = FLOORS.map(f => ({ ...f, list: projects.filter(p => onFloor(p, f)) }));
     const rest = projects.filter(p => !FLOORS.some(f => onFloor(p, f)));
     if (rest.length) floors.push({ g: "", label: "📦 기타", list: rest });
-    const html = floors.filter(f => f.list.length).map(f => ({ f, html: `<div class="floor ${GROUP_CLASS[f.g] || ""}">
-      <div class="floor-head"><span>${f.label}</span><span class="cnt">${f.list.length}개 방</span></div>
+    const html = floors.filter(f => f.list.length).map(f => `<div class="floor ${GROUP_CLASS[f.g] || ""}">
+      <div class="floor-head"><span>${f.label}</span><span class="cnt">${f.list.length}개 방</span>${refChips(f)}</div>
       <div class="rooms">${f.list.slice().sort((a, b) => (!urgentOf(a) - !urgentOf(b)) || rankOf(a.id) - rankOf(b.id)).map(p => room(p, n++)).join("")}</div>
-    </div>` }));
-    // 참고자료 칸: 영상 층 바로 옆(아래)에 둔다. data.json의 refs에 적은 것만 보인다.
-    const refs = refsHtml();
-    const at = html.findIndex(x => x.f.f === "영상");
-    if (refs) html.splice(at >= 0 ? at + 1 : html.length, 0, { html: refs });
-    return html.map(x => x.html).join("");
+    </div>`);
+    return html.join("");
   }
 
-  // ── 참고자료 (data.json의 refs) ── 영상 만들 때 옆에 열어 두고 보는 정리 페이지로 가는 카드
-  function refsHtml() {
-    const rs = ((data && data.refs) || []).filter(r => /^(refs\/|https:\/\/)/.test(r.url || ""));
-    if (!rs.length) return "";
-    return `<div class="floor ref">
-      <div class="floor-head"><span>📚 참고자료</span><span class="cnt">${rs.length}개</span></div>
-      <div class="refs">${rs.map(r => `<a class="refcard" href="${esc(r.url)}">
-        ${r.tag ? `<span class="rtag">${esc(r.tag)}</span>` : ""}
-        <span class="rt">${esc(r.title || "참고자료")}</span>
-        ${r.note ? `<span class="rn">${esc(r.note)}</span>` : ""}
-      </a>`).join("")}</div>
-    </div>`;
+  // 참고자료(data.json의 refs)는 칸을 따로 만들지 않고 그 층 이름 옆에 작은 링크로만 둔다(MJ 요청). floor가 없으면 영상 층.
+  function refChips(f) {
+    return ((data && data.refs) || []).filter(r => okRef(r) && (r.floor || "영상") === f.f)
+      .map(r => `<a class="refchip" href="${esc(r.url)}" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">📚 ${esc(r.title || "참고자료")}</a>`).join("");
   }
 
   function room(p, i) {

@@ -230,5 +230,7 @@ MJ가 이 프로젝트 밖의 창(코드 앱의 다른 채팅 등)에서 못 한
 
 - `subs`: `{ name, url, status: "구독 중"|"무료"|"중단", payHour: "오전 5시"(결제 시각, 분은 안 씀), resetDate(무료 플랜 크레딧 리셋일), renewDay: 매달 n일 | renewDate: "YYYY-MM-DD", credits: { left, max, note }, lastPaid: "YYYY-MM-DD", cancelBy: "YYYY-MM-DD"(이날 전에 해지해야 하면), note }`. 갱신 3일 전부터 빨갛게 표시된다.
 - `ai`, `sns`, `helpers`, `connected`: `{ name, url, free }` 목록. `free: true`면 "무료" 표시. 아이콘은 사이트 파비콘을 쓴다.
+- `apis`: `{ name, url(키를 보는 관리 화면), icon(아이콘을 가져올 도메인, 선택), uses: [ { project: 방 id(""면 오피스 자체), for: "무엇에 쓰는지 짧게" } ] }`.
+  아이콘에 커서를 대면 어느 방에서 쓰는지 뜬다. **방에서 API를 새로 붙이거나 뺀 창이 같은 커밋에서 여기도 고친다.** 실제로 쓰는 것만 적고, 받을 예정인 것은 적지 않는다. 키 값·환경 변수 이름·프로젝트 이름은 적지 않는다.
 - 크레딧은 Claude와 연결된 서비스(vidIQ, Higgsfield)만 적는다. 연결 안 된 서비스는 캡쳐를 받아도 적지 않는다(MJ 요청).
 - 공개 페이지다. 금액·계정 이메일·키는 적지 않는다. 크레딧 숫자를 바꾸면 `updated`도 오늘 날짜로 고친다.
