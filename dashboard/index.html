@@ -400,6 +400,13 @@ a.room:hover { text-decoration: none; }
 .log-day .date small { display: block; color: var(--text-3); font-weight: 500; font-size: 11.5px; }
 .log-day ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .log-day li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.log-more { flex: 1; min-width: 0; }
+.log-more summary { cursor: pointer; list-style: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-more summary::-webkit-details-marker { display: none; }
+.log-more summary::before { content: "·"; margin-right: 7px; color: var(--text-3); font-weight: 800; }
+.log-more summary:hover { color: var(--accent); }
+.log-more[open] summary { white-space: normal; font-weight: 700; }
+.log-more p { margin: 3px 0 6px 12px; color: var(--text-2); font-size: 12.5px; }
 .log-day li .p { color: var(--text-2); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .log-day li .dot { position: relative; top: -1px; }
 .more { display: block; width: 100%; border: 0; border-top: 1px solid var(--line-soft); background: transparent; padding: 10px; color: var(--accent); font-weight: 600; font-size: 13px; }
@@ -1230,7 +1237,7 @@ tr.done td.title { text-decoration: line-through; }
       ${now.length ? `<div class="now-list">${now.map(missionHtml).join("")}</div>` : `<div class="panel empty">지금은 해 줄 일이 없어요.</div>`}
       ${old.length ? foldHtml(`2주 넘은 미션 ${old.length}건 · 아직 필요한지 Claude가 확인해요`, ul(old)) : ""}
 
-      <div class="section-title"><h2>🕘 최근 한 일</h2><span class="hint">가장 최근 작업부터</span></div>
+      <div class="section-title"><h2>🕘 최근 한 일</h2><span class="hint">누르면 자세히</span></div>
       <div class="panel"><div class="log">${head.length ? logDays(head) : `<div class="empty">아직 기록이 없어요.</div>`}</div></div>
       ${rest.length ? foldHtml(`지난 기록 ${rest.length}건 보기`, `<div class="log">${logDays(rest)}</div>`) : ""}
 
@@ -1358,6 +1365,12 @@ tr.done td.title { text-decoration: line-through; }
   }
 
   // 날짜별로 묶은 기록. 방 페이지는 이 방 기록만 다 보여준다.
+  // 기록은 한 줄 요약(short)만 보이고, 누르면 자세한 내용(text)이 펼쳐진다(MJ 요청). short가 없으면 첫 문장을 한 줄로 자른다.
+  function logLi(l) {
+    const text = l.text || "", short = l.short || text.split(/(?<=[다요음함됨])\.\s|: |\n/)[0];
+    if (short === text) return `<li><span>${esc(text)}</span></li>`;
+    return `<li><details class="log-more"><summary>${esc(short)}</summary><p>${esc(text)}</p></details></li>`;
+  }
   function logDays(logs) {
     const days = [];
     for (const l of logs) {
@@ -1366,7 +1379,7 @@ tr.done td.title { text-decoration: line-through; }
     }
     return days.map(d => `<div class="log-day">
       <div class="date">${md(d.date)} (${wd(d.date)})<small>${d.date.slice(0, 4)}</small></div>
-      <ul>${d.items.map(l => `<li><span>${esc(l.text)}</span></li>`).join("")}</ul></div>`).join("");
+      <ul>${d.items.map(logLi).join("")}</ul></div>`).join("");
   }
 
   function todoCol(title, list) {
