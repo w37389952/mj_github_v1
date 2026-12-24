@@ -223,7 +223,7 @@ svg text { font-synthesis: none; }
 /* ── 구독 성냥: 갱신날까지 타들어 간다 ── */
 .burns { margin-top: 14px; padding: 10px 12px 11px; }
 .burns > h2, .box > h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px 6px; font-size: 17px; line-height: 1.2; }
-.burns > h2 small, .box > h2 small { font-family: var(--f-body); font-size: 11.5px; color: var(--text-3); }
+.burns > h2 small { font-family: var(--f-body); font-size: 11.5px; color: var(--text-3); }
 .subs { display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .sub { position: relative; display: block; flex: 1 1 172px; min-width: 0; padding: 7px 10px 8px; border: 1.5px solid var(--line); border-radius: 4px; background: var(--panel-2); color: var(--text); text-decoration: none; }
 .sub:hover { border-color: var(--edge); text-decoration: none; }
@@ -248,13 +248,6 @@ svg text { font-synthesis: none; }
 .box { padding: 10px 11px 11px; min-width: 0; }
 .ico { width: 20px; height: 20px; border-radius: 4px; flex: none; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; overflow: hidden; }
 .ico img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.learn { display: grid; gap: 7px; }
-.learn a { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 6px 9px 6px 6px; border: 2px solid var(--ink); border-radius: 4px; background: var(--c, var(--mus)); color: var(--ct, var(--ink)); text-decoration: none; }
-.learn a:hover { filter: brightness(1.06); }
-.learn .mk { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 3px; background: var(--cream); color: var(--ink); border: 1.5px solid var(--ink); font-family: var(--f-sign); font-size: 25px; line-height: 1; }
-.learn .nm { font-family: var(--f-sign); font-size: 18px; line-height: 1.15; }
-.learn small { display: block; font-size: 11.5px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.learn .ar { font-weight: 700; font-size: 15px; }
 .tools { display: grid; gap: 1px; }
 .tools a, .mini-list a { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; color: var(--text); font-size: 13px; text-decoration: none; }
 .tools a { font-weight: 700; }
@@ -374,10 +367,13 @@ svg text { font-synthesis: none; }
 .counts { display: flex; gap: 8px; flex-wrap: wrap; }
 .counts span { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 3px; background: var(--muted-soft); color: var(--text-2); }
 .counts span.hot { background: var(--mustard); color: var(--mustard-ink); }
-.learn-wide { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
-.learn-wide a { padding: 12px 16px 12px 12px; box-shadow: var(--shadow); }
-.learn-wide .mk { width: 58px; height: 58px; font-size: 34px; } .learn-wide a { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 14px; }
-.learn-wide .nm { font-size: 22px; } .learn-wide small { font-size: 12.5px; white-space: normal; }
+.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.learn a { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 16px 12px 12px; border: 2px solid var(--ink); border-radius: 4px; background: var(--c, var(--mus)); color: var(--ct, var(--ink)); box-shadow: var(--shadow); text-decoration: none; }
+.learn a:hover { filter: brightness(1.06); }
+.learn .mk { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 3px; background: var(--cream); color: var(--ink); border: 1.5px solid var(--ink); font-family: var(--f-sign); font-size: 34px; line-height: 1; }
+.learn .nm { font-family: var(--f-sign); font-size: 22px; line-height: 1.15; }
+.learn small { display: block; font-size: 12.5px; line-height: 1.35; }
+.learn .ar { font-weight: 700; font-size: 15px; }
 
 /* 미션 카드와 접는 칸 */
 .mission-tip { margin: 0 0 10px; color: var(--on-bg-2); font-size: 13px; }
@@ -521,7 +517,7 @@ svg text { font-synthesis: none; }
   .col-main, .col-side { display: contents; }
   .desk { order: 1; } .burns { order: 2; margin: 0; } .side-a { order: 3; } .office { order: 4; } .side-b { order: 5; }
   .side-a, .side-b { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
-  .side-a .learn { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .tools { display: flex; flex-wrap: wrap; }
   .side-b .mini-list { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .side-b .ai-row { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
   .rooms-head { margin-top: 8px; }
@@ -549,7 +545,6 @@ svg text { font-synthesis: none; }
   .tick { width: 100%; grid-auto-columns: 1fr; } .tick div { padding: 4px 4px 5px; } .tick dt { font-size: 11.5px; } .tick dd { font-size: 20px; }
   .desk { padding: 22px 12px 12px; }
   .sub { padding: 7px 8px; }
-  .tools { display: flex; flex-wrap: wrap; }
   .floor { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .floor-sign { flex-direction: row; justify-content: center; gap: 12px; padding: 7px 0 6px; }
   .floor-sign h3 { writing-mode: horizontal-tb; letter-spacing: .04em; margin: 0; font-size: 19px; }
@@ -845,7 +840,7 @@ svg text { font-synthesis: none; }
             ${officeHtml(projects, rankOf)}
           </section>
         </div>
-        <aside class="col-side" aria-label="바로가기">${sideHtml(all)}</aside>
+        <aside class="col-side" aria-label="바로가기">${sideHtml()}</aside>
       </div>`;
     setupFilters();
     layoutRooms();
@@ -896,28 +891,31 @@ svg text { font-synthesis: none; }
   }
   const linkOf = it => { const u = safeUrl(it.url); return u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ""; };
 
-  // ── 배우는 계정 (projects[].learn) ── MJ가 스킬이나 정보를 얻는 남의 계정. 우리가 운영하는 계정(links의 sns·id)과 섞지 않는다.
-  const learnOf = p => (Array.isArray(p.learn) ? p.learn : []).filter(x => x && x.name && safeUrl(x.url));
+  // ── 배우는 계정 (projects[].learn) ── MJ가 스킬이나 정보를 얻는 남의 계정. 그 방 페이지에만 두고 첫 화면에는 두지 않는다(MJ 요청).
+  // 우리가 운영하는 계정(links의 sns·id)과 섞지 않는다.
   const LEARN_INK = [["#c93a1e", "#fbf0da"], ["#22509a", "#fbf0da"], ["#e2a63a", "#1c1a18"], ["#24736e", "#fbf0da"]];
-  const learnHtml = (list, wide) => `<div class="learn${wide ? " learn-wide" : ""}">${list.map((x, i) => {
-    const [bg, ink] = LEARN_INK[i % LEARN_INK.length];
-    return `<a href="${esc(x.url)}" target="_blank" rel="noopener" style="--c:${bg};--ct:${ink}" title="${esc([x.note, x.got].filter(Boolean).join(" · "))}">
-      <span class="mk">${esc([...x.name][0])}</span><span><span class="nm">${esc(x.name)}</span><small>${esc(x.id || "")}</small>${wide ? `<small>${esc([x.note, x.got].filter(Boolean).join(" · "))}</small>` : x.note ? `<small>${esc(x.note)}</small>` : ""}</span><span class="ar">↗</span></a>`;
-  }).join("")}</div>`;
+  function learnHtml(p) {
+    const list = (Array.isArray(p.learn) ? p.learn : []).filter(x => x && x.name && safeUrl(x.url));
+    return list.length ? `<div class="section-title"><h2>배우는 계정</h2><span class="hint">스킬과 정보를 얻는 인스타 · 누르면 바로 열려요</span></div>
+      <div class="learn">${list.map((x, i) => {
+        const [bg, ink] = LEARN_INK[i % LEARN_INK.length];
+        return `<a href="${esc(x.url)}" target="_blank" rel="noopener" style="--c:${bg};--ct:${ink}">
+          <span class="mk">${esc([...x.name][0])}</span><span><span class="nm">${esc(x.name)}</span><small>${esc(x.id || "")}</small><small>${esc([x.note, x.got].filter(Boolean).join(" · "))}</small></span><span class="ar">↗</span></a>`;
+      }).join("")}</div>` : "";
+  }
 
-  function sideHtml(projects) {
-    const s = subs || {}, learn = projects.flatMap(learnOf), tools = (data.homeLinks || []).filter(l => safeUrl(l.url));
-    const box = (title, small, inner) => inner ? `<section class="panel box"><h2>${title}${small ? `<small>${small}</small>` : ""}</h2>${inner}</section>` : "";
+  function sideHtml() {
+    const s = subs || {}, tools = (data.homeLinks || []).filter(l => safeUrl(l.url));
+    const box = (title, inner) => inner ? `<section class="panel box"><h2>${title}</h2>${inner}</section>` : "";
     const icons = arr => arr && arr.length ? `<div class="ai-row">${arr.map(it => `<a class="ai-btn" ${linkOf(it)} title="${esc(it.name)} 열기">${it.free ? `<span class="free">무료</span>` : ""}${icoHtml(it)}<span>${esc(it.name)}</span></a>`).join("")}</div>` : "";
     const mini = arr => arr && arr.length ? `<div class="mini-list">${arr.map(it => `<a ${linkOf(it)}>${icoHtml(it)}${esc(it.name)}</a>`).join("")}</div>` : "";
     return `<div class="side-a">
-        ${box("배우는 계정", "인스타", learn.length ? learnHtml(learn) : "")}
-        ${box("공용 도구", "", tools.length ? `<div class="tools">${tools.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.note || "")}">${esc(l.label || "열기")}</a>`).join("")}</div>` : "")}
+        ${box("공용 도구", tools.length ? `<div class="tools">${tools.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.note || "")}">${esc(l.label || "열기")}</a>`).join("")}</div>` : "")}
       </div>
       <div class="side-b">
-        ${box("메인 AI", "", icons(s.ai))}
-        ${box("SNS", "", icons(s.sns))}
-        ${box("그 밖의 도구", "", [["AI 보조", s.helpers], ["Claude와 연결", s.connected]].map(([t, a]) => a && a.length ? `<h3>${t}</h3>${mini(a)}` : "").join("") + apiRow(s.apis))}
+        ${box("메인 AI", icons(s.ai))}
+        ${box("SNS", icons(s.sns))}
+        ${box("그 밖의 도구", [["AI 보조", s.helpers], ["Claude와 연결", s.connected]].map(([t, a]) => a && a.length ? `<h3>${t}</h3>${mini(a)}` : "").join("") + apiRow(s.apis))}
       </div>`;
   }
   // 바로가기 기둥이 화면보다 길면 아래쪽까지 보이게 붙는 자리를 올린다.
@@ -1435,7 +1433,7 @@ svg text { font-synthesis: none; }
         </div>
       </div>
 
-      ${learnOf(p).length ? `<div class="section-title"><h2>배우는 계정</h2><span class="hint">스킬과 정보를 얻는 인스타 · 누르면 바로 열려요</span></div>${learnHtml(learnOf(p), true)}` : ""}
+      ${learnHtml(p)}
 
       ${scheduleHtml(p)}
 
