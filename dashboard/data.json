@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T01:16+09:00",
+  "updated": "2026-12-25T01:27+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -548,16 +548,8 @@
       "project": "radar",
       "title": "수집 빠르게 고친 것 합치기 (PR)",
       "owner": "MJ",
-      "status": "할 일",
-      "term": "단기",
-      "note": "원본 서버가 느린 날에도 수집이 안 잘리게 고쳤다. 합쳐야 적용된다.",
-      "refs": [
-        {
-          "label": "합치러 가기 ↗",
-          "url": "https://github.com/w37389952/mj_github_v1/compare/main...claude/cafe-notification-automation-webpage-d2451e"
-        }
-      ],
-      "since": "2026-12-25"
+      "status": "완료",
+      "done": "2026-12-25"
     },
     {
       "project": "radar",
@@ -1823,7 +1815,7 @@
     {
       "date": "2026-12-25",
       "project": "radar",
-      "text": "수집이 이틀 연속 200분 제한에 잘려 비상등이 켜졌다. 바로 다시 돌렸고, 서울시 목록을 네 줄로 나눠 받게 고쳤다(합치기 전).",
+      "text": "수집이 이틀 연속 200분 제한에 잘려 비상등이 켜졌다. 바로 다시 돌렸고, 서울시 목록을 네 줄로 나눠 받게 고쳐 합쳤다.",
       "short": "수집 비상 원인 찾고 수정"
     },
     {
