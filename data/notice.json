@@ -1,12 +1,6 @@
 {
-  "active": true,
-  "kind": "collect-failing",
-  "key": "collect-failing:2026-12-23",
-  "since": "2026-12-23",
-  "days": 2,
-  "title": "신상 레이더: 수집이 2일째 안 돼요",
-  "message": "마지막 성공 2026-12-23. 매일 밤 다시 시도하고 있고, 성공하면 밀린 날까지 한 번에 채워요. 오래가면 Claude에게 실행 기록을 보여 주세요.",
-  "site": "https://w37389952.github.io/mj_github_v1/",
-  "runUrl": "https://github.com/w37389952/mj_github_v1/actions/runs/51473851374",
-  "updatedAt": "2026-12-24 12:52"
+  "active": false,
+  "lastKind": "collect-failing",
+  "clearedAt": "2026-12-25 03:50",
+  "reason": "수집 성공, 막힌 문제 없음"
 }
