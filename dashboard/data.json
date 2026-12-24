@@ -200,17 +200,81 @@
         "every": 2,
         "when": "오전 7:30",
         "items": [
-          { "title": "청년문화예술패스 남은 포인트", "date": "2026-12-16", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/81" },
-          { "title": "패딩 건조기 저온 건조", "date": "2026-12-18", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/82" },
-          { "title": "'모두의 AI' 쓰는 법", "date": "2026-12-18", "time": "11:03", "posted": true, "url": "https://yuyongtip.tistory.com/87" },
-          { "title": "12월 퇴사와 실업급여", "date": "2026-12-19", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/83" },
-          { "title": "세탁기 동파", "date": "2026-12-20", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/84" },
-          { "title": "국민연금 보험료율", "date": "2026-12-21", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/85" },
-          { "title": "농식품 바우처", "date": "2026-12-22", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/86" },
-          { "title": "연말정산 달라진 점", "date": "2026-12-23", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/88" },
-          { "title": "혼인신고 세액공제", "date": "2026-12-24", "time": "07:30", "posted": true, "url": "https://yuyongtip.tistory.com/91" },
-          { "title": "보일러 외출모드", "date": "2026-12-25", "time": "07:30", "reserved": true },
-          { "title": "청년월세 2027", "date": "2026-12-27", "time": "07:30", "reserved": true }
+          {
+            "title": "청년문화예술패스 남은 포인트",
+            "date": "2026-12-16",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/81"
+          },
+          {
+            "title": "패딩 건조기 저온 건조",
+            "date": "2026-12-18",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/82"
+          },
+          {
+            "title": "'모두의 AI' 쓰는 법",
+            "date": "2026-12-18",
+            "time": "11:03",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/87"
+          },
+          {
+            "title": "12월 퇴사와 실업급여",
+            "date": "2026-12-19",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/83"
+          },
+          {
+            "title": "세탁기 동파",
+            "date": "2026-12-20",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/84"
+          },
+          {
+            "title": "국민연금 보험료율",
+            "date": "2026-12-21",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/85"
+          },
+          {
+            "title": "농식품 바우처",
+            "date": "2026-12-22",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/86"
+          },
+          {
+            "title": "연말정산 달라진 점",
+            "date": "2026-12-23",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/88"
+          },
+          {
+            "title": "혼인신고 세액공제",
+            "date": "2026-12-24",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/91"
+          },
+          {
+            "title": "보일러 외출모드",
+            "date": "2026-12-25",
+            "time": "07:30",
+            "reserved": true
+          },
+          {
+            "title": "청년월세 2027",
+            "date": "2026-12-27",
+            "time": "07:30",
+            "reserved": true
+          }
         ]
       },
       "missionTip": "폰으로 밝게. 얼굴·간판·차 번호판·주소·택배 송장은 안 나오게. 해 본 게 있으면 한 줄 같이 적어 주세요.",
@@ -480,8 +544,7 @@
           "note": "상위 글 비교·참고 자료",
           "url": "https://app.notion.com/p/40abc89c09d681038f00e5ba5bef242c"
         }
-      ],
-      "urgent": "신상 레이더: 수집이 2일째 안 돼요 — 레이더 창에서 Claude에게 알려 주세요"
+      ]
     },
     {
       "id": "iljin",
