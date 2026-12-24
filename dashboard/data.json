@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T02:17+09:00",
+  "updated": "2026-12-25T03:16+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -193,6 +193,89 @@
         "label": "공개된 글 수 (다음 목표 100편)",
         "current": 69,
         "target": 100
+      },
+      "schedule": {
+        "channel": "티스토리",
+        "cadence": "주 4편",
+        "every": 2,
+        "when": "오전 7:30",
+        "items": [
+          {
+            "title": "청년문화예술패스 남은 포인트",
+            "date": "2026-12-16",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/81"
+          },
+          {
+            "title": "패딩 건조기 저온 건조",
+            "date": "2026-12-18",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/82"
+          },
+          {
+            "title": "'모두의 AI' 쓰는 법",
+            "date": "2026-12-18",
+            "time": "11:03",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/87"
+          },
+          {
+            "title": "12월 퇴사와 실업급여",
+            "date": "2026-12-19",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/83"
+          },
+          {
+            "title": "세탁기 동파",
+            "date": "2026-12-20",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/84"
+          },
+          {
+            "title": "국민연금 보험료율",
+            "date": "2026-12-21",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/85"
+          },
+          {
+            "title": "농식품 바우처",
+            "date": "2026-12-22",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/86"
+          },
+          {
+            "title": "연말정산 달라진 점",
+            "date": "2026-12-23",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/88"
+          },
+          {
+            "title": "혼인신고 세액공제",
+            "date": "2026-12-24",
+            "time": "07:30",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/91"
+          },
+          {
+            "title": "보일러 외출모드",
+            "date": "2026-12-25",
+            "time": "07:30",
+            "reserved": true
+          },
+          {
+            "title": "청년월세 2027",
+            "date": "2026-12-27",
+            "time": "07:30",
+            "reserved": true
+          }
+        ]
       },
       "missionTip": "폰으로 밝게. 얼굴·간판·차 번호판·주소·택배 송장은 안 나오게. 해 본 게 있으면 한 줄 같이 적어 주세요.",
       "refs": [
@@ -461,8 +544,7 @@
           "note": "상위 글 비교·참고 자료",
           "url": "https://app.notion.com/p/40abc89c09d681038f00e5ba5bef242c"
         }
-      ],
-      "urgent": "신상 레이더: 수집이 2일째 안 돼요 — 레이더 창에서 Claude에게 알려 주세요"
+      ]
     },
     {
       "id": "iljin",
@@ -517,6 +599,22 @@
       "status": "운영 중",
       "summary": "영상·소리·웹 작업에 쓰는 무료 Claude 도구 모음.",
       "progress": 100,
+      "learn": [
+        {
+          "name": "미오루프",
+          "id": "@mioloop.official",
+          "url": "https://www.instagram.com/mioloop.official/",
+          "note": "AI 자동화 · 꿀팁",
+          "got": "영상 분석 도구 5개를 여기서 받음 (예전 이름 클로드 집사)"
+        },
+        {
+          "name": "안하루",
+          "id": "@ai_anharu",
+          "url": "https://www.instagram.com/ai_anharu/",
+          "note": "AI 영상 · 바이브코딩",
+          "got": "스킬 TOP 5를 여기서 받음"
+        }
+      ],
       "refs": [
         {
           "kind": "가이드",
@@ -544,6 +642,12 @@
     }
   ],
   "tasks": [
+    {
+      "project": "radar",
+      "title": "레이더 새 단장: 고양이와 글자 그림 디자인을 신상 찾기·글쓰기·순위·분석 네 화면에 연결하기",
+      "owner": "Claude",
+      "status": "진행 중"
+    },
     {
       "project": "radar",
       "title": "수집 빠르게 고친 것 합치기 (PR)",
@@ -1738,6 +1842,18 @@
   "log": [
     {
       "date": "2026-12-25",
+      "project": "radar",
+      "text": "레이더 새 단장 1단계를 끝냈다. 고양이, 날짜 줄무늬 천, 서울 글자 지도, 가볼 곳 도구를 만들었고 화면에는 아직 연결하지 않았다.",
+      "short": "레이더 새 단장 1단계"
+    },
+    {
+      "date": "2026-12-25",
+      "project": "suno",
+      "short": "배너 다시 그림·움직이는 배너",
+      "text": "채널 배너의 레코드판을 캐릭터 그림체로 새로 그리고, 판이 돌고 김이 올라가는 움직이는 배너도 만들었다. 7편 썸네일은 어떤 문구와 글씨체가 좋은지 먼저 조사한 뒤에 만들기로 미뤘다."
+    },
+    {
+      "date": "2026-12-25",
       "project": "suno",
       "short": "캐릭터 배너·7편 썸네일 시안",
       "text": "채널 배너를 프로필 캐릭터(고양이 귀, 헤드폰)로 다시 만들어 밝은색과 어두운색 두 안을 준비했다. 7편 LP 배경은 확정됐고, 그 장면으로 'Winter Vinyl' 썸네일 시안을 만들었다."
@@ -1760,6 +1876,13 @@
       "project": "tistory",
       "short": "마트 사진 3장 글에 넣음",
       "text": "가린 실사 사진을 고구마 보관(/61)·김 보관(/68)·청소년 모두의카드(/69) 글에 넣었다. 서치콘솔 403 1건은 비공개 글(/30)이라 정상."
+    },
+    {
+      "date": "2026-12-25",
+      "project": "tools",
+      "short": "오피스 디자인 새 단장",
+      "text": "오피스 전체를 한국 느낌의 옛 성냥갑 디자인으로 바꾸고, 미션·2주 달력·새 소식이 모인 대표 책상을 만들었다. 스킬을 받은 미오루프·안하루 인스타그램은 이 방에 바로가기로 뒀다.",
+      "big": true
     },
     {
       "date": "2026-12-24",
