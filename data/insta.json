@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:44:59+09:00",
+  "generatedAt": "2026-12-24T11:08:00+09:00",
   "lastRun": {
     "at": "2026-12-19T15:44:59+09:00",
     "queries": 7,
@@ -13,6 +13,79 @@
     "to": "2026-12-19"
   },
   "posts": [
+    {
+      "title": "구조커피 12/22 오픈",
+      "description": "작업실을 옮기며 서교동 아파트 상가 1층에 연 카페. 오전 9시부터 저녁 6시까지 연다.",
+      "link": "https://www.instagram.com/kujocoffee.seoul/",
+      "blogger": "@jinseonguk",
+      "date": "2026-12-22",
+      "area": "마포 서교동",
+      "radar": "구조커피",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈",
+        "\"열었습니다\" OR \"오픈했습니다\""
+      ]
+    },
+    {
+      "title": "보야주하우스 신상 카페",
+      "description": "원효로에 새로 생긴 카페. 수요일은 12~18시, 목~일은 12~22시에 연다.",
+      "link": "https://www.instagram.com/voya3e/",
+      "blogger": "@_oo.hs",
+      "date": "2026-12-23",
+      "area": "용산 원효로",
+      "radar": "보야주하우스",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "푸게 신상 카페",
+      "description": "중곡동에 새로 생긴 카페. 서울 신상 카페 소개 글에 실렸다.",
+      "link": "https://www.instagram.com/fuge.seoul/",
+      "blogger": "@_oo.hs",
+      "date": "2026-12-23",
+      "area": "광진 중곡동",
+      "radar": "푸게",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "하긴 12월 오픈",
+      "description": "연희동에 12월 문을 연 카페. 오전 9시부터 자정까지, 주말은 10시부터 연다.",
+      "link": "https://www.instagram.com/for_nan2/",
+      "blogger": "@for_nan2",
+      "date": "2026-12-24",
+      "area": "서대문 연희동",
+      "radar": "하긴",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "글뢰드 12월 오픈",
+      "description": "연희동에 12월 문을 연 카페.",
+      "link": "https://www.instagram.com/for_nan2/",
+      "blogger": "@for_nan2",
+      "date": "2026-12-24",
+      "area": "서대문 연희동",
+      "radar": "글뢰드",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "바 모라 12월 새로 오픈",
+      "description": "해방촌에 12월 새로 문을 연 와인바. 저녁 5시부터 자정까지, 주말은 오후 1시부터 연다.",
+      "link": "https://www.instagram.com/for_nan2/",
+      "blogger": "@for_nan2",
+      "date": "2026-12-24",
+      "area": "용산 용산동2가",
+      "radar": "바 모라(Bar Morra)",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
     {
       "title": "3층다락빵 2호점 '인더스윗' 오픈",
       "description": "3층다락빵이 디저트에 맞춘 두 번째 공간 인더스윗을 열었다는 소식. 위치 확인 필요.",
@@ -494,6 +567,8 @@
     "공사중 \"오픈 예정\"",
     "\"오픈까지\" OR \"오픈 D\" OR 디데이",
     "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
-    "가오픈 베이커리·디저트·빵집"
+    "가오픈 베이커리·디저트·빵집",
+    "\"신상카페\" OR \"신상 카페\" 오픈",
+    "\"열었습니다\" OR \"오픈했습니다\""
   ]
 }
