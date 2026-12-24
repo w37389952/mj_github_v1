@@ -30,6 +30,8 @@ import os
 import sys
 import time
 import urllib.request
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -154,6 +156,42 @@ def fetch(service, start, end, attempts=6):
             delay = min(delay * 2, 60)
 
 
+# 한꺼번에 받는 페이지 수. 2026-12-23·24에 서울시 서버가 느려지자 80만 건을 한 줄로
+# 받던 수집이 200분 제한에 이틀 연속 잘렸다. 네 줄로 나눠 받으면 느린 날도 견딘다.
+PARALLEL = max(1, int(os.environ.get("PARALLEL_PAGES", "4")))
+
+
+def note_time(label, started):
+    """걸린 시간을 실행 화면의 알림으로 남긴다. 잘린 날 어디서 느렸는지 보려고 쓴다."""
+    print(f"::notice title=걸린 시간::{label} {(time.monotonic() - started) / 60:.1f}분", flush=True)
+
+
+def fetch_pages(service, ranges):
+    """여러 페이지를 PARALLEL개씩 나란히 받아 (시작, 끝, 행 목록, 오류)를 순서대로 준다."""
+    pool = ThreadPoolExecutor(max_workers=PARALLEL)
+    waiting = deque()
+    ranges = iter(ranges)
+    try:
+        while True:
+            # 받아 둔 것이 메모리에 쌓이지 않게 PARALLEL개까지만 앞서 부른다.
+            while len(waiting) < PARALLEL:
+                span = next(ranges, None)
+                if span is None:
+                    break
+                waiting.append((span, pool.submit(fetch, service, *span)))
+            if not waiting:
+                return
+            (start, end), job = waiting.popleft()
+            try:
+                _, rows = job.result()
+            except Exception as exc:
+                yield start, end, [], exc
+            else:
+                yield start, end, rows, None
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
 # 끝까지 못 받은 페이지. 건강 점검(health.py)이 읽어 경고를 띄우고 다시 돌린다.
 UNRESOLVED_PAGES = []
 
@@ -179,12 +217,9 @@ def fetch_all(service):
         return
 
     skipped = []
-    start = PAGE + 1
-    while start <= total:
-        end = min(start + PAGE - 1, total)
-        try:
-            _, page = fetch(service, start, end)
-        except Exception as exc:
+    ranges = ((s, min(s + PAGE - 1, total)) for s in range(PAGE + 1, total + 1, PAGE))
+    for start, end, page, exc in fetch_pages(service, ranges):
+        if exc is not None:
             skipped.append((start, end))
             print(f"    !! {start}~{end} 건너뜀 ({len(skipped)}/{MAX_SKIPPED_PAGES}): {exc}",
                   file=sys.stderr)
@@ -193,15 +228,12 @@ def fetch_all(service):
                     f"건너뛴 페이지가 {MAX_SKIPPED_PAGES}개를 넘었습니다. "
                     "일시적 장애가 아닐 수 있으니 중단합니다."
                 ) from exc
-            start = end + 1
             continue
         if not page:
             break
         yield from page
-        start = end + 1
-        if start % 50000 < PAGE:
-            print(f"    ... {start:,}/{total:,}", file=sys.stderr)
-        time.sleep(0.05)
+        if (end + 1) % 50000 < PAGE:
+            print(f"    ... {end + 1:,}/{total:,}", file=sys.stderr)
 
     for wait in RETRY_WAITS:
         if not skipped:
@@ -688,6 +720,7 @@ def main():
 
     for category, service in SERVICES.items():
         print(f"수집 중: {category}", file=sys.stderr)
+        began = time.monotonic()
         for row in fetch_all(service):
             if clean(row.get("TRDSTATEGBN")) != TRDSTATE_OPEN:
                 dropped["영업 아님"] += 1
@@ -719,17 +752,20 @@ def main():
             if bucket is opened:
                 tally("seoul", item)
             bucket.append(item)
+        note_time(f"서울시 {category}", began)
 
     # 원본이 같은 관리번호를 두 번 주는 경우가 있다(푸드트럭에서 특히 잦다).
     # 관리번호가 고유키이므로 그것으로 한 번만 남긴다.
     opened = dedupe(opened)
     changed = dedupe(changed)
 
+    began = time.monotonic()
     national_stats = merge_national(opened, cutoff, counts)
     try:
         merge_national_changed(changed, cutoff, national_stats)
     except Exception as exc:                # pragma: no cover
         print(f"전국 바뀐 가게를 합치다 넘어졌습니다(수집은 계속합니다): {exc}", file=sys.stderr)
+    note_time("전국 자료", began)
 
     # 신고 면적이 아예 없는(빈칸·0) 곳은 신규 목록에 올리지 않는다(MJ, 2026-12-11).
     # 백화점·마트 행사 매장, '한시적영업', 광장 행사 부스가 대부분이라 새로 문 연 가게가 아니다.
@@ -752,8 +788,10 @@ def main():
     # 네이버 지역 검색으로 공식 링크를 채운다. 목록이 최신순이라 앞쪽부터
     # 채워지고, 나머지는 다음 회차에 이어서 본다.
     budget = int(os.environ.get("NAVER_LOOKUP_BUDGET", "300"))
+    began = time.monotonic()
     looked = attach_naver_links(opened, seen_opened, budget)
     looked += attach_naver_links(changed, seen_changed, max(0, budget - looked))
+    note_time("네이버 링크", began)
     if naver.enabled():
         found = sum(1 for p in opened + changed if p.get("naver"))
         print(f"네이버 지역 조회 {looked}건 / 링크 확보 누적 {found}곳", file=sys.stderr)
