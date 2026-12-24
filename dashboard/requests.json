@@ -53,10 +53,11 @@
       "project": "tistory",
       "target": "",
       "text": "[미션] 📸 길거리에서 찍기 (있으면 좋음)",
-      "status": "요청",
+      "status": "완료",
       "images": [
         "dashboard-uploads/2026-12/rmy0yg9fn-1.jpg"
-      ]
+      ],
+      "reply": "사진 잘 받았어요. 미션에서 찍은 항목을 빼고 티스토리 방에 사진을 넘겼어요."
     }
   ]
 }
