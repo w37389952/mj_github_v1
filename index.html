@@ -91,6 +91,7 @@
   .stat .num { font: 400 34px/1 var(--display); }
   .stat .label { font-size: 14px; color: var(--ink-2); }
   #statNewBox .num { padding: 3px 11px 5px; border-radius: var(--cut); background: var(--new); color: var(--on-new) !important; }
+  #statNewBox.none .num { padding: 0; background: none; color: var(--ink-3) !important; }
   #markSeenBtn { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
   .stats-toggle { border: 0; background: none; padding: 2px 0; font-size: 13.5px; color: var(--ink-2); }
   .stats-toggle:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
@@ -1228,19 +1229,54 @@ function detailLine(place) {
   return bits.join(", ");
 }
 
-/* 이 방문자가 이 탭을 지난번에 봤을 때와 달라진 건인지.
+/* ---------- NEW 표시: 지난번 화면에 없던 곳 ----------
  *
  * 목록은 원본이 바뀐 날짜순으로 늘어놓는다. 그런데 처음 등장한 날로만 따지면,
  * 이미 있던 건이 다시 수정되어 위로 올라와도 NEW가 안 붙어 순서와 어긋나 보인다.
- * 그래서 '마지막으로 달라진 날'을 쓴다. */
-const isNewToVisitor = place => isNewSince(place, tab().baseline);
-function isNewSince(place, base) {
+ * 그래서 '마지막으로 달라진 날'을 쓴다.
+ *
+ * 예전에는 '지난번에 들른 날'보다 뒤에 찍힌 것을 NEW로 쳤다. 그런데 수집은 세계 표준시로 날짜를
+ * 찍어서 밤에 모은 것은 한국 날짜로 어제가 된다. 매일 들르는 사람에게는 NEW가 하나도 안 떴다
+ * (2026-12-12~25 기록으로 되짚으니 새로 든 739곳에 표시 0곳). 그래서 들른 날이 아니라 '마지막으로
+ * 화면에 떴던 자료'를 기억한다. 그 자료의 가장 늦은 날짜와, 그날로 찍힌 가게들의 꼬리표다.
+ * 같은 날짜로 나중에 더 들어온 곳은 꼬리표가 없으니 NEW가 된다(같은 기록에서 739곳 모두 맞음).
+ *
+ * 적는 꼴: "가장 늦은 날|꼬리표로 가리는 첫날|꼬리표,꼬리표|그날 바뀐 기록 수" */
+function stampOf(place) {
+  const seen = place.updatedSeen || place.firstSeen || "";
   // 신고만 해 두었던 가게가 나중에 지도에 올라오면 그날 다시 NEW로 띄운다.
-  const seen = place.updatedSeen || place.firstSeen;
-  const when = place.mapSeen && place.mapSeen > (seen || "") ? place.mapSeen : seen;
-  if (!base || !when) return false;
-  return when > base;
+  return place.mapSeen && place.mapSeen > seen ? place.mapSeen : seen;
 }
+function tagOf(place) {
+  let h = 7;
+  for (const c of String(place.id || place.link || place.name)) h = (h * 31 + c.codePointAt(0)) >>> 0;
+  return h.toString(36);
+}
+const isNewToVisitor = place => isNewSince(place, tab().baseline);
+const isNewSince = (place, base) => isAfter(stampOf(place), place, base);
+function isAfter(when, place, base) {
+  if (!base || !when) return false;
+  return when > base.day || (when >= base.from && !base.tags.has(tagOf(place)));
+}
+
+/** 지금 화면에 뜬 자료를 '여기까지 봤다'로 적을 말. */
+function markOf(t) {
+  const places = t.places || [];
+  const day = places.reduce((last, p) => { const w = stampOf(p); return w > last ? w : last; }, "");
+  if (!day) return "";
+  // 인스타는 날짜가 '글 올린 날'이라 뒤늦게 찾은 옛 글이 섞인다. 몇십 건뿐이니 모두 적는다.
+  const from = places.length <= 200 ? "0" : day;
+  const tags = places.filter(p => stampOf(p) >= from).map(tagOf);
+  return [day, from, tags.join(","), t === TABS.changed ? changedByDay[day] || 0 : 0].join("|");
+}
+function readMark(text) {
+  if (!text) return null;
+  const [day, from, tags, count] = text.split("|");
+  // 예전 기록은 들른 날짜뿐이다. 그날 밤에 모은 것부터 못 본 것으로 친다.
+  if (from === undefined) return { day: shiftDay(day, -1), from: "9", tags: new Set(), count: 0 };
+  return { day, from, tags: new Set(tags.split(",")), count: Number(count) || 0 };
+}
+const seenKey = t => t.baselineKey.replace("baseline", "seenMark");
 
 function store(key, value) {
   try { localStorage.setItem(key, value); } catch (e) { /* 사생활 보호 모드 등 */ }
@@ -1271,36 +1307,38 @@ function siteFirstVisit() {
  * 목록을 놓치지 않는다.
  */
 function resolveBaseline(t) {
-  let lastDay, stored;
+  let lastDay, stored, seen;
   try {
     lastDay = localStorage.getItem(t.lastDayKey);
     stored = localStorage.getItem(t.baselineKey);
+    seen = localStorage.getItem(seenKey(t));
   } catch (e) {
     return null;  // 저장이 막힌 환경에서는 NEW 표시를 포기한다
   }
+  if (lastDay === today && stored) return readMark(stored);  // 오늘 이미 봤다. 기준 유지.
 
-  if (!lastDay) {
-    // 이 탭을 한 번도 연 적이 없다. 사이트를 쓰기 시작한 날을 기준으로 삼는다.
-    // 그래야 "사이트는 계속 봤지만 이 탭은 안 눌렀다"면 그동안 쌓인 것이 NEW로 뜬다.
-    // 사이트 자체가 첫 방문이면 firstVisit이 오늘이므로 NEW는 뜨지 않는다.
-    const base = siteFirstVisit();
-    store(t.lastDayKey, today); store(t.baselineKey, base);
-    return base;
-  }
-  if (lastDay === today) return stored;  // 오늘 이미 봤다. 기준 유지.
-
-  // 날이 바뀌었다. 직전 열람일을 새 기준으로 삼는다.
-  store(t.lastDayKey, today); store(t.baselineKey, lastDay);
-  return lastDay;
+  // 이 탭을 한 번도 연 적이 없으면 사이트를 쓰기 시작한 날을 기준으로 삼는다. 그래야 "사이트는 계속
+  // 봤지만 이 탭은 안 눌렀다"면 그동안 쌓인 것이 NEW로 뜬다. 사이트 자체가 첫 방문이면 NEW는 없다.
+  const first = siteFirstVisit();
+  const base = lastDay ? seen || lastDay : first === today ? markOf(t) : first;
+  store(t.lastDayKey, today); store(t.baselineKey, base);
+  return readMark(base);
 }
 
-/** 지금 이 탭을 열면 잡힐 기준일. 여는 것이 아니라 엿보는 것이라 저장하지 않는다. */
+/** 지금 화면에 뜬 자료까지 봤다고 적는다. 다음에 들르는 날의 기준이 된다. */
+function noteSeen(t) {
+  if (t.baseline === null) return;
+  const mark = markOf(t);
+  try { if (mark && mark !== localStorage.getItem(seenKey(t))) store(seenKey(t), mark); } catch (e) {}
+}
+
+/** 지금 이 탭을 열면 잡힐 기준. 여는 것이 아니라 엿보는 것이라 저장하지 않는다. */
 function peekBaseline(t) {
   if (t.baseline !== null) return t.baseline;
   try {
-    const lastDay = localStorage.getItem(t.lastDayKey);
-    if (!lastDay) return siteFirstVisit();
-    return lastDay === today ? localStorage.getItem(t.baselineKey) : lastDay;
+    const lastDay = localStorage.getItem(t.lastDayKey), first = siteFirstVisit();
+    if (!lastDay) return first === today ? null : readMark(first);
+    return readMark(localStorage.getItem(lastDay === today ? t.baselineKey : seenKey(t)) || lastDay);
   } catch (e) { return null; }
 }
 
@@ -1315,7 +1353,8 @@ function drawDots() {
       const base = peekBaseline(t);
       if (base && t.places) n = t.places.filter(p => isNewSince(p, base)).length;
       else if (base && key === "changed") {
-        n = Object.entries(changedByDay).filter(([day]) => day > base).reduce((sum, [, c]) => sum + c, 0);
+        n = Object.entries(changedByDay).filter(([day]) => day > base.day).reduce((sum, [, c]) => sum + c, 0);
+        if (base.from !== "9") n += Math.max(0, (changedByDay[base.day] || 0) - base.count);
       }
     }
     const dot = $(t.dotId);
@@ -1325,14 +1364,15 @@ function drawDots() {
   });
 }
 
-// 사용자가 직접 '다 봤다'고 알릴 때만 기준일을 오늘로 당긴다.
+// 사용자가 직접 '다 봤다'고 알릴 때만 기준을 지금 자료로 당긴다.
 // 목록에서 항목을 지우는 것이 아니라 NEW 표시만 없앤다.
 function markAllSeen() {
-  const t = tab();
-  store(t.baselineKey, today);
+  const t = tab(), mark = markOf(t);
+  store(t.baselineKey, mark);
+  store(seenKey(t), mark);
   store(t.lastDayKey, today);
   if (t.lateSeenKey) store(t.lateSeenKey, today);   // 끼어든 가게도 여기까지 다 봤다
-  t.baseline = today;
+  t.baseline = readMark(mark);
   onlyFresh = false;
   refreshForTab();
 }
@@ -2242,7 +2282,7 @@ function lateJoinedOn(t, p) {
   const { first, bulk } = dayStats(t);
   // ① 지난번 보신 날에 이미 있던 칸인데, 그 뒤에 들어왔다.
   const base = t.baseline;
-  if (base && got > base && first[day] <= base) return got;
+  if (base && isAfter(got, p, base) && first[day] <= base.day) return got;
   // ② 아직 '모두 확인함'을 한 번도 안 눌렀으면, 90일 치에서 칸의 대부분보다 늦게 온 것도 보여 준다.
   if (!lateSeen(t) && got > bulk[day]) return got;
   return "";
@@ -2456,14 +2496,14 @@ function refreshForTab() {
   if (lateCount === 0) onlyFresh = false;
   /* 새로 든 것이 없을 때 상자를 아예 감췄더니 '새로 들어온 것만 보기' 버튼이 어디
      있는지 모르겠다는 말을 들었다. 상자는 늘 두고, 없으면 0과 함께 버튼만 감춘다. */
+  noteSeen(t);
   $("statNewBox").hidden = !t.baseline;
+  $("statNewBox").classList.toggle("none", !freshCount);
   $("markSeenBtn").hidden = freshCount === 0 && lateCount === 0;
   drawFreshBtn(lateCount);
   drawMappedBtn(places);
   $("statNew").textContent = freshCount.toLocaleString("ko-KR");
-  $("statNewLabel").textContent = freshCount > 0
-    ? `${t.baseline} 이후 새로 추가`
-    : `${t.baseline} 이후 새로 든 곳 없음`;
+  $("statNewLabel").textContent = freshCount > 0 ? "지난번에 본 뒤로 새로 추가" : "지난번에 본 뒤로 새로 든 곳 없음";
   $("statTotal").textContent = places.length.toLocaleString("ko-KR");
   if (isBlog) {
     const insta = activeTab === "insta";
@@ -2823,7 +2863,7 @@ function init(data) {
 }
 
 /* ---------- 천: 줄 하나가 하루 ----------
-   굵기는 그날 가게 수, 노란 줄에는 아직 안 본 가게가 있다. 날짜만 빼고 지금 걸린
+   굵기는 그날 가게 수, 노란 끝자락은 그 가운데 아직 안 본 몫이다. 날짜만 빼고 지금 걸린
    조건대로 세므로, 구나 종류를 고르면 줄무늬도 따라 바뀐다. */
 let clothKey = "", dayInfo = {};
 const dayOf = (p, t) => p[t.dateField] || p.licenseDate || "";
@@ -2866,7 +2906,7 @@ function drawCloth() {
   Radar.weave($("weave"), w, h, days.map((d, i) => {
     const c = dayInfo[d] || { n: 0 };
     return { key: d, x: (i + .5) * gap, w: c.n ? 2.4 + (gap * .74 - 2.4) * Math.min(1, c.n / cap) : 0,
-      cls: (c.fresh ? "new" : "") + (inRange(d) ? "" : " off") };
+      dip: c.fresh ? Math.max(.16, c.fresh / c.n) : 0, cls: inRange(d) ? "" : "off" };
   }), phone ? 22 : 25);
 
   const key = [activeTab, w, last].join();
@@ -3314,7 +3354,7 @@ let syncDirty = new Set();
 let syncTimer = null;
 
 function syncKeys() {
-  return [...Object.values(TABS).flatMap(t => [t.baselineKey, t.lastDayKey, t.lateSeenKey].filter(Boolean)),
+  return [...Object.values(TABS).flatMap(t => [t.baselineKey, seenKey(t), t.lastDayKey, t.lateSeenKey].filter(Boolean)),
           FIRST_VISIT_KEY, ADDITION_SEEN_KEY, RECOVERED_SEEN_KEY, HIDDEN_KEY, Radar.picks.KEY];
 }
 

@@ -222,7 +222,8 @@ R.kindOf = p => {
 R.KIND_NAMES = { cup: "카페", loaf: "빵·디저트", plate: "양식", bowl: "식당", noodle: "면·중식", fish: "일식·해물", fire: "고기·치킨", mug: "술집", jar: "즉석판매" };
 
 /* ── 줄무늬 천 ───────────────────────────────────────────────
-   cols: [{x, w, cls}] — 줄 가운데 자리와 굵기. 손으로 오린 것처럼 양 가장자리가 따로 논다. */
+   cols: [{x, w, cls, dip}] — 줄 가운데 자리와 굵기. 손으로 오린 것처럼 양 가장자리가 따로 논다.
+   dip은 끝자락을 노랗게 물들일 몫(0~1)이다. */
 const hem = x => 4 + 2.1 * Math.sin(x / 67 + .6) + 1.3 * Math.sin(x / 21);
 R.weave = function (svg, w, h, cols, tail = 7) {
   const sway = (x, y) => Math.min(1, y / 42) * (4.6 * Math.sin(y / 27 + x / 88) + 2.4 * Math.sin(y / 11.5 + x / 31))
@@ -242,7 +243,9 @@ R.weave = function (svg, w, h, cols, tail = 7) {
       a.push([s - c.w / 2 + ea, yy]); b.push([s + c.w / 2 + eb, yy]);
       if (yy >= end) break;
     }
-    return `<path class="stripe ${c.cls || ""}" d="${poly(a.concat(b.reverse()))}"/>`;
+    const cut = n1(100 - 100 * (c.dip || 0)) + "%";
+    return (c.dip ? `<linearGradient id="dip${i}" x1="0" y1="0" x2="0" y2="1"><stop class="dry" offset="${cut}"/><stop class="wet" offset="${cut}"/></linearGradient>` : "")
+      + `<path class="stripe ${c.cls || ""}"${c.dip ? ` style="fill:url(#dip${i})"` : ""} d="${poly(a.concat(b.reverse()))}"/>`;
   }).join("");
 };
 
