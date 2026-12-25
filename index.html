@@ -4,516 +4,373 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>서울 신상 레이더 — 신규 음식점 대시보드</title>
+<meta name="theme-color" content="#29644d">
+<title>서울 신상 레이더</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/radar.css?v=20261225">
 <style>
-  :root {
-    --bg: #faf7f2;
-    --surface: #ffffff;
-    --ink: #2d2419;
-    --ink-soft: #6f6252;
-    --ink-faint: #a3968a;
-    --accent: #8a5a2b;
-    --accent-soft: #f0e4d6;
-    --line: #e8dfd3;
-    --badge-rest: #e7f0e4;
-    --badge-rest-ink: #3f6b34;
-    --badge-general: #e9e7f5;
-    --badge-general-ink: #4f4691;
-    --warn: #a24b0c;
-    --warn-soft: #fcefe2;
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1712;
-      --surface: #262019;
-      --ink: #f0e8dd;
-      --ink-soft: #b5a794;
-      --ink-faint: #7d7163;
-      --accent: #d9a469;
-      --accent-soft: #3a2e20;
-      --line: #3a3128;
-      --badge-rest: #2c3a28;
-      --badge-rest-ink: #a4cf97;
-      --badge-general: #2e2b42;
-      --badge-general-ink: #b3aae6;
-      --warn: #f2a65e;
-      --warn-soft: #3a2614;
-    }
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.55;
-  }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
+  /* 카카오 로그인: 폰과 PC가 같은 기록을 본다 */
+  .sync-bar { margin-left: auto; display: flex; align-items: center; gap: 12px; max-width: 390px; font-size: 13px; line-height: 1.45; color: var(--white); }
+  .sync-btn { flex: none; border: 0; background: var(--white); color: var(--on-sky); border-radius: var(--cut); padding: 6px 14px; font-size: 13.5px; font-weight: 600; }
+  .sync-btn:hover { background: var(--sky); }
+  .sync-bar .seen-btn { flex: none; }
 
-  header .eyebrow {
-    font-size: 13px; letter-spacing: .12em; color: var(--accent);
-    font-weight: 700; text-transform: uppercase;
-  }
-  header h1 { font-size: 28px; margin-top: 4px; letter-spacing: -0.02em; }
-  header .period { color: var(--ink-soft); margin-top: 6px; font-size: 15px; }
-  /* 2026-12-18 MJ: "업데이트한 시각도 상위 오른쪽에 작게". 지금 보는 탭의 자료가 언제 모였는지. */
-  header { position: relative; }
-  header .updated {
-    position: absolute; top: 0; right: 0; color: var(--ink-faint); font-size: 11.5px;
-    text-align: right; line-height: 1.4; max-width: 46%;
-  }
-  .sync-bar {
-    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
-    margin-top: 8px; font-size: 13px; color: var(--ink-soft);
-  }
-  .sync-bar[hidden] { display: none; }
-  .sync-btn {
-    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
-    color: #191600; background: #fee500; border: none; border-radius: 8px; padding: 6px 12px;
-  }
+  /* 천: 줄 하나가 하루 */
+  #cloth { height: 116px; }
+  .days { position: absolute; inset: 0; }
+  .days button { position: absolute; top: 0; bottom: 0; border: 0; background: none; padding: 0; display: flex; align-items: flex-end; justify-content: center; font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .days button:disabled { cursor: default; color: var(--ink-3); opacity: .55; }
+  .days button span { padding: 0 5px; border-radius: 8px; white-space: nowrap; }
+  .days button:not(:disabled):hover span { background: var(--sky-2); color: var(--ink); }
+  .days button[aria-pressed="true"] span { background: var(--green); color: var(--white); font-weight: 600; }
 
-  .sample-banner {
-    margin-top: 16px; padding: 10px 14px; border-radius: 10px;
-    background: var(--accent-soft); color: var(--accent);
-    font-size: 13.5px; display: none;
-  }
+  .tabs { display: flex; gap: 6px; margin: 20px 0 0 -10px; }
+  .tab { position: relative; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 5px 18px 5px 8px; border-radius: var(--cut); font-size: 17px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .tab .mark { width: 42px; height: 42px; }
+  .tab:hover { background: var(--sky-2); }
+  .tab[aria-selected="true"] { background: var(--sky); color: var(--on-sky); }
+  .tab .dot { padding: 0 7px; border-radius: 10px; background: var(--new); color: var(--on-new); font-size: 12.5px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .desk { margin-top: 26px; }
+  .tools { display: grid; gap: 10px; align-content: start; }
+  .quick { display: grid; gap: 8px; }
+  .quick .fresh-btn { padding: 8px 14px; font-size: 14.5px; font-weight: 600; }
+  .seoul { background: var(--green); color: var(--white); border-radius: 20px 26px 18px 24px / 22px 18px 24px 20px; padding: 16px 14px 12px; }
+  .seoul canvas { display: block; width: 100%; touch-action: manipulation; }
+  .seoul figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; }
+  .fold { display: grid; gap: 10px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .kinds button { display: grid; justify-items: center; gap: 0; padding: 7px 2px 6px; border: 0; background: none; border-radius: var(--cut); font-size: 13.5px; line-height: 1.35; font-weight: 600; }
+  .kinds .mark { width: 46px; height: 46px; margin-bottom: 3px; }
+  .kinds .n { font-size: 12px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .kinds button:hover:not(:disabled) { background: var(--sky-2); }
+  .kinds button[aria-pressed="true"] { background: var(--sky); color: var(--on-sky); }
+  .kinds button[aria-pressed="true"] .n { color: var(--on-sky); }
+  .kinds button:disabled { opacity: .35; cursor: default; }
+  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .filters .wide { grid-column: 1 / -1; }
+  .filters select { font-size: 14px; padding: 7px 10px; }
+  .multi { position: relative; }
+  .multi-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 12px; }
+  .multi-panel { position: absolute; z-index: 20; left: 0; top: calc(100% + 5px); width: max(100%, 230px); max-height: 320px; overflow: auto; background: var(--paper-2); border: 1.5px solid var(--ink-3); border-radius: 14px; padding: 6px; }
+  #bizTypeMulti .multi-panel { left: auto; right: 0; width: 250px; }
+  .multi-panel label { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  .multi-panel label:hover { background: var(--sky-2); }
+  .multi-panel .multi-all { font-weight: 600; border-bottom: 1px solid var(--rule); border-radius: 0; }
+  .multi-panel .cnt { margin-left: auto; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .multi-clear { width: 100%; border: 0; background: none; padding: 8px; font-size: 13.5px; font-weight: 600; color: var(--blue); }
+  .range-row { display: none; grid-column: 1 / -1; align-items: center; gap: 6px; }
+  .range-row.show { display: flex; }
+  .range-row input { padding: 7px 8px; font-size: 13.5px; }
+  .fold-btn { display: none; }
+
+  /* 안내: 무엇을 보고 있는지 */
+  .tab-hint { font-size: 14px; color: var(--ink-2); max-width: 88ch; }
+  .tab-hint.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #changedNote, #blogNote { margin-top: 12px; }
+  .added-note, .health-note { max-width: none; margin-top: 14px; padding: 13px 18px; border-radius: var(--cut); background: var(--sky-2); color: var(--ink); }
+  .health-note { background: var(--down-bg); }
+  .health-note.calm { background: var(--sky-2); }
+  .added-note details { flex: 1 1 100%; }
+  .added-note summary { cursor: pointer; font-weight: 600; }
+  .added-note details p { margin-top: 6px; }
+  .added-note .picks-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 2px; }
+  .health-note ul { margin: 6px 0 0 18px; }
+  .health-note .notice-long b { color: var(--red); }
+  .health-note .notice-long + div { margin-top: 10px; }
+  #reopenAdded { margin-top: 10px; }
+  .sample-banner { display: none; margin-top: 12px; padding: 12px 18px; background: var(--down-bg); border-radius: var(--cut); font-size: 14px; }
   .sample-banner.show { display: block; }
 
-  .tabs {
-    display: flex; gap: 6px; margin-top: 22px;
-    border-bottom: 1px solid var(--line);
-  }
-  .tab {
-    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
-    color: var(--ink-soft); background: none; border: none;
-    padding: 10px 14px; border-bottom: 2px solid transparent;
-    margin-bottom: -1px; display: flex; align-items: center; gap: 6px;
-  }
-  .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
-  .tab .dot {
-    background: var(--accent); color: var(--bg);
-    font-size: 11px; font-weight: 700; border-radius: 999px;
-    padding: 1px 7px; min-width: 20px; text-align: center;
-  }
-  .tab .dot[hidden] { display: none; }
-  .tab-hint {
-    font-size: 12.5px; color: var(--ink-faint); margin-top: 8px;
-  }
-  /* 안내 칸들은 style로 display:flex를 줘서 hidden만으로는 안 사라진다. */
-  .tab-hint[hidden] { display: none !important; }
-  /* '그동안 놓친 곳' 안내. 회색 글씨로 두었더니 눈에 안 띈다는 말을 들어 상자로 띄운다. */
-  .added-note {
-    background: var(--accent-soft); border: 1px solid var(--accent);
-    border-radius: 12px; padding: 10px 12px; color: var(--ink); font-size: 13.5px;
-  }
-  .added-note .chip {
-    font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
-    color: var(--bg); background: var(--accent); border: 1px solid var(--accent);
-    border-radius: 999px; padding: 5px 12px;
-  }
-  .added-note .chip.ghost { color: var(--accent); background: transparent; }
+  .sum { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-top: 20px; }
+  .sum > .stats-toggle { flex: none; margin-top: 12px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 34px; }
+  .stat { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 9px; }
+  .stat .num { font: 400 34px/1 var(--display); }
+  .stat .label { font-size: 14px; color: var(--ink-2); }
+  #statNewBox .num { padding: 3px 11px 5px; border-radius: var(--cut); background: var(--new); color: var(--on-new) !important; }
+  #markSeenBtn { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
+  .stats-toggle { border: 0; background: none; padding: 2px 0; font-size: 13.5px; color: var(--ink-2); }
+  .stats-toggle:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  #onlyKnown, #onlyStrong { border: 1.5px solid var(--rule); background: var(--paper-2); color: var(--ink); padding: 6px 14px; font-size: 14px; font-weight: 600; }
 
-  /* 블로그 탭 안에서만 나오는 하위 탭. 글쓰기는 별도 페이지라 데이터를 안 받는다. */
-  .subtabs { display: flex; gap: 4px; margin-top: 12px; }
-  /* display를 지정하면 브라우저 기본 [hidden]{display:none}을 덮어써서
-     hidden을 붙여도 안 사라진다. 그래서 직접 다시 눌러 준다. */
-  .subtabs[hidden] { display: none; }
-  .subtab {
-    font-size: 13.5px; font-weight: 600; text-decoration: none;
-    color: var(--ink-soft); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px;
-  }
-  .subtab:hover { color: var(--ink); }
-  .subtab[aria-selected="true"] {
-    color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
-  }
+  .heading { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; color: var(--ink-2); }
+  .asof { margin-left: auto; font-size: 13px; color: var(--ink-3); }
+  .asof span + span { margin-left: 10px; }
+  .conds { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+  .conds:empty { display: none; }
+  .conds button { border: 0; border-radius: var(--cut); background: var(--sky); color: var(--on-sky); padding: 4px 12px; font-size: 13.5px; font-weight: 600; }
+  .conds button::after { content: "✕"; margin-left: 7px; font-size: 11px; }
+  .conds button:hover { background: var(--sky-hot); }
+  .conds .all { background: none; color: var(--blue); }
+  .conds .all::after { content: none; }
 
-  .stats-toggle {
-    display: block; margin: 8px 0 0 auto; padding: 2px;
-    font: inherit; font-size: 12.5px; cursor: pointer;
-    color: var(--ink-faint); background: none; border: none;
-  }
-  .stats-toggle .caret { font-size: 10px; }
-  .stats-toggle:hover { color: var(--accent); }
-
-  .stats { display: flex; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
-  .stats[hidden] { display: none; }
-  .stat {
-    flex: 1 1 130px; background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 14px 18px;
-  }
-  .stat .num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-  .stat .label { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
-
-  /* 좁은 화면에서는 요약이 스크롤을 잡아먹지 않도록 한 줄로 눌러 담는다. */
-  @media (max-width: 620px) {
-    .stats { gap: 8px; flex-wrap: nowrap; }
-    .stat { flex: 1 1 0; min-width: 0; padding: 9px 10px; }
-    .stat .num { font-size: 18px; }
-    .stat .label {
-      font-size: 11px; margin-top: 0;
-      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-    .seen-btn { font-size: 11px; padding-top: 2px; }
-  }
-  .fresh-btn {
-    font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
-    color: var(--bg); background: var(--accent); border: 1px solid var(--accent);
-    border-radius: 999px; padding: 9px 18px;
-  }
-  .fresh-btn.on { color: var(--accent); background: var(--accent-soft); }
-  .fresh-btn:disabled { cursor: default; opacity: .45; }
-  .seen-btn {
-    font: inherit; font-size: 12px; cursor: pointer; color: var(--accent);
-    background: none; border: none; padding: 4px 0 0; text-decoration: underline;
-  }
-
-  /* ---- 필터 ---- */
-  .controls { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .control-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-  .field {
-    font: inherit; font-size: 14.5px; color: var(--ink);
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 12px; outline: none;
-  }
-  .field:focus { border-color: var(--accent); }
-  input.field[type="search"] { flex: 1 1 100%; }
-
-  .multi { position: relative; }
-  .multi-btn {
-    font: inherit; font-size: 14.5px; cursor: pointer; color: var(--ink);
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 12px; display: flex; gap: 6px; align-items: center;
-  }
-  .multi-btn:hover { border-color: var(--accent); }
-  .multi-btn.active { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .multi-btn .caret { font-size: 10px; opacity: .6; }
-  .multi-panel {
-    position: absolute; z-index: 20; top: calc(100% + 6px); left: 0;
-    min-width: 230px; max-height: 320px; overflow-y: auto;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 8px; box-shadow: 0 8px 28px rgba(0,0,0,.14);
-  }
-  .multi-panel[hidden] { display: none; }
-  .multi-panel label {
-    display: flex; align-items: center; gap: 8px; padding: 6px 8px;
-    border-radius: 7px; font-size: 14px; cursor: pointer;
-  }
-  .multi-panel label:hover { background: var(--accent-soft); }
-  .multi-panel .multi-all { font-weight: 600; border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; margin-bottom: 4px; }
-  .multi-panel .cnt { margin-left: auto; color: var(--ink-faint); font-size: 12.5px; }
-  .multi-clear {
-    width: 100%; font: inherit; font-size: 13px; cursor: pointer;
-    background: none; border: none; color: var(--accent); padding: 6px;
-    border-top: 1px solid var(--line); margin-top: 4px; text-align: left;
-  }
-
-  .range-row { display: none; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .range-row.show { display: flex; }
-  .range-row .sep { color: var(--ink-faint); }
-
-  .reset-btn {
-    font: inherit; font-size: 13.5px; cursor: pointer; color: var(--ink-soft);
-    background: none; border: none; text-decoration: underline; padding: 4px;
-  }
-
-  .result-count {
-    margin-top: 18px; font-size: 13.5px; color: var(--ink-soft); font-weight: 600;
-  }
-  .result-count:empty { display: none; }
-
-  .day-group { margin-top: 30px; }
-  /* 블로그 탭 맨 위의 오픈 소식 모음. 아래 날짜 묶음과 한눈에 갈리게 테를 두른다. */
-  .pinned-news {
-    padding: 14px 16px 6px; border-radius: var(--radius);
-    border: 1.5px solid var(--accent); background: var(--accent-soft);
-  }
-  .found-by { font-size: 11.5px; color: var(--ink-soft); margin-top: 6px; }
-  .pinned-why { font-size: 12.5px; color: var(--ink-soft); margin: -4px 0 10px; line-height: 1.5; }
-  .day-group h2 {
-    font-size: 15px; color: var(--ink-soft); font-weight: 700;
-    padding-bottom: 8px; border-bottom: 1px solid var(--line);
-    display: flex; align-items: baseline; gap: 8px;
-  }
-  .day-group h2 .count { font-weight: 500; color: var(--ink-faint); font-size: 13px; }
-
-  .card {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 16px 18px; margin-top: 12px;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
-  }
-  .card.is-new { border-color: var(--accent); }
-  .card .name { font-weight: 700; font-size: 16.5px; letter-spacing: -0.01em; }
-  .card .addr { color: var(--ink-soft); font-size: 14px; margin-top: 3px; }
-  .card .detail { color: var(--ink-faint); font-size: 13px; margin-top: 3px; }
+  /* 목록 */
+  #list.wait { opacity: .4; }
+  .day-group { margin-top: 26px; }
+  .day-group h2 { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 10px 0 9px; font: 400 27px/1.25 var(--display); }
+  .day-group h2 .count { margin-left: 6px; font: 400 14px/1 var(--text); color: var(--ink-2); }
+  .pinned-why { font-size: 14px; color: var(--ink-2); max-width: 84ch; padding-bottom: 12px; }
+  .pinned-news { padding: 4px 20px 6px; background: var(--sky-2); border-radius: 22px 28px 20px 26px / 24px 20px 26px 22px; }
+  .pinned-news h2 { position: static; background: none; }
+  .card { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 0 20px; align-items: start; padding: 17px 0 16px; border-top: 1px solid var(--rule); }
+  .card .name { font-size: 18.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .card .addr { margin-top: 1px; font-size: 14.5px; color: var(--ink-2); }
+  .card .detail { font-size: 13.5px; line-height: 23px; color: var(--ink-3); padding-left: 3px; }
   .card .detail:empty { display: none; }
-  .card .meta { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
-  /* 왜 걸린 글인지 짚어 주는 표시.
-     노랑은 수집기가 찾은 말, 파랑은 내가 검색창에 친 말이다. */
-  mark.hit-why {
-    background: var(--accent-soft); color: var(--accent);
-    font-weight: 700; padding: 0 2px; border-radius: 3px;
-  }
-  mark.hit-mine {
-    background: #cfe4ff; color: #12457e;
-    font-weight: 700; padding: 0 2px; border-radius: 3px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) mark.hit-mine { background: #1d3b5c; color: #bcd9ff; }
-  }
-  :root[data-theme="dark"] mark.hit-mine { background: #1d3b5c; color: #bcd9ff; }
-  .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-  .badge.rest { background: var(--badge-rest); color: var(--badge-rest-ink); }
-  .badge.general { background: var(--badge-general); color: var(--badge-general-ink); }
-  .badge.plain { background: var(--accent-soft); color: var(--accent); }
-  .badge.new { background: var(--accent); color: var(--bg); letter-spacing: .04em; }
-  .badge.change {
-    background: transparent; color: var(--ink-soft);
-    border: 1px dashed var(--line);
-  }
-  .badge.mapped {
-    background: var(--accent-soft); color: var(--accent);
-    border: 1px solid var(--accent); text-decoration: none;
-  }
-  /* 원본이 비었다가 나중에 되찾은 곳. 놓쳤던 곳이라 눈에 띄게 둔다. */
-  .badge.recovered {
-    background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn);
-  }
-  /* 수집 경고. 서비스를 내기 전이라도 자료에 빈칸이 있으면 숨기지 않고 알린다. */
-  .health-note {
-    background: var(--warn-soft); border: 1px solid var(--warn); color: var(--ink);
-    border-radius: 12px; padding: 10px 12px; font-size: 13.5px;
-  }
-  .health-note b { color: var(--warn); }
-  .health-note ul { margin: 6px 0 0; padding-left: 18px; }
-  .health-note .notice-long { padding: 6px 0 4px; }
-  .health-note .notice-long + div { margin-top: 8px; border-top: 1px dashed var(--line, #ddd); padding-top: 8px; }
-  /* 상호가 바뀐 것은 그 자리에 다른 가게가 들어왔다는 뜻이라 가장 중요하다. */
-  .badge.change.strong {
-    background: var(--accent); color: var(--bg); border-color: var(--accent);
-  }
-  .card.renamed { border-color: var(--accent); border-left-width: 3px; }
-  .card .was {
-    margin-top: 3px; font-size: 12.5px; color: var(--accent);
-    text-decoration: line-through; opacity: .85;
-  }
-  .card .map-link {
-    flex-shrink: 0; font-size: 13px; text-decoration: none; color: var(--accent);
-    border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
-    white-space: nowrap;
-  }
-  .card .map-link:hover { background: var(--accent-soft); }
-  .blog-card .blog-title {
-    display: block; color: var(--ink); text-decoration: none;
-  }
-  .blog-card .blog-title:hover { color: var(--accent); }
-  .blog-card .blog-desc {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .hide-btn { font: inherit; cursor: pointer; background: var(--surface); }
-
-  .card .actions {
-    flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; align-items: stretch;
-  }
-
-  .copy-btn {
-    font: inherit; font-size: 12px; line-height: 1; cursor: pointer;
-    background: none; border: none; padding: 3px 5px; border-radius: 6px;
-    color: var(--ink-faint); opacity: .65;
-  }
-  .copy-btn:hover { opacity: 1; background: var(--accent-soft); }
-  .copy-btn.done { opacity: 1; color: var(--accent); }
-  .name-copy { margin-left: 6px; vertical-align: middle; }
-
+  .card .was { font-size: 14px; color: var(--ink-2); }
+  .card.renamed .was { color: var(--blue); font-weight: 600; }
+  .card .meta { display: flex; flex-wrap: wrap; gap: 5px 6px; margin-top: 8px; }
+  .badge { padding: 0 8px; border: 1px solid var(--rule); border-radius: 8px 10px 7px 9px; font-size: 12.5px; line-height: 21px; color: var(--ink-2); }
+  .badge.new { border-color: var(--new); background: var(--new); color: var(--on-new); font-weight: 600; }
+  .badge.change { border-color: var(--sky-2); background: var(--sky-2); color: var(--ink); }
+  .badge.change.strong { border-color: var(--sky); background: var(--sky); color: var(--on-sky); font-weight: 600; }
+  .badge.recovered { border-style: dashed; border-color: var(--ink-3); }
+  .badge.mapped { border-color: var(--ok); color: var(--ok); font-weight: 600; text-decoration: none; }
+  .badge.mapped:hover { background: var(--ok-bg); }
+  .card .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 14px; width: 172px; }
+  .card .pick { flex: 1 1 100%; }
+  .desk .map-link { border: 0; background: none; padding: 3px 0; font-size: 13.5px; color: var(--ink-2); }
+  .desk .map-link:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
+  .blog-card .blog-title { display: block; text-decoration: none; }
+  .blog-card .blog-title:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .blog-card .blog-desc { max-width: 76ch; }
+  .found-by { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+  mark { background: none; color: inherit; }
+  mark.hit-why { background: linear-gradient(transparent 62%, var(--sky-2) 62%); }
+  mark.hit-mine { background: var(--new); color: var(--on-new); border-radius: 4px; padding: 0 2px; }
+  .copy-btn { border: 0; background: none; padding: 0 5px; font-size: 14px; opacity: .55; }
+  .copy-btn:hover { opacity: 1; }
+  .copy-btn.done { color: var(--ok); opacity: 1; font-weight: 600; }
+  .name-copy { margin-left: 3px; }
   .insta { position: relative; }
-  .insta-btn {
-    font: inherit; width: 100%; cursor: pointer; background: var(--surface);
-    display: flex; justify-content: center; gap: 4px; align-items: center;
-  }
-  /* 네이버에 등록된 확실한 계정. 추측 목록과 구분되게 진하게 둔다. */
-  .insta-official {
-    display: block; text-align: center;
-    background: var(--accent); color: var(--bg); border-color: var(--accent);
-    max-width: 150px; overflow: hidden; text-overflow: ellipsis;
-  }
-  .insta-official:hover { background: var(--accent); opacity: .88; }
-  .insta-panel {
-    position: absolute; z-index: 30; right: 0; top: calc(100% + 6px);
-    min-width: 240px; max-width: min(340px, 78vw);
-    max-height: 340px; overflow-y: auto;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 6px; box-shadow: 0 8px 28px rgba(0,0,0,.16);
-  }
-  .insta-panel[hidden] { display: none; }
-  .insta-row {
-    display: flex; align-items: center; gap: 6px;
-    padding: 2px 4px 2px 5px; border-radius: 7px;
-  }
-  .insta-row:hover { background: var(--accent-soft); }
-  .insta-row a {
-    flex: 1; min-width: 0; padding: 5px 0; font-size: 13.5px;
-    color: var(--ink); text-decoration: none;
-    /* 아이디는 끝까지 보여야 한다. 길면 줄을 바꿔서라도 다 드러낸다. */
-    white-space: normal; overflow-wrap: anywhere; line-height: 1.35;
-  }
-  .insta-row:hover a { color: var(--accent); }
-  .insta-row .note {
-    flex-shrink: 0; font-size: 10.5px; color: var(--ink-faint);
-  }
-  .insta-note {
-    font-size: 11.5px; color: var(--ink-faint); padding: 6px 9px 2px;
-    border-top: 1px solid var(--line); margin-top: 4px;
-  }
+  .desk .insta-official { max-width: 172px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--blue); font-weight: 600; }
+  .insta-panel { position: absolute; z-index: 20; right: 0; top: calc(100% + 5px); width: 310px; max-width: calc(100vw - 32px); max-height: 380px; overflow: auto; background: var(--paper-2); border: 1.5px solid var(--ink-3); border-radius: 14px; padding: 8px; }
+  .insta-row { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; font-size: 14px; }
+  .insta-row:hover { background: var(--sky-2); }
+  .insta-row a { font-weight: 600; text-decoration: none; }
+  .insta-row .note { margin-left: auto; font-size: 12.5px; color: var(--ink-3); text-align: right; }
+  .insta-note { padding: 6px 8px 2px; font-size: 12.5px; color: var(--ink-3); }
 
-  .pager {
-    display: flex; gap: 6px; justify-content: center; align-items: center;
-    margin-top: 28px; flex-wrap: wrap;
-  }
-  .pager[hidden] { display: none; }
-  .pager button {
-    font: inherit; font-size: 14px; cursor: pointer; min-width: 38px;
-    color: var(--ink); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
-  }
-  .pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  .pager button[aria-current="page"] {
-    background: var(--accent); border-color: var(--accent);
-    color: var(--bg); font-weight: 700;
-  }
-  .pager button:disabled { opacity: .35; cursor: default; }
-  .pager .gap { color: var(--ink-faint); padding: 0 2px; }
-
-  .empty {
-    margin-top: 40px; text-align: center; color: var(--ink-faint); font-size: 15px;
-    display: none;
-  }
+  .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin-top: 34px; }
+  .pager button { min-width: 40px; height: 40px; border: 0; background: none; border-radius: var(--cut); font-size: 15px; font-weight: 600; }
+  .pager button:hover:not(:disabled) { background: var(--sky-2); }
+  .pager button[aria-current="page"] { background: var(--sky); color: var(--on-sky); }
+  .pager button:disabled { opacity: .3; cursor: default; }
+  .pager .gap { align-self: center; padding: 0 4px; color: var(--ink-3); }
+  .empty { display: none; padding: 54px 0; text-align: center; color: var(--ink-2); }
   .empty.show { display: block; }
 
-  footer {
-    margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line);
-    font-size: 12.5px; color: var(--ink-faint);
+  /* 가볼 곳 */
+  body.picking .tabs, body.picking .desk, body.picking .days { display: none; }
+  body.picking #cloth { height: 46px; }
+  .picks h2.title { margin-top: 26px; font: 400 38px/1.2 var(--display); }
+  .picks .lead { margin-top: 6px; color: var(--ink-2); max-width: 74ch; }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .steps .chip { padding: 7px 16px; font-size: 15px; font-weight: 600; }
+  .picks .undo { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+  .picks-desk { margin-top: 24px; }
+  .picks-desk .day-group:first-child { margin-top: -6px; }
+  .picks .blank { padding: 44px 0 30px; color: var(--ink-2); }
+  .picks .blank .mark { width: 84px; height: 84px; margin-bottom: 14px; }
+  .picks .blank .btn { margin-top: 14px; }
+  .picks .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 236px; }
+  .picks .actions .btn { padding: 6.5px 14px; font-size: 14px; line-height: 1.5; text-align: center; text-decoration: none; }
+
+  @media (min-width: 1000px) {
+    .desk, .picks-desk { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 0 52px; align-items: start; }
+    .main, .picks-main { min-width: 0; }
   }
-  footer p + p { margin-top: 4px; }
+  @media (min-width: 1000px) {
+    .tools { position: sticky; top: min(18px, calc(100vh - var(--tall, 0px) - 24px)); }
+    .picks-desk .seoul { position: sticky; top: 18px; }
+  }
+  @media (max-width: 999px) {
+    .quick { grid-template-columns: 1fr 1fr; }
+    .fold-btn { display: block; }
+    .fold { display: none; }
+    .fold.open { display: grid; }
+    .kinds { grid-template-columns: repeat(5, 1fr); }
+    .main { margin-top: 20px; }
+    .picks-desk .seoul { max-width: 420px; margin: 20px 0 30px; }
+  }
+  @media (max-width: 760px) {
+    #cloth { height: 92px; }
+    .days button { font-size: 11px; line-height: 18px; }
+    .days button span { padding: 0 3px; }
+    .sync-bar { display: contents; }
+    .sync-bar > button { margin-left: auto; }
+    #syncNote { order: 4; flex: 1 1 100%; font-size: 12.5px; line-height: 1.4; }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin: 14px -8px 0; }
+    .tab { flex-direction: column; gap: 1px; padding: 6px 2px 7px; font-size: 13px; }
+    .tab .dot { position: absolute; top: 2px; right: 4px; font-size: 11.5px; line-height: 18px; padding: 0 6px; }
+    .desk { margin-top: 18px; }
+    .quick .fresh-btn { padding: 8px 6px; font-size: 13px; }
+    .sum { position: relative; min-height: 30px; }
+    .sum > .stats-toggle { position: absolute; right: 0; top: 0; margin: 0; }
+    .stats { gap: 10px 16px; }
+    .stat { column-gap: 6px; }
+    #statNewBox { flex: 1 1 100%; justify-content: start; }
+    .stat .num { font-size: 26px; }
+    .stat .label { font-size: 13px; }
+    .asof { margin-left: 0; flex: 1 1 100%; }
+    .day-group h2 { font-size: 23px; }
+    .card { grid-template-columns: 52px minmax(0, 1fr); gap: 0 14px; padding: 15px 0; }
+    .card .seal, .card .seal .mark { width: 52px; height: 46px; }
+    .card .seal .ring { width: 60px; height: 58px; left: -4px; top: -6px; }
+    .card .name { font-size: 17px; }
+    .card .actions { grid-column: 2; justify-content: flex-start; align-items: center; gap: 4px 16px; width: auto; margin-top: 9px; }
+    .card .pick { flex: none; }
+    .picks .actions { display: flex; gap: 6px; grid-column: 1 / -1; }
+    .picks .actions .btn { padding: 6.5px 10px; }
+    .insta-panel { right: auto; left: 0; }
+    .pinned-news { margin-left: -8px; margin-right: -8px; padding: 2px 12px 4px; }
+  }
 </style>
 <!-- 기기끼리 본 기록을 맞추는 로그인. 일진일기와 같은 Supabase·카카오 로그인을 쓴다. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="iljin/config.js"></script>
+<script src="assets/radar.js?v=20261225"></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="eyebrow">SEOUL NEW OPENINGS</div>
-    <h1>서울 신상 레이더 🍽️</h1>
-    <div class="period" id="period"></div>
-    <div class="updated" id="updated"></div>
+<header class="hero">
+  <div class="top">
+    <h1><a class="brand" href="./">서울 신상 레이더</a></h1>
+    <nav class="rooms" aria-label="메뉴">
+      <a href="./" id="navFind" aria-current="page">신상 찾기</a>
+      <a href="#picks" id="navPicks">가볼 곳<span class="n" data-picks hidden></span></a>
+      <a href="write.html">글쓰기</a>
+      <a href="ranks.html">순위</a>
+      <a href="analysis.html">분석</a>
+    </nav>
     <div class="sync-bar" id="syncBar" hidden>
       <span id="syncNote"></span>
       <button type="button" class="sync-btn" id="syncLogin" hidden>카카오로 로그인</button>
       <button type="button" class="seen-btn" id="syncOut" hidden>로그아웃</button>
     </div>
-    <div class="sample-banner" id="sampleBanner">
-      ⚠️ 지금 보고 있는 것은 샘플 데이터입니다. 수집 파이프라인이 연결되면 실제 인허가 데이터로 교체됩니다.
-    </div>
-  </header>
+  </div>
+  <div class="stage" id="stage"></div>
+</header>
+<!-- 줄무늬 천: 줄 하나가 하루, 굵기가 그날 가게 수. 노란 줄에는 아직 안 본 가게가 있다. -->
+<div class="cloth" id="cloth">
+  <svg id="weave" aria-hidden="true" focusable="false"></svg>
+  <div class="days" id="days" role="group" aria-label="날짜로 골라 보기"></div>
+</div>
+
+<div class="wrap">
+  <div class="sample-banner" id="sampleBanner">
+    지금 보고 있는 것은 샘플 데이터입니다. 수집 파이프라인이 연결되면 실제 인허가 데이터로 교체됩니다.
+  </div>
 
   <div class="tabs" role="tablist">
-    <button type="button" class="tab" id="tabOpened" role="tab" aria-selected="true">
-      신규 오픈 <span class="dot" id="dotOpened" hidden></span>
-    </button>
-    <button type="button" class="tab" id="tabChanged" role="tab" aria-selected="false">
-      간판 교체 <span class="dot" id="dotChanged" hidden></span>
-    </button>
-    <button type="button" class="tab" id="tabMap" role="tab" aria-selected="false">
-      지도 신상 <span class="dot" id="dotMap" hidden></span>
-    </button>
-    <button type="button" class="tab" id="tabBlog" role="tab" aria-selected="false">
-      블로그 <span class="dot" id="dotBlog" hidden></span>
-    </button>
-    <button type="button" class="tab" id="tabInsta" role="tab" aria-selected="false">
-      인스타 <span class="dot" id="dotInsta" hidden></span>
-    </button>
-  </div>
-  <div class="subtabs" id="subtabs" hidden>
-    <span class="subtab" aria-selected="true">웹검색</span>
-    <a class="subtab" href="write.html" aria-selected="false">글쓰기</a>
-    <a class="subtab" href="ranks.html" aria-selected="false">순위</a>
-    <a class="subtab" href="analysis.html" aria-selected="false">분석</a>
-  </div>
-  <div class="tab-hint" id="tabHint"></div>
-  <div class="tab-hint" id="changedNote" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button type="button" class="stats-toggle" id="onlyKnown" style="margin:0"></button>
-    <span id="changedWhy"></span>
-  </div>
-  <!-- 새 목록을 모으기 시작한 직후에만 뜨는 안내. 내용은 ADDITIONS를 보고 그린다. -->
-  <div class="tab-hint added-note" id="addedNote" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
-  <!-- '다 봤어요'를 잘못 눌렀을 때 되돌리는 길. 안내 기간(30일) 안에만 보인다. -->
-  <button type="button" class="seen-btn" id="reopenAdded" hidden></button>
-  <!-- 밤 수집에서 빈칸·멈춤을 찾으면 뜨는 경고. 내용은 data/health.json을 보고 그린다. -->
-  <div class="tab-hint health-note" id="healthNote" hidden></div>
-  <!-- 원본이 비었다가 나중에 되찾은 가게 안내. '그동안 놓친 곳' 안내와 같은 꼴이다. -->
-  <div class="tab-hint added-note" id="recoveredNote" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
-  <div class="tab-hint" id="blogNote" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-    <button type="button" class="stats-toggle" id="onlyStrong" style="margin:0"></button>
-    <span id="blogWhy"></span>
+    <button type="button" class="tab" id="tabOpened" role="tab" aria-selected="true" data-icon="door">신규 오픈<span class="dot" id="dotOpened" hidden></span></button>
+    <button type="button" class="tab" id="tabChanged" role="tab" aria-selected="false" data-icon="sign">간판 교체<span class="dot" id="dotChanged" hidden></span></button>
+    <button type="button" class="tab" id="tabMap" role="tab" aria-selected="false" data-icon="pin">지도 신상<span class="dot" id="dotMap" hidden></span></button>
+    <button type="button" class="tab" id="tabBlog" role="tab" aria-selected="false" data-icon="page">블로그<span class="dot" id="dotBlog" hidden></span></button>
+    <button type="button" class="tab" id="tabInsta" role="tab" aria-selected="false" data-icon="lens">인스타<span class="dot" id="dotInsta" hidden></span></button>
   </div>
 
-  <button type="button" class="stats-toggle" id="statsToggle" aria-expanded="true">
-    <span id="statsToggleText">요약 숨기기</span> <span class="caret">▴</span>
-  </button>
-  <div class="stats" id="stats">
-    <div class="stat" id="statNewBox" hidden>
-      <div class="num" id="statNew" style="color:var(--accent)">–</div>
-      <div class="label" id="statNewLabel">새로 추가</div>
-      <button type="button" class="seen-btn" id="markSeenBtn"
-              title="목록은 그대로 두고 NEW 표시만 지웁니다">모두 확인함</button>
+  <div class="desk" id="desk">
+    <aside class="tools" id="tools" aria-label="골라 보기">
+      <input type="search" id="search" class="field" placeholder="상호명 · 주소 검색" aria-label="상호명이나 주소로 검색">
+      <div class="quick">
+        <!-- 이미 본 날짜를 건너뛰면 늦게 끼어든 가게를 놓친다. 그래서 눈에 띄는 버튼으로 둔다. -->
+        <button type="button" class="fresh-btn" id="onlyFreshBtn"
+                data-late="이미 지나간 날짜 칸에 나중에 끼어든 가게만 모아요(최근 90일). ‘모두 확인함’을 누르면 그 뒤에 끼어든 것만 남아요."></button>
+        <!-- 신고하고 한 달 뒤에 여는 가게가 있다(세이메이). 지도에 올라온 날을 오픈 신호로 쓴다. -->
+        <button type="button" class="fresh-btn" id="onlyMappedBtn" hidden
+                title="신고만 해 두었다가 이제 네이버 '새로 오픈'이나 카카오맵에 올라온 가게입니다. 실제로 문을 열었다는 신호예요."></button>
+      </div>
+      <button type="button" class="chip fold-btn" id="foldBtn" aria-expanded="false" aria-controls="fold">지도와 조건으로 고르기 <span class="caret">▾</span></button>
+      <div class="fold" id="fold">
+        <figure class="seoul" id="mapBox"><div id="seoul"></div>
+          <figcaption>획 하나가 가게 한 곳, 노란 점은 새로 든 곳이에요. 구를 누르면 그 구만 봐요.</figcaption></figure>
+        <div class="kinds" id="kinds" role="group" aria-label="가게 종류로 고르기"></div>
+        <div class="filters">
+          <div class="multi" id="districtMulti"></div>
+          <div class="multi" id="bizTypeMulti"></div>
+          <select id="categoryFilter" class="field wide" aria-label="구분">
+            <option value="">전체 구분</option>
+            <option value="휴게음식점">휴게음식점</option>
+            <option value="일반음식점">일반음식점</option>
+            <option value="제과점영업">제과점(빵집)</option>
+            <option value="즉석판매제조가공업">즉석판매제조가공(로스팅·수제청·디저트·반찬 등)</option>
+            <option value="small">면적이 작게 적힌 곳 (10㎡ 미만 · 다시 보기)</option>
+            <option value="recovered">놓쳤다가 되찾은 곳 · 전국 자료에만 있는 곳</option>
+          </select>
+          <select id="monthFilter" class="field" aria-label="기간"><option value="">전체 기간</option></select>
+          <button type="button" class="multi-btn" id="rangeToggle">기간검색 <span class="caret">▾</span></button>
+          <div class="range-row" id="rangeRow">
+            <input type="date" id="fromDate" class="field" aria-label="시작일">
+            <span class="sep">~</span>
+            <input type="date" id="toDate" class="field" aria-label="끝일">
+          </div>
+          <button type="button" class="reset-btn wide" id="resetBtn">필터 초기화</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <p class="tab-hint" id="tabHint"></p>
+      <button type="button" class="seen-btn" id="hintMore" hidden>설명 더 보기</button>
+      <div class="tab-hint" id="changedNote" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="stats-toggle" id="onlyKnown" style="margin:0"></button>
+        <span id="changedWhy"></span>
+      </div>
+      <!-- 새 목록을 모으기 시작한 직후에만 뜨는 안내. 내용은 ADDITIONS를 보고 그린다. -->
+      <div class="tab-hint added-note" id="addedNote" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
+      <!-- '다 봤어요'를 잘못 눌렀을 때 되돌리는 길. 안내 기간(30일) 안에만 보인다. -->
+      <button type="button" class="seen-btn" id="reopenAdded" hidden></button>
+      <!-- 밤 수집에서 빈칸·멈춤을 찾으면 뜨는 경고. 내용은 data/health.json을 보고 그린다. -->
+      <div class="tab-hint health-note" id="healthNote" hidden></div>
+      <!-- 원본이 비었다가 나중에 되찾은 가게 안내. '그동안 놓친 곳' 안내와 같은 꼴이다. -->
+      <div class="tab-hint added-note" id="recoveredNote" hidden style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
+      <div class="tab-hint" id="blogNote" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="stats-toggle" id="onlyStrong" style="margin:0"></button>
+        <span id="blogWhy"></span>
+      </div>
+
+      <div class="sum">
+        <div class="stats" id="stats">
+          <div class="stat" id="statNewBox" hidden>
+            <div class="num" id="statNew">–</div>
+            <div class="label" id="statNewLabel">새로 추가</div>
+            <button type="button" class="seen-btn" id="markSeenBtn"
+                    title="목록은 그대로 두고 NEW 표시만 지웁니다">모두 확인함</button>
+          </div>
+          <div class="stat"><div class="num" id="statTotal">–</div><div class="label">신규 음식점</div></div>
+          <div class="stat"><div class="num" id="statDistricts">–</div><div class="label">지역(구)</div></div>
+          <div class="stat"><div class="num" id="statBiz">–</div><div class="label">업종</div></div>
+        </div>
+        <button type="button" class="stats-toggle" id="statsToggle" aria-expanded="true">
+          <span id="statsToggleText">요약 숨기기</span> <span class="caret">▴</span>
+        </button>
+      </div>
+
+      <div class="heading">
+        <div class="result-count" id="resultCount" aria-live="polite"></div>
+        <div class="asof"><span id="period"></span><span id="updated"></span></div>
+        <div class="conds" id="conds"></div>
+      </div>
+      <main id="list"></main>
+      <nav class="pager" id="pager" aria-label="페이지"></nav>
+      <div class="empty" id="empty">조건에 맞는 곳이 없어요.</div>
     </div>
-    <div class="stat"><div class="num" id="statTotal">–</div><div class="label">신규 음식점</div></div>
-    <div class="stat"><div class="num" id="statDistricts">–</div><div class="label">지역(구)</div></div>
-    <div class="stat"><div class="num" id="statBiz">–</div><div class="label">업종</div></div>
   </div>
 
-  <div class="controls">
-    <!-- 이미 본 날짜를 건너뛰면 늦게 끼어든 가게를 놓친다. 그래서 눈에 띄는 버튼으로 둔다. -->
-    <div class="control-row">
-      <button type="button" class="fresh-btn" id="onlyFreshBtn"
-              title="이미 지나간 날짜 칸에 나중에 끼어든 가게만 모읍니다(최근 90일). 모두 확인함을 누르면 그 뒤에 끼어든 것만 남습니다."></button>
-      <!-- 신고하고 한 달 뒤에 여는 가게가 있다(세이메이). 지도에 올라온 날을 오픈 신호로 쓴다. -->
-      <button type="button" class="fresh-btn" id="onlyMappedBtn" hidden
-              title="신고만 해 두었다가 이제 네이버 '새로 오픈'이나 카카오맵에 올라온 가게입니다. 실제로 문을 열었다는 신호예요."></button>
+  <section class="picks" id="picksView" aria-label="가볼 곳" hidden>
+    <h2 class="title">가볼 곳</h2>
+    <p class="lead">목록에서 ‘가볼 곳’을 누른 가게를 모아 둬요. 다녀온 뒤에는 글쓰기로 넘기면 이름과 동네가 미리 채워져요.</p>
+    <div class="steps" id="pickSteps"></div>
+    <div class="undo" id="pickUndo" hidden></div>
+    <div class="picks-desk">
+      <figure class="seoul" id="picksMapBox"><div id="picksMap"></div>
+        <figcaption>노란 점이 골라 둔 가게예요.</figcaption></figure>
+      <div class="picks-main" id="picksList"></div>
     </div>
-    <div class="control-row">
-      <input type="search" id="search" class="field" placeholder="상호명 · 주소 검색">
-    </div>
-    <div class="control-row">
-      <div class="multi" id="districtMulti"></div>
-      <div class="multi" id="bizTypeMulti"></div>
-      <select id="categoryFilter" class="field">
-        <option value="">전체 구분</option>
-        <option value="휴게음식점">휴게음식점</option>
-        <option value="일반음식점">일반음식점</option>
-        <option value="제과점영업">제과점(빵집)</option>
-        <option value="즉석판매제조가공업">즉석판매제조가공(로스팅·수제청·디저트·반찬 등)</option>
-        <option value="small">면적이 작게 적힌 곳 (10㎡ 미만 · 다시 보기)</option>
-        <option value="recovered">놓쳤다가 되찾은 곳 · 전국 자료에만 있는 곳</option>
-      </select>
-      <select id="monthFilter" class="field"><option value="">전체 기간</option></select>
-      <button type="button" class="multi-btn" id="rangeToggle">기간검색 <span class="caret">▾</span></button>
-      <button type="button" class="reset-btn" id="resetBtn">필터 초기화</button>
-    </div>
-    <div class="control-row range-row" id="rangeRow">
-      <input type="date" id="fromDate" class="field">
-      <span class="sep">~</span>
-      <input type="date" id="toDate" class="field">
-    </div>
-  </div>
-
-  <div class="result-count" id="resultCount"></div>
-  <main id="list"></main>
-  <nav class="pager" id="pager" aria-label="페이지"></nav>
-  <div class="empty" id="empty">조건에 맞는 곳이 없어요.</div>
+  </section>
 
   <footer>
     <p>데이터 출처: 서울 열린데이터광장 — 휴게음식점(LOCALDATA_072405) · 일반음식점(LOCALDATA_072404) ·
@@ -597,6 +454,8 @@ let activeTab = "opened";
 // 간판 교체 탭에서 '바뀐 내용 아는 것만' 볼지. 탭을 옮기면 풀린다.
 let onlyKnownChanges = false;
 let onlyFresh = false;
+let picking = false;                 // '가볼 곳'을 보고 있는지
+let listOpen = false;                // 목록 탭을 한 번이라도 열었는지
 const GAP_DAYS = "gap-days";          // recoveredBatch에 넣으면 자료가 비었던 날 신고한(간판 교체: 바뀐) 곳만 본다
 const NATIONAL_ONLY = "national-only";  // recoveredBatch에 넣으면 전국 자료에만 있는 곳(되찾은 곳 빼고)만 본다
 let recoveredBatch = "";             // '되찾은 곳' 안내에서 고른 날(그날 되찾은 것만)
@@ -667,7 +526,7 @@ function isOpeningNews(p) {
 }
 const tab = () => TABS[activeTab];
 let today = null;
-const selected = { district: new Set(), bizType: new Set() };
+const selected = { district: new Set(), bizType: new Set(), kind: new Set() };
 
 const $ = id => document.getElementById(id);
 
@@ -1366,7 +1225,7 @@ function detailLine(place) {
       + (area < SMALL_AREA ? " — 일부만 신고한 듯, 실제 매장은 더 넓을 수 있어요" : ""));
   }
   if (place.phone) bits.push(place.phone);
-  return bits.join("  ·  ");
+  return bits.join(", ");
 }
 
 /* 이 방문자가 이 탭을 지난번에 봤을 때와 달라진 건인지.
@@ -1374,8 +1233,8 @@ function detailLine(place) {
  * 목록은 원본이 바뀐 날짜순으로 늘어놓는다. 그런데 처음 등장한 날로만 따지면,
  * 이미 있던 건이 다시 수정되어 위로 올라와도 NEW가 안 붙어 순서와 어긋나 보인다.
  * 그래서 '마지막으로 달라진 날'을 쓴다. */
-function isNewToVisitor(place) {
-  const base = tab().baseline;
+const isNewToVisitor = place => isNewSince(place, tab().baseline);
+function isNewSince(place, base) {
   // 신고만 해 두었던 가게가 나중에 지도에 올라오면 그날 다시 NEW로 띄운다.
   const seen = place.updatedSeen || place.firstSeen;
   const when = place.mapSeen && place.mapSeen > (seen || "") ? place.mapSeen : seen;
@@ -1435,19 +1294,35 @@ function resolveBaseline(t) {
   return lastDay;
 }
 
-/** 아직 열지 않은 탭에 몇 건이 쌓였는지. 목록을 받지 않고 집계만으로 센다. */
-function pendingCount(t, firstSeenCounts) {
-  let base;
+/** 지금 이 탭을 열면 잡힐 기준일. 여는 것이 아니라 엿보는 것이라 저장하지 않는다. */
+function peekBaseline(t) {
+  if (t.baseline !== null) return t.baseline;
   try {
-    // 한 번도 안 연 탭이면 사이트를 쓰기 시작한 날이 기준이 된다.
-    base = localStorage.getItem(t.lastDayKey)
-      ? localStorage.getItem(t.baselineKey)
-      : siteFirstVisit();
-  } catch (e) { return 0; }
-  if (!base) return 0;
-  return Object.entries(firstSeenCounts || {})
-    .filter(([day]) => day > base)
-    .reduce((sum, [, n]) => sum + n, 0);
+    const lastDay = localStorage.getItem(t.lastDayKey);
+    if (!lastDay) return siteFirstVisit();
+    return lastDay === today ? localStorage.getItem(t.baselineKey) : lastDay;
+  } catch (e) { return null; }
+}
+
+/* 탭 이름 옆의 노란 수: 지난번에 본 뒤로 새로 든 것. 오늘 이미 연 탭에는 붙이지 않는다.
+   간판 교체는 목록이 커서 받지 않고, 신규 오픈 자료에 같이 실린 날짜별 집계로 센다. */
+let changedByDay = {};
+function drawDots() {
+  Object.entries(TABS).forEach(([key, t]) => {
+    let opened = t.baseline !== null, n = 0;
+    try { opened = opened || localStorage.getItem(t.lastDayKey) === today; } catch (e) { opened = true; }
+    if (!opened) {
+      const base = peekBaseline(t);
+      if (base && t.places) n = t.places.filter(p => isNewSince(p, base)).length;
+      else if (base && key === "changed") {
+        n = Object.entries(changedByDay).filter(([day]) => day > base).reduce((sum, [, c]) => sum + c, 0);
+      }
+    }
+    const dot = $(t.dotId);
+    dot.hidden = !n;
+    dot.textContent = n.toLocaleString("ko-KR");
+    dot.title = `지난번에 본 뒤로 새로 든 것 ${n.toLocaleString("ko-KR")}`;
+  });
 }
 
 // 사용자가 직접 '다 봤다'고 알릴 때만 기준일을 오늘로 당긴다.
@@ -1630,7 +1505,7 @@ function fillInstaPanel(panel, place) {
   });
   const note = document.createElement("p");
   note.className = "insta-note";
-  note.textContent = "누르면 그 계정으로, 📋는 아이디 복사";
+  note.textContent = "누르면 그 계정으로 가고, 옆 단추는 아이디를 복사해요";
   panel.appendChild(note);
 }
 
@@ -1656,12 +1531,14 @@ async function copyText(text) {
   }
 }
 
+const COPY_ICON = `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M5.6 4.7 5.8 1.7 14 1.9 13.7 11 10.6 11.1M2 4.9 10.4 4.7 10.6 14.2 2.2 14.4Z"/></svg>`;
+
 /** 눌러서 클립보드에 복사하는 버튼. 복사되면 잠깐 표시가 바뀐다. */
 function copyButton(text, extraClass = "") {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = `copy-btn ${extraClass}`.trim();
-  btn.textContent = "📋";
+  btn.innerHTML = COPY_ICON;
   btn.title = "복사";
   btn.setAttribute("aria-label", `${text} 복사`);
   btn.addEventListener("click", async e => {
@@ -1674,7 +1551,7 @@ function copyButton(text, extraClass = "") {
       btn.textContent = "!";  // 클립보드가 막힌 환경
     }
     setTimeout(() => {
-      btn.textContent = "📋";
+      btn.innerHTML = COPY_ICON;
       btn.classList.remove("done");
     }, 1200);
   });
@@ -1697,21 +1574,18 @@ function hidePost(link) {
 }
 
 function blogCard(post) {
-  const card = document.createElement("article");
-  card.className = "card blog-card";
-  card.innerHTML = `
-    <div>
-      <a class="name blog-title" target="_blank" rel="noopener"></a>
-      <div class="addr blog-desc"></div>
-      <div class="meta">
-        <span class="badge plain blogger"></span>
-        <span class="badge plain area"></span>
-      </div>
-    </div>
-    <div class="actions">
-      <a class="map-link" target="_blank" rel="noopener">글 보기 →</a>
-      <button type="button" class="map-link hide-btn">이미 아는 곳</button>
-    </div>`;
+  const insta = post.radar !== undefined;
+  const card = frame(post, "blog-card", `
+    <a class="name blog-title" target="_blank" rel="noopener"></a>
+    <div class="addr blog-desc"></div>
+    <div class="meta">
+      ${isNewToVisitor(post) ? `<span class="badge new">NEW</span>` : ""}
+      <span class="badge blogger"></span>
+      <span class="badge area"></span>
+    </div>`, `
+    <a class="map-link" target="_blank" rel="noopener">글 보기</a>
+    <button type="button" class="map-link hide-btn" title="누르면 이 글을 목록에서 감춰요">이미 아는 곳</button>`,
+    insta ? instaShop(post) : blogShop(post));
   /* 수집기가 어느 검색어로 이 글을 찾았는지 남겨 둔다('연남동 가오픈').
      낱말로 쪼개 짚는다 — 통째로는 글 안에 그대로 있는 일이 드물다.
      예전 자료에는 matched가 없으므로, 없으면 수집기가 쓰는 말로 대신한다. */
@@ -1782,10 +1656,10 @@ function blogCard(post) {
   card.querySelector(".area").textContent = post.area;
   card.querySelector(".area").hidden = !post.area;
   // 인스타 탭: 레이더의 다른 탭에 이미 있는 가게인지
-  if (post.radar !== undefined) {
+  if (insta) {
     const b = document.createElement("span");
-    b.className = post.radar ? "badge plain" : "badge new";
-    b.textContent = post.radar ? `레이더에 있음 · ${post.radar}` : "레이더에 없음";
+    b.className = post.radar ? "badge" : "badge change strong";
+    b.textContent = post.radar ? `레이더에 있음: ${post.radar}` : "레이더에 없음";
     card.querySelector(".meta").appendChild(b);
   }
   // 협찬 글도 버리지 않는다. 초대받아 가오픈 전에 다녀온 글일 수 있어서다.
@@ -1801,7 +1675,7 @@ function blogCard(post) {
   if (post.queries && post.queries.length) {
     const q = document.createElement("div");
     q.className = "found-by";
-    q.textContent = "찾은 검색어 · " + post.queries.join(" / ");
+    q.textContent = "찾은 검색어: " + post.queries.join(" / ");
     card.querySelector(".meta").after(q);
   }
   card.querySelector(".map-link").href = post.link;
@@ -1825,6 +1699,7 @@ function currentFilters() {
 function matchesPost(post, f) {
   const day = post.date || "";
   if (hiddenPosts.has(post.link)) return false;
+  if (selected.kind.size && !f.anyKind && !selected.kind.has(kindOf(post))) return false;
   if (onlyStrongNew && activeTab === "blog" && !isStrongNew(post)) return false;
   if (f.q && !(post.title + post.description).toLowerCase().includes(f.q)) return false;
   if (f.month && !day.startsWith(f.month)) return false;
@@ -1837,7 +1712,7 @@ function matches(place, f, t) {
   /* 신고일이 지난 날짜인데 우리 목록에는 며칠 늦게 들어오는 가게가 있다(원본이 늦게
      올라오거나 주말·연휴가 끼면 사흘~나흘, 드물게 몇 주). 이미 본 날짜를 건너뛰면
      이런 가게를 놓친다. 그래서 신고일과 상관없이 '새로 들어온 것'만 볼 수 있게 한다. */
-  if (onlyFresh && !isUnseenLate(place)) return false;
+  if (onlyFresh && !inFreshBtn(place)) return false;
   if (onlyMapped && !place.mapSeen) return false;
   if (recoveredBatch === NATIONAL_ONLY) { if (!isNationalOnly(place)) return false; }
   else if (recoveredBatch === GAP_DAYS) { if (!gapOf(place)) return false; }
@@ -1851,7 +1726,8 @@ function matches(place, f, t) {
   const day = place[t.dateField] || place.licenseDate;
   if (f.q && !place.name.toLowerCase().includes(f.q) &&
       !place.address.toLowerCase().includes(f.q)) return false;
-  if (selected.district.size && !selected.district.has(place.district)) return false;
+  if (selected.district.size && !f.anyGu && !selected.district.has(place.district)) return false;
+  if (selected.kind.size && !f.anyKind && !selected.kind.has(kindOf(place))) return false;
   if (selected.bizType.size && !selected.bizType.has(place.bizType)) return false;
   // 지도 신상 탭에서는 '구분' 칸이 출처(네이버·카카오·둘 다)를 고른다.
   if (f.category && t.kind === "map") {
@@ -1957,7 +1833,7 @@ function render() {
   const page = filtered.slice(start, start + PAGE_SIZE);
 
   $("resultCount").textContent = filtered.length === 0 ? ""
-    : (pinned.length ? `오픈 소식 ${pinned.length}건 따로 · 나머지 ` : "") +
+    : (pinned.length ? `오픈 소식 ${pinned.length}건은 따로, 나머지 ` : "") +
       `${filtered.length.toLocaleString("ko-KR")}${t.kind === "blog" ? "건" : "곳"} 중 ` +
       `${(start + 1).toLocaleString("ko-KR")}–${(start + page.length).toLocaleString("ko-KR")}`;
 
@@ -1970,19 +1846,20 @@ function render() {
 
   const list = $("list");
   list.innerHTML = "";
+  list.classList.remove("wait");
   const unit = t.kind === "blog" ? "건" : "곳";
 
   if (pinned.length && t.page === 1) {
     const box = document.createElement("section");
     box.className = "day-group pinned-news";
-    box.innerHTML = `<h2>📌 오픈 소식 글 <span class="count">${pinned.length}건</span></h2>
+    box.innerHTML = `<h2>오픈 소식 글 <span class="count">${pinned.length}건</span></h2>
       <div class="pinned-why">제목에 ‘가오픈·오픈날·새로 생긴’ 같은 말이 있는 서울 음식점·카페 글만
       모았습니다. 인허가 자료는 허가 이틀 뒤에야 실리고 가오픈은 그보다 빠르니,
       가게 이름으로 못 찾을 때 여기를 먼저 보세요.</div>`;
     pinned.forEach(p => {
       const card = blogCard(p);
       const badge = document.createElement("span");
-      badge.className = "badge new";
+      badge.className = "badge change strong";
       badge.textContent = "오픈 소식";
       card.querySelector(".meta").prepend(badge);
       box.appendChild(card);
@@ -1990,7 +1867,7 @@ function render() {
     list.appendChild(box);
   }
   if (activeTab === "insta") {
-    [["", "🆕 레이더에 없는 곳", "인허가·지도·블로그 탭 어디에도 아직 없는 곳이에요. 여기부터 보세요."],
+    [["", "레이더에 없는 곳", "인허가·지도·블로그 탭 어디에도 아직 없는 곳이에요. 여기부터 보세요."],
      ["y", "레이더에 이미 있는 곳", "다른 탭에도 있는 곳이에요. 가오픈·정식 오픈 날짜를 확인할 때 쓰세요."]]
       .forEach(([on, title, why]) => {
         const posts = page.filter(p => (p.radar ? "y" : "") === on);
@@ -2016,51 +1893,16 @@ function render() {
       list.appendChild(group);
       return;
     }
-    byDate[date].forEach(p => {
-      const fresh = isNewToVisitor(p);
-      const badgeClass = p.category === "휴게음식점" ? "rest" : "general";
-      const card = document.createElement("article");
-      card.className = "card" + (fresh ? " is-new" : "");
-      card.innerHTML = `
-        <div>
-          <div class="name"></div>
-          <div class="addr"></div>
-          <div class="detail"></div>
-          <div class="meta">
-            ${fresh ? `<span class="badge new">NEW</span>` : ""}
-            <span class="badge ${badgeClass}">${p.category}</span>
-            ${p.bizType ? `<span class="badge plain biz-badge"></span>` : ""}
-            <span class="badge plain district-badge"></span>
-            ${lateBadge(t, p)}
-            ${recoveredBadge(p)}
-            ${p.mapSeen ? `<a class="badge mapped" target="_blank" rel="noopener" title="신고 뒤 지도에 새로 올라온 날입니다. 문을 열었다는 신호예요.">📍 지도 등록 ${Number(p.mapSeen.slice(5, 7))}/${Number(p.mapSeen.slice(8, 10))}</a>` : ""}
-            ${isPopupBooth(p) ? `<span class="badge change" title="상호에 '한시적'이 붙은 곳입니다. 백화점·행사장에서 며칠만 여는 부스라 신상 가게와는 다릅니다.">행사 부스</span>` : ""}
-          </div>
-        </div>
-        <div class="actions">
-          <a class="map-link" target="_blank" rel="noopener">지도 보기 →</a>
-          <div class="insta">
-            <button type="button" class="map-link insta-btn">인스타 <span class="caret">▾</span></button>
-            <div class="insta-panel" hidden></div>
-          </div>
-        </div>`;
-      card.querySelector(".name").textContent = p.name;
-      card.querySelector(".name").appendChild(copyButton(p.name, "name-copy"));
-      card.querySelector(".addr").textContent = p.address;
-      card.querySelector(".detail").textContent = detailLine(p);
-      addChangeMarks(card, p);
-      if (p.bizType) card.querySelector(".biz-badge").textContent = p.bizType;
-      card.querySelector(".district-badge").textContent = p.district;
-      card.querySelector(".map-link").href = naverMapUrl(p);
-      if (p.mapSeen && p.mapUrl) card.querySelector(".badge.mapped").href = p.mapUrl;
-      buildInstaMenu(card, p);
-      group.appendChild(card);
-    });
+    byDate[date].forEach(p => group.appendChild(shopCard(p, t)));
     list.appendChild(group);
   });
 
   renderPager(filtered.length);
   $("empty").classList.toggle("show", filtered.length === 0 && !pinned.length);
+  drawCloth();
+  drawSeoul();
+  drawKinds();
+  drawConds();
 }
 
 /* ---------- 초기화 ---------- */
@@ -2129,7 +1971,7 @@ function drawAddedNote(add, places) {
   };
   const msg = document.createElement("span");
   const [, m, d] = add.since.split("-").map(Number);
-  msg.textContent = `📌 ${add.label} 가게는 ${m}/${d}부터 모았어요. 그전에 신고한 곳도 아래 목록의 `
+  msg.textContent = `${add.label} 가게는 ${m}/${d}부터 모았어요. 그전에 신고한 곳도 아래 목록의 `
     + "신고일 자리에 섞여 들어가 있어요. 그동안 놓친 곳만 골라 보기:";
   msg.style.flex = "1 1 100%";
   box.append(msg);
@@ -2150,10 +1992,10 @@ function drawAddedNote(add, places) {
     $("toDate").value = "";
   };
   if (filtering) {
-    box.append(button("← 전체 보기", () => { clearFilter(); resetPaging(); refreshForTab(); }, true));
+    box.append(button("전체 보기", () => { clearFilter(); resetPaging(); refreshForTab(); }, true));
   }
   // 다 봤으면 이 안내를 접는다. 놓친 곳은 원래부터 목록 안에 있으므로 따로 옮길 것은 없다.
-  box.append(button("✓ 다 봤어요 · 안내 닫기", () => {
+  box.append(button("다 봤어요, 안내 닫기", () => {
     seenThisVisit.add(add.key);
     store(ADDITION_SEEN_KEY, JSON.stringify(seenAdditions()));
     if (filtering) clearFilter();
@@ -2189,13 +2031,13 @@ function isNationalOnly(p) {
 function recoveredBadge(p) {
   const r = p.recovered;
   if (isNationalOnly(p)) {
-    return `<span class="badge recovered" title="서울시 자료에는 (아직) 없고 행안부 전국 자료에만 있는 곳이에요.">📋 전국 자료에만 있음</span>`;
+    return `<span class="badge recovered" title="서울시 자료에는 (아직) 없고 행안부 전국 자료에만 있는 곳이에요.">전국 자료에만 있음</span>`;
   }
   if (!r || !r.on) return "";
   const why = r.why === "national"
     ? `서울시 자료에는 없고 전국 자료에만 있던 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`
     : `${activeTab === "changed" ? "바뀌고" : "신고하고"} 열흘 넘게 지나서야 자료에 올라온 곳이에요. ${fmtShort(r.on)}에 되찾았어요.`;
-  return `<span class="badge recovered" title="${why}">🔁 놓쳤다가 되찾음 ${fmtShort(r.on)}</span>`;
+  return `<span class="badge recovered" title="${why}">놓쳤다가 되찾음 ${fmtShort(r.on)}</span>`;
 }
 
 function seenRecovered() {
@@ -2213,13 +2055,14 @@ function drawHealthNote(show) {
      late-check.yml이 그날 몇 번 더 보고 이 글을 고친다. */
   const late = HEALTH && HEALTH.late && HEALTH.late.date && ["opened", "changed"].includes(activeTab) ? HEALTH.late : null;
   box.hidden = !gaps && !longTerm && !late;
+  box.classList.toggle("calm", !gaps && !longTerm);
   if (box.hidden) return;
   box.innerHTML = "";
   if (late) {
     const lt = document.createElement("div");
     const checks = late.checks || [];
     const last = checks.length ? checks[checks.length - 1].at : late.firstSeenAt;
-    lt.textContent = (late.found ? "✓ " : "⏳ ") + late.message
+    lt.textContent = late.message
       + (!late.found && last ? ` (마지막 확인 ${new Date(last).toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false })})` : "");
     box.append(lt);
     if (!gaps && !longTerm) return;
@@ -2228,7 +2071,7 @@ function drawHealthNote(show) {
     const lt = document.createElement("div");
     lt.className = "notice-long";
     const b = document.createElement("b");
-    b.textContent = "🚨 " + (NOTICE.title || "수집에 오래가는 문제가 있어요");
+    b.textContent = (NOTICE.title || "수집에 오래가는 문제가 있어요");
     const m = document.createElement("div");
     m.textContent = NOTICE.message || "";
     lt.append(b, m);
@@ -2236,7 +2079,7 @@ function drawHealthNote(show) {
     if (!gaps) return;
   }
   const head = document.createElement("div");
-  head.innerHTML = `<b>⚠ 자료에 빈칸이 있어요</b> (${fmtShort(HEALTH.checkedAt)} 밤 점검)`
+  head.innerHTML = `<b>자료에 빈칸이 있어요</b> (${fmtShort(HEALTH.checkedAt)} 밤 점검)`
     + " — 다음 밤 수집 때 다시 확인해요.";
   const ul = document.createElement("ul");
   open.slice(0, 4).forEach(p => {
@@ -2247,6 +2090,7 @@ function drawHealthNote(show) {
   box.append(head, ul);
 }
 
+let recoveredOpen = null;             // 안내를 펼쳤는지. 처음에는 PC만 펼쳐 둔다
 function drawRecoveredNote(places) {
   const box = $("recoveredNote");
   const batches = {};
@@ -2281,19 +2125,27 @@ function drawRecoveredNote(places) {
   const msg = document.createElement("span");
   msg.textContent = isChangedTab
     ? (gapCount
-        ? "📌 서울시 자료가 비었던 날에는 바뀐 가게도 같이 빠졌어요. 전국 자료로 되찾아 아래 목록의 바뀐 날 자리에 섞어 두었어요."
-        : "📌 서울시 자료가 비었던 날에는 바뀐 가게도 같이 빠졌어요. 다음 밤 수집 때 전국 자료로 되찾아 채워요.")
-      + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "")
+        ? "서울시 자료가 비었던 날에는 바뀐 가게도 같이 빠졌어요. 전국 자료로 되찾아 아래 목록의 바뀐 날 자리에 섞어 두었어요."
+        : "서울시 자료가 비었던 날에는 바뀐 가게도 같이 빠졌어요. 다음 밤 수집 때 전국 자료로 되찾아 채워요.")
+      + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(", ")})` : "")
       + (gapCount ? " 골라 보기:" : "")
     : (Object.keys(batches).length
-    ? `📌 원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`
-      + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(" · ")})` : "")
-    : `📌 서울시 자료엔 없고 전국 자료에만 있는 가게가 있어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`)
+    ? `원본 자료가 비었던 날의 가게를 되찾았어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`
+      + (where.length ? ` (비었던 날: ${where.slice(0, 3).join(", ")})` : "")
+    : `서울시 자료엔 없고 전국 자료에만 있는 가게가 있어요. 아래 목록의 ${where2} 자리에 섞여 있어요.`)
     + " 골라 보기:";
-  msg.style.flex = "1 1 100%";
-  box.append(msg);
+  const more = document.createElement("details"), head = document.createElement("summary"), row = document.createElement("div");
+  const words = msg.textContent.replace(/ 골라 보기:$/, ""), cut = words.indexOf(". ") + 1;     // 첫 문장만 늘 보이게
+  head.textContent = cut ? words.slice(0, cut) : words;
+  more.open = recoveredOpen === null ? window.innerWidth > 760 : recoveredOpen;
+  more.addEventListener("toggle", () => { recoveredOpen = more.open; });
+  row.className = "picks-row";
+  more.append(head);
+  if (cut) more.append(Object.assign(document.createElement("p"), { textContent: words.slice(cut).trim() }));
+  more.append(row);
+  box.append(more);
   if (gapCount) {
-    box.append(button(`자료가 비었던 날 ${isChangedTab ? "바뀐" : "신고한"} 곳 ${gapCount}곳`, () => {
+    row.append(button(`자료가 비었던 날 ${isChangedTab ? "바뀐" : "신고한"} 곳 ${gapCount}곳`, () => {
       recoveredBatch = GAP_DAYS;
       $("categoryFilter").value = "";
       $("monthFilter").value = "";
@@ -2306,7 +2158,7 @@ function drawRecoveredNote(places) {
   const list = recoveredBatch && recoveredBatch !== NATIONAL_ONLY && recoveredBatch !== GAP_DAYS && !fresh.includes(recoveredBatch)
     ? [recoveredBatch, ...fresh] : fresh;
   list.forEach(day => {
-    box.append(button(`${fmtShort(day)}에 되찾은 곳 ${batches[day] || 0}곳`, () => {
+    row.append(button(`${fmtShort(day)}에 되찾은 곳 ${batches[day] || 0}곳`, () => {
       recoveredBatch = day;
       $("categoryFilter").value = "";
       $("monthFilter").value = "";
@@ -2317,7 +2169,7 @@ function drawRecoveredNote(places) {
     }, recoveredBatch && recoveredBatch !== day));
   });
   if (nationalOnly.length) {
-    box.append(button(`전국 자료에만 있는 곳 ${nationalOnly.length}곳 (되찾은 곳과 안 겹침)`, () => {
+    row.append(button(`전국 자료에만 있는 곳 ${nationalOnly.length}곳 (되찾은 곳과 안 겹침)`, () => {
       recoveredBatch = NATIONAL_ONLY;
       $("categoryFilter").value = "";
       $("monthFilter").value = "";
@@ -2328,9 +2180,9 @@ function drawRecoveredNote(places) {
     }, recoveredBatch && recoveredBatch !== NATIONAL_ONLY));
   }
   if (recoveredBatch) {
-    box.append(button("← 전체 보기", () => { recoveredBatch = ""; resetPaging(); refreshForTab(); }, true));
+    box.append(button("전체 보기", () => { recoveredBatch = ""; resetPaging(); refreshForTab(); }, true));
   }
-  box.append(button("✓ 다 봤어요 · 안내 닫기", () => {
+  box.append(button("다 봤어요, 안내 닫기", () => {
     store(RECOVERED_SEEN_KEY, JSON.stringify([...new Set([...seen, pre + "gap", ...Object.keys(batches).map(d => pre + d),
       ...nationalOnly.map(p => pre + "n:" + p.id)])]));
     recoveredBatch = "";
@@ -2410,7 +2262,7 @@ function lateBadge(t, p) {
   const day = p[t.dateField];
   const gap = Math.round((new Date(got) - new Date(bulk[day])) / 86400000);
   const morning = iso => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + 1); return fmtShort(d.toLocaleDateString("sv-SE")); };
-  const text = gap > 0 ? `⏱ 같은 날짜 다른 가게보다 ${gap === 1 ? "하루" : gap + "일"} 늦게 들어옴` : "⏱ 지난번 보신 뒤 이 칸에 들어옴";
+  const text = gap > 0 ? `같은 날짜 다른 가게보다 ${gap === 1 ? "하루" : gap + "일"} 늦게 들어옴` : "지난번 보신 뒤 이 칸에 들어옴";
   const why = gap > 0
     ? `이 날짜 칸의 가게 대부분은 ${morning(bulk[day])} 아침에 올라왔고, 이 가게는 ${morning(got)} 아침에 올라왔어요.`
     : `지난번 보셨을 때 이미 있던 날짜 칸에 ${morning(got)} 아침에 들어왔어요.`;
@@ -2424,7 +2276,7 @@ function drawMappedBtn(places) {
   if (n === 0) onlyMapped = false;
   b.hidden = n === 0;
   b.classList.toggle("on", onlyMapped);
-  b.textContent = onlyMapped ? "← 전체 보기" : `📍 신고 후 문 연 곳 (${n.toLocaleString("ko-KR")})`;
+  b.textContent = onlyMapped ? "전체 보기" : `신고 후 문 연 곳 ${n.toLocaleString("ko-KR")}`;
 }
 
 /* ---------- 신고 목록 × 지도 신상: 신고만 해 둔 가게가 지도에 올라왔는지 ----------
@@ -2471,22 +2323,27 @@ function annotateMapped(places) {
 }
 
 function loadMappedSignals() {
-  loadMapPlaces(TABS.map.files).then(list => {
+  loadPlaces("map").then(list => {
     mapPlacesCache = list;
-    if (!TABS.map.places) TABS.map.places = list;
     annotateMapped(TABS.opened.places);
     annotateMapped(TABS.changed.places);
-    refreshForTab();
+    if (listOpen) refreshForTab(); else drawDots();
   });
 }
 
+/* 신규 오픈·간판 교체에서는 이미 본 날짜 칸에 늦게 끼어든 곳을, 날짜가 곧 들어온 날인
+   지도·블로그·인스타에서는 지난번에 본 뒤로 새로 들어온 것을 모은다. */
+const hasLate = () => !!tab().lateSeenKey;
+const freshWord = () => hasLate() ? "늦게 들어온 곳" : "새로 들어온 곳";
+const inFreshBtn = p => hasLate() ? isUnseenLate(p) : isNewToVisitor(p);
 function drawFreshBtn(freshCount) {
   const b = $("onlyFreshBtn");
   b.disabled = freshCount === 0;
   b.classList.toggle("on", onlyFresh);
-  b.textContent = onlyFresh ? "← 전체 보기"
-    : freshCount ? `🆕 새로 들어온 것만 보기 (${freshCount.toLocaleString("ko-KR")})`
-    : "🆕 새로 들어온 곳 없음";
+  b.textContent = onlyFresh ? "전체 보기"
+    : freshCount ? `${freshWord()}만 ${freshCount.toLocaleString("ko-KR")}`
+    : `${freshWord()} 없음`;
+  b.title = hasLate() ? b.dataset.late : "지난번에 본 뒤로 새로 들어온 것만 모아요.";
 }
 
 function countBy(places, key) {
@@ -2499,6 +2356,12 @@ function countBy(places, key) {
 /* 탭마다 그 자료가 모인 시각. 신규 오픈·간판 교체는 서울시 원본이 매일 밤 22:50쯤 올라오고,
    신고한 날보다 2~3일 늦게 실린다는 것도 같이 알려 준다(마우스를 올리면). */
 function showUpdated(t) {
+  // 어느 날부터 어느 날까지의 목록인지. 지도·블로그·인스타는 실제로 든 날짜로 적는다.
+  if (!t.span && t.places && t.places.length) {
+    const days = t.places.map(p => dayOf(p, t)).filter(Boolean).sort();
+    t.span = `${days[0]} ~ ${days[days.length - 1]}`;
+  }
+  $("period").textContent = t.span || "";
   const el = $("updated");
   if (!t.updatedAt) { el.textContent = ""; el.title = ""; return; }
   const d = new Date(t.updatedAt);
@@ -2515,9 +2378,9 @@ function refreshForTab() {
   const places = t.places || [];
   showUpdated(t);
 
-  $("tabHint").textContent = t.hint + (t.chainDropped
+  setHint(t.failed ? "이 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요." : t.hint + (t.chainDropped
     ? ` 브랜드 체인점 ${t.chainDropped.toLocaleString("ko-KR")}${t.kind === "blog" ? "건" : "곳"}은 뺐어요(탐앤탐스·텐퍼센트·공차 등).`
-    : "");
+    : ""));
 
   /* '무엇이 바뀌었는지'는 원본이 알려 주지 않는다. 원본에는 '언제 고쳤다'만
      있어서, 우리가 두 번 보고 견줘야 무엇이 달라졌는지 알 수 있다.
@@ -2534,7 +2397,7 @@ function refreshForTab() {
   const closed = activeTab === "opened" && !addition ? closedAddition() : null;
   $("reopenAdded").hidden = !closed;
   if (closed) {
-    $("reopenAdded").textContent = `↺ 닫은 '그동안 놓친 ${closed.label}' 안내 다시 열기`;
+    $("reopenAdded").textContent = `닫은 ‘그동안 놓친 ${closed.label}’ 안내 다시 열기`;
     $("reopenAdded").onclick = () => reopenAddition(closed);
   }
 
@@ -2544,7 +2407,7 @@ function refreshForTab() {
   if (isChanged) {
     const known = places.filter(p => (p.changes || []).length).length;
     $("onlyKnown").textContent = onlyKnownChanges
-      ? `← 전체 ${places.length.toLocaleString("ko-KR")}건 보기`
+      ? `전체 ${places.length.toLocaleString("ko-KR")}건 보기`
       : `바뀐 내용 아는 것만 (${known}건)`;
     $("onlyKnown").disabled = known === 0;
     $("changedWhy").textContent = known
@@ -2559,13 +2422,13 @@ function refreshForTab() {
   if (activeTab === "blog") {
     const strong = places.filter(isStrongNew).length;
     $("onlyStrong").textContent = onlyStrongNew
-      ? `← 전체 ${places.length.toLocaleString("ko-KR")}건 보기`
+      ? `전체 ${places.length.toLocaleString("ko-KR")}건 보기`
       : `확실한 신상만 (${strong.toLocaleString("ko-KR")}건)`;
     $("onlyStrong").disabled = strong === 0;
     $("blogWhy").textContent =
       "검색은 ‘연남동 신상카페’처럼 동네와 신상 낌새를 함께 보냅니다. "
       + "다만 ‘오픈’이 무른 말이라 ‘오픈런’·‘오픈 시간’까지 걸립니다. "
-      + "‘신상·가오픈’ 같은 확실한 말이 든 글만 보려면 왼쪽을 누르세요.";
+      + "‘신상·가오픈’ 같은 확실한 말이 든 글만 보려면 왼쪽 단추를 누르세요.";
   }
   // '구분' 칸은 지도 신상 탭에서만 출처 고르기로 바뀐다. 다른 탭으로 오면 원래대로.
   const cat = $("categoryFilter");
@@ -2583,16 +2446,13 @@ function refreshForTab() {
     cat.value = "";
   }
 
-  $("subtabs").hidden = activeTab !== "blog";
   [$("districtMulti"), $("bizTypeMulti"), $("categoryFilter")]
     .forEach(el => { el.hidden = isBlog; });
   if (isBlog) { selected.district.clear(); selected.bizType.clear(); }
-  Object.entries(TABS).forEach(([key, other]) =>
-    $(other.tabId).setAttribute("aria-selected", String(key === activeTab))
-  );
+  drawDots();
 
   const freshCount = places.filter(isNewToVisitor).length;
-  const lateCount = places.filter(isUnseenLate).length;
+  const lateCount = places.filter(inFreshBtn).length;
   if (lateCount === 0) onlyFresh = false;
   /* 새로 든 것이 없을 때 상자를 아예 감췄더니 '새로 들어온 것만 보기' 버튼이 어디
      있는지 모르겠다는 말을 들었다. 상자는 늘 두고, 없으면 0과 함께 버튼만 감춘다. */
@@ -2786,30 +2646,20 @@ function dropChainStores(places) {
 
 /** 지도 신상 카드. 신고 자료가 아니라서 면적·신고 구분이 없다. */
 function mapCard(p) {
-  const fresh = isNewToVisitor(p);
-  const card = document.createElement("article");
-  card.className = "card" + (fresh ? " is-new" : "");
-  card.innerHTML = `
-    <div>
-      <div class="name"></div>
-      <div class="addr"></div>
-      <div class="detail"></div>
-      <div class="meta">
-        ${fresh ? `<span class="badge new">NEW</span>` : ""}
-        ${p.sources.includes("naver") ? `<span class="badge rest">${MAP_SOURCES.naver}</span>` : ""}
-        ${p.sources.includes("kakao") ? `<span class="badge general">${MAP_SOURCES.kakao}</span>` : ""}
-        <span class="badge plain biz-badge"></span>
-        ${p.district ? `<span class="badge plain district-badge"></span>` : ""}
-      </div>
-    </div>
-    <div class="actions">
-      <a class="map-link naver-link" target="_blank" rel="noopener">네이버 지도 →</a>
-      ${p.kakaoUrl ? `<a class="map-link kakao-link" target="_blank" rel="noopener">카카오맵 →</a>` : ""}
-      <div class="insta">
-        <button type="button" class="map-link insta-btn">인스타 <span class="caret">▾</span></button>
-        <div class="insta-panel" hidden></div>
-      </div>
-    </div>`;
+  const card = frame(p, "", `
+    <div class="name"></div>
+    <div class="addr"></div>
+    <div class="meta">
+      ${isNewToVisitor(p) ? `<span class="badge new">NEW</span>` : ""}
+      ${p.sources.includes("naver") ? `<span class="badge">${MAP_SOURCES.naver}</span>` : ""}
+      ${p.sources.includes("kakao") ? `<span class="badge">${MAP_SOURCES.kakao}</span>` : ""}
+      <span class="badge biz-badge"></span>
+      ${p.district ? `<span class="badge district-badge"></span>` : ""}
+      <span class="detail"></span>
+    </div>`, `
+    <a class="map-link naver-link" target="_blank" rel="noopener">네이버 지도</a>
+    ${p.kakaoUrl ? `<a class="map-link kakao-link" target="_blank" rel="noopener">카카오맵</a>` : ""}${INSTA_BOX}`,
+    { ...p, url: p.naverUrl || p.kakaoUrl || "" });
   card.querySelector(".name").textContent = p.name;
   card.querySelector(".name").appendChild(copyButton(p.name, "name-copy"));
   card.querySelector(".addr").textContent = p.address;
@@ -2835,18 +2685,14 @@ function dedupeById(places) {
   });
 }
 
-/** 탭을 연다. 이때 비로소 그 탭의 NEW 기준일이 갱신된다. */
-async function openTab(key) {
-  activeTab = key;
-  onlyKnownChanges = false;          // 탭을 옮기면 걸러 둔 것을 푼다
-  onlyFresh = false;
-  onlyMapped = false;
-  onlyStrongNew = false;
-  recoveredBatch = "";
-  const t = tab();
-  if (!t.places) {
-    if (t.kind === "map") t.places = await loadMapPlaces(t.files);
-    else try {
+/** 탭의 목록을 받아 온다. 여러 곳에서 불러도 한 번만 받는다. */
+const loading = {};
+function loadPlaces(key) {
+  const t = TABS[key];
+  if (t.places) return Promise.resolve(t.places);
+  return loading[key] = loading[key] || (async () => {
+    if (t.kind === "map") return (t.places = await loadMapPlaces(t.files));
+    try {
       const res = await fetch(t.file);
       if (!res.ok) throw new Error(res.status);
       const body = await res.json();
@@ -2855,15 +2701,35 @@ async function openTab(key) {
       t.places = withoutChains(key, t.kind === "blog"
         ? (body.posts || []).map(p => ({ ...p, id: p.link, firstSeen: p.date }))
         : dedupeById(body.places || []));
-      annotateMapped(t.places);
+      if (t.kind !== "blog") annotateMapped(t.places);
     } catch (e) {
+      t.failed = true;
       t.places = [];
-      $("tabHint").textContent = "이 목록을 불러오지 못했습니다.";
     }
+    return t.places;
+  })();
+}
+
+/** 탭을 연다. 이때 비로소 그 탭의 NEW 기준일이 갱신된다. */
+async function openTab(key) {
+  activeTab = key;
+  listOpen = true;
+  onlyKnownChanges = false;          // 탭을 옮기면 걸러 둔 것을 푼다
+  onlyFresh = false;
+  onlyMapped = false;
+  onlyStrongNew = false;
+  recoveredBatch = "";
+  const t = tab();
+  Object.entries(TABS).forEach(([k, other]) =>
+    $(other.tabId).setAttribute("aria-selected", String(k === key)));
+  layCat();
+  if (!t.places) {
+    $("list").classList.add("wait");
+    await loadPlaces(key);
+    if (activeTab !== key) return;   // 받는 사이 다른 탭으로 옮겼다
   }
   // 목록을 실제로 화면에 띄우는 시점에 기준일을 옮긴다.
   if (t.baseline === null) t.baseline = resolveBaseline(t);
-  $(t.dotId).hidden = true;
   t.page = 1;
   refreshForTab();
 }
@@ -2872,18 +2738,11 @@ function init(data) {
   today = new Date().toLocaleDateString("sv-SE");  // 현지 시간 기준 YYYY-MM-DD
   TABS.opened.places = withoutChains("opened", dedupeById(data.places || data.cafes || []));
 
-  if (data.period) {
-    $("period").textContent = `최근 90일 · ${data.period.from} ~ ${data.period.to}`;
-  }
+  if (data.period) TABS.opened.span = TABS.changed.span = `${data.period.from} ~ ${data.period.to}`;
   TABS.opened.updatedAt = data.generatedAt || "";
   if (data.source === "sample") $("sampleBanner").classList.add("show");
 
-  // 아직 열지 않은 '간판 교체' 탭에 몇 건이 쌓였는지 뱃지로 알린다.
-  const pending = pendingCount(TABS.changed, data.changedFirstSeen);
-  if (pending > 0) {
-    $("dotChanged").textContent = pending.toLocaleString("ko-KR");
-    $("dotChanged").hidden = false;
-  }
+  changedByDay = data.changedFirstSeen || {};
 
   Object.entries(TABS).forEach(([key, t]) =>
     $(t.tabId).addEventListener("click", () => {
@@ -2946,30 +2805,493 @@ function init(data) {
     render();
   });
   $("resetBtn").addEventListener("click", () => {
-    $("search").value = "";
-    $("categoryFilter").value = "";
-    $("monthFilter").value = "";
-    $("fromDate").value = "";
-    $("toDate").value = "";
-    onlyFresh = false;
-    onlyMapped = false;
-    recoveredBatch = "";
-    drawFreshBtn((tab().places || []).filter(isUnseenLate).length);
-    selected.district.clear();
-    selected.bizType.clear();
-    $("districtMulti").sync();
-    $("bizTypeMulti").sync();
-    resetPaging();
+    clearFilters();
+    tab().page = 1;
+    refreshForTab();
   });
   document.addEventListener("click", () =>
     document.querySelectorAll(".multi-panel, .insta-panel")
       .forEach(p => (p.hidden = true))
   );
 
-  const wantedTab = location.hash.slice(1);          // 글쓰기·순위·분석의 '웹검색'은 #blog로 온다
-  openTab(Object.hasOwn(TABS, wantedTab) ? wantedTab : "opened");
+  route();
+  if (!listOpen && !picking) openTab("opened");      // 로그인하고 막 돌아온 주소에는 탭 이름이 없다
   loadMappedSignals();               // 목록을 먼저 띄우고, 지도 신호는 받아지는 대로 붙인다
+  // 아직 안 연 탭의 새 수를 세려고 천천히 받아 둔다. 데이터를 아끼는 폰에서는 받지 않는다.
+  if (!(navigator.connection || {}).saveData) setTimeout(() =>
+    loadPlaces("insta").then(drawDots).then(() => loadPlaces("blog")).then(drawDots), 1800);
 }
+
+/* ---------- 천: 줄 하나가 하루 ----------
+   굵기는 그날 가게 수, 노란 줄에는 아직 안 본 가게가 있다. 날짜만 빼고 지금 걸린
+   조건대로 세므로, 구나 종류를 고르면 줄무늬도 따라 바뀐다. */
+let clothKey = "", dayInfo = {};
+const dayOf = (p, t) => p[t.dateField] || p.licenseDate || "";
+const shiftDay = (iso, k) => {
+  const d = new Date(iso + "T00:00:00");
+  d.setDate(d.getDate() + k);
+  return d.toLocaleDateString("sv-SE");
+};
+const dayWords = day => {
+  const d = dayInfo[day] || { n: 0, fresh: 0 }, unit = tab().kind === "blog" ? "건" : "곳";
+  return [fmtDate(day), d.n ? `${d.n.toLocaleString("ko-KR")}${unit}` : "없음",
+    d.fresh ? `아직 안 본 ${d.fresh.toLocaleString("ko-KR")}${unit}` : ""].filter(Boolean);
+};
+
+function drawCloth() {
+  const w = $("cloth").clientWidth, h = $("cloth").clientHeight, box = $("days");
+  if (!w) return;
+  const t = tab(), places = t.places || [], phone = w < 761;
+  if (picking || !places.length) {
+    box.textContent = ""; clothKey = "";
+    Radar.plain($("weave"), w, h, picking ? 7 : phone ? 22 : 25);
+    return;
+  }
+  const f = currentFilters(), anyDay = { ...f, month: "", from: "", to: "" };
+  let last = "";
+  dayInfo = {};
+  places.forEach(p => {
+    const day = dayOf(p, t);
+    if (day > last) last = day;
+    if (!matches(p, anyDay, t)) return;
+    const d = dayInfo[day] = dayInfo[day] || { n: 0, fresh: 0 };
+    d.n++;
+    if (isNewToVisitor(p)) d.fresh++;
+  });
+  const n = Math.floor(w / (phone ? 25 : 31)), gap = w / n;
+  const days = Array.from({ length: n }, (_, i) => shiftDay(last, i - n + 1));
+  const some = days.map(d => (dayInfo[d] || {}).n || 0).filter(Boolean).sort((a, b) => a - b);
+  const cap = Math.max(3, some[Math.floor(some.length * .9)] || 0);     // 하루에 몰린 날이 나머지를 실처럼 만들지 않게
+  const inRange = d => (!f.month || d.startsWith(f.month)) && (!f.from || d >= f.from) && (!f.to || d <= f.to);
+  Radar.weave($("weave"), w, h, days.map((d, i) => {
+    const c = dayInfo[d] || { n: 0 };
+    return { key: d, x: (i + .5) * gap, w: c.n ? 2.4 + (gap * .74 - 2.4) * Math.min(1, c.n / cap) : 0,
+      cls: (c.fresh ? "new" : "") + (inRange(d) ? "" : " off") };
+  }), phone ? 22 : 25);
+
+  const key = [activeTab, w, last].join();
+  if (key !== clothKey) {
+    clothKey = key;
+    box.textContent = "";
+    days.forEach((day, i) => {
+      const b = document.createElement("button"), s = document.createElement("span"), d = Number(day.slice(8));
+      b.type = "button"; b.dataset.day = day;
+      b.style.left = i * gap + "px"; b.style.width = gap + "px";
+      s.textContent = d === 1 ? `${Number(day.slice(5, 7))}/1` : d;
+      b.append(s);
+      b.addEventListener("click", () => pickDay(day));
+      Radar.tip(b, () => dayWords(day));
+      box.append(b);
+    });
+  }
+  let stop = null;
+  [...box.children].forEach(b => {
+    const day = b.dataset.day, on = f.from === day && f.to === day;
+    b.disabled = !(dayInfo[day] || {}).n && !on;
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-label", dayWords(day).join(" "));
+    b.tabIndex = -1;
+    if (!b.disabled && (on || !stop || stop.getAttribute("aria-pressed") !== "true")) stop = b;
+  });
+  if (stop) stop.tabIndex = 0;                 // Tab으로는 한 칸만 들르고, 좌우 화살표로 날짜를 옮긴다
+}
+
+/** 그날만 본다. 이미 그날만 보고 있으면 푼다. */
+function pickDay(day) {
+  const same = $("fromDate").value === day && $("toDate").value === day;
+  $("monthFilter").value = "";
+  $("fromDate").value = $("toDate").value = same ? "" : day;
+  resetPaging();
+}
+
+/* ---------- 서울 지도와 가게 종류 ---------- */
+let seoul = null, guInfo = {};
+function drawSeoul() {
+  const t = tab();
+  $("mapBox").hidden = t.kind === "blog";      // 글에는 가게 자리가 없다
+  if (picking || t.kind === "blog") return;
+  if (!seoul) {
+    seoul = new Radar.Map($("seoul"), gu => {
+      const set = selected.district;
+      if (set.has(gu)) set.delete(gu); else set.add(gu);
+      $("districtMulti").sync();
+      resetPaging();
+    });
+    seoul.say = gu => {
+      const c = guInfo[gu] || { n: 0, fresh: 0 };
+      return [gu, `${c.n.toLocaleString("ko-KR")}곳`, c.fresh ? `새로 든 곳 ${c.fresh.toLocaleString("ko-KR")}곳` : ""].filter(Boolean);
+    };
+  }
+  // 지역만 빼고 센다. 지역까지 걸면 다른 구가 비어 보여 옮겨 갈 수가 없다.
+  const f = { ...currentFilters(), anyGu: true }, dots = [];
+  guInfo = {};
+  (t.places || []).forEach(p => {
+    if (!matches(p, f, t)) return;
+    const fresh = isNewToVisitor(p), c = guInfo[p.district] = guInfo[p.district] || { n: 0, fresh: 0 };
+    c.n++;
+    if (fresh) c.fresh++;
+    const lon = p.lon || p.lng;
+    if (p.lat && lon) dots.push({ lat: p.lat, lon, fresh });
+  });
+  seoul.set(dots, selected.district);
+}
+
+/** 이 가게(글)가 무엇을 파는 곳인지. 한 번 가려 두고 다시 쓴다. */
+const kindOf = p => p.kind || (p.kind = Radar.kindOf(p));
+
+function drawKinds() {
+  const box = $("kinds"), t = tab();
+  if (!box.children.length) Object.entries(Radar.KIND_NAMES).forEach(([k, name]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.kind = k;
+    b.innerHTML = Radar.icon(k) + `<span class="t"></span><span class="n"></span>`;
+    b.querySelector(".t").textContent = name;
+    b.addEventListener("click", () => {
+      if (selected.kind.has(k)) selected.kind.delete(k); else selected.kind.add(k);
+      resetPaging();
+    });
+    box.append(b);
+  });
+  const f = { ...currentFilters(), anyKind: true }, count = {};
+  (t.places || []).forEach(p => { if (matches(p, f, t)) count[kindOf(p)] = (count[kindOf(p)] || 0) + 1; });
+  [...box.children].forEach(b => {
+    const k = b.dataset.kind, on = selected.kind.has(k);
+    b.setAttribute("aria-pressed", String(on));
+    b.querySelector(".n").textContent = (count[k] || 0).toLocaleString("ko-KR");
+    b.disabled = !count[k] && !on;
+  });
+}
+
+/* ---------- 지금 걸린 조건 ----------
+   왼쪽 칸이 접혀 있어도 무엇으로 걸러 보고 있는지 알 수 있게 목록 위에 늘어놓는다. */
+function drawConds() {
+  const box = $("conds"), f = currentFilters(), list = [];
+  if (f.q) list.push([`‘${$("search").value.trim()}’`, () => { $("search").value = ""; }]);
+  if (onlyFresh) list.push([`${freshWord()}만`, () => { onlyFresh = false; }]);
+  if (onlyMapped) list.push(["신고 후 문 연 곳", () => { onlyMapped = false; }]);
+  if (onlyKnownChanges && activeTab === "changed") list.push(["바뀐 내용 아는 것만", () => { onlyKnownChanges = false; }]);
+  if (onlyStrongNew && activeTab === "blog") list.push(["확실한 신상만", () => { onlyStrongNew = false; }]);
+  if (recoveredBatch) list.push([recoveredBatch === NATIONAL_ONLY ? "전국 자료에만 있는 곳"
+    : recoveredBatch === GAP_DAYS ? "자료가 비었던 날" : `${fmtShort(recoveredBatch)}에 되찾은 곳`, () => { recoveredBatch = ""; }]);
+  selected.district.forEach(v => list.push([v, () => selected.district.delete(v)]));
+  selected.kind.forEach(v => list.push([Radar.KIND_NAMES[v], () => selected.kind.delete(v)]));
+  selected.bizType.forEach(v => list.push([v, () => selected.bizType.delete(v)]));
+  if (f.category) list.push([$("categoryFilter").selectedOptions[0].textContent.replace(/\s*\(.*$/, ""), () => { $("categoryFilter").value = ""; }]);
+  if (f.month) list.push([$("monthFilter").selectedOptions[0].textContent, () => { $("monthFilter").value = ""; }]);
+  if (f.from || f.to) list.push([f.from === f.to ? fmtDate(f.from) : `${f.from ? fmtDate(f.from) : ""} ~ ${f.to ? fmtDate(f.to) : ""}`.trim(),
+    () => { $("fromDate").value = ""; $("toDate").value = ""; }]);
+  box.textContent = "";
+  const add = (text, off, cls) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = cls || ""; b.textContent = text;
+    if (!cls) b.setAttribute("aria-label", `${text} 조건 빼기`);
+    b.addEventListener("click", () => { off(); tab().page = 1; refreshForTab(); });
+    box.append(b);
+  };
+  list.forEach(([text, off]) => add(text, off));
+  if (list.length > 1) add("모두 풀기", clearFilters, "all");
+}
+
+function clearFilters() {
+  ["search", "categoryFilter", "monthFilter", "fromDate", "toDate"].forEach(id => { $(id).value = ""; });
+  onlyFresh = onlyMapped = onlyKnownChanges = onlyStrongNew = false;
+  recoveredBatch = "";
+  Object.values(selected).forEach(set => set.clear());
+}
+
+/** 안내문은 두 줄만 보이고, 더 길면 펼치는 단추가 붙는다. */
+function setHint(text) {
+  const p = $("tabHint"), b = $("hintMore");
+  if (p.dataset.text !== text) {
+    p.dataset.text = p.textContent = text;
+    p.classList.add("clip");
+    b.textContent = "설명 더 보기";
+  }
+  if (p.classList.contains("clip")) b.hidden = p.scrollHeight <= p.clientHeight + 2;
+}
+
+/* ---------- 카드 ---------- */
+/** 카드 뼈대. 왼쪽 그림이나 '가볼 곳' 단추를 누르면 가볼 곳에 담긴다. */
+function frame(p, cls, body, actions, shop) {
+  const card = document.createElement("article"), fresh = isNewToVisitor(p);
+  card.className = `card ${cls}${fresh ? " is-new" : ""}`;
+  card.innerHTML = `<div class="body">${body}</div><div class="actions"><button type="button" class="pick"></button>${actions}</div>`;
+  const it = { k: kindOf(p), day: dayOf(p, tab()), fresh, ...(shop || p) }, seal = Radar.seal(it);
+  card.prepend(seal);
+  Radar.pickable(it, seal, card.querySelector(".pick"));
+  return card;
+}
+
+const INSTA_BOX = `
+  <div class="insta">
+    <button type="button" class="map-link insta-btn">인스타 <span class="caret">▾</span></button>
+    <div class="insta-panel" hidden></div>
+  </div>`;
+
+/** 신고 자료의 가게 한 곳(신규 오픈·간판 교체). */
+function shopCard(p, t) {
+  const card = frame(p, "", `
+    <div class="name"></div>
+    <div class="addr"></div>
+    <div class="meta">
+      ${isNewToVisitor(p) ? `<span class="badge new">NEW</span>` : ""}
+      <span class="badge">${p.category}</span>
+      ${p.bizType && p.bizType !== p.category ? `<span class="badge biz-badge"></span>` : ""}
+      <span class="badge district-badge"></span>
+      ${lateBadge(t, p)}
+      ${recoveredBadge(p)}
+      ${p.mapSeen ? `<a class="badge mapped" target="_blank" rel="noopener" title="신고 뒤 지도에 새로 올라온 날입니다. 문을 열었다는 신호예요.">지도 등록 ${fmtShort(p.mapSeen)}</a>` : ""}
+      ${isPopupBooth(p) ? `<span class="badge change" title="상호에 '한시적'이 붙은 곳입니다. 백화점·행사장에서 며칠만 여는 부스라 신상 가게와는 다릅니다.">행사 부스</span>` : ""}
+      <span class="detail"></span>
+    </div>`, `
+    <a class="map-link" target="_blank" rel="noopener">지도 보기</a>${INSTA_BOX}`,
+    { ...p, url: p.mapUrl || "" });
+  card.querySelector(".name").textContent = p.name;
+  card.querySelector(".name").appendChild(copyButton(p.name, "name-copy"));
+  card.querySelector(".addr").textContent = p.address;
+  card.querySelector(".detail").textContent = detailLine(p);
+  addChangeMarks(card, p);
+  if (card.querySelector(".biz-badge")) card.querySelector(".biz-badge").textContent = p.bizType;
+  card.querySelector(".district-badge").textContent = p.district;
+  card.querySelector(".map-link").href = naverMapUrl(p);
+  if (p.mapSeen && p.mapUrl) card.querySelector(".badge.mapped").href = p.mapUrl;
+  buildInstaMenu(card, p);
+  return card;
+}
+
+/* 블로그 글에 붙은 동네(area)는 가게 동네가 아니라 '어느 검색어로 찾았나'다. 강남 스시로 글이 명동 검색에
+   걸리면 '명동'이 된다. 그래서 가볼 곳에 담을 때는 제목에 나온 동네만 쓰고, 없으면 비워 둔다.
+   어느 구인지는 신고 목록의 주소로 찾는다. */
+const SPOTS = { 서울숲: "성동구", 해방촌: "용산구", 용리단길: "용산구", 경리단길: "용산구", 서촌: "종로구", 북촌: "종로구",
+  가로수길: "강남구", 송리단길: "송파구", 샤로수길: "관악구", 홍대: "마포구", 망리단길: "마포구", 압구정: "강남구",
+  여의도: "영등포구", 이태원: "용산구", 잠실: "송파구", 신촌: "서대문구", 공덕: "마포구" };
+const SHORT_DONGS = ("성수 연남 한남 연희 망원 합정 상수 문래 익선 후암 삼청 청담 "
+  + "서교 문정 신당 성북 혜화 역삼 논현 방배 신림 봉천 사당 노량진 상암 용두 회기 자양 화양 둔촌 천호").split(" ");
+const GU_WORDS = ("강남 서초 송파 강동 마포 용산 성동 광진 강서 양천 영등포 구로 금천 관악 동작 은평 서대문 노원 도봉 강북 중랑 종로").split(" ");
+let guByDong = null;
+function dongTable() {
+  if (guByDong) return guByDong;
+  const tally = {};
+  (TABS.opened.places || []).forEach(p => {
+    const dong = Radar.dongIn(p.address).replace(/\d*가?$/, "");
+    if (/^[가-힣]{2,}$/.test(dong) && p.district) (tally[dong] = tally[dong] || {})[p.district] = (tally[dong][p.district] || 0) + 1;
+  });
+  guByDong = { ...SPOTS };
+  Object.entries(tally).forEach(([dong, hit]) =>
+    guByDong[dong] = Object.keys(hit).reduce((a, b) => (hit[b] > hit[a] ? b : a)));
+  return guByDong;
+}
+function blogShop(post) {
+  const title = post.title || "", table = dongTable();
+  const at = w => {                                // '신길동' 속의 '길동'은 다른 동네다
+    const i = title.indexOf(w);
+    return /^.동$/.test(w) && /[가-힣]/.test(title[i - 1] || "") ? -1 : i;
+  };
+  const first = words => words.map(w => [at(w), w]).filter(([i]) => i >= 0)
+    .sort((a, b) => a[0] - b[0] || b[1].length - a[1].length).map(([, w]) => w)[0] || "";
+  const hit = first([...Object.keys(table), ...SHORT_DONGS]);
+  const area = !SPOTS[hit] && table[hit + "동"] ? hit + "동" : hit, gu = first(GU_WORDS);
+  return { ...post, area, district: table[area] || (gu ? gu + "구" : "") };
+}
+
+/* 인스타 글은 제목이 '구조커피 12/22 오픈' 꼴이다. 가볼 곳에는 가게 이름만 담는다.
+   동네 첫 낱말이 구 이름이라('마포 서교동') 다른 탭에서 담은 같은 가게와도 이어진다. */
+function instaShop(post) {
+  const bare = (post.title || "").replace(/[,，].*$/, "")
+    .replace(/\s*(\d{1,2}\/\d{1,2}|\d{1,2}월|D-\d+|신상\s?카페|가오픈|정식|새로\s?오픈|오픈|확장|이전|새\s(공간|자리)|공사).*$/, "").trim();
+  const first = (post.area || "").split(" ")[0];
+  return { name: (post.radar || bare || post.title).trim(), address: post.area ? `서울 ${post.area}` : "",
+    district: first.length > 1 && !/[동구]$/.test(first) ? first + "구" : Radar.guIn(post.area), url: post.link };
+}
+
+/* ---------- 가볼 곳 ----------
+   목록에서 고른 가게를 모아 두는 곳. 가볼 곳 → 다녀온 곳 → 글 쓴 곳으로 옮겨 가고,
+   글쓰기를 누르면 이름·동네·종류가 채워진 채 글쓰기 도구가 열린다. */
+const STEPS = [
+  ["go", "가볼 곳", "아직 담은 곳이 없어요. 목록에서 가게 왼쪽 그림이나 ‘가볼 곳’을 누르면 여기에 모여요."],
+  ["been", "다녀온 곳", "가볼 곳에서 ‘다녀왔어요’를 누르면 여기로 옮겨 와요."],
+  ["done", "글 쓴 곳", "다녀온 곳에서 ‘글 썼어요’를 누르면 여기에 남아요."],
+];
+let pickStep = "go", picksMap = null, dropped = null;
+
+function pickRow(p) {
+  const card = document.createElement("article");
+  card.className = "card";
+  const seal = Radar.seal({ name: p.n, k: p.k });
+  seal.classList.add("on");
+  seal.title = "누르면 가볼 곳에서 빼요";
+  card.append(seal);
+  const body = document.createElement("div"), acts = document.createElement("div");
+  body.className = "body"; acts.className = "actions";
+  body.innerHTML = `<div class="name"></div><div class="addr"></div><div class="meta"></div>`;
+  body.querySelector(".name").textContent = p.n;
+  if (!p.post) body.querySelector(".name").append(copyButton(p.n, "name-copy"));
+  body.querySelector(".addr").textContent = p.a;
+  const when = { go: "담은 날", been: "다녀온 날", done: "글 쓴 날" }[p.st];
+  [p.t || (p.post ? "블로그 글" : ""), `${when} ${fmtShort(new Date(p.at).toLocaleDateString("sv-SE"))}`].filter(Boolean).forEach(text => {
+    const b = document.createElement("span");
+    b.className = "badge"; b.textContent = text;
+    body.querySelector(".meta").append(b);
+  });
+  const button = (text, on, main) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = main ? "btn" : "map-link"; b.textContent = text;
+    b.addEventListener("click", on);
+    acts.append(b);
+  };
+  const link = (text, href, main, out) => {
+    const a = document.createElement("a");
+    a.className = main ? "btn" : "map-link"; a.textContent = text; a.href = href;
+    if (out) { a.target = "_blank"; a.rel = "noopener"; }
+    acts.append(a);
+  };
+  const step = st => () => { dropped = null; Radar.picks.put(p.id, { st }); };
+  const drop = () => { dropped = { id: p.id, st: p.st, n: p.n }; Radar.picks.put(p.id, { st: "x" }); };
+  const q = new URLSearchParams({ pick: p.id, ...Radar.forWrite(p) });
+  if (p.st === "go") button("다녀왔어요", step("been"), true);
+  if (p.st === "been") button("글 썼어요", step("done"), true);
+  if (p.st !== "done") link("글쓰기", "write.html?" + q);
+  link(p.post ? "글 보기" : "지도 보기", p.u || "https://map.naver.com/p/search/" + encodeURIComponent(`${p.n} ${p.d || ""}`.trim()), false, true);
+  if (p.st !== "go") button(p.st === "been" ? "가볼 곳으로" : "다녀온 곳으로", step(p.st === "been" ? "go" : "been"));
+  button("빼기", drop);
+  seal.addEventListener("click", drop);
+  card.append(body, acts);
+  return card;
+}
+
+function drawPicks() {
+  const steps = $("pickSteps"), box = $("picksList"), list = Radar.picks.list(pickStep);
+  steps.textContent = box.textContent = "";
+  STEPS.forEach(([st, name]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.setAttribute("aria-pressed", String(st === pickStep));
+    b.textContent = `${name} ${Radar.picks.list(st).length}`;
+    b.addEventListener("click", () => { pickStep = st; dropped = null; drawPicks(); });
+    steps.append(b);
+  });
+  const undo = $("pickUndo");
+  undo.hidden = !dropped;
+  undo.textContent = "";
+  if (dropped) {
+    const b = document.createElement("button"), was = dropped;
+    b.type = "button"; b.className = "seen-btn"; b.textContent = "되돌리기";
+    b.addEventListener("click", () => { dropped = null; Radar.picks.put(was.id, { st: was.st }); });
+    undo.append(`‘${was.n}’ 뺐어요. `, b);
+  }
+  if (!list.length) {
+    const no = document.createElement("div"), msg = document.createElement("p");
+    no.className = "blank";
+    no.innerHTML = Radar.icon(pickStep === "go" ? "pin" : pickStep === "been" ? "door" : "page");
+    msg.textContent = STEPS.find(s => s[0] === pickStep)[2];
+    no.append(msg);
+    if (pickStep === "go") {
+      const a = document.createElement("a");
+      a.className = "btn"; a.href = "./"; a.textContent = "신상 찾으러 가기"; a.style.display = "inline-block"; a.style.textDecoration = "none";
+      a.addEventListener("click", goFind);
+      no.append(a);
+    }
+    box.append(no);
+  }
+  // 한 번 나갈 때 묶어서 돌 수 있게 구별로 모은다. 많이 모인 구가 먼저다.
+  const byGu = {};
+  list.forEach(p => (byGu[p.d || "동네를 모르는 곳"] = byGu[p.d || "동네를 모르는 곳"] || []).push(p));
+  const last = gu => /구$/.test(gu) ? 0 : 1;
+  Object.entries(byGu).sort((a, b) => last(a[0]) - last(b[0]) || b[1].length - a[1].length || a[0].localeCompare(b[0], "ko")).forEach(([gu, shops]) => {
+    const group = document.createElement("section");
+    group.className = "day-group"; group.dataset.gu = gu;
+    group.innerHTML = `<h2></h2>`;
+    group.firstChild.append(gu + " ", Object.assign(document.createElement("span"), { className: "count", textContent: `${shops.length}곳` }));
+    shops.forEach(p => group.append(pickRow(p)));
+    box.append(group);
+  });
+  const dots = list.filter(p => p.c).map(p => ({ lat: p.c[0], lon: p.c[1], fresh: true }));
+  $("picksMapBox").hidden = !dots.length;
+  if (dots.length) {
+    if (!picksMap) picksMap = new Radar.Map($("picksMap"), gu => {
+      const to = box.querySelector(`[data-gu="${gu}"]`);
+      if (to) to.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    picksMap.say = gu => [gu, byGu[gu] ? `${byGu[gu].length}곳` : "담은 곳 없음"];
+    picksMap.set(dots);
+  }
+}
+document.addEventListener("radar:picks", () => {
+  markSynced(Radar.picks.KEY);
+  if (picking) drawPicks();
+});
+
+function showPicks(on) {
+  picking = on;
+  document.body.classList.toggle("picking", on);
+  $("picksView").hidden = !on;
+  [["navPicks", on], ["navFind", !on]].forEach(([id, yes]) => {
+    if (yes) $(id).setAttribute("aria-current", "page"); else $(id).removeAttribute("aria-current");
+  });
+  document.title = on ? "가볼 곳 | 서울 신상 레이더" : "서울 신상 레이더";
+  dropped = null;
+  if (on) drawPicks();
+  drawCloth();
+  layCat();
+}
+
+function goFind(e) {
+  if (!picking || e.ctrlKey || e.metaKey || e.shiftKey) return;     // 새 창으로 여는 것은 그대로 둔다
+  e.preventDefault();
+  history.pushState(null, "", location.pathname + location.search + (activeTab === "opened" ? "" : "#" + activeTab));
+  route();
+  window.scrollTo(0, 0);
+}
+$("navFind").addEventListener("click", goFind);
+
+/** 주소 끝의 #을 보고 가볼 곳이나 알맞은 탭을 연다. */
+function route() {
+  if (!today || /access_token|error=/.test(location.hash)) return;
+  const key = location.hash.slice(1);
+  if (key === "picks") { showPicks(true); return; }
+  if (picking) showPicks(false);
+  const want = Object.hasOwn(TABS, key) ? key : "opened";
+  if (!listOpen || want !== activeTab) openTab(want);        // 다른 쪽의 '블로그' 링크는 #blog로 온다
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+
+/* ---------- 고양이 ----------
+   보고 있는 탭 위에서 내다본다. 탭을 옮기면 천 뒤로 숨었다가 그 탭 위로 다시 나온다. */
+document.querySelectorAll(".tab").forEach(b => b.insertAdjacentHTML("afterbegin", Radar.icon(b.dataset.icon)));
+const cat = new Radar.Cat($("stage"));
+function layCat() {
+  const stage = $("stage").getBoundingClientRect();
+  if (picking) { cat.to(stage.width * .7, stage.width); return; }
+  const b = $(tab().tabId).getBoundingClientRect();
+  cat.to(b.left + b.width / 2 - stage.left, stage.width);
+}
+if (location.hash === "#picks") showPicks(true); else { drawCloth(); layCat(); }
+let laid = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(laid);
+  laid = setTimeout(() => { drawCloth(); layCat(); }, 150);
+});
+$("hintMore").addEventListener("click", () => {
+  const open = $("tabHint").classList.toggle("clip");
+  $("hintMore").textContent = open ? "설명 더 보기" : "설명 접기";
+});
+$("foldBtn").addEventListener("click", () => {
+  const open = $("fold").classList.toggle("open");
+  $("foldBtn").setAttribute("aria-expanded", String(open));
+  $("foldBtn").querySelector(".caret").textContent = open ? "▴" : "▾";
+  if (open) drawSeoul();
+});
+$("days").addEventListener("keydown", e => {
+  const step = { ArrowLeft: "previousElementSibling", ArrowRight: "nextElementSibling" }[e.key];
+  if (!step) return;
+  let to = document.activeElement[step];
+  while (to && to.disabled) to = to[step];
+  if (to) { e.preventDefault(); to.focus(); }
+});
+// 왼쪽 칸이 화면보다 길면 아래쪽이 보이게, 짧으면 위에 붙어 따라오게 한다.
+if (window.ResizeObserver) new ResizeObserver(([e]) =>
+  e.target.style.setProperty("--tall", e.target.offsetHeight + "px")).observe($("tools"));
 
 /* ---------- 카카오 로그인으로 기기끼리 '어디까지 봤나' 맞추기 ----------
 
@@ -2979,8 +3301,9 @@ function init(data) {
    일기 표(records·vault)는 건드리지 않고 radar_state 표 하나만 쓴다. 표는 radar-sync.sql.
 
    맞추는 것은 '어디까지 봤나'뿐이다: 탭별 마지막으로 본 날과 NEW 기준일, '놓친 곳'
-   안내를 다 봤는지, 숨긴 블로그 글. 글쓰기 초안은 다른 사람도 쓰므로 맞추지 않는다.
-   값마다 바꾼 시각을 같이 남겨 두고, 더 나중에 바꾼 쪽을 따른다. */
+   안내를 다 봤는지, 숨긴 블로그 글, 가볼 곳. 글쓰기 초안은 다른 사람도 쓰므로 맞추지 않는다.
+   값마다 바꾼 시각을 같이 남겨 두고, 더 나중에 바꾼 쪽을 따른다.
+   가볼 곳만은 가게마다 따로 견준다. 폰에서 담은 것과 PC에서 담은 것이 둘 다 남아야 한다. */
 
 const SYNC_STAMPS_KEY = "seoul-radar:syncStamps";
 const syncCfg = window.ILJIN_CONFIG || {};
@@ -2992,7 +3315,7 @@ let syncTimer = null;
 
 function syncKeys() {
   return [...Object.values(TABS).flatMap(t => [t.baselineKey, t.lastDayKey, t.lateSeenKey].filter(Boolean)),
-          FIRST_VISIT_KEY, ADDITION_SEEN_KEY, RECOVERED_SEEN_KEY, HIDDEN_KEY];
+          FIRST_VISIT_KEY, ADDITION_SEEN_KEY, RECOVERED_SEEN_KEY, HIDDEN_KEY, Radar.picks.KEY];
 }
 
 function syncStamps() {
@@ -3042,6 +3365,15 @@ async function syncPull() {
   const mineNewer = new Set(keys);
   (data || []).forEach(row => {
     if (!keys.includes(row.key)) return;
+    if (row.key === Radar.picks.KEY) {
+      let far = {};
+      try { far = JSON.parse(row.value) || {}; } catch (e) {}
+      const both = Radar.picks.merge(far, Radar.picks.all());
+      Radar.picks.save(both, true);
+      s[row.key] = Date.now();
+      if (JSON.stringify(both) === JSON.stringify(far)) mineNewer.delete(row.key);
+      return;
+    }
     const theirs = Date.parse(row.updated_at) || 0;
     const mine = s[row.key] || 0;
     if (theirs >= mine) {
@@ -3054,6 +3386,8 @@ async function syncPull() {
   try {
     hiddenPosts = new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]"));
   } catch (e) {}
+  Radar.drawNav();
+  if (picking) drawPicks();
   // 이 기기에만 있거나 이 기기 것이 더 나중인 값은 올린다.
   await syncPush([...mineNewer]);
 }
@@ -3066,8 +3400,8 @@ function drawSyncBar() {
   bar.hidden = false;
   $("syncLogin").hidden = !!syncUser;
   $("syncOut").hidden = !syncUser;
-  if (syncUser) setSyncNote("☁️ 카카오 로그인 중 · 폰·PC가 '어디까지 봤나'를 함께 씁니다");
-  else setSyncNote("로그인하면 폰·PC에서 본 기록(NEW 기준)이 맞춰집니다.");
+  if (syncUser) setSyncNote("카카오 로그인 중. 폰과 PC가 기록을 같이 써요.");
+  else setSyncNote("로그인하면 폰과 PC가 기록을 같이 써요.");
 }
 
 /** 첫 화면을 그리기 전에 서버 기록부터 받아 온다. 느리면 기다리지 않는다. */
@@ -3110,7 +3444,7 @@ syncStart()
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(init)
   .catch(() => {
-    $("period").textContent = "데이터를 불러오지 못했습니다. (data/latest.json 확인 필요)";
+    setHint("데이터를 불러오지 못했어요. (data/latest.json 확인 필요)");
   });
 </script>
 </body>
