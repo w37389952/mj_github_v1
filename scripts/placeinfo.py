@@ -4,8 +4,8 @@
 '새로오픈' 표시, 그리고 가게가 직접 적어 둔 인스타 계정이 들어 있다.
 계정 아이디를 이름으로 짐작할 필요가 없어서 weresanto, level.4coffee 같은 아이디도 그대로 나온다.
 
-  by_id("2011031748")            지도 신상처럼 가게 번호를 알 때. 가볍다(100KB).
-  by_name("합정 흑해", 주소)      번호를 모를 때. 검색 결과가 그 가게 하나로 좁혀져야 나온다.
+  by_name("합정 흑해", 주소, 이름)  검색으로 찾는다. 도로명 주소나 이름이 맞을 때만 돌려준다.
+  by_id("2011031748")             가게 번호로 바로 연다. 자주 열면 막혀서 4초에 한 번만 연다.
 
 천천히 부른다. 막히면(403·429) Blocked를 던지니, 부른 쪽은 거기서 멈추고 다음 날 이어서 한다.
 """
@@ -13,6 +13,8 @@
 import gzip
 import json
 import re
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -113,8 +115,24 @@ def parse(html):
     return None
 
 
-def by_id(place_id):
-    return parse(fetch(f"https://pcmap.place.naver.com/place/{place_id}/home"))
+_lock, _next, id_blocked = threading.Lock(), [0.0], []
+
+
+def by_id(place_id, gap=4.0):
+    """가게 쪽은 1분에 마흔 번 남짓이면 막는다(2026-12-26). 그래서 여러 갈래로 불러도 4초에 한 번만 열고,
+    한 번 막히면 그 회차에는 더 두드리지 않는다. 검색(by_name)은 따로라서 계속 쓸 수 있다."""
+    if id_blocked:
+        return None
+    with _lock:
+        wait = _next[0] - time.time()
+        _next[0] = max(time.time(), _next[0]) + gap
+    if wait > 0:
+        time.sleep(wait)
+    try:
+        return parse(fetch(f"https://pcmap.place.naver.com/place/{place_id}/home"))
+    except Blocked as e:
+        id_blocked.append(e)
+        return None
 
 
 ROAD = re.compile(r"([가-힣0-9]+(?:로|길))\s?(\d+(?:-\d+)?)")
@@ -143,7 +161,10 @@ def by_name(query, address="", name=""):
     html = fetch("https://search.naver.com/search.naver?query=" + urllib.parse.quote(query))
     got = parse(html)
     if got:
-        return None if address and same_spot(got["address"], address) is False else got
+        if address and same_spot(got["address"], address) is not None:
+            return got if same_spot(got["address"], address) else None
+        a, b = _flat(name), _flat(got["name"])
+        return got if not a or a in b or b in a else None        # 엉뚱한 가게가 뜬 것
     rows = list(_listed(html))
     if address:
         hit = [r for r in rows if same_spot(r[2], address)]

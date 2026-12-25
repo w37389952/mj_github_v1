@@ -6,7 +6,7 @@ MJ: "***santo처럼 앞에 어떤 글자가 올지 예상하지 못하는 저런
 (2026-12-26에 새 가게 58곳을 열어 보니 46곳에 계정이 적혀 있었고, 그중 레이더가 알던 것은 4곳뿐이었다.)
 네이버에 아직 등록하지 않은 가게는 이 방법으로 못 찾는다. 그런 곳은 인스타 탭의 검색(soft open 등)이 맡는다.
 
-  1. 지도 신상(네이버): 가게 번호를 알아서 바로 연다.
+  1. 지도 신상(네이버): 가게 번호를 알아서 바로 연다. 막히면 2번처럼 찾는다.
   2. 인허가·간판 교체: '동네 + 이름'으로 검색해, 도로명 주소가 같을 때만 믿는다.
 
 새것부터 차례로 열고, 계정이 없던 곳은 열흘 뒤에 다시 본다(문 열고 나서 계정을 적는 곳이 있다).
@@ -81,10 +81,9 @@ def main():
         if stop or time.time() > until:
             return None
         try:
-            if pid:
-                info = placeinfo.by_id(pid)
-            else:
-                dong = DONG.search(address)
+            info = placeinfo.by_id(pid) if pid else None
+            if not info:                     # 번호로 못 열면 '동네 + 이름'으로 찾는다
+                dong = DONG.search(address) or re.search(r"([가-힣]+[0-9]*[동가로])$", address)
                 plain = re.sub(r"[(（].*", "", name).strip()
                 info = placeinfo.by_name(f'{dong.group(1) if dong else ""} {plain}'.strip(), address, plain)
         except placeinfo.Blocked as e:
