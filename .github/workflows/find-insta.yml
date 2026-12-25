@@ -1,0 +1,44 @@
+name: 인스타 계정 한꺼번에 찾기 (무료, 손으로 돌릴 때만)
+
+# 평소에는 밤 수집(collect.yml)이 새 가게만 조금씩 찾는다. 이건 밀린 것을 한 번에 채울 때 쓴다.
+# 네이버에 등록된 가게 정보를 읽을 뿐이라 키가 필요 없다. 결과는 data/insta-accounts.json.
+on:
+  workflow_dispatch:
+  push:                         # 합치기 전에 작업 브랜치에서 돌릴 때
+    branches: ["claude/**"]
+    paths: ["trigger/find-insta.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 찾기
+        env:
+          INSTA_MAX: "2500"
+          INSTA_MINUTES: "45"
+        run: python -u scripts/find_insta.py
+
+      - name: 결과 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/insta-accounts.json ] && git add data/insta-accounts.json
+          git diff --staged --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "인스타 계정 찾기: $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1
