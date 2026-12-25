@@ -89,6 +89,32 @@ def areas():
     return out
 
 
+def licence(s):
+    """허가에는 업종이 '기타'나 '경양식'으로 적힌 카페도 있다(합정 소요). 지도에서 카페로 확인된 곳과
+    이름과 자리가 같은 허가가 있으면 출처에 인허가를 더하고, 날짜를 허가 날짜로 앞당긴다."""
+    if "인허가" in s["src"] or not s.get("lat"):
+        return False
+    if not licence.rows:
+        for p in load("data/latest.json", {}).get("places") or []:
+            if p.get("lat") and p.get("licenseDate"):
+                licence.rows[short((p.get("naver") or {}).get("naverName") or p["name"])].append(p)
+    for p in licence.rows.get(short(s["name"]), []):
+        if km(p["lat"], p["lon"], s["lat"], s["lon"]) < .35:
+            s["src"].insert(0, "인허가")
+            s["when"] = min(filter(None, [s["when"], p["licenseDate"]]))
+            return True
+    return False
+
+
+licence.rows = defaultdict(list)
+
+
+def short(name):
+    """지점 이름을 뗀 납작한 이름. 같은 가게인지 견줄 때 쓴다."""
+    name = bare(name)
+    return flat(re.sub(r"(본점|[가-힣A-Za-z0-9]{1,8}점)$", "", name)) or flat(name)
+
+
 def pool(today):
     """최근 새로 든 카페·빵집. 이름이 같고 가까우면 한 곳으로 모은다."""
     since = (today - timedelta(days=DAYS)).isoformat()
@@ -98,7 +124,7 @@ def pool(today):
         name = bare(name)
         if not name or not lat or collect.is_excluded(name) or NOT_CAFE.search(name + " " + kind) or BIG.search(name):
             return
-        key = flat(re.sub(r"(본점|[가-힣A-Za-z0-9]{1,8}점)$", "", name)) or flat(name)
+        key = short(name)
         for s in shops.get(key, []):
             if km(lat, lon, s["lat"], s["lon"]) < .35:
                 break
@@ -124,6 +150,9 @@ def pool(today):
     for p in load("data/kakao-new.json", {}).get("places") or []:
         if (CAFE.search(p["category"]) or "카페" in p["group"]) and p["firstSeen"] >= since:
             put(p["name"], "지도", p["firstSeen"], float(p["y"]), float(p["x"]), p["road"], p["category"])
+    for group in shops.values():
+        for s in group:
+            licence(s)
     cards = defaultdict(list)
     for c in load("analysis/shops/cards.json", {}).get("shops") or []:
         cards[flat(re.sub(r"(본점|[가-힣A-Za-z0-9]{1,8}점)$", "", bare(one(c.get("name")))))].append(c)
