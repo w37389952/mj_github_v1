@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T11:52+09:00",
+  "updated": "2026-12-25T11:53+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -643,21 +643,6 @@
     }
   ],
   "tasks": [
-    {
-      "project": "radar",
-      "title": "'레이더 새 단장' PR 합치기 (고양이 첫 화면·옛 글자 문양 그림·NEW 표시 고침)",
-      "owner": "MJ",
-      "status": "할 일",
-      "term": "단기",
-      "note": "합치면 네 화면이 한꺼번에 바뀐다. 따로 누를 것은 없다.",
-      "refs": [
-        {
-          "label": "합치는 화면 ↗",
-          "url": "https://github.com/w37389952/mj_github_v1/compare/main...claude/cafe-notification-automation-webpage-d2451e"
-        }
-      ],
-      "since": "2026-12-25"
-    },
     {
       "project": "radar",
       "title": "레이더 새 단장: 고양이와 글자 그림 디자인을 신상 찾기·글쓰기·순위·분석 네 화면에 연결하기",
