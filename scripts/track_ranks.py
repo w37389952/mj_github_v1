@@ -28,7 +28,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -43,6 +43,7 @@ OLD_STORE = DATA / "ranks.json"        # 12월 25일까지의 기록. 더 쓰지
 BLOG_ID = "haranalice"
 KEEP_POSTS = 24          # 최근 글 몇 편까지 좇을지
 KEEP_DAYS = 90           # 기록을 며칠치 남길지
+KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
@@ -425,7 +426,9 @@ def drop_blind_days(posts):
 
 
 def main():
-    today = date.today().isoformat()
+    # 러너의 시계는 9시간 늦다. 그대로 쓰면 한국의 아침 수집이 '어제'로 적혀, 어제 잰 것이 있으면 통째로 건너뛴다.
+    now = datetime.now(KST)
+    today = now.date().isoformat()
     store = load_store()
     bring_old(store)
 
@@ -465,7 +468,7 @@ def main():
                 queries[q]["monthly"] = v["monthly"]
 
     # 오래된 기록과 더 안 재는 검색어는 버린다. 파일이 계속 부풀면 화면이 무거워진다.
-    cutoff = date.fromordinal(date.today().toordinal() - KEEP_DAYS).isoformat()
+    cutoff = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
     for q in list(queries):
         for key in ("days", "old"):
             if key in queries[q]:
@@ -481,7 +484,7 @@ def main():
 
     DATA.mkdir(exist_ok=True)
     STORE.write_text(json.dumps({
-        "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "blogId": BLOG_ID, "oldUntil": store.get("oldUntil", ""),
         "posts": posts, "queries": queries,
     }, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")

@@ -22,7 +22,7 @@ import sys
 import time
 import urllib.parse
 from collections import Counter
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,6 +40,7 @@ N_WHO = int(_env("PLAN_WHO", "48"))
 TREND_CALLS = int(_env("PLAN_TREND_CALLS", "130"))      # 검색어트렌드는 하루 1,000번. 밤 수집이 600번쯤 쓴다
 TIME_LIMIT = float(_env("PLAN_MINUTES", "80")) * 60
 SMALL = 1000
+KST = timezone(timedelta(hours=9))
 MY_BLOGS = hotmenu.MY_BLOGS
 T0 = time.time()
 ERRORS = []
@@ -380,10 +381,11 @@ def target_month(today):
 
 
 def main():
-    today = date.today()
+    today = datetime.now(KST).date()                         # 러너는 UTC라 월요일 아침 7시를 일요일로 안다. 25일 월요일에 다음 달을 봐야 한다
+    base = monday(today - timedelta(days=1))                 # 월요일 아침에는 검색어트렌드에 어제(일요일) 수가 아직 없어 한 주 앞까지만 본다
     month = target_month(today)
-    end = monday(today) - timedelta(days=1)                  # 지난 일요일까지
-    start = monday(today) - timedelta(weeks=60)              # 작년 이맘때와 그 뒤 두 달까지 들어가게
+    end = base - timedelta(days=1)                           # 지난 일요일까지
+    start = base - timedelta(weeks=60)                       # 작년 이맘때와 그 뒤 두 달까지 들어가게
     pool = candidates()
     vol = volumes(pool)
     print(f"후보 {len(pool)}개 · 검색 수를 받은 것 {len(vol)}개", flush=True)
@@ -394,9 +396,9 @@ def main():
     series = weekly_series([r["q"] for r in rows], start, end)
     weeks = [start + timedelta(days=7 * i) for i in range(60)]
     last_year = lambda d: d - timedelta(days=364)            # 같은 요일
-    ref_now = [i for i, w in enumerate(weeks) if w >= monday(today) - timedelta(weeks=4)]
+    ref_now = [i for i, w in enumerate(weeks) if w >= base - timedelta(weeks=4)]
     ref_old = [i for i, w in enumerate(weeks)
-               if last_year(monday(today)) - timedelta(weeks=4) <= w < last_year(monday(today))]
+               if last_year(base) - timedelta(weeks=4) <= w < last_year(base)]
     m_old = [i for i, w in enumerate(weeks)
              if month.month == (w + timedelta(days=3)).month and w < today - timedelta(weeks=20)]
     for r in rows:
@@ -459,7 +461,7 @@ def main():
         if "order" not in r:
             r.pop("spark", None)
     (OUT / "latest.json").write_text(json.dumps({
-        "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "month": month.strftime("%Y-%m"), "until": end.isoformat(), "from": start.isoformat(),
         "minutes": round((time.time() - T0) / 60, 1),
         "candidates": len(pool), "measured": len(vol), "looked": len(looked),

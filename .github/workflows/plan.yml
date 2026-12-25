@@ -2,7 +2,9 @@ name: 다음 글감 — 많이 찾는 말과 들어갈 자리 (매주 월요일,
 
 # 검색광고 키워드 도구(실제 한 달 검색 수), 검색어트렌드(지난겨울 흐름, 나이·성별),
 # 통합검색 화면(블로그 글 묶음 위 7곳의 크기와 글 나이)을 본다. 하이퍼클로바X를 부르지 않아 크레딧이 줄지 않는다.
-# 25일부터는 다음 달 글감을 잰다. 결과는 analysis/plan/latest.json → 분석 탭과 글쓰기 탭.
+# 25일부터는 다음 달 글감을 잰다. 결과는 analysis/plan/ 과 analysis/report/ → 분석 탭과 글쓰기 탭.
+# 이어서 그 말로 갈 만한 새 가게(spots), 메뉴 검색이 주문인지 방문인지(menuwords), 다음 달에 갈 곳(month),
+# 통합검색에 뜨는 글의 공통점(report), 참고할 블로그(blogs)를 새로 고친다. 하나가 넘어져도 나머지는 남긴다.
 on:
   schedule:
     - cron: "0 22 * * 0"        # 월요일 07:00 (한국 시각)
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 160
     steps:
       - uses: actions/checkout@v4
 
@@ -40,12 +42,38 @@ jobs:
           PLAN_MINUTES: "95"
         run: python -u scripts/plan.py
 
+      - name: 동네별 새 가게와 다음 달에 갈 곳
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python -u scripts/spots.py && python -u scripts/month.py
+
+      - name: 찾아갈 메뉴
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_ACCESS_LICENSE: ${{ secrets.NAVER_AD_ACCESS_LICENSE }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY }}
+        run: python -u scripts/menuwords.py
+
+      - name: 뜨는 글의 공통점과 참고할 블로그
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS || 'haranalice' }}
+        run: |
+          python -u scripts/report.py
+          python -u scripts/blogs.py
+
       - name: 결과 커밋
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          [ -d analysis/plan ] && git add analysis/plan
+          git add analysis/plan analysis/report
           git diff --staged --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "다음 글감 조사: $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do

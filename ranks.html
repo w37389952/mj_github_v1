@@ -8,8 +8,9 @@
 <title>순위 | 서울 신상 레이더</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/radar.css?v=20261226">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/radar.css?v=20261227">
 <style>
   .side { font-size: 14px; }
   .side details, .side .summary, .side .marking { padding: 14px 0 16px; border-bottom: 1px solid var(--rule); }
@@ -44,18 +45,20 @@
   .sheet h2 { padding: 28px 0 4px; font: 600 19px/1.4 var(--text); }
   .row { padding: 17px 0 15px; border-bottom: 1px solid var(--rule); }
   .kwname { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
-  .heat { display: table; margin-top: 5px; padding: 0 9px; border-radius: 8px 10px 7px 9px; border: 1px solid var(--rule); font-size: 13px; font-weight: 400; line-height: 22px; color: var(--ink-2); white-space: nowrap; }
-  .heat.hot { background: var(--sky); border-color: var(--sky); color: var(--on-sky); font-weight: 600; }
-  .heat.warm { background: var(--sky-2); border-color: var(--sky-2); color: var(--ink); }
+  .heat { display: table; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--ink-2); white-space: nowrap; }
+  .heat.hot, .heat.warm { margin-top: 3px; padding: 0 9px; border-radius: 8px 10px 7px 9px; line-height: 22px; background: var(--sky-2); color: var(--ink); }
+  .heat.hot { background: var(--sky); color: var(--on-sky); }
 
   .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
   .now b { font: 600 23px/1.35 var(--text); white-space: nowrap; }
   .now.miss b { font: 400 16px/33px var(--text); color: var(--ink-3); }
   .move { font-size: 13px; color: var(--ink-2); }
-  .move.up { color: var(--up); font-weight: 600; }
-  .move.down { color: var(--down); font-weight: 600; }
+  .move i { font-style: normal; font-weight: 600; }
+  .move.up i { color: var(--up); }
+  .move.down i { color: var(--down); }
   .who { margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
-  .who a { font-weight: 600; }
+  .who a { text-decoration: none; }
+  .who a:hover { text-decoration: underline; }
   .who .soon { color: var(--down); }
   .also { font-size: 13px; color: var(--ink-2); }
 
@@ -67,15 +70,27 @@
   .line .miss, .legend .miss { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1.3; }
   .line .at { fill: none; stroke: var(--red); stroke-width: 1.8; visibility: hidden; }
 
-  .post { padding: 22px 0 6px; border-bottom: 1px solid var(--rule); }
-  .post .head { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; align-items: start; gap: 8px 18px; }
+  /* 글로 보기: 그림 | 제목, 그 아래 검색어마다 한 줄. 칸 이름은 숫자 위에 한 번만 적는다. */
+  .post { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 0 20px; padding: 22px 0 20px; border-bottom: 1px solid var(--rule); }
+  .post > .mark { margin-top: 3px; }
+  .post .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 20px; }
   .post h3 { font-size: 17.5px; font-weight: 600; line-height: 1.45; }
   .post h3 a { color: inherit; text-decoration: none; }
   .post h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
   .post .when { font-size: 13px; color: var(--ink-3); margin-top: 1px; }
-  .post .row { border-bottom: 0; padding: 12px 0; }
+  .cols, .kwrow { display: grid; grid-template-columns: minmax(120px, 1fr) 204px 126px 126px; gap: 0 18px; }
+  .cols { margin: 2px 0 3px; font-size: 13px; color: var(--ink-2); }
+  .cols .when { grid-column: 1 / 3; margin: 0; color: var(--ink-3); }
+  .kwrow { align-items: center; padding: 7px 0; }
+  .kwrow .kwname { font-size: 15.5px; font-weight: 500; }
+  .kwrow .line { grid-column: 2; margin-top: 0; }
+  .fig { min-width: 0; }
+  .fig:nth-last-child(2) { grid-column: 3; }
+  .fig b { display: block; font: 600 21px/1.35 var(--text); }
+  .fig.miss b { font: 400 15px/28px var(--text); color: var(--ink-3); }
+  .fig .move, .fig .who { display: block; margin: 0; font-size: 13px; line-height: 1.45; }
   .post.off { opacity: .5; }
-  .marks { display: flex; gap: 5px; }
+  .marks { flex: none; display: flex; gap: 5px; }
   .marks .chip { padding: 3px 11px; font-size: 13px; }
   .empty { color: var(--ink-2); margin-top: 24px; }
 
@@ -93,13 +108,21 @@
     .sheet-head, .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
     .sheet-head > :first-child { display: none; }
     .row > :first-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-bottom: 7px; }
-    .row .heat { margin-top: 0; }
+    .row .heat, .kwrow .heat { margin-top: 0; }
     .now b { font-size: 26px; }
-    .post .head { grid-template-columns: minmax(0, 1fr); }
-    .post .head > .mark { display: none; }
+    .post { grid-template-columns: minmax(0, 1fr); }
+    .post > .mark { display: none; }
+    .post .head { flex-direction: column; }
+    .cols { display: block; }
+    .cols span { display: none; }
+    .kwrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 16px; padding: 14px 0 4px; }
+    .kwrow > .kwname { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+    .kwrow .line { grid-column: 1 / -1; grid-row: 3; max-width: none; }
+    .fig:nth-last-child(2) { grid-column: 1; }
+    .fig::before { content: attr(data-in); font-size: 13px; color: var(--ink-2); }
   }
 </style>
-<script src="assets/radar.js?v=20261226"></script>
+<script src="assets/radar.js?v=20261227"></script>
 </head>
 <body>
 <div class="band">
@@ -151,7 +174,7 @@
       <div class="pickrow" id="kinds" role="group" aria-label="골라 보기"></div>
       <p class="legend" id="legend" hidden>
         <svg viewBox="0 0 52 20" aria-hidden="true"><path class="glow" d="M8 13L22 6"/><path class="ink" d="M8 13L22 6"/><circle class="dot" cx="8" cy="13" r="2.7"/><circle class="dot" cx="22" cy="6" r="2.7"/><circle class="miss" cx="43" cy="14" r="2.7"/></svg>
-        선은 최근 21일이에요. 위에 있을수록 앞자리고, 빈 동그라미는 안 뜬 날이에요.
+        <span id="legendSay"></span>
       </p>
       <div class="sheet">
         <div class="sheet-head" id="sheetHead" hidden><span>검색어</span><span>통합검색<small>그냥 검색했을 때</small></span><span>블로그 탭<small>‘블로그’를 눌렀을 때</small></span></div>
@@ -162,7 +185,7 @@
 
   <footer>
     <p>최근 글 24편을 봐요. 새 글은 저절로 들어오고, 검색어는 제목에서 ‘동네+업종’과 가게 이름을 뽑아 정해요.</p>
-    <p>12월 25일까지의 선은 내 글 중 가장 앞에 뜬 자리예요. 12월 26일부터는 글마다 따로 재요.</p>
+    <p>글마다 따로 재기 시작한 건 12월 26일부터예요. 그 전 기록은 어느 글의 자리인지 확실한 것만 글에 붙였어요.</p>
   </footer>
 </div>
 
@@ -215,7 +238,7 @@ function marksForFile() {
   return all;
 }
 
-let DATA = null, VIEW = "word", kind = "";
+let DATA = null, VIEW = location.hash === "#need" ? "word" : "post", kind = "";      // 분석 탭에서 #need로 오면 '새 글이 필요한 검색어'부터
 const SIDES = [["all", "통합검색", 10], ["tab", "블로그 탭", 30]];
 const AGE_OUT = 26;                       // 통합검색에 뜬 글은 거의 다 올린 지 26일 안이다(9,412편으로 확인, 2026-12)
 
@@ -230,7 +253,12 @@ Promise.all([
     return;
   }
   DATA = data;
-  start();
+  const rows = Object.values(data.queries);
+  if (rows.some(v => v.monthly != null)) return start();
+  // 밤에 재는 한 달 검색 수가 아직 없으면 매주 하는 글감 조사에서 가져온다
+  fetch("analysis/plan/latest.json").then(r => r.json()).then(plan => plan.queries.forEach(x => {
+    if (data.queries[x.q]) data.queries[x.q].monthly = x.monthly;
+  })).catch(() => {}).then(start);
 });
 
 const md = iso => iso.slice(5).split("-").map(Number).join("/");
@@ -250,38 +278,57 @@ const ageOf = no => (DATA.posts[no] ? daysApart(DATA.posts[no].date, lastDay()) 
 /** 한 검색어의 날짜별 자리. no를 주면 그 글만, 안 주면 내 글 중 가장 앞선 자리. undefined는 못 잰 날. */
 function seriesOf(q, side, no) {
   const v = DATA.queries[q], at = side === "all" ? 0 : 1, out = [];
-  if (!no) Object.entries(v.old || {}).forEach(([day, pair]) => out.push([day, pair[at]]));
+  Object.entries(v.old || {}).forEach(([day, pair]) => {
+    if (no && (!DATA.posts[no] || DATA.posts[no].date > day)) return;            // 올리기 전
+    out.push([day, !no || pair[at] == null || wasOnly(q, day, no) ? pair[at] : undefined]);
+  });
   Object.entries(v.days || {}).forEach(([day, d]) => {
     const list = d[side];
     out.push([day, list ? (list.filter(([, n]) => !no || n === no).map(([r]) => r).sort((a, b) => a - b)[0] || null) : undefined]);
   });
   return out.sort((a, b) => a[0].localeCompare(b[0])).slice(-21);
 }
+/* 옛 기록(12월 25일까지)은 '내 글 중 가장 앞'만 안다. 그날 그 말로 뜰 수 있는 글이 이 글뿐이었으면 이 글의 자리다.
+   통합검색에는 26일 안의 글만 뜨므로, 지켜보는 글보다 오래된 글이 끼었을 수 있는 날은 모르는 것으로 둔다. */
+function wasOnly(q, day, no) {
+  const all = Object.entries(DATA.posts), oldest = all.map(([, p]) => p.date).sort()[0];
+  if (!isName(q) && daysApart(oldest, day) < AGE_OUT) return false;
+  const other = new Set(Object.values(DATA.queries[q].days || {}).flatMap(d => SIDES.flatMap(([s]) => (d[s] || []).map(([, n]) => n))));
+  return all.every(([n, p]) => n === no || p.date > day || !((p.keywords || []).includes(q) || other.has(n)));
+}
 const nowOf = q => { const v = DATA.queries[q].days || {}; return v[Object.keys(v).sort().pop()] || {}; };
 
-/** 전날과 견준 말. 어느 칸의, 언제와의 차이인지 헷갈리지 않게 칸 안에 문장으로 적는다. */
+/** 전날과 견준 말 [화살표, 말, 방향]. 몇 칸 움직였고 전날엔 몇 위였는지. */
 function moved(series) {
   const n = series.length;
-  if (n < 2 || series[n - 1][1] === undefined || series[n - 2][1] === undefined) return ["", ""];
+  if (n < 2 || series[n - 1][1] === undefined || series[n - 2][1] === undefined) return ["", "", ""];
   const [day, now] = series[n - 1], [dayB, was] = series[n - 2];
   const then = daysApart(dayB, day) === 1 ? "전날" : md(dayB);
-  if (!now && !was) return ["", ""];
-  if (!was) return [`${then}엔 없었어요`, "up"];
-  if (!now) return [`${then} ${was}위였는데 빠졌어요`, "down"];
-  return now === was ? [`${then}과 같아요`, ""] : now < was ? [`${then} ${was}위에서 올라왔어요`, "up"] : [`${then} ${was}위에서 내려갔어요`, "down"];
+  if (!now && !was) return ["", "", ""];
+  if (!was) return ["▲", `${then}엔 없었어요`, "up"];
+  if (!now) return ["▼", `${then} ${was}위`, "down"];
+  return now === was ? ["", `${then}과 같아요`, ""] : now < was ? [`▲${was - now}`, `${then} ${was}위`, "up"] : [`▼${now - was}`, `${then} ${was}위`, "down"];
+}
+function moveTag(series) {
+  const [mark, say, way] = moved(series);
+  if (!say) return null;
+  const tag = el("span", "move " + way);
+  if (mark) tag.append(el("i", "", mark), " ");
+  tag.append(say);
+  return tag;
 }
 
-/** 한 칸: 지금 자리, 전날과의 차이, 어느 글인지, 21일 선. */
-function cell(q, [side, label, max], no) {
-  const box = el("div", "place"), series = seriesOf(q, side, no), now = nowOf(q);
-  const rank = series.length ? series[series.length - 1][1] : undefined, [say, way] = moved(series);
+/** 검색어로 보기의 한 칸: 지금 자리, 전날과의 차이, 어느 글인지, 21일 선. */
+function cell(q, [side, label, max]) {
+  const box = el("div", "place"), series = seriesOf(q, side), now = nowOf(q);
+  const rank = series.length ? series[series.length - 1][1] : undefined, tag = moveTag(series);
   const row = el("div", "now" + (rank ? "" : " miss"));
   row.append(el("b", "", rank ? `${rank}위` : rank === undefined ? "못 쟀어요" : "안 떠요"));
-  if (say) row.append(el("span", "move " + way, say));
+  if (tag) row.append(tag);
   if (side === "all" && rank && now.n) row.title = `통합검색 블로그 글 묶음 ${now.n}편 중 ${rank}번째`;
   box.append(row);
-  const mine = (now[side] || []).filter(([, n]) => !no || n === no);
-  if (!no) mine.forEach(([r, n], i) => {
+  const mine = now[side] || [];
+  mine.forEach(([r, n], i) => {
     const p = el("p", i ? "who also" : "who"), a = el("a", "", nameOf(n)), age = ageOf(n);
     a.href = linkOf(n); a.target = "_blank"; a.rel = "noopener";
     if (i) p.append(`${r}위 `);
@@ -291,8 +338,8 @@ function cell(q, [side, label, max], no) {
     box.append(p);
   });
   if (side === "all") {
-    const where = now.where || {}, inAI = (where.ai_briefing || []).filter(n => !no || n === no), inPic = (where.image || []).filter(n => !no || n === no);
-    if (inAI.length) box.append(el("p", "who", `AI 브리핑에도 인용됐어요${no ? "" : `(${inAI.map(nameOf).join(", ")})`}`));
+    const where = now.where || {}, inAI = where.ai_briefing || [], inPic = where.image || [];
+    if (inAI.length) box.append(el("p", "who", `AI 브리핑에도 인용됐어요(${inAI.map(nameOf).join(", ")})`));
     else if (!mine.length && inPic.length) box.append(el("p", "who", "사진 칸에는 떠요"));
   }
   if (series.filter(([, v]) => v !== undefined).length > 1 && series.some(([, v]) => v)) box.append(rankLine(`${q} ${label}`, series, max));
@@ -307,12 +354,29 @@ function heatOf(q) {
   return tag;
 }
 
+/** 글로 보기의 숫자 한 칸: 자리와, 그 아래 전날과의 차이. */
+function fig(q, [side, label], no) {
+  const series = seriesOf(q, side, no), rank = series.length ? series[series.length - 1][1] : undefined, tag = moveTag(series);
+  const box = el("div", "fig" + (rank ? "" : " miss")), where = nowOf(q).where || {};
+  box.dataset.in = label;
+  box.append(el("b", "", rank ? `${rank}위` : rank === undefined ? "못 쟀어요" : "안 떠요"));
+  if (tag) box.append(tag);
+  if (side === "all" && (where.ai_briefing || []).includes(no)) box.append(el("span", "who", "AI 답에도 인용"));
+  else if (side === "all" && !rank && (where.image || []).includes(no)) box.append(el("span", "who", "사진 칸에는 떠요"));
+  return box;
+}
+
 function rowOf(q, no) {
-  const row = el("div", "row"), name = el("div"), heat = heatOf(q);
-  name.append(el("div", "kwname", q));
+  const row = el("div", no ? "kwrow" : "row"), name = el("div", no ? "kwname" : ""), heat = heatOf(q);
+  name.append(no ? q : el("div", "kwname", q));
   if (heat) name.append(heat);
-  row.append(name, ...SIDES.map(s => cell(q, s, no)));
-  const now = nowOf(q), [, way] = moved(seriesOf(q, "all", no)), is = [];
+  row.append(name);
+  if (no) {
+    const series = seriesOf(q, "all", no);
+    if (series.filter(([, v]) => v).length > 1) row.append(rankLine(`${q} 통합검색`, series, 10, 204));
+    row.append(...SIDES.map(s => fig(q, s, no)));
+  } else row.append(...SIDES.map(s => cell(q, s)));
+  const now = nowOf(q), [, , way] = moved(seriesOf(q, "all", no)), is = [];
   if ((now.all || []).some(([, n]) => !no || n === no)) is.push("seen");
   if (way) is.push(way);
   if ((DATA.queries[q].monthly || 0) >= 1000) is.push("want");
@@ -333,11 +397,11 @@ function chipRow(box, list, on, pick) {
   });
 }
 function drawKinds() {
-  const rows = [...document.querySelectorAll("#list .row")], has = (r, k) => !k || r.dataset.is.split(" ").includes(k);
+  const rows = [...document.querySelectorAll("#list [data-is]")], has = (r, k) => !k || r.dataset.is.split(" ").includes(k);
   chipRow($("kinds"), KINDS.map(([k, name]) => [k, `${name} ${rows.filter(r => has(r, k)).length}`])
     .filter(([k, text]) => !k || k === kind || !text.endsWith(" 0")), kind, k => { kind = kind === k ? "" : k; drawKinds(); });
   rows.forEach(r => { r.hidden = !has(r, kind); });
-  document.querySelectorAll("#list .post, #list .bunch").forEach(p => { p.hidden = !p.querySelector(".row:not([hidden])"); });
+  document.querySelectorAll("#list .post, #list .bunch").forEach(p => { p.hidden = !p.querySelector("[data-is]:not([hidden])"); });
 }
 
 function drawList() {
@@ -353,17 +417,20 @@ function drawList() {
     });
   } else {
     Object.entries(DATA.posts).sort((a, b) => (b[1].date || "").localeCompare(a[1].date || "")).forEach(([no, post]) => {
-      const box = el("article", "post"), head = el("div", "head"), names = el("div"), h = el("h3"), a = el("a", "", post.title);
-      head.innerHTML = Radar.mark(post.name || post.title, Radar.kindOf({ link: no, title: post.title }));
+      const box = el("article", "post"), body = el("div"), head = el("div", "head"), names = el("div"), h = el("h3"), a = el("a", "", post.title);
+      box.innerHTML = Radar.mark(post.name || post.title, Radar.kindOf({ link: no, title: post.title }));
       a.href = linkOf(no); a.target = "_blank"; a.rel = "noopener";
       h.append(a);
-      names.append(h, el("div", "when", `${md(post.date)}에 올린 글, ${ageOf(no)}일 됐어요`));
+      names.append(h);
       head.append(names, markButtons(no, box));
-      box.append(head);
+      const cols = el("div", "cols");
+      cols.append(el("div", "when", `${md(post.date)}에 올린 글, ${ageOf(no)}일 됐어요`), ...SIDES.map(([, label]) => el("span", "", label)));
+      body.append(head, cols);
+      box.append(body);
       // 제목에서 뽑은 말에, 다른 말로 뜬 것도 더한다.
       const also = Object.keys(DATA.queries).filter(q => ["all", "tab"].some(s => (nowOf(q)[s] || []).some(([, n]) => n === no)));
       [...new Set([...(post.keywords || []), ...also])].filter(q => DATA.queries[q])
-        .sort((a, b) => isName(a) - isName(b) || byWant(a, b)).forEach(q => box.append(rowOf(q, no)));
+        .sort((a, b) => isName(a) - isName(b) || byWant(a, b)).forEach(q => body.append(rowOf(q, no)));
       if (LABELS[no] === "off") box.classList.add("off");
       list.append(box);
     });
@@ -371,7 +438,13 @@ function drawList() {
   drawKinds();
 }
 function drawViews() {
-  chipRow($("views"), [["word", "검색어로 보기"], ["post", "글로 보기"]], VIEW, v => { VIEW = v; drawViews(); drawList(); });
+  chipRow($("views"), [["post", "글로 보기"], ["word", "검색어로 보기"]], VIEW, v => { VIEW = v; drawViews(); drawList(); });
+  const word = VIEW === "word", first = Object.values(DATA.queries).flatMap(v => Object.keys(v.days || {})).sort()[0];
+  $("sheetHead").hidden = !word;
+  $("need").hidden = !word || !$("need").childElementCount;
+  // 글마다 재기 시작한 첫날에는 견줄 전날이 없는 글이 많다. 왜 비었는지 한 번만 적는다.
+  $("legendSay").textContent = `${word ? "선은 최근 21일" : "선은 통합검색에서 최근 21일"}이에요. 위에 있을수록 앞자리고, 빈 동그라미는 안 뜬 날이에요.`
+    + (!word && first === lastDay() ? " 글마다 재기 시작한 첫날이라, 전날과의 차이가 안 적힌 글은 내일부터 보여요." : "");
 }
 
 /* 지금 떠 있는 글이 곧 빠질 때거나 얼마 전에 빠진 말. 많이 찾는 것부터 다섯 개. */
@@ -385,7 +458,6 @@ function drawNeed() {
     const was = [...series].reverse().find(([, v]) => v);
     return was ? [q, `${md(was[0])}까지 ${was[1]}위였는데 빠졌어요`] : null;
   }).filter(Boolean).sort((a, b) => (DATA.queries[b[0]].monthly || 0) - (DATA.queries[a[0]].monthly || 0)).slice(0, 5);
-  $("need").hidden = !rows.length;
   if (!rows.length) return;
   const ul = el("ul");
   rows.forEach(([q, why]) => {
@@ -400,11 +472,12 @@ function drawNeed() {
 function start() {
   const day = lastDay();
   $("period").textContent = `내 글이 네이버에서 몇 번째에 뜨는지 밤마다 재요. ${md(day).replace("/", "월 ")}일 새벽에 쟀어요.`;
-  $("legend").hidden = $("sheetHead").hidden = false;
+  $("legend").hidden = false;
   drawNeed();
   drawViews();
   drawList();
   renderSummary();
+  if (location.hash === "#need") requestAnimationFrame(() => $("need").scrollIntoView({ block: "start" }));
 }
 
 function markButtons(logNo, box) {
@@ -457,8 +530,8 @@ function renderSummary() {
 
 /* 순위 선: 하루에 점 하나. 1위가 맨 위, 안 뜬 날은 아래쪽 빈 동그라미.
    날마다 이어진 날끼리만 선을 긋는다. 못 찾은 날을 건너뛰어 이으면 그날도 있었던 것처럼 보인다. */
-function rankLine(label, series, max) {
-  const W = 262, H = 46, NS = "http://www.w3.org/2000/svg", step = (W - 20) / 20, n = series.length, vals = series.map(([, v]) => v);
+function rankLine(label, series, max, W = 262) {
+  const H = 46, NS = "http://www.w3.org/2000/svg", step = (W - 20) / 20, n = series.length, vals = series.map(([, v]) => v);
   const x = i => W - 10 - (n - 1 - i) * step;
   const y = v => (v ? 8 + (Math.min(v, max) - 1) / (max - 1) * 22 : 40);
   let runs = "", dots = "", glow = "";

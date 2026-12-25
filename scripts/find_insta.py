@@ -86,6 +86,8 @@ def main():
                 dong = DONG.search(address) or re.search(r"([가-힣]+[0-9]*[동가로])$", address)
                 plain = re.sub(r"[(（].*", "", name).strip()
                 info = placeinfo.by_name(f'{dong.group(1) if dong else ""} {plain}'.strip(), address, plain)
+                if pid and info and info.get("id") != pid:      # 이름만 같은 다른 가게
+                    info = None
         except placeinfo.Blocked as e:
             stop.append(e)
             return None
