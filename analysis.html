@@ -284,7 +284,7 @@
 
     <section id="menu" hidden>
       <h2>찾아갈 메뉴</h2>
-      <p class="say">갈 곳은 ‘맛집’을 붙여 찾는 수로 고르세요. 과메기나 대방어처럼 메뉴만 치면 쇼핑이 먼저 나오는 말은, 사서 먹으려는 사람이 많아요.</p>
+      <p class="say" id="menuSay">갈 곳은 ‘맛집’을 붙여 찾는 수로 고르세요.</p>
       <p class="sub" id="menuSub"></p>
       <div id="menuBody"></div>
     </section>
@@ -388,6 +388,7 @@ async function load(path, kind = "json") {
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const day = iso => (iso ? new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }) : "");
 const md2 = iso => { const [, m, d] = iso.split("-"); return `${+m}/${+d}`; };
+const ends = (w, yes, no) => { const c = String(w || "").slice(-1).charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? yes : no; };   // 받침이 있으면 yes('과', '은')
 const num = n => (n >= 100000 ? `${Math.round(n / 10000)}만` : n >= 10000 ? `${(n / 10000).toFixed(1).replace(/\.0$/, "")}만` : Math.round(n).toLocaleString("ko-KR"));
 const out = (href, text, cls = "") => `<a href="${esc(href)}" target="_blank" rel="noopener"${cls && ` class="${cls}"`}>${esc(text)}</a>`;
 const onNaver = q => `https://search.naver.com/search.naver?query=${encodeURIComponent(q)}`;
@@ -492,7 +493,12 @@ function renderWhere(s) {
   $("whereSub").textContent = `검색어 ${s.queries}개에서 ${day(s.from)}부터 ${day(s.to)}까지 밤마다 모은 글 ${s.posts.toLocaleString("ko-KR")}편을 세었어요. 매주 다시 세요.`;
   const r = s.ranks, t = s.tab, kinds = s.types.filter(x => x.type !== "그 밖").sort((a, b) => b.small - a.small);
   const nice = { "동네 카페": "동네 + 카페", "동네 맛집": "동네 + 맛집", "동네 브런치": "동네 + 브런치", "동네 술집": "동네 + 술집", "동네 빵·디저트": "동네 + 빵·디저트", "메뉴": "메뉴 + 맛집", "신상": "신상카페" };
-  const help = s.effects.filter(e => e.effect >= 2 && e.effect > 2 * e.se), same = s.effects.filter(e => Math.abs(e.effect) < 2 * e.se && Math.abs(e.effect) < 3.2 && e.se < 2);
+  // 매주 다시 세는 값이라 문장도 그 주 숫자에서 만든다
+  const help = s.effects.filter(e => e.effect >= 2 && e.effect > 2 * e.se).slice(0, 2);
+  const same = s.effects.filter(e => Math.abs(e.effect) < 2 * e.se && Math.abs(e.effect) < 3.2 && e.se < 2 && /영상|글자를|주차|여러 장|아쉬운/.test(e.label)).slice(0, 4);
+  const q = x => `‘${esc(x)}’`, kind = k => nice[k.type] || k.type, hard = kinds[kinds.length - 1];
+  const ways = (help.length ? `글 나이와 블로그 크기를 맞춰 견주면 ${help.map((e, i) => q(e.label) + (i < help.length - 1 ? `${ends(e.label, "과", "와")} ` : "")).join("")}만 조금 도움이 됐어요.` : "글 나이와 블로그 크기를 맞춰 견주면 뚜렷이 도움이 된 방식이 없었어요.")
+    + (same.length ? ` ${same.map(e => q(e.label)).join(", ")}${ends(same[same.length - 1].label, "은", "는")} 있으나 없으나 같았어요.` : "");
   $("whereBody").innerHTML = `
     <div class="screens">
       <div class="screen"><div class="glass" aria-hidden="true"><div class="ask">연희동 카페</div><div class="tabs"><b>전체</b><span>블로그</span><span>카페</span><span>이미지</span></div>
@@ -504,7 +510,7 @@ function renderWhere(s) {
         <div><h3>블로그 탭</h3><p class="note">거기서 ‘블로그’를 눌렀을 때 나오는 화면</p>
         <dl><dt>뜨는 글</dt><dd>올린 지 ${LIVES.tab}일까지</dd><dt>블로그 크기</dt><dd>1위도 7위도 하루 ${Math.round(t.ranks[0].visitors / 100) * 100}명 안팎</dd></dl></div></div>
     </div>
-    <p class="note" style="margin-top:16px">줄 세우는 법이 서로 달라요. 통합검색에 뜬 글 넷 중 셋은 블로그 탭 위쪽에 없어요.</p>
+    <p class="note" style="margin-top:16px">줄 세우는 법이 서로 달라요. 통합검색에 뜬 글의 ${100 - s.bothPct}%는 블로그 탭 위쪽에 없어요.</p>
     <div class="pair">
       <div class="fig"><h3>통합검색에 뜬 글의 나이</h3><div id="ageAll"></div></div>
       <div class="fig"><h3>블로그 탭 위쪽 글의 나이</h3><div id="ageTab"></div></div>
@@ -512,8 +518,8 @@ function renderWhere(s) {
       <div class="fig"><h3>작은 블로그가 1~3위에 든 비율</h3><p class="note">통합검색 기준. 작은 블로그는 하루 방문자 1,000명 아래</p>${bars(kinds.map(k => [nice[k.type] || k.type, k.small]), 75, "118px")}</div>
     </div>
     ${so(["한 검색어로 한 번 1위를 했어도, 26일쯤 뒤엔 새 글이 필요해요.", `같은 검색어로 쓸 가게를 한 달에 한 곳씩 남겨 두면 자리가 이어져요. 어느 검색어가 급한지는 <a href="ranks.html#need">순위의 ‘검색어로 보기’</a>에 나와요.`],
-      ["들어가기 쉬운 쪽은 브런치, 술집, 메뉴 검색어예요.", "‘동네 + 맛집’은 1~3위 열 곳 중 일곱 곳이 큰 블로그라 가장 어려워요."],
-      ["글 쓰는 방식은 순위를 거의 안 갈라요.", `글 나이와 블로그 크기를 맞춰 견주면 ${help.slice(0, 2).map(e => `‘${esc(e.label)}’`).join("와 ")}만 조금 도움이 됐어요. ${same.filter(e => /영상|글자를|주차|여러 장|아쉬운/.test(e.label)).slice(0, 4).map(e => `‘${esc(e.label)}’`).join(", ")}는 있으나 없으나 같았어요.`])}`;
+      [`들어가기 쉬운 쪽은 ${kinds.slice(0, 3).map(k => q(kind(k))).join(", ")} 검색어예요.`, `${q(kind(hard))}${ends(kind(hard), "은", "는")} 1~3위의 ${100 - hard.small}%가 큰 블로그라 가장 어려워요.`],
+      ["글 쓰는 방식은 순위를 거의 안 갈라요.", ways])}`;
   fig($("ageAll"), ages(s.ageHist, LIVES.all, "통합검색"), ageTip(s.ageHist, s.ageHist.reduce((a, b) => a + b)));
   fig($("ageTab"), ages(t.ageHist, LIVES.tab, "블로그 탭"), ageTip(t.ageHist, t.posts));
   fig($("sizeFig"), sizes(r, t.ranks));
@@ -766,6 +772,8 @@ function renderMenu(menu) {
   if (!all.length) return;
   $("menu").hidden = false;
   $("menuSub").textContent = `지난 한 달에 네이버에서 검색한 수예요(${day(menu.generatedAt)} 조사). ‘먼저 나오는 칸’은 메뉴 이름만 쳤을 때 검색 화면 맨 위에 뜨는 칸이에요.`;
+  const buy = all.filter(r => r.first === "buy").sort((a, b) => b.word - a.word).slice(0, 2).map(r => r.menu);      // 철마다 바뀌니 보기로 드는 메뉴도 자료에서 고른다
+  if (buy.length) $("menuSay").textContent = `갈 곳은 ‘맛집’을 붙여 찾는 수로 고르세요. ${buy[0]}${buy[1] ? ends(buy[0], "이나 ", "나 ") + buy[1] : ""}처럼 메뉴만 치면 쇼핑이 먼저 나오는 말은, 사서 먹으려는 사람이 많아요.`;
   $("menuBody").innerHTML = `<div class="find" id="menuFind"></div><div id="menuList"></div>`;
   let sort = "eat", only = "";
   const FIRST = { go: "가게", buy: "쇼핑", read: "글" };

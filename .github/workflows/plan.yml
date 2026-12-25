@@ -32,6 +32,7 @@ jobs:
           python-version: "3.12"
 
       - name: 글감 조사
+        if: github.event_name != 'push'      # 작업 브랜치에서 시험할 때는 오래 걸리는 이 조사는 건너뛰고 뒤의 단계만 돌려 본다
         env:
           NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
           NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
