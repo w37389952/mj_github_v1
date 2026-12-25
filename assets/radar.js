@@ -541,6 +541,11 @@ R.watch = function (nav) {
     if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: now.offsetLeft - 14, behavior: "smooth" });
   };
   window.addEventListener("scroll", () => { if (!wait) { wait = true; requestAnimationFrame(mark); } }, { passive: true });
+  // 메뉴가 옆으로 움직이는 동안 누르면 브라우저가 쪽 안 이동을 건너뛴다. 그래서 한 번 더 데려간다.
+  nav.addEventListener("click", e => {
+    const a = e.target.closest("a"), to = a && sec(a);
+    if (to && !e.ctrlKey && !e.metaKey && !e.shiftKey) setTimeout(() => to.scrollIntoView(), 0);
+  });
   mark();
   return mark;
 };
