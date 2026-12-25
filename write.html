@@ -4,354 +4,236 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>블로그 글쓰기 — 서울 신상 레이더</title>
+<meta name="theme-color" content="#29644d">
+<title>글쓰기 | 서울 신상 레이더</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/radar.css?v=20261225">
 <style>
-  :root {
-    --bg: #faf7f2;
-    --surface: #ffffff;
-    --ink: #2d2419;
-    --ink-soft: #6f6252;
-    --ink-faint: #a3968a;
-    --accent: #8a5a2b;
-    --accent-soft: #f0e4d6;
-    --line: #e8dfd3;
-    --ok: #3f6b34;
-    --ok-bg: #e7f0e4;
-    --warn: #8a5a2b;
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1712;
-      --surface: #262019;
-      --ink: #f0e8dd;
-      --ink-soft: #b5a794;
-      --ink-faint: #7d7163;
-      --accent: #d9a469;
-      --accent-soft: #3a2e20;
-      --line: #3a3128;
-      --ok: #a4cf97;
-      --ok-bg: #2c3a28;
-      --warn: #d9a469;
-    }
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.55;
-  }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
-
-  header .eyebrow {
-    font-size: 13px; letter-spacing: .12em; color: var(--accent);
-    font-weight: 700; text-transform: uppercase;
-  }
-  header h1 { font-size: 28px; margin-top: 4px; letter-spacing: -0.02em; }
-  header .period { color: var(--ink-soft); margin-top: 6px; font-size: 15px; }
-
-  /* 레이더 화면과 같은 모양으로 맞춘다. 이 세 쪽은 '블로그' 탭의 하위이므로
-     큰 탭이 아니라 알약 꼴이어야 앞뒤가 맞는다. */
-  .crumb {
-    margin-top: 20px; font-size: 13.5px; color: var(--ink-faint);
-  }
-  .crumb a { color: var(--ink-soft); text-decoration: none; }
-  .crumb a:hover { color: var(--accent); }
-  .subtabs { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
-  .subtab {
-    font-size: 13.5px; font-weight: 600; text-decoration: none;
-    color: var(--ink-soft); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px;
-  }
-  .subtab:hover { color: var(--ink); }
-  .subtab[aria-selected="true"] {
-    color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
-  }
-
-  /* 큰 구역은 테두리로 묶어 어디서 끊기는지 보이게 한다.
-     글자 크기만 키우면 스크롤할 때 구분이 안 됐다. */
-  section {
-    margin-top: 22px; padding: 16px 18px 18px;
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius);
-  }
-  h2 {
-    font-size: 16px; color: var(--ink); font-weight: 700;
-    margin: -16px -18px 14px; padding: 11px 18px;
-    border-bottom: 1px solid var(--line);
-    background: var(--accent-soft);
-    border-radius: var(--radius) var(--radius) 0 0;
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
-  }
-  h2 .sub { color: var(--ink-soft); font-weight: 400; letter-spacing: 0; font-size: 12.5px; }
-  /* 구역 안에 놓인 입력칸은 배경이 겹쳐 보이지 않게 한 톤 낮춘다. */
-  section input, section textarea, section select { background: var(--bg); }
-
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-  .field { display: flex; flex-direction: column; gap: 4px; }
-  .field.wide { grid-column: 1 / -1; }
-  label { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
-  label .hint { color: var(--ink-faint); font-weight: 400; }
-  input, textarea, select {
-    font: inherit; font-size: 14.5px; color: var(--ink);
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 10px; padding: 9px 11px; width: 100%;
-  }
-  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
-  textarea { resize: vertical; min-height: 84px; line-height: 1.6; }
-
-  .btn {
-    font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
-    background: var(--accent); color: var(--bg); border: none;
-    border-radius: 10px; padding: 11px 20px;
-  }
-  .btn:hover { opacity: .9; }
-  .btn.ghost {
-    background: var(--surface); color: var(--accent); border: 1px solid var(--line);
-    font-size: 13px; font-weight: 600; padding: 7px 12px;
-  }
-  .btn.ghost.done { color: var(--ok); border-color: var(--ok); }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
-
+  .bench { margin-top: 28px; }
+  h2 { font: 400 29px/1.25 var(--display); }
+  .sub { margin-top: 3px; font-size: 14px; line-height: 1.55; color: var(--ink-2); max-width: 72ch; }
+  .work section { scroll-margin-top: 44px; }
+  .work section:not([hidden]) ~ section, .made ~ section { margin-top: 32px; padding-top: 30px; border-top: 1px solid var(--rule); }
+  #out.show + #ideas, #ideas + #histBox { margin-top: 32px; padding-top: 30px; border-top: 1px solid var(--rule); }
+  #ideas, #draftBox { scroll-margin-top: 58px; }
+  #ideas:not(:has(> section:not([hidden]))) { display: none; }
   .out { display: none; }
-  .out.show { display: block; }
+  .out.show { display: block; scroll-margin-top: 58px; }
 
-  .cand {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
-    display: flex; gap: 12px; align-items: flex-start; justify-content: space-between;
-  }
-  .cand .txt { flex: 1; min-width: 0; }
-  .cand .title { font-size: 15px; font-weight: 600; word-break: keep-all; }
-  .cand .meta { font-size: 12.5px; color: var(--ink-faint); margin-top: 4px; }
-  .cand .meta b { color: var(--accent); font-weight: 700; }
-  .cand .acts { flex-shrink: 0; }
+  /* 가게 정보 */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-top: 18px; align-items: start; }
+  .field { position: relative; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field.wide { grid-column: 1 / -1; }
+  label { font-size: 14px; font-weight: 600; }
+  .hint { margin-left: 3px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+  textarea { display: block; resize: vertical; min-height: 84px; line-height: 1.6; }
+  .field .chips { margin-top: 3px; }
+  .tick { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .tick input { width: 17px; height: 17px; flex: none; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .msg { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+  .msg:empty { display: none; }
+  .go { margin-top: 22px; }
+  #go { padding: 11px 38px; font-size: 17px; }
 
-  section[hidden] { display: none; }
-  .row[hidden], .field[hidden], .split-view[hidden], #dumpAI[hidden] { display: none; }
-  #titleApiRow[hidden] { display: none !important; }   /* 인라인 display:flex를 이겨야 한다 */
-  .split-view {
-    margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg);
-    font-size: 13px; line-height: 1.6;
+  .from { margin-top: 16px; }
+  .from-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
+  .from-list .one {
+    display: inline-flex; align-items: center; gap: 9px; max-width: 100%; padding: 4px 14px 4px 9px; border: 1.5px solid var(--rule);
+    border-radius: var(--cut); background: none; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: left;
   }
-  .split-view dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
-  .split-view dt { font-weight: 700; }
-  .split-view dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
-  .split-view p { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+  .from-list .one:hover { border-color: var(--ink-2); }
+  .from-list .one[aria-pressed="true"] { border-color: var(--red); }
+  .from-list .mark { flex: none; width: 34px; height: 30px; }
+  .from-list .one > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .from-list small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+
+  .dump { margin-top: 20px; padding: 16px 18px 17px; background: var(--sky-2); border-radius: 20px 26px 18px 24px / 22px 18px 24px 20px; }
+  .dump label { font-size: 15px; }
+  .dump .sub { margin: 2px 0 9px; font-size: 13.5px; }
+  #fHours { min-height: 94px; }
+  .dump textarea { min-height: 132px; border-color: transparent; }
+  .dump .row { margin-top: 10px; }
+  .split-view { margin-top: 14px; font-size: 14px; }
+  .split-view dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; }
+  .split-view dt { font-weight: 600; }
+  .split-view dd { white-space: pre-line; overflow-wrap: anywhere; }
+  .split-view p { margin-top: 9px; font-size: 13px; color: var(--ink-2); }
 
   .ac {
-    position: absolute; top: 100%; left: 0; right: 0; z-index: 20;
-    background: var(--surface); border: 1px solid var(--accent);
-    border-radius: 10px; margin-top: 3px; overflow: hidden;
-    max-height: 260px; overflow-y: auto;
-    box-shadow: 0 6px 20px rgba(0,0,0,.12);
+    position: absolute; top: calc(100% + 4px); left: 0; z-index: 20; width: min(380px, calc(100vw - 32px)); max-height: 280px; overflow-y: auto;
+    background: var(--paper-2); border: 1.5px solid var(--ink-2); border-radius: 13px 16px 12px 15px;
   }
-  .ac[hidden] { display: none; }
-  .ac button {
-    font: inherit; display: block; width: 100%; text-align: left;
-    background: none; border: none; cursor: pointer; padding: 8px 12px;
-    border-bottom: 1px solid var(--line); color: var(--ink);
-  }
-  .ac button:last-child { border-bottom: none; }
-  .ac button:hover, .ac button.on { background: var(--accent-soft); }
-  .ac .nm { font-size: 14px; font-weight: 600; }
-  .ac .ad { font-size: 12.5px; color: var(--ink-faint); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font: inherit; font-size: 13px; cursor: pointer;
-    background: var(--surface); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px;
-    display: inline-flex; align-items: baseline; gap: 5px;
-  }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .chip.hot { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .chip.cold { opacity: .55; }
-  .chip .rate { font-size: 11.5px; color: var(--ink-faint); }
-  .chip.hot .rate { color: var(--accent); }
-  .chip.steady { border-color: var(--ink-faint); }
-  .chip-hint { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
-  /* 사진 붙여넣는 칸 — 비어 있을 때만 안내 글을 띄운다. */
-  #picPaste[data-show-hint="1"]::before {
-    content: attr(data-empty); color: var(--ink-faint); pointer-events: none;
-  }
+  .ac button { display: block; width: 100%; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; line-height: 1.45; }
+  .ac button:last-child { border-bottom: 0; }
+  .ac button:hover, .ac button.on { background: var(--sky-2); }
+  .ac .nm { font-size: 15px; font-weight: 600; }
+  .ac .ad { font-size: 13px; color: var(--ink-2); }
 
-  .chip-group { margin-bottom: 12px; }
-  .chip-group:last-of-type { margin-bottom: 0; }
-  .chip-label {
-    font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-bottom: 6px;
-  }
-  .chip-label span { font-weight: 400; color: var(--ink-faint); font-size: 12px; }
-  .chip-group[hidden] { display: none; }
-
-  .fold { margin-top: 14px; }
-  .fold > summary {
-    cursor: pointer; font-size: 13px; color: var(--ink-soft);
-    list-style: none; display: inline-flex; align-items: center; gap: 5px;
-  }
-  .fold > summary::-webkit-details-marker { display: none; }
-  .fold > summary::before { content: "▸"; font-size: 10px; }
-  /* 지난 결과는 접어 두었더니 있는 줄도 모르겠다는 말이 있었다.
-     돈 주고 받은 것이라 눈에는 띄어야 한다. */
-  #histFold > summary {
-    font-size: 14px; font-weight: 700; color: var(--accent);
-    padding: 7px 12px; border: 1.5px solid var(--line);
-    border-radius: 999px; background: var(--accent-soft);
-  }
-  #histFold > summary:hover { border-color: var(--accent); }
-  .fold[open] > summary::before { content: "▾"; }
-  .fold > summary:hover { color: var(--accent); }
-  /* 자식에 display를 지정해 두면 접힌 details가 안 감춰진다. 직접 눌러 준다. */
-  .fold:not([open]) > *:not(summary) { display: none; }
-  /* summary에 hidden을 붙여도 ::before의 삼각형이 점처럼 남는다. 함께 지운다. */
+  .fold { margin-top: 16px; }
+  .fold > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--blue); }
   .fold > summary[hidden] { display: none; }
+  .fold:not([open]) > *:not(summary) { display: none; }      /* 자식에 display를 정해 두면 접혀도 보인다 */
+  #picPaste { margin-top: 8px; min-height: 40px; padding: 9px 12px; border: 1.5px solid var(--rule); border-radius: var(--cut); background: var(--paper-2); font-size: 13.5px; cursor: text; }
+  #picPaste[data-show-hint="1"]::before { content: attr(data-empty); color: var(--ink-3); pointer-events: none; }
+  #picDrop { padding: 12px; border: 1.5px dashed var(--ink-3); border-radius: var(--cut); }
+  .left-note { margin-top: 18px; padding: 13px 17px 14px; background: var(--down-bg); border-radius: 16px 20px 15px 18px; font-size: 14px; }
+  .left-note .row { margin-top: 9px; }
 
-  .kw {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    padding: 9px 13px; margin-bottom: 7px;
-    display: flex; gap: 10px; align-items: center; justify-content: space-between;
-  }
-  .kw .q { font-size: 14.5px; font-weight: 600; }
-  .kw .n { font-size: 13px; color: var(--ink-soft); }
-  /* 찾는 사람이 많은 자리는 눈에 먼저 들어와야 한다. 이기기 쉬운 자리와 섞어 쓰라는
-     이야기인데, 둘이 똑같이 생기면 어느 쪽이 어느 쪽인지 알 수 없다. */
-  .kw.hot { border-color: var(--accent); background: var(--accent-soft); }
-  .kw.hot .q::after { content: " · 사람 많은 자리"; font-size: 12px; color: var(--warn); }
-  .grade {
-    font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px;
-    background: var(--accent-soft); color: var(--accent);
-  }
-  .grade.easy { background: var(--ok-bg); color: var(--ok); }
-  .grade.unknown { background: none; color: var(--ink-faint); border: 1px solid var(--line); }
+  /* 만든 것 */
+  .made { display: flex; align-items: center; gap: 20px; }
+  .made h2 { font-size: 36px; line-height: 1.15; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { display: inline-flex; align-items: baseline; gap: 6px; }
+  .chip .rate { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+  .chip.hot { border-color: var(--sky); background: var(--sky-2); }
+  .chip.hot .rate { color: var(--ink-2); }
+  .chip[aria-pressed="true"] .rate { color: inherit; }
+  .chip.cold, .chip:disabled { opacity: .6; cursor: default; }
+  .chip-group { margin-top: 16px; }
+  .chip-label { margin-bottom: 7px; font-size: 14px; font-weight: 600; }
+  .chip-label span { margin-left: 4px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
+  .chip-hint { margin-top: 10px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 78ch; }
+  .chips .chip-hint { margin: 0; align-self: center; font-size: 13px; }
+  .brief-gap { margin-top: 20px; }
 
-  pre.prompt {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 14px; font-size: 13px; line-height: 1.62; white-space: pre-wrap;
-    word-break: break-word; max-height: 420px; overflow-y: auto;
-    font-family: "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
+  .kw { display: flex; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+  .kw > :first-child { min-width: 0; }
+  .kw .q { font-size: 15.5px; font-weight: 600; }
+  .kw .n { margin-top: 1px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+  .kw .bits { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .kw .bits b { color: var(--ink); }
+  .kw.hot .q::after, .rise {
+    content: "사람 많은 자리"; display: inline-block; margin-left: 9px; padding: 0 8px; border-radius: 8px 10px 7px 9px;
+    background: var(--sky); color: var(--on-sky); font-size: 12.5px; line-height: 20px; font-weight: 600; white-space: nowrap; vertical-align: 1px;
   }
-  .tagbox {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 12px 14px; font-size: 13.5px; line-height: 1.8; word-break: break-all;
-  }
-  .tagbox .count { display: block; font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
+  .grade { flex: none; padding: 1px 10px; border: 1px solid var(--rule); border-radius: 9px 11px 8px 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .grade.easy { border-color: transparent; background: var(--ok-bg); color: var(--ok); }
+  .grade.unknown { border-color: transparent; padding: 0; font-weight: 400; color: var(--ink-3); }
 
-  ul.check { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  ul.check li {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-    padding: 10px 13px; font-size: 14px; display: flex; gap: 9px; align-items: flex-start;
-  }
-  ul.check .why { display: block; font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
-  ul.check .mark { flex-shrink: 0; }
+  .cand { display: flex; gap: 8px 18px; align-items: flex-start; justify-content: space-between; padding: 14px 0 13px; border-bottom: 1px solid var(--rule); }
+  .cand .txt { flex: 1; min-width: 0; }
+  .cand .title { font-size: 17px; font-weight: 600; line-height: 1.5; }
+  .cand .meta { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; font-size: 13.5px; color: var(--ink-2); }
+  .cand .meta b { font-weight: 600; color: var(--ink); }
+  .cand .meta i { font-style: normal; color: var(--ink-3); }
+  .cand .acts, .kw .acts { flex: none; display: flex; gap: 7px; }
+  .cand .btn, .kw .btn { flex: none; white-space: nowrap; }
+  .btn.ghost.done { border-color: var(--ok); color: var(--ok); }
 
-  .dump {
-    margin-bottom: 14px; padding: 12px 14px; border-radius: 12px;
-    border: 1.5px dashed var(--accent); background: var(--accent-soft);
+  .note { margin-top: 16px; padding: 13px 18px 14px; background: var(--sky-2); border-radius: 16px 20px 15px 18px; font-size: 14px; line-height: 1.6; max-width: 84ch; }
+  .note.areacold { background: var(--down-bg); }
+  .note.areawarm { background: var(--ok-bg); }
+  .note b { font-weight: 600; }
+  .note:first-child { margin-bottom: 6px; }
+
+  pre.prompt, .tagbox { margin-top: 14px; padding: 15px 18px; background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 16px 20px 15px 18px; }
+  pre.prompt { max-height: 420px; overflow-y: auto; font: 400 13.5px/1.65 var(--text); white-space: pre-wrap; word-break: break-word; }
+  .tagbox { font-size: 14px; line-height: 1.8; word-break: break-all; }
+  .tagbox .count { display: block; margin-top: 6px; font-size: 13px; color: var(--ink-3); }
+  #tagChips { margin-top: 14px; }
+
+  ul.check { margin-top: 10px; list-style: none; }
+  ul.check li { border-bottom: 1px solid var(--rule); }
+  ul.check label { display: flex; gap: 13px; align-items: flex-start; padding: 11px 0; font-size: 15px; font-weight: 400; cursor: pointer; }
+  ul.check input { flex: none; width: 19px; height: 19px; margin-top: 3px; }
+  ul.check b { font-weight: 600; }
+  ul.check .why { display: block; margin-top: 1px; font-size: 13.5px; color: var(--ink-2); }
+  ul.check label:has(:checked) b { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+
+  /* 글감 */
+  #menuIdeas, #chanceList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 10px; }
+  .idea { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .idea b { font-weight: 600; }
+  .idea span { flex: none; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  @media (min-width: 1000px) {
+    .bench { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 0 64px; align-items: start; }
+    .form { grid-area: 1 / 1; position: sticky; top: min(18px, calc(100vh - var(--tall, 0px) - 24px)); }
+    .jump, .work { grid-area: 1 / 2; }
+    .jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 2px; margin: -8px -12px 0; padding: 8px 0 9px; background: var(--paper); }
+    .jump a[href="#form"], .bench:not(:has(#out.show)) .jump { display: none; }
+    .bench:has(#out.show) .work { padding-top: 58px; }
   }
-  .dump label { display: block; margin-bottom: 6px; font-size: 13.5px; color: var(--ink); }
-  .dump textarea { width: 100%; }
-  .note.areacold { background: #fbeee4; color: #8a3b12; border: 1px solid #efc9ae; }
-  .note.areawarm { background: var(--ok-bg); color: var(--ok); }
-  @media (prefers-color-scheme: dark) {
-    .note.areacold { background: #3a2418; color: #f0b48e; border-color: #5a3422; }
+  @media (max-width: 999px) {
+    .bench { margin-top: 14px; }
+    .jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 2px; overflow-x: auto; margin: 0 -16px 16px; padding: 9px 14px; background: var(--paper); scrollbar-width: none; }
+    .jump::-webkit-scrollbar { display: none; }
+    .form { scroll-margin-top: 58px; }
+    .work { margin-top: 44px; }
   }
-  .note {
-    margin-top: 10px; padding: 11px 14px; border-radius: 10px;
-    background: var(--accent-soft); color: var(--accent); font-size: 13.5px;
+  @media (max-width: 760px) {
+    h2 { font-size: 26px; }
+    .made h2 { font-size: 30px; }
+    .grid { gap: 13px 12px; }
+    .field.full { grid-column: 1 / -1; }
+    .dump { margin-left: -6px; margin-right: -6px; padding: 14px 14px 15px; }
+    #menuIdeas, #chanceList { grid-template-columns: minmax(0, 1fr); }
+    .cand { flex-direction: column; }
+    .cand .title { font-size: 16.5px; }
   }
-  .brief-gap { margin-top: 16px; }
-  .left-note { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--accent-soft, #f3e7d8); font-size: 13.5px; }
-  .brief-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-soft); }
-  .brief-list b { color: var(--ink); }
-  .kw .grade { white-space: nowrap; flex: none; }
-  .chip:disabled { opacity: .6; cursor: default; }
-  footer { margin-top: 44px; color: var(--ink-faint); font-size: 12.5px; }
-  footer a { color: var(--ink-soft); }
 </style>
+<script src="assets/radar.js?v=20261225"></script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="eyebrow">서울 신상 레이더</div>
-    <h1>블로그 글쓰기</h1>
-    <div class="period">가게 정보를 넣으면 제목 후보와 글 지시문을 만들어 줍니다.</div>
-  </header>
-
-  <div class="crumb"><a href="index.html">← 서울 신상 레이더</a> · 블로그</div>
-  <div class="subtabs" role="tablist">
-    <a class="subtab" href="index.html#blog" role="tab" aria-selected="false">웹검색</a>
-    <span class="subtab" role="tab" aria-selected="true">글쓰기</span>
-    <a class="subtab" href="ranks.html" role="tab" aria-selected="false">순위</a>
-    <a class="subtab" href="analysis.html" role="tab" aria-selected="false">분석</a>
+<div class="band">
+<header class="hero">
+  <div class="top">
+    <a class="brand" href="index.html">서울 신상 레이더</a>
+    <nav class="rooms" aria-label="메뉴">
+      <a href="index.html">신상 찾기</a>
+      <a href="index.html#picks">가볼 곳<span class="n" data-picks hidden></span></a>
+      <a href="write.html" aria-current="page">글쓰기</a>
+      <a href="ranks.html">순위</a>
+      <a href="analysis.html">분석</a>
+    </nav>
   </div>
+  <div class="stage" id="stage"><div class="say"><div>
+    <h1 class="title">글쓰기</h1>
+    <p class="period">가게 정보를 넣으면 제목 후보와 글 지시문을 만들어 줘요.</p>
+  </div></div></div>
+</header>
+<div class="cloth"><svg id="weave" aria-hidden="true" focusable="false"></svg></div>
+</div>
+<script>Radar.band(document.getElementById("stage"), document.getElementById("weave"), .7);</script>
 
-  <section id="themeBox" hidden>
-    <h2>요즘 뜨는 말 <span class="sub" id="themeWhen"></span></h2>
-    <div class="chip-group">
-      <div class="chip-label" id="hotLabel">요즘 뜨는 말 <span>⚡ 지난주 · 🔥 지난달에 부쩍 늘었습니다</span></div>
-      <div class="chips" id="hotChips"></div>
-    </div>
-    <div class="chip-group">
-      <div class="chip-label">⭐ 꾸준히 찾는 말 <span>늘 많이 검색되는 말입니다</span></div>
-      <div class="chips" id="steadyChips"></div>
-    </div>
-    <div class="chip-hint">누르면 아래 ‘특징’ 칸에 담깁니다.</div>
-  </section>
+<div class="wrap">
+  <main class="bench">
+  <nav class="jump" id="jump" aria-label="이 쪽 안에서 옮겨 가기">
+    <a href="#form">가게 정보</a><a href="#aimBox">메뉴</a><a href="#titles">제목</a><a href="#words">검색어</a><a href="#rivals">경쟁도</a><a href="#brief">지시문</a><a href="#tagSec">태그</a><a href="#lastCheck">점검</a><a href="#ideas">글감</a><a href="#histBox">지난 결과</a>
+  </nav>
 
-  <section id="menuBox" hidden>
-    <h2>많이 찾는 메뉴 <span class="sub">네이버 한 달 검색 수 · <span id="menuWhen"></span></span></h2>
-    <div class="chips" id="menuIdeas"></div>
-    <div class="chip-hint">글감을 고를 때 보세요. 전체 표는 <a href="analysis.html">분석 탭</a>에 있습니다.</div>
-  </section>
+  <section class="form" id="form">
+    <h2>가게 정보</h2>
+    <p class="sub">동네와 역은 꼭 채우세요. 제목 검색어가 여기서 나와요.</p>
 
-  <section id="chanceBox" hidden>
-    <h2>노려볼 만한 검색어 <span class="sub">찾는 사람은 있는데 쓴 글이 적은 자리</span></h2>
-    <div id="chanceList"></div>
-    <div class="chip-hint">
-      글 수가 적을수록 1위를 먹기 쉽습니다. 이 동네로 글을 쓸 계획이면 제목에 그대로 넣으세요.
+    <div class="from">
+      <div class="chip-label">가볼 곳에서 고르기</div>
+      <div class="from-list" id="fromList"></div>
+      <p class="msg" id="fromNone" hidden><a href="index.html">신상 찾기</a>에서 ‘가볼 곳’을 누른 가게가 여기에 나와요.</p>
     </div>
-  </section>
 
-  <section>
-    <h2>가게 정보 <span class="sub">역명과 동네를 꼭 채우세요 — 제목 검색어가 여기서 나옵니다</span></h2>
-    <!-- 2026-11-27부터 메모는 나누지 않고 원문 그대로 지시문에 싣는다. 칸으로 나눴다가
-         다시 글로 엮는 동안 말이 새고(화장실), 맛 설명이 엉뚱한 칸에 들어갔다.
-         글은 ChatGPT가 쓰고, 이 화면은 지시문·검색어·태그를 만든다.
-         2026-12-22 MJ가 다시 찾아서 단추를 되살렸다. 대표 메뉴·특징·영업시간·주차 칸은 채우고,
-         나머지(맛·분위기…)는 단추 아래에 나눠 보여 주기만 한다. 지시문에는 여전히 메모 원문이
-         통째로 들어가므로 나누다 빠지는 말이 있어도 글에서는 안 빠진다. -->
-    <div class="dump">
-      <label for="fDump"><b>다녀와서 적은 메모</b>
-        <span class="hint">— 적은 그대로 붙여넣으세요. 통째로 지시문에 들어갑니다. 화장실·좌석 수 같은 것도 여기 적으면 ‘이용 참고사항’에 들어갑니다. ‘메모 나누기’를 누르면 대표 메뉴·특징 같은 아래 칸도 채웁니다.</span></label>
-      <textarea id="fDump" style="min-height:96px" placeholder="드웰
-오래된 집을 개조해서 만듦. 조용한 클래식 재즈가 나온다. 독일에서 공수한 스피커.
-커피는 산미 있는 편. 케냐 시킴.
-오후 2시쯤 햇살이 안까지 안 들어서 덥지 않음"></textarea>
-      <div class="row" style="margin-top:8px">
-        <button type="button" class="btn" id="dumpRule">메모 나누기</button>
-        <button type="button" class="btn ghost" id="dumpAI" hidden>AI로 나누기</button>
-        <span id="dumpMsg" style="font-size:12.5px;color:var(--ink-soft)"></span>
-      </div>
-      <div id="splitView" class="split-view" hidden></div>
-    </div>
     <div class="grid">
-      <div class="field" style="position:relative">
-        <label for="fName">가게 이름 <span class="hint">(치면 레이더에서 찾아 채웁니다)</span></label>
-        <input id="fName" placeholder="틸데" autocomplete="off">
+      <div class="field">
+        <label for="fName">가게 이름</label>
+        <input id="fName" placeholder="두 글자만 쳐도 찾아요" autocomplete="off">
         <div class="ac" id="ac" hidden></div>
       </div>
       <div class="field">
-        <label for="fArea">동네 <span class="hint">(OO동)</span></label>
+        <label for="fArea">동네</label>
         <input id="fArea" placeholder="후암동">
       </div>
       <div class="field">
-        <label for="fStation">가장 가까운 역 <span class="hint">(제목에 넣습니다)</span></label>
+        <label for="fStation">가까운 역 <span class="hint">제목에 들어가요</span></label>
         <input id="fStation" placeholder="숙대입구역">
-        <div class="chips" id="stationPick" style="margin-top:5px"></div>
+        <div class="chips" id="stationPick"></div>
       </div>
       <div class="field">
-        <label for="fNear">인접 지역 <span class="hint">(선택 · 같이 검색되는 동네)</span></label>
+        <label for="fNear">인접 지역 <span class="hint">없으면 비워요</span></label>
         <input id="fNear" placeholder="남영동">
-        <div class="chips" id="nearPick" style="margin-top:5px"></div>
+        <div class="chips" id="nearPick"></div>
       </div>
       <div class="field">
         <label for="fType">업종</label>
@@ -363,176 +245,174 @@
         </select>
       </div>
       <div class="field">
-        <label for="fVisit">방문 시점 <span class="hint">(비워두면 이번 달로 적습니다)</span></label>
+        <label for="fVisit">방문 시점 <span class="hint">비우면 이번 달</span></label>
         <input id="fVisit" placeholder="2026년 9월">
       </div>
       <div class="field wide" hidden>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
-          <input type="checkbox" id="fBar" style="width:auto;margin:0">
-          제목에 <b>ㅣ</b> 구분 기호 넣기
-          <span class="hint">(상위 노출 75편의 40%가 쓰지만, 내 글 120편에는 0편입니다)</span>
-        </label>
-        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:6px">
-          <input type="checkbox" id="fIntent" style="width:auto;margin:0">
-          제목 끝에 <b>후기·추천</b> 같은 말 넣기
-          <span class="hint">(상위 노출은 자주 쓰지만, 내 글 120편 중 1편뿐입니다)</span>
-        </label>
+        <label class="tick"><input type="checkbox" id="fBar">제목에 ㅣ 구분 기호 넣기</label>
+        <label class="tick"><input type="checkbox" id="fIntent">제목 끝에 후기·추천 같은 말 넣기</label>
       </div>
+    </div>
+    <p class="msg" id="parseMsg" role="status" style="margin-top:10px"></p>
+
+    <!-- 메모는 원문 그대로 지시문에 싣는다(2026-11-27). 칸으로 나눴다가 다시 글로 엮는 동안 말이 새고,
+         맛 설명이 엉뚱한 칸에 들어갔다. '메모 나누기'는 검색어 칸(대표 메뉴·특징·영업시간·주차)을 채우고
+         나머지는 단추 아래에 보여 주기만 한다(2026-12-22). -->
+    <div class="dump">
+      <label for="fDump">다녀와서 적은 메모</label>
+      <p class="sub">적은 그대로 붙여넣으세요. 화장실이나 좌석 수도 적으면 ‘이용 참고사항’에 들어가요.</p>
+      <textarea id="fDump" placeholder="드웰
+오래된 집을 개조해서 만듦. 조용한 클래식 재즈가 나온다. 독일에서 공수한 스피커.
+커피는 산미 있는 편. 케냐 시킴."></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="dumpRule" title="메모에서 대표 메뉴, 특징, 영업시간, 주차를 찾아 아래 칸을 채워요">메모 나누기</button>
+        <button type="button" class="btn ghost" id="dumpAI" hidden>AI로 나누기</button>
+        <span class="msg" id="dumpMsg" role="status">누르면 아래 칸을 채워 줘요.</span>
+      </div>
+      <div id="splitView" class="split-view" hidden></div>
+    </div>
+
+    <div class="grid">
       <div class="field wide">
-        <label for="fMenu">대표 메뉴 <span class="hint">(쉼표로 구분 · 검색어와 태그에 씁니다)</span></label>
+        <label for="fMenu">대표 메뉴 <span class="hint">쉼표로 나눠 적어요. 검색어와 태그에 들어가요</span></label>
         <input id="fMenu" placeholder="양갱, 빙수, 크림라떼">
       </div>
       <div class="field wide">
-        <label for="fTrait">특징 <span class="hint">(쉼표로 구분 · 여기 적은 말이 제목·태그에 들어갑니다. 짧은 검색어로)</span></label>
+        <label for="fTrait">특징 <span class="hint">짧은 검색어로. 제목과 태그에 들어가요</span></label>
         <input id="fTrait" placeholder="신상, 2호점, 통창">
       </div>
-      <div class="field">
-        <label for="fHours">영업시간 <span class="hint">(요일마다 다르면 줄을 바꿔 적으세요)</span></label>
-        <textarea id="fHours" style="min-height:58px" placeholder="평일 10:00 - 19:00
+      <div class="field full">
+        <label for="fHours">영업시간 <span class="hint">요일별로 줄 바꿔서</span></label>
+        <textarea id="fHours" placeholder="평일 10:00 - 19:00
 주말 10:00 - 20:00
 화요일 휴무"></textarea>
       </div>
-      <div class="field">
-        <label for="fPark">주차 · 반려동물 <span class="hint">(모르는 것은 비워 두세요)</span></label>
-        <input id="fPark" placeholder="불가 · 인근 공영주차장 / 반려동물 동반 가능">
-      </div>
-      <div class="field">
-        <label for="fInsta">인스타</label>
+      <div class="field full">
+        <label for="fPark">주차, 반려동물 <span class="hint">모르면 비워요</span></label>
+        <input id="fPark" placeholder="인근 공영주차장 / 반려동물 가능">
+        <label for="fInsta" style="margin-top:8px">인스타</label>
         <input id="fInsta" placeholder="@tilde_seoul">
       </div>
       <div class="field note-field" hidden>
-        <label for="fSound">음악 · 소리 <span class="hint">(장르 · 볼륨 · 조용한지)</span></label>
+        <label for="fSound">음악, 소리</label>
         <input id="fSound" placeholder="재즈, 볼륨 낮음. 대화 소리가 잘 안 들림">
       </div>
       <div class="field wide note-field" hidden>
-        <label>본 것과 느낀 것 <span class="hint">— 채운 만큼 글이 길고 구체적으로 나옵니다. 비운 칸은 글에 안 나옵니다</span></label>
+        <label>본 것과 느낀 것 <span class="hint">비운 칸은 글에 안 나와요</span></label>
       </div>
       <div class="field note-field" hidden>
-        <label for="fTaste">맛 <span class="hint">(메뉴별로)</span></label>
-        <textarea id="fTaste" style="min-height:64px" placeholder="양갱은 안 달고 팥 맛이 진했다. 빙수는 우유 얼음이라 부드러웠고 끝까지 안 녹았다."></textarea>
+        <label for="fTaste">맛 <span class="hint">메뉴별로</span></label>
+        <textarea id="fTaste" placeholder="양갱은 안 달고 팥 맛이 진했다. 빙수는 우유 얼음이라 부드러웠고 끝까지 안 녹았다."></textarea>
       </div>
       <div class="field note-field" hidden>
-        <label for="fMood">분위기 · 인테리어</label>
-        <textarea id="fMood" style="min-height:64px" placeholder="우드톤에 조명이 낮았다. 1층은 좁고 2층이 넓다. 창이 커서 오후에 빛이 잘 든다."></textarea>
+        <label for="fMood">분위기, 인테리어</label>
+        <textarea id="fMood" placeholder="우드톤에 조명이 낮았다. 1층은 좁고 2층이 넓다. 창이 커서 오후에 빛이 잘 든다."></textarea>
       </div>
       <div class="field note-field" hidden>
-        <label for="fSeat">좌석 · 자리</label>
-        <textarea id="fSeat" style="min-height:64px" placeholder="2층 창가 2인석이 좋다. 혼자 앉기 편한 바 자리도 있다. 콘센트는 벽 쪽에만."></textarea>
+        <label for="fSeat">좌석, 자리</label>
+        <textarea id="fSeat" placeholder="2층 창가 2인석이 좋다. 혼자 앉기 편한 바 자리도 있다. 콘센트는 벽 쪽에만."></textarea>
       </div>
       <div class="field note-field" hidden>
-        <label for="fWait">웨이팅 · 붐빔 · 주차</label>
-        <textarea id="fWait" style="min-height:64px" placeholder="평일 오후 3시엔 자리 여유 있었다. 주말은 웨이팅 있다고 들었다."></textarea>
+        <label for="fWait">웨이팅, 붐빔, 주차</label>
+        <textarea id="fWait" placeholder="평일 오후 3시엔 자리 여유 있었다. 주말은 웨이팅 있다고 들었다."></textarea>
       </div>
       <div class="field note-field" hidden>
-        <label for="fPrice">가격 <span class="hint">(적으면 글에 숫자가 들어갑니다)</span></label>
-        <textarea id="fPrice" style="min-height:64px" placeholder="양갱 4,500원 / 빙수 12,000원 / 아메리카노 5,000원"></textarea>
+        <label for="fPrice">가격 <span class="hint">적으면 글에 나와요</span></label>
+        <textarea id="fPrice" placeholder="양갱 4,500원 / 빙수 12,000원 / 아메리카노 5,000원"></textarea>
       </div>
       <div class="field note-field" hidden>
-        <label for="fWho">누구에게 맞나 · 재방문 의사</label>
-        <textarea id="fWho" style="min-height:64px" placeholder="혼자 책 보러 오기 좋다. 시끄러운 걸 싫어하는 사람에게. 다시 갈 것 같다."></textarea>
+        <label for="fWho">누구에게 맞나, 재방문 의사</label>
+        <textarea id="fWho" placeholder="혼자 책 보러 오기 좋다. 시끄러운 걸 싫어하는 사람에게. 다시 갈 것 같다."></textarea>
       </div>
       <div class="field wide note-field" hidden>
         <label for="fMemo">그 밖에 기억나는 것</label>
-        <textarea id="fMemo" style="min-height:64px" placeholder="사장님이 원두를 직접 볶는다고 했다. 화장실은 건물 공용."></textarea>
+        <textarea id="fMemo" placeholder="사장님이 원두를 직접 볶는다고 했다. 화장실은 건물 공용."></textarea>
       </div>
     </div>
 
     <details class="fold">
-      <summary>모바일에서 공유한 내용 붙여넣기</summary>
-      <div class="field" style="margin-top:10px">
-        <textarea id="fPaste" style="min-height:64px" placeholder="틸데
+      <summary>지도 앱에서 공유한 내용으로 채우기</summary>
+      <p class="chip-hint">모바일 앱에서 공유하면 이름과 주소가 함께 복사돼요. 링크(naver.me/…)만 있으면 가게 번호밖에 없어 읽을 수 없어요.</p>
+      <textarea id="fPaste" aria-label="공유한 내용" style="margin-top:8px" placeholder="틸데
 서울 용산구 두텁바위로 15 1층"></textarea>
-      </div>
-      <div class="row" style="margin-top:10px">
+      <div class="row">
         <button type="button" class="btn ghost" id="parse">읽어서 채우기</button>
-        <span id="parseMsg" style="font-size:12.5px;color:var(--ink-faint)"></span>
-      </div>
-      <div class="chip-hint">
-        모바일 앱 공유는 이름과 주소가 함께 복사됩니다.
-        링크(naver.me/…)만 복사된 경우에는 가게 번호밖에 없어 읽을 수 없습니다.
+        <span class="msg" id="pasteMsg" role="status"></span>
       </div>
     </details>
 
     <div class="left-note" id="leftNote" role="status" hidden>
       <div id="leftText"></div>
-      <div class="row" style="margin-top:8px">
+      <div class="row">
         <button type="button" class="btn ghost" id="leftClear">앞 가게 내용 비우기</button>
         <button type="button" class="btn ghost" id="leftKeep">그대로 두기</button>
       </div>
     </div>
 
-    <div class="row">
+    <div class="row go">
       <button type="button" class="btn" id="go">만들기</button>
       <button type="button" class="btn ghost" id="clear">새 글 쓰기 (입력 비우기)</button>
-      <button type="button" class="btn ghost" id="undoClear" hidden>↺ 방금 비운 글 되돌리기</button>
-      <span class="sub" style="font-size:12.5px;color:var(--ink-faint)">입력은 이 브라우저에만 저장됩니다</span>
+      <button type="button" class="btn ghost" id="undoClear" hidden>방금 비운 글 되돌리기</button>
     </div>
+    <p class="msg" id="goMsg" role="alert" style="margin-top:8px"></p>
+    <p class="hint" style="margin:8px 0 0">입력은 이 브라우저에만 저장돼요.</p>
   </section>
 
-  <!-- 지난 결과는 새 글을 쓰는 동안 볼 것이 아니다. 접어 두고 누를 때만 편다. -->
-  <section id="histBox" hidden style="padding-top:0">
-    <details class="fold" id="histFold">
-      <summary id="histSummary">지난 API 결과</summary>
-      <div class="chip-hint" style="margin-top:8px">
-        돈 주고 받은 것이니 지우기 전까지 남겨 둡니다. 새로고침해도 그대로이고,
-        ‘새 글 쓰기’로도 안 지워집니다.
-      </div>
-      <div id="histList" style="margin-top:8px"></div>
-    </details>
-  </section>
-
+  <div class="work" id="work">
   <div class="out" id="out">
+    <div class="made">
+      <span id="madeMark"></span>
+      <div><h2 id="madeName"></h2><p class="sub" id="madeWhere"></p></div>
+    </div>
+
     <section id="aimBox" hidden>
-      <h2>이 글의 메뉴, 얼마나 찾나 <span class="sub">대표 메뉴의 네이버 한 달 검색 수</span></h2>
+      <h2>이 글의 메뉴, 얼마나 찾나</h2>
+      <p class="sub">대표 메뉴의 네이버 한 달 검색 수</p>
       <div id="aimBody"></div>
     </section>
 
-    <!-- 2026-11-27에 숨겼다가 2026-12-22 MJ가 찾아서 되살렸다. 숨긴 까닭(낱말만 쌓여 어색함)은
-         simpleTitles()로 새로 지어 풀었다. 지시문을 받은 GPT도 여전히 제목 셋을 지어 준다. -->
-    <section>
-      <h2>추천 제목 <span class="sub">메모와 위 칸에 적은 말로만 짓습니다 — 글 지시문을 ChatGPT에 붙이면 글에 맞춘 제목 세 개를 더 받습니다</span></h2>
+    <section id="titles">
+      <h2>추천 제목</h2>
+      <p class="sub">메모와 가게 정보에 적은 말로만 지어요. 지시문을 ChatGPT에 붙이면 글에 맞춘 제목을 세 개 더 받아요.</p>
       <div id="cands"></div>
-      <div class="chip-hint" id="titleApiRow" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
+      <div class="row" id="titleApiRow" hidden>
         <button type="button" class="btn ghost" id="askTitles">제목 API로 짓기</button>
-        <span id="titleHint">초안을 먼저 만들면 그 글을 읽고 제목을 붙입니다.</span>
-        <span id="titleStatus"></span>
+        <span class="msg" id="titleHint">초안을 먼저 만들면 그 글을 읽고 제목을 붙여요.</span>
+        <span class="msg" id="titleStatus" role="status"></span>
       </div>
     </section>
 
-    <section>
-      <h2>이 글에 쓸 검색어 <span class="sub">동네 검색어가 다 불리해도, 쓸 수 있는 자리는 남아 있습니다</span></h2>
+    <section id="words">
+      <h2>이 글에 쓸 검색어</h2>
+      <p class="sub">동네 검색어가 다 불리해도 쓸 수 있는 자리는 남아 있어요.</p>
       <div id="picks"></div>
     </section>
 
-    <section>
-      <h2>키워드 경쟁도 <span class="sub">찾는 사람(관심도)을 이미 쓰인 글 수로 나눈 순 — 위에 있을수록 파고들 틈이 큽니다</span></h2>
+    <section id="rivals">
+      <h2>키워드 경쟁도</h2>
+      <p class="sub">맨 위는 이 글의 동네와 업종이에요. 그 아래는 찾는 사람은 많은데 쓴 글이 적은 차례예요.</p>
       <div id="compet"></div>
     </section>
 
-    <section>
-      <h2>글 지시문 <span class="sub">복사해서 ChatGPT에 붙이고 사진을 함께 올리세요 — 제목도 같이 지어 줍니다</span></h2>
+    <section id="brief">
+      <h2>글 지시문</h2>
+      <p class="sub">복사해서 ChatGPT에 붙이고 사진을 함께 올리세요. 제목도 같이 지어 줘요.</p>
       <pre class="prompt" id="prompt"></pre>
       <div class="row">
         <button type="button" class="btn" id="copyPrompt">지시문 복사</button>
-        <button type="button" class="btn ghost" id="openGpt"
-                title="지시문을 복사해 두고 ChatGPT 새 창을 엽니다">ChatGPT 열기 ↗</button>
+        <button type="button" class="btn ghost" id="openGpt" title="지시문을 복사해 두고 ChatGPT 새 창을 열어요">ChatGPT 열기</button>
         <button type="button" class="btn ghost" id="openApi" hidden>초안 생성 (API)</button>
-        <button type="button" class="btn ghost" id="openClaude" hidden>Claude 앱에서 쓰기 (키 없이) ↗</button>
-        <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer">
-          <input type="checkbox" id="useStyle" checked style="width:auto;margin:0">
-          <span id="styleCount">내 글 예시 같이 붙이기</span>
-        </label>
+        <button type="button" class="btn ghost" id="openClaude" hidden>Claude 앱에서 쓰기 (키 없이)</button>
+        <label class="tick"><input type="checkbox" id="useStyle" checked><span id="styleCount">내 글 예시 같이 붙이기</span></label>
       </div>
-      <div class="chip-hint" id="claudeMsg">
-        내 글을 이미 아는 ChatGPT 대화창에 붙인다면 ‘내 글 예시’는 꺼도 됩니다. 지시문이 훨씬 짧아집니다.
-      </div>
+      <div class="chip-hint" id="claudeMsg" role="status">내 글을 이미 아는 ChatGPT 대화창에 붙인다면 ‘내 글 예시’는 꺼도 돼요. 지시문이 훨씬 짧아져요.</div>
 
       <!-- API로 초안 쓰기는 숨겨 둔다(2026-11-27). 지우지 않았으니 hidden만 떼면 돌아온다. -->
       <details class="fold" id="apiFold" hidden>
         <summary hidden></summary>
-        <div class="grid" style="margin-top:10px">
+        <div class="grid">
           <div class="field">
-            <label for="apiKey">API 키 <span class="hint">(이 브라우저에만 저장됩니다)</span></label>
+            <label for="apiKey">API 키 <span class="hint">이 브라우저에만 저장돼요</span></label>
             <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
           </div>
           <div class="field">
@@ -544,80 +424,110 @@
             </select>
           </div>
           <div class="field wide">
-            <label for="fPics">
-              사진 보여 주기 <span class="hint">(최대 5장 · 분위기를 직접 보고 씁니다 · 안 넣어도 됩니다)</span>
-            </label>
-            <div id="picDrop" style="border:1.5px dashed var(--line);border-radius:10px;padding:12px">
+            <label for="fPics">사진 보여 주기 <span class="hint">최대 5장. 분위기를 직접 보고 써요. 안 넣어도 돼요</span></label>
+            <div id="picDrop">
               <input type="file" id="fPics" accept="image/*" multiple>
-              <div id="picPaste" contenteditable="true" spellcheck="false"
-                   data-empty="여기를 클릭한 뒤 Ctrl+V — 사진을 끌어다 놓아도 됩니다"
-                   style="margin-top:8px;min-height:38px;padding:9px 11px;border-radius:8px;
-                          border:1.5px solid var(--line);background:var(--bg);
-                          font-size:13px;color:var(--ink-soft);outline:none;cursor:text"></div>
+              <div id="picPaste" contenteditable="true" spellcheck="false" data-empty="여기를 클릭한 뒤 Ctrl+V. 사진을 끌어다 놓아도 돼요"></div>
             </div>
-            <div class="chips" id="picList" style="margin-top:6px"></div>
+            <div class="chips" id="picList"></div>
           </div>
         </div>
         <div class="row">
           <button type="button" class="btn" id="askApi">생성</button>
-          <span class="chip-hint" style="margin:0" id="costGuess"></span>
+          <span class="msg" id="costGuess"></span>
         </div>
         <div class="chip-hint">
-          키는 이 브라우저에만 저장되고 저장소에 올라가지 않습니다. 앤트로픽으로만 보내집니다.
-          <b>키는 누구에게도, 저에게도 알려주지 마세요.</b>
-          요금은 앤트로픽에 직접 청구됩니다.
+          키는 이 브라우저에만 저장되고 앤트로픽으로만 보내져요. <b>키는 누구에게도, 저에게도 알려주지 마세요.</b>
+          요금은 앤트로픽에 직접 청구돼요.
         </div>
       </details>
 
       <div id="draftBox" hidden>
-        <div class="row" style="margin-top:14px">
-          <span id="draftStatus" style="font-size:13px;color:var(--ink-soft)"></span>
+        <div class="row">
+          <span class="msg" id="draftStatus" role="status"></span>
           <button type="button" class="btn ghost" id="copyDraft" hidden>초안 복사</button>
         </div>
         <pre class="prompt" id="draft"></pre>
       </div>
     </section>
 
-    <section>
-      <h2>네이버 태그 <span class="sub">네이버 태그란은 한 번에 100자까지라 통째로는 안 들어갑니다 — 하나씩 넣으세요</span></h2>
-      <div class="tagbox"><span id="tags"></span><span class="count" id="tagCount"></span></div>
-      <div class="chips" id="tagChips" style="margin-top:10px"></div>
-      <div class="row" style="margin-top:10px">
+    <section id="tagSec">
+      <h2>네이버 태그</h2>
+      <p class="sub">‘다음 태그 복사’를 누르고 태그란에 붙여넣은 뒤 스페이스를 치세요. 이걸 되풀이하면 돼요.</p>
+      <div class="chips" id="tagChips"></div>
+      <div class="row">
         <button type="button" class="btn" id="nextTag">다음 태그 복사</button>
         <button type="button" class="btn ghost" id="resetTag">처음부터</button>
-        <button type="button" class="btn ghost" id="copyTags">전부 한 줄로 복사</button>
-        <span class="chip-hint" style="margin:0" id="tagProgress"></span>
+        <span class="msg" id="tagProgress" role="status"></span>
       </div>
-      <div class="note">
-        복사할 때 <b>#은 빼고</b> 낱말만 담습니다 — 네이버가 앞에 #을 알아서 붙입니다.
-        <b>다음 태그 복사</b>를 누르고 태그란에 붙여넣은 뒤 <b>스페이스</b>를 치면
-        다음 칸으로 넘어갑니다. 이걸 되풀이하면 됩니다.
-        태그를 직접 눌러 하나만 복사할 수도 있습니다.
-      </div>
+      <details class="fold">
+        <summary>한 줄로 보기</summary>
+        <div class="tagbox"><span id="tags"></span><span class="count" id="tagCount"></span></div>
+        <div class="row"><button type="button" class="btn ghost" id="copyTags">전부 한 줄로 복사</button></div>
+        <p class="chip-hint">네이버 태그란은 한 번에 100자까지라 통째로는 안 들어가요.</p>
+      </details>
     </section>
 
-    <section>
-      <h2>발행 전 점검 <span class="sub">2026-09-04 상위 노출 글 36편을 분석해 뽑은 항목</span></h2>
-      <ul class="check">
-        <li><span class="mark">☐</span><span><b>화장실·좌석 수 같은 실용 정보가 ‘이용 참고사항’에 들어갔나</b><span class="why">메모에 적었는데 빠지는 일이 있었습니다(2026-11).</span></span></li>
-        <li><span class="mark">☐</span><span><b>적은 것이 빠짐없이 들어갔나</b><span class="why">글자 수 목표는 없습니다. 카페 상위 글은 1,400자 안팎이었습니다(2026-10-30).</span></span></li>
-        <li><span class="mark">☐</span><span><b>제목에 검색어 3~6개</b><span class="why">상위 노출 60편의 중앙값은 4개. 7개 이상은 한 편도 없었습니다 — 꽉 채우지 마세요.</span></span></li>
-        <li><span class="mark">☐</span><span><b>스티커 1~2개</b><span class="why">상위 69%가 사용. 근거는 약한 편이니 부담 없이.</span></span></li>
-        <li><span class="mark">☐</span><span><b>이전 글 링크카드 1개</b><span class="why">상위 39%가 사용. 같은 동네 글로 연결하면 좋습니다.</span></span></li>
-        <li><span class="mark">☐</span><span><b>지도 첨부</b><span class="why">상위 97%. 이미 늘 하고 있는 항목입니다.</span></span></li>
-        <li><span class="mark">☐</span><span><b>붙여넣기는 Ctrl+Shift+V</b><span class="why">그냥 붙이면 눈에 안 보이는 서식이 함께 들어갑니다.</span></span></li>
+    <section id="lastCheck">
+      <h2>발행 전 점검</h2>
+      <p class="sub">상위에 뜬 글 36편에서 뽑은 항목이에요.</p>
+      <ul class="check" id="checks">
+        <li><label><input type="checkbox"><span><b>화장실, 좌석 수 같은 실용 정보가 ‘이용 참고사항’에 들어갔나</b><span class="why">메모에 적었는데 빠지는 일이 있었어요.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>적은 것이 빠짐없이 들어갔나</b><span class="why">글자 수 목표는 없어요. 카페 상위 글은 1,400자 안팎이에요.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>제목에 검색어 3~6개</b><span class="why">상위 글은 보통 4개예요. 7개 이상은 한 편도 없었으니 꽉 채우지 마세요.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>스티커 1~2개</b><span class="why">상위 글 69%가 써요. 근거는 약한 편이니 부담 없이.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>이전 글 링크카드 1개</b><span class="why">상위 글 39%가 써요. 같은 동네 글로 이으면 좋아요.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>지도 첨부</b><span class="why">상위 글 97%에 있어요.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>붙여넣기는 Ctrl+Shift+V</b><span class="why">그냥 붙이면 눈에 안 보이는 서식이 함께 들어가요.</span></span></label></li>
       </ul>
-      <div class="note">
-        상단 <b>&lt;요약&gt; ✔</b> 블록은 상위 1위 글 중 8%만 씁니다. 다만 조회수 하락은
-        이 블록을 넣기 전인 4~6월에 이미 일어났으므로, 원인은 아닙니다. 빼도 넣어도 됩니다.
+      <p class="chip-hint">글 위쪽 <b>&lt;요약&gt; ✔</b> 블록은 1위 글 중 8%만 써요. 넣어도 빼도 괜찮아요.</p>
+      <div class="row" id="doneRow" hidden>
+        <button type="button" class="btn" id="moveDone">글 쓴 곳으로 옮기기</button>
+        <span class="msg" id="doneMsg" role="status"></span>
       </div>
     </section>
   </div>
 
-  <footer>
-    제목·본문 기준은 2026-09-04에 36개 키워드의 1위 글과 haranalice 글 20편을 비교해 얻었습니다.
-    상관관계이지 인과는 아니므로, 몇 편 시험한 뒤 순위 변화를 보고 판단하세요.
-  </footer>
+  <div id="ideas">
+    <section id="themeBox" hidden>
+      <h2>요즘 뜨는 말</h2>
+      <p class="sub">누르면 ‘특징’ 칸에 담겨요. <span id="themeWhen"></span></p>
+      <div class="chip-group">
+        <div class="chip-label" id="hotLabel">부쩍 늘어난 말</div>
+        <div class="chips" id="hotChips"></div>
+      </div>
+      <div class="chip-group">
+        <div class="chip-label">꾸준히 찾는 말</div>
+        <div class="chips" id="steadyChips"></div>
+      </div>
+    </section>
+
+    <section id="menuBox" hidden>
+      <h2>많이 찾는 메뉴</h2>
+      <p class="sub">네이버 한 달 검색 수. 전체 표는 <a href="analysis.html#hotmenu">분석</a>에 있어요. <span id="menuWhen"></span></p>
+      <div id="menuIdeas"></div>
+    </section>
+
+    <section id="chanceBox" hidden>
+      <h2>노려볼 만한 검색어</h2>
+      <p class="sub">찾는 사람은 있는데 쓴 글이 적은 자리예요. 이 동네로 글을 쓴다면 제목에 그대로 넣으세요.</p>
+      <div id="chanceList"></div>
+    </section>
+  </div>
+
+  <!-- 돈 주고 받은 것이라 지우기 전까지 남겨 둔다. 접어 두고 누를 때만 편다. -->
+  <section id="histBox" hidden>
+    <h2>지난 API 결과</h2>
+    <p class="sub">지우기 전까지 남아 있어요. ‘새 글 쓰기’를 눌러도 안 지워져요.</p>
+    <details class="fold" id="histFold">
+      <summary id="histSummary">지난 API 결과</summary>
+      <div id="histList"></div>
+    </details>
+  </section>
+  </div>
+  </main>
+
+  <footer><p>제목과 점검 기준은 2026년 9월에 검색어 36개의 1위 글과 내 글 20편을 견줘 얻었어요. 이것 때문에 1위가 됐다고 단정할 수는 없으니, 몇 편 써 보고 순위로 확인하세요.</p></footer>
 </div>
 
 <script>
@@ -659,11 +569,11 @@ function load() {
         // API가 지은 제목만 되살린다. 규칙으로 지은 것은 지금 칸을 보고 다시 짓는다.
         if (saved.titles && saved.titles.some(x => /API가 지음|에 지음/.test(x.why || ""))) {
           renderCands(saved.titles.map(x => measureTitle(x.title, x.why, v)), v);
-          renderPicks(v); renderCompetition(v);
+          drawMade(v); renderPicks(v); renderCompetition(v);
           $("prompt").textContent = buildPrompt(v, titleCandidates(v));
           const tags = buildTags(v);
           $("tags").textContent = tags.slice(0, TAG_LIMIT).map(x => "#" + x).join(" ");
-          $("tagCount").textContent = `후보 ${tags.length}개 · 한 줄 복사는 앞 ${TAG_LIMIT}개`;
+          $("tagCount").textContent = `후보 ${tags.length}개 중 앞 ${TAG_LIMIT}개`;
           $("tags").dataset.plain = tags.slice(0, TAG_LIMIT).join(",");
           drawTagChips(tags);
         } else {
@@ -695,6 +605,7 @@ function save() {
     why: (el.dataset.why || "지난 결과"),
   }));
   try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  follow();
 }
 
 /* ── 지난 API 결과 보관 ──────────────────────────────────────────────
@@ -736,7 +647,7 @@ function drawHistory() {
   const list = loadHistory();
   $("histBox").hidden = list.length === 0;
   // 접힌 채로도 몇 벌 있는지는 보이게 한다. 안 그러면 있는 줄도 모른다.
-  if (list.length) $("histSummary").textContent = `지난 API 결과 ${list.length}벌 보기`;
+  if (list.length) $("histSummary").textContent = `${list.length}벌 펼쳐 보기`;
   box.innerHTML = "";
   list.forEach(h => {
     const el = document.createElement("div");
@@ -748,18 +659,17 @@ function drawHistory() {
     const head = h.kind === "draft"
       ? (h.draft || "").split("\n").find(x => x.trim()) || ""
       : (h.titles || [])[0] || "";
-    left.innerHTML = `<div class="q">${whenText(h.at)} · ${what}`
-      + `<span style="font-weight:400;color:var(--ink-faint)"> · ${h.shop || ""}`
-      + `${h.cost != null ? " · " + won(h.cost) + "원" : ""}</span></div>`
-      + `<div class="n" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${head}</div>`;
+    left.innerHTML = `<div class="q">${escHtml(h.shop || "이름 없음")}, ${what}</div>`
+      + `<div class="n bits"><span>${whenText(h.at)}</span>${h.cost != null ? `<span>${won(h.cost)}원</span>` : ""}</div>`
+      + `<div class="n" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(head)}</div>`;
     const acts = document.createElement("div");
-    acts.style.cssText = "display:flex;gap:6px;flex-shrink:0";
+    acts.className = "acts";
     const open = document.createElement("button");
     open.type = "button"; open.className = "btn ghost"; open.textContent = "되살리기";
     open.addEventListener("click", () => restoreHistory(h.id));
     const del = document.createElement("button");
-    del.type = "button"; del.className = "btn ghost"; del.textContent = "✕";
-    del.title = "이 기록만 지웁니다";
+    del.type = "button"; del.className = "btn ghost"; del.textContent = "지우기";
+    del.title = "이 기록만 지워요";
     del.addEventListener("click", () => dropHistory(h.id));
     acts.append(open, del);
     el.append(left, acts);
@@ -774,17 +684,17 @@ function restoreHistory(id) {
     $("draftBox").hidden = false;
     $("draft").textContent = h.draft || "";
     $("copyDraft").hidden = false;
-    setStatus(`${whenText(h.at)}에 돌린 초안을 되살렸습니다`
-      + (h.chars ? ` — 공백 빼고 ${h.chars.toLocaleString()}자` : "")
-      + (h.cost != null ? ` · ${won(h.cost)}원` : ""));
-    $("draftBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setStatus(`${whenText(h.at)}에 돌린 초안을 되살렸어요`
+      + (h.chars ? `. 공백 빼고 ${h.chars.toLocaleString()}자` : "")
+      + (h.cost != null ? `, ${won(h.cost)}원` : ""));
+    $("draftBox").scrollIntoView({ behavior: "smooth", block: "start" });
     refreshTitleCost();
   } else {
     const v = readForm();
     renderCands((h.titles || []).map(x =>
       measureTitle(x, `${whenText(h.at)}에 지음`, v)), v);
-    $("titleStatus").textContent = `${whenText(h.at)}에 돌린 제목을 되살렸습니다`;
-    $("cands").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    $("titleStatus").textContent = `${whenText(h.at)}에 돌린 제목을 되살렸어요`;
+    $("titles").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   save();
 }
@@ -874,7 +784,8 @@ function koreanName(name) {
   const s = (name || "").replace(/\([^)]*\)\s*$/, "").trim();
   if (!/[가-힣]/.test(s)) return s;
   const words = s.split(/\s+/);
-  while (words.length > 1 && !/[가-힣]/.test(words[words.length - 1])) words.pop();
+  // '피터팬 1978', '오늘통닭 1977'처럼 숫자까지가 이름인 곳은 그대로 둔다.
+  while (words.length > 1 && !/[가-힣]|^\d+$/.test(words[words.length - 1])) words.pop();
   return words.join(" ") || s;
 }
 
@@ -2067,13 +1978,13 @@ function renderBrief(v) {
       + `${rel ? `<div class="n">함께 찾는 말: ${rel}</div>` : ""}</div>`
       + `<span class="grade${say === "제목에 넣었어요" ? " easy" : " unknown"}">${say}</span>`);
   });
-  if (rest.length && HOT) add("div", "chip-hint", `${escHtml(rest.join(" · "))}: 아직 검색 수를 재지 않은 메뉴예요.`);
+  if (rest.length && HOT) add("div", "chip-hint", `${escHtml(rest.join(", "))}: 아직 검색 수를 재지 않은 메뉴예요.`);
 
   const card = shopCard(v), facts = card ? cardFacts(card) : [];
   if (facts.length) {
     const post = (card.posts || [])[0];
-    const link = post && /^https:\/\//.test(post.link || "") ? ` <a href="${escHtml(post.link)}" target="_blank" rel="noopener">읽은 글 ↗</a>` : "";
-    add("div", `chip-label${box.children.length ? " brief-gap" : ""}`, `다른 글에 적힌 ${escHtml(card.name)} <span>틀릴 수 있으니 맞는 것만 눌러 메모에 넣으세요${link}</span>`);
+    const link = post && /^https:\/\//.test(post.link || "") ? ` <a href="${escHtml(post.link)}" target="_blank" rel="noopener">읽은 글</a>` : "";
+    add("div", `chip-label${box.children.length ? " brief-gap" : ""}`, `다른 글에 적힌 ${escHtml(card.name)} <span>틀릴 수 있으니 맞는 것만 눌러 메모에 넣으세요.${link}</span>`);
     const chips = add("div", "chips", "");
     facts.forEach(f => {
       const b = document.createElement("button");
@@ -2122,16 +2033,16 @@ function renderMenuIdeas() {
   const up = all.filter(x => x.rising && x.ad.monthly >= MENU_MIN).sort(many).slice(0, 6);
   const rows = [...up, ...all.filter(x => !up.includes(x) && x.ad.monthly >= MENU_MIN).sort(many).slice(0, 6)];
   if (!rows.length) return;
-  $("menuIdeas").innerHTML = rows.map(x => `<span class="chip${x.rising ? " hot" : " steady"}">${escHtml(x.menu)}`
-    + `<span class="rate">한 달 ${manCount(x.ad.monthly)}회${x.rising ? " · 뜨는 중" : ""}</span></span>`).join("");
-  $("menuWhen").textContent = `${(HOT.generatedAt || "").slice(0, 10)} 기준`;
+  $("menuIdeas").innerHTML = rows.map(x => `<div class="idea"><div><b>${escHtml(x.menu)}</b>${x.rising ? '<span class="rise">뜨는 중</span>' : ""}</div>`
+    + `<span>${manCount(x.ad.monthly)}회</span></div>`).join("");
+  $("menuWhen").textContent = `${dayText(HOT.generatedAt)} 기준`;
   $("menuBox").hidden = false;
 }
 
 Promise.all([loadAnalysis("analysis/hotmenu/summary.json"), loadAnalysis("analysis/anatomy/summary.json")]).then(([h, a]) => {
   HOT = h; ANATOMY = a;
   renderMenuIdeas();
-  refreshBrief(false);
+  refreshBrief(true);
   if ($("out").classList.contains("show")) loadCards();
 });
 
@@ -2144,7 +2055,9 @@ fetch("data/keywords.json")
     KW = j;
     renderThemes();
     renderChances();
-    if ($("out").classList.contains("show")) renderCompetition(readForm());
+    if (!$("out").classList.contains("show")) return;
+    const v = readForm();
+    if (v.name && v.area) { renderPicks(v); renderCompetition(v); refreshBrief(true); }
   })
   .catch(() => {});
 
@@ -2160,23 +2073,20 @@ function themeChip(t, kind) {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "chip " + kind;
+  btn.dataset.word = t.word;
   let rate = `관심도 ${Math.round(t.demand)}`;
   if (kind === "hot") {
     // 주간과 월간이 둘 다 뛰었으면 더 크게 뛴 쪽을 보여 준다.
     const weekUp = t.week != null && t.week >= WEEK_LINE;
     const monthUp = t.hot != null && t.hot >= HOT_LINE;
-    if (weekUp && (!monthUp || t.week >= t.hot)) rate = `⚡ 지난주 ${t.week}배`;
-    else rate = `🔥 지난달 ${t.hot}배`;
+    if (weekUp && (!monthUp || t.week >= t.hot)) rate = `지난주 ${t.week}배`;
+    else rate = `지난달 ${t.hot}배`;
   }
   btn.innerHTML = `${t.word}<span class="rate">${rate}</span>`;
   btn.addEventListener("click", () => {
-    const el = $("fTrait");
-    const has = splitList(el.value);
-    if (!has.includes(t.word)) {
-      el.value = has.concat(t.word).join(", ");
-      save();
-    }
-    btn.style.opacity = "1";
+    const el = $("fTrait"), has = splitList(el.value);
+    el.value = (has.includes(t.word) ? has.filter(x => x !== t.word) : has.concat(t.word)).join(", ");
+    save();
   });
   return btn;
 }
@@ -2205,8 +2115,8 @@ function renderChances() {
     el.className = "kw";
     const left = document.createElement("div");
     const bits = [`글 ${r.docs.toLocaleString()}건`, `관심도 ${r.want}`];
-    if (r.hot != null && r.hot >= 1.15) bits.push(`🔥 지난달 ${r.hot}배`);
-    left.innerHTML = `<div class="q">${r.query}</div><div class="n">${bits.join(" · ")}</div>`;
+    if (r.hot != null && r.hot >= 1.15) bits.push(`지난달 ${r.hot}배`);
+    left.innerHTML = `<div class="q">${r.query}</div>${bitLine(bits)}`;
     const badge = document.createElement("span");
     badge.className = "grade" + (r.docs < 3000 ? " easy" : "");
     badge.textContent = r.docs < 3000 ? "쉬움" : "보통";
@@ -2243,9 +2153,10 @@ function renderThemes() {
   steadyBox.parentElement.hidden = steady.length === 0;
 
   if (KW.generatedAt) {
-    $("themeWhen").textContent = KW.generatedAt.slice(0, 10) + " 기준";
+    $("themeWhen").textContent = dayText(KW.generatedAt) + " 기준";
   }
   $("themeBox").hidden = !(hot.length || steady.length);
+  follow();
 }
 
 /* 글 수만 봐서는 아무것도 모른다. 글이 적은 건 아무도 안 찾아서일 수 있다.
@@ -2311,22 +2222,19 @@ function areaNote(v) {
   const top = "홍대·용산·연남동·잠실·서촌·성수동·한남동·을지로·연희동·해방촌";
   if (want == null) {
     el.className = "note areacold";
-    el.innerHTML = `<b>‘${h.name}’${particle(h.name, "은", "는")} 밤마다 재는 동네에 없습니다.</b> 대개 찾는 사람이 `
-      + `너무 적어서입니다. 9월 글 중 까치산·석촌·광흥창·홍제동·약수가 이랬고, `
-      + `1위를 해도 조회수는 거의 안 붙었습니다.<br>`
-      + `같은 가게라도 제목에 <b>가까운 큰 동네</b>(${top} 중)를 함께 넣을 수 있으면 넣으세요.`;
+    el.innerHTML = `<b>‘${h.name}’${particle(h.name, "은", "는")} 찾는 사람이 너무 적어 재지 않는 동네예요.</b> `
+      + `1위를 해도 조회수가 거의 안 붙어요. 제목에 <b>가까운 큰 동네</b>(${top} 중)를 함께 넣을 수 있으면 넣으세요.`;
   } else if (want < 10) {
     el.className = "note areacold";
-    el.innerHTML = `<b>‘${h.name} ${kind}’ 관심도 ${want.toFixed(1)} — 찾는 사람이 거의 없는 동네입니다.</b> `
-      + `‘성수동 카페’가 100입니다. 1위를 해도 조회수는 거의 안 붙습니다.<br>`
-      + `가까운 큰 동네(${top} 중)를 제목에 함께 넣을 수 있으면 넣으세요.`;
+    el.innerHTML = `<b>‘${h.name} ${kind}’${particle(kind, "은", "는")} 찾는 사람이 거의 없어요.</b> 관심도 ${want.toFixed(1)}이에요(‘성수동 카페’가 100). `
+      + `1위를 해도 조회수가 거의 안 붙으니, 가까운 큰 동네(${top} 중)를 제목에 함께 넣을 수 있으면 넣으세요.`;
   } else if (want < 50) {
     el.className = "note";
-    el.innerHTML = `‘${h.name} ${kind}’ 관심도 ${want.toFixed(1)} — 보통 크기의 동네입니다.`;
+    el.innerHTML = `‘${h.name} ${kind}’${particle(kind, "은", "는")} 보통 크기의 동네예요. 관심도 ${want.toFixed(1)}이에요(‘성수동 카페’가 100).`;
   } else {
     el.className = "note areawarm";
-    el.innerHTML = `<b>‘${h.name} ${kind}’ 관심도 ${want.toFixed(1)} — 사람이 찾는 동네입니다.</b> `
-      + `여기서 10~20위만 들어도 조회수가 붙습니다. 9월에 걸린 큰 말 셋이 전부 이런 동네였습니다.`;
+    el.innerHTML = `<b>‘${h.name} ${kind}’${particle(kind, "은", "는")} 사람이 많이 찾는 동네예요.</b> 관심도 ${want.toFixed(1)}이에요(‘성수동 카페’가 100). `
+      + `10~20위만 들어도 조회수가 붙어요.`;
   }
   return el;
 }
@@ -2356,17 +2264,15 @@ function renderPicks(v) {
     .slice().sort((a, b) => b.demand - a.demand);
   byDemand.slice(0, 2).forEach(r => rows.push({
     word: r.query,
-    note: `관심도 ${Math.round(r.demand)} — 찾는 사람이 많습니다. `
-      + "1위는 어려워도 10~20위만 걸리면 사람이 들어옵니다",
+    note: `관심도 ${Math.round(r.demand)}. 1위는 어려워도 10~20위만 걸리면 사람이 들어와요`,
     cls: "hot",
   }));
 
   const picked = new Set(byDemand.slice(0, 2).map(r => r.query));
-  ranked.filter(r => !picked.has(r.query)).slice(0, 2).forEach((r, i) => rows.push({
+  ranked.filter(r => !picked.has(r.query) && !(r.demand < 1)).slice(0, 2).forEach((r, i) => rows.push({
     word: r.query,
-    note: `기회 ${r.opp.toFixed(1)}`
-      + (r.demand != null ? ` · 관심도 ${Math.round(r.demand)}` : "")
-      + ` — ${i === 0 ? "이기기 가장 쉬운" : "그다음으로 쉬운"} 자리입니다`,
+    note: `${i === 0 ? "이기기 가장 쉬운" : "그다음으로 쉬운"} 자리예요. 기회 ${r.opp.toFixed(1)}`
+      + (r.demand != null ? `, 관심도 ${Math.round(r.demand)}` : ""),
     cls: r.opp >= OPP_FAIR ? "easy" : "",
   }));
 
@@ -2389,16 +2295,16 @@ function renderPicks(v) {
         ? `전국에서 '${x.word}'를 찾는 정도 ${Math.round(x.demand)}`
         : ceil != null
           ? `많아야 ${ceil < 10 ? Math.round(ceil * 10) / 10 : Math.round(ceil)}`
-            + ` — 전국 '${x.word}'${particle(x.word, "은", "는")} ${Math.round(x.demand)}지만`
-            + ` ${josa(v.area, "을", "를")} 붙이면 그만큼 줄어듭니다. 대신 이기기 쉽습니다`
-          : `전국 '${x.word}' ${Math.round(x.demand)} — 동네를 붙이면 이길 만한 자리입니다`,
+            + `. 전국 '${x.word}'${particle(x.word, "은", "는")} ${Math.round(x.demand)}지만`
+            + ` ${josa(v.area, "을", "를")} 붙이면 그만큼 줄어요. 대신 이기기 쉬워요`
+          : `전국 '${x.word}' ${Math.round(x.demand)}. 동네를 붙이면 이길 만한 자리예요`,
       cls: "easy",
     });
   });
 
   const special = pickDistinctMenu(v.menus);
-  if (v.name) rows.push({ word: v.name, note: "고유명 — 경쟁자가 없어 그대로 1위입니다", cls: "easy" });
-  if (special) rows.push({ word: special, note: "그 집만의 메뉴 — 찾는 사람은 적어도 정확히 걸립니다", cls: "easy" });
+  if (v.name) rows.push({ word: v.name, note: "가게 이름은 경쟁자가 없어 그대로 1위예요", cls: "easy" });
+  if (special) rows.push({ word: special, note: "그 집만의 메뉴예요. 찾는 사람은 적어도 정확히 걸려요", cls: "easy" });
 
   /* 통합검색으로 들어온 사람이 실제로 무엇을 쳤는지, 2026-09-16 유입분석에서
      주소에 남은 검색어 106가지를 세어 보았다. 꼴이 셋으로 모인다.
@@ -2416,26 +2322,26 @@ function renderPicks(v) {
   if (v.name) {
     if (short) rows.push({
       word: `${short} ${v.name}`,
-      note: "동네를 줄여 가게 이름에 붙인 꼴 — 통합검색에 걸리는 꼴입니다",
+      note: "동네를 줄여 가게 이름에 붙인 말. 통합검색에 잘 걸려요",
       cls: "easy",
     });
     rows.push({
       word: `${v.name} ${t}`,
-      note: "가게 이름에 업종을 붙인 꼴 — 이름만 어렴풋이 아는 사람이 이렇게 칩니다",
+      note: "이름만 어렴풋이 아는 사람이 이렇게 쳐요",
       cls: "easy",
     });
   }
   if (short) rows.push({
     word: `${short} ${t}`,
     note: `'${v.area}'${particle(v.area, "이", "가")} 아니라`
-      + ` '${short}'${particle(short, "으로", "로")} 줄여 치는 사람이 많습니다`,
+      + ` '${short}'${particle(short, "으로", "로")} 줄여 치는 사람이 많아요`,
     cls: "easy",
   });
 
   if (!rows.length) {
     const p = document.createElement("div");
     p.className = "note";
-    p.textContent = "동네와 업종을 채우면 여기에 쓸 검색어를 골라 드립니다.";
+    p.textContent = "동네와 업종을 채우면 여기에 쓸 검색어를 골라 줘요.";
     box.append(p);
     return;
   }
@@ -2458,19 +2364,15 @@ function renderPicks(v) {
 
   const tip = document.createElement("div");
   tip.className = "note";
-  tip.innerHTML = `‘${v.area} ${t}’ 하나로 1위를 노리는 것은 글 수십만 건과 겨루는 일입니다. `
-    + "위 목록에서 <b>둘셋을 골라 제목 앞쪽에 같이</b> 넣으면, 큰 검색어에서 밀려도 "
-    + "작은 검색어로는 걸립니다."
-    + "<br>2026-09-15에 실제로 재어 본 것입니다 — "
-    + "<b>‘LP카페’·‘북카페’·‘핸드드립’ 홑말로는 내 글이 한 편도 안 걸렸고, "
-    + "‘한남동 LP카페’는 3위, ‘봉천동 북카페’는 3위였습니다.</b> "
-    + "이길 수 있는 자리는 좁은 말입니다."
-    + "<br>다만 <b>작은 말에서 1위 하는 것보다 큰 말에서 20위 안에 드는 쪽이 "
-    + "조회수가 낫습니다.</b> 관심도 6짜리 ‘상수동 카페’ 1위보다 ‘을지로 야장’ "
-    + "18위가 사람이 더 들어왔습니다. 위의 <b>관심도가 큰 말</b>과 "
-    + "<b>이기기 쉬운 말</b>을 섞어 넣으세요.";
-  box.append(tip);
+  tip.innerHTML = "위에서 <b>둘셋을 골라 제목 앞쪽에 같이</b> 넣으세요. <b>사람 많은 자리</b>와 <b>이기기 쉬운 자리</b>를 섞으면 "
+    + "큰 검색어에서 밀려도 작은 검색어로 걸려요.";
+  box.append(tip, howTo("왜 이렇게 고르나요", [
+    `‘${v.area} ${t}’ 하나로 1위를 노리면 글 수십만 건과 겨뤄야 해요.`,
+    "2026년 9월에 재어 보니 ‘LP카페’, ‘북카페’, ‘핸드드립’ 홑말로는 내 글이 한 편도 안 걸렸고, ‘한남동 LP카페’와 ‘봉천동 북카페’는 3위였어요. 이길 수 있는 자리는 좁은 말이에요.",
+    "그래도 작은 말 1위보다 큰 말 20위 안이 조회수는 나아요. 관심도 6짜리 ‘상수동 카페’ 1위보다 ‘을지로 야장’ 18위로 더 많이 들어왔어요.",
+  ]));
 }
+
 
 function renderCompetition(v) {
   const box = $("compet");
@@ -2500,7 +2402,7 @@ function renderCompetition(v) {
   if (!KW) {
     const p = document.createElement("div");
     p.className = "note";
-    p.textContent = "경쟁도 자료가 아직 없습니다. 오늘 밤 수집이 돌면 채워집니다.";
+    p.textContent = "경쟁도 자료가 아직 없어요. 오늘 밤 수집이 돌면 채워져요.";
     box.append(p);
     return;
   }
@@ -2522,8 +2424,7 @@ function renderCompetition(v) {
   if (!measured.length) {
     const p = document.createElement("div");
     p.className = "note";
-    p.textContent = "이 동네·업종 조합은 아직 재어 두지 않았습니다. "
-      + "밤 수집이 도는 동네만 값이 있어, 그 밖은 비어 보입니다.";
+    p.textContent = "이 동네와 업종은 아직 재어 두지 않았어요. 밤마다 재는 동네만 값이 있어요.";
     box.append(p);
     return;
   }
@@ -2542,11 +2443,9 @@ function renderCompetition(v) {
     if (want != null) bits.push(`관심도 ${want}`);
     // 줄을 세운 기준을 그대로 보여 준다. 이 숫자가 클수록 파고들 틈이 크다.
     if (o != null) bits.push(`<b>기회 ${o.toFixed(1)}</b>`);
-    else bits.push("검색량이 집계 최저선 아래");
-    if (flow != null) {
-      bits.push(flow >= 1.15 ? `🔥 지난달 ${flow}배` : `흐름 ${flow}배`);
-    }
-    left.innerHTML = `<div class="q">${q}</div><div class="n">${bits.join(" · ")}</div>`;
+    else bits.push("찾는 사람이 너무 적어 못 잼");
+    if (flow != null) bits.push(`지난달 ${flow}배`);
+    left.innerHTML = `<div class="q">${q}</div>${bitLine(bits)}`;
     const badge = document.createElement("span");
     badge.className = `grade ${g.cls}`.trim();
     badge.textContent = g.label;
@@ -2556,19 +2455,18 @@ function renderCompetition(v) {
 
   const best = measured.map(q => opportunity(KW.counts[q],
     KW.demand ? KW.demand[q] : null)).filter(x => x != null);
-  const tip = document.createElement("div");
-  tip.className = "note";
-  tip.innerHTML = "<b>기회</b>는 글 1만 건당 관심도입니다 — 찾는 사람 ÷ 이미 쓴 글. "
-    + `관심도는 <b>${KW.anchor || "성수동 카페"}</b>를 100으로 놓은 상대값이라 `
-    + "숫자 자체보다 줄 사이의 차이를 보세요. 위에 있을수록 파고들 틈이 큽니다."
-    + (best.length && Math.max(...best) < OPP_FAIR
-        ? " <b>여기는 전부 불리합니다.</b> 큰 검색어밖에 없으니 가게 이름과 "
-          + "그 집만의 메뉴를 제목 앞쪽에 두세요 — 경쟁자가 없는 고유명은 "
-          + "지수가 낮아도 1위를 먹습니다."
-        : "")
-    + " <span style=\"color:var(--ink-faint)\">‘○○ 카페 신상’은 뺐습니다 — "
-    + "216개를 재보니 검색량이 잡히는 것이 하나도 없었습니다.</span>";
-  box.append(tip);
+  if (best.length && Math.max(...best) < OPP_FAIR) {
+    const bad = document.createElement("div");
+    bad.className = "note areacold";
+    bad.innerHTML = "<b>여기는 전부 불리해요.</b> 큰 검색어밖에 없으니 가게 이름과 그 집만의 메뉴를 제목 앞쪽에 두세요. "
+      + "경쟁자가 없는 이름은 지수가 낮아도 1위를 해요.";
+    box.append(bad);
+  }
+  box.append(howTo("숫자 읽는 법", [
+    "<b>기회</b>는 글 1만 건당 관심도예요. 찾는 사람을 이미 쓴 글 수로 나눈 값이라, 클수록 파고들 틈이 커요.",
+    `<b>관심도</b>는 ‘${KW.anchor || "성수동 카페"}’를 100으로 놓은 값이에요. 숫자 자체보다 줄 사이의 차이를 보세요.`,
+    "‘○○ 카페 신상’은 검색량이 잡히는 것이 하나도 없어서 뺐어요.",
+  ]));
 }
 
 /* 규칙으로 지은 후보든 API가 지은 후보든 같은 잣대로 보여 준다.
@@ -2580,8 +2478,7 @@ function renderCands(cands, v) {
   if (lack.length) {
     const note = document.createElement("div");
     note.className = "note";
-    note.style.marginBottom = "10px";
-    note.textContent = `${lack.join("·")} 칸이 비어 있어 제목에 넣을 말이 적습니다. `
+    note.textContent = `${lack.join("과 ")} 칸이 비어 있어 제목에 넣을 말이 적어요. `
       + "채우거나 ‘메모 나누기’를 누른 뒤 ‘만들기’를 다시 누르세요.";
     $("cands").append(note);
   }
@@ -2595,22 +2492,16 @@ function renderCands(cands, v) {
     ti.textContent = c.title;
     const me = document.createElement("div");
     me.className = "meta";
-    const phrase = c.hasPhrase
-      ? `· <b>‘${v.area} ${v.type || "카페"}’ 붙어 있음 ✓</b>`
-      : `· <span style="color:var(--ink-faint)">‘${v.area} ${v.type || "카페"}’ 끊김</span>`;
-    // 상위 노출 60편은 3~6개 안에 다 있었다. 벗어나면 알려 준다.
-    const fit = c.n < GOOD_MIN ? ` <span style="color:var(--ink-faint)">(적음)</span>`
-      : c.n > GOOD_MAX ? ` <span style="color:var(--ink-faint)">(많음)</span>` : "";
+    // 상위 노출 60편은 검색어가 3~6개 안에 다 있었다. 벗어나면 알려 준다.
+    const fit = c.n < GOOD_MIN ? " <i>적어요</i>" : c.n > GOOD_MAX ? " <i>많아요</i>" : "";
     // 글자 수도 같이 본다. 상위 75편의 가운데 절반이 32~45자였다.
     // 내 결은 29자, 상위 노출은 38자다. 그 사이 어디든 흠이 아니다.
-    const lenNote = c.len < LEN_MIN
-      ? ` <span style="color:var(--ink-faint)">(짧음)</span>`
-      : c.len > LEN_MAX ? ` <span style="color:var(--ink-faint)">(김)</span>`
-      : c.len < LEN_MID ? " ✓" : " ✓✓";
-    // 이 제목이 물고 있는 검색어의 기회 점수. 후보끼리 견주라고 붙인다.
-    const oppNote = c.opp == null ? ""
-      : ` · 기회 <b>${c.opp.toFixed(1)}</b>`;
-    me.innerHTML = `<b>${c.why}</b> · 검색어 ${c.n}개${fit} · ${c.len}자${lenNote}${oppNote} ${phrase}`;
+    const lenNote = c.len < LEN_MIN ? " <i>짧아요</i>" : c.len > LEN_MAX ? " <i>길어요</i>" : c.len < LEN_MID ? "" : " 딱 좋아요";
+    const target = `‘${v.area} ${v.type || "카페"}’`;
+    const bits = [`<b>${escHtml(c.why)}</b>`, `검색어 ${c.n}개${fit}`, `${c.len}자${lenNote}`];
+    if (c.opp != null) bits.push(`기회 ${c.opp.toFixed(1)}`);    // 이 제목이 물고 있는 검색어의 기회 점수
+    bits.push(c.hasPhrase ? `${escHtml(target)} 붙어 있음` : `<i>${escHtml(target)} 떨어져 있음</i>`);
+    me.innerHTML = bits.map(x => `<span>${x}</span>`).join("");
     txt.append(ti, me);
     const acts = document.createElement("div");
     acts.className = "acts";
@@ -2662,7 +2553,7 @@ function leftovers() {
 function drawLeftovers() {
   const left = leftovers();
   $("leftNote").hidden = !left;
-  if (left) $("leftText").innerHTML = `<b>‘${escHtml(left.name)}’ 때 적은 내용이 남아 있어요.</b> ${left.same.map(x => x[1]).join(" · ")}`;
+  if (left) $("leftText").innerHTML = `<b>‘${escHtml(left.name)}’ 때 적은 내용이 남아 있어요.</b> ${left.same.map(x => x[1]).join(", ")}`;
   return left;
 }
 $("leftClear").addEventListener("click", () => {
@@ -2684,10 +2575,15 @@ function render(opts) {
   const quiet = opts && opts.quiet;           // 새로고침으로 되살릴 때는 조용히
   const v = readForm();
   if (!v.name || !v.area) {
-    if (!quiet) alert("가게 이름과 동네는 채워주세요. 제목 검색어가 거기서 나옵니다.");
+    if (!quiet) {
+      $("goMsg").textContent = `${v.name ? "" : "가게 이름"}${v.name || v.area ? "" : "과 "}${v.area ? "" : "동네"}${v.area ? "을" : "를"} 채워 주세요. 제목 검색어가 거기서 나와요.`;
+      $(v.name ? "fArea" : "fName").focus();
+    }
     return;
   }
+  $("goMsg").textContent = "";
   if (!drawLeftovers()) setOwner(v.name);
+  drawMade(v);
   const cands = titleCandidates(v);
   renderBrief(v);
   loadCards();
@@ -2700,7 +2596,7 @@ function render(opts) {
 
   const tags = buildTags(v);
   $("tags").textContent = tags.slice(0, TAG_LIMIT).map(x => "#" + x).join(" ");
-  $("tagCount").textContent = `후보 ${tags.length}개 · 한 줄 복사는 앞 ${TAG_LIMIT}개`;
+  $("tagCount").textContent = `후보 ${tags.length}개 중 앞 ${TAG_LIMIT}개`;
   $("tags").dataset.plain = tags.slice(0, TAG_LIMIT).join(",");
   drawTagChips(tags);
 
@@ -2750,8 +2646,8 @@ function drawTagState() {
     /* 화면에는 #을 붙여 보여 주되, 복사할 때는 뗀다. 네이버 태그란은
        낱말만 치면 앞에 #을 알아서 붙이고, 스페이스를 누르면 다음 칸으로
        넘어간다. #까지 붙여 넣으면 ##이 된다. */
-    b.title = used ? "넣은 것으로 표시됨 — 다시 누르면 표시를 풉니다"
-                   : "누르면 이 태그만 복사합니다 (# 없이)";
+    b.title = used ? "넣은 것으로 표시했어요. 다시 누르면 표시를 풀어요"
+                   : "누르면 이 태그만 복사해요 (# 없이)";
     b.addEventListener("click", () => {
       if (used) {
         USED_TAGS.delete(tag);
@@ -2764,9 +2660,8 @@ function drawTagState() {
     box.append(b);
   });
   $("tagProgress").textContent = !TAGS.length ? ""
-    : full ? `${TAG_LIMIT}개를 다 채웠습니다 — 네이버는 한 글에 ${TAG_LIMIT}개까지입니다`
-    : `${USED_TAGS.size} / ${TAG_LIMIT}개 넣음 · 후보 ${TAGS.length}개 중 골라 쓰세요`
-      + (next ? ` · 다음은 #${next}` : "");
+    : full ? `${TAG_LIMIT}개를 다 채웠어요. 네이버는 한 글에 ${TAG_LIMIT}개까지예요.`
+    : `${TAG_LIMIT}개 중 ${USED_TAGS.size}개 넣음.` + (next ? ` 다음은 #${next}` : "");
   $("nextTag").disabled = !next || full;
 }
 
@@ -2992,7 +2887,7 @@ let PLACES = null;
    목록 파일은 밤에만 새로 만들어지므로 화면에서도 거른다(2026-12-22). */
 const NOT_DONG = /^(?:(?:상가|관리|주민|주거|근생|근린|판매|업무|복리|부속|주차|아파트|오피스|빌딩|본관|별관|신관|구관)동|이안강동)$/;
 let nearWasBad = false;               // 저장돼 있던 '상가동'을 지웠으면 가까운 동네로 다시 채운다
-fetch("data/places.json")
+const placesReady = fetch("data/places.json")
   .then(r => (r.ok ? r.json() : null))
   .then(j => {
     if (j && j.areas) Object.keys(j.areas).forEach(k => { if (NOT_DONG.test(k)) delete j.areas[k]; });
@@ -3077,22 +2972,21 @@ function drawAreaPicks(area) {
       if (!$(inputId).value.trim()) {
         const ask = document.createElement("span");
         ask.className = "chip-hint";
-        ask.style.cssText = "margin:0 4px 0 0;align-self:center";
-        ask.textContent = "어느 쪽인지 몰라 비워 뒀습니다 —";
+        ask.textContent = "골라 주세요";
         box.append(ask);
       }
       // 좌표로 잰 것이면 가까운 차례임을 알려 준다.
       if (Object.keys(far).length && $(inputId).value.trim()) {
         const lab = document.createElement("span");
         lab.className = "chip-hint";
-        lab.style.cssText = "margin:0 4px 0 0;align-self:center";
-        lab.textContent = "가까운 차례 —";
+        lab.textContent = "가까운 차례";
         box.append(lab);
       }
       list.forEach(word => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "chip" + ($(inputId).value.trim() === word ? " hot" : "");
+        b.className = "chip";
+        b.setAttribute("aria-pressed", String($(inputId).value.trim() === word));
         b.textContent = word;
         if (far[word] != null) {
           const m = document.createElement("span");
@@ -3190,12 +3084,12 @@ const BIZ_TO_TYPE = {
   "패스트푸드": "맛집", "외국음식전문점(인도,태국등)": "맛집",
 };
 
-function fillFromShop(row) {
+function fillFromShop(row, known) {
   const [name, address, biz, lat, lon] = row;
   // 영문 상호가 뒤에 붙어 오면 떼어 낸다 — '에드 로스트웍스 Ed roastworks'.
   $("fName").value = koreanName(name) || name;
-  const area = areaFromAddress(address);
-  if (area) $("fArea").value = area;
+  const area = areaFromAddress(address) || known || "";
+  $("fArea").value = area;              // 모르면 비운다. 앞 가게 동네가 남는 것보다 낫다
   const guess = BIZ_TO_TYPE[biz];
   if (guess && [...$("fType").options].some(o => o.value === guess)) {
     $("fType").value = guess;
@@ -3227,20 +3121,12 @@ function fillFromShop(row) {
   $("ac").hidden = true;
   save();
   drawLeftovers();
-  const far = byGeo && byGeo.stations
-    ? ` (${Math.round(byGeo.stations[0].m).toLocaleString()}m)` : "";
-  const knownArea = Boolean(AREA_MAP[areaKey(area)]);
-  $("parseMsg").innerHTML = `레이더에서 찾았습니다 — <b>${address}</b>`
-    + (byGeo
-        ? `<br>이 가게 좌표에서 <b>거리로 재어</b> 가장 가까운 역${far}과 `
-          + "인접 동네를 채웠습니다. 아래 후보는 가까운 차례입니다."
-        : filledExtras
-          ? "<br>이 가게는 좌표가 없어 <b>동네 이름만 보고</b> 역을 채웠습니다. "
-            + "인접 지역은 어느 쪽인지 몰라 비워 뒀습니다 — 주소를 보고 골라 주세요."
-          : knownArea
-            ? ""
-            : `<br><b>‘${area}’은 아직 우리 동네 표에 없습니다.</b> 역과 인접 지역을 `
-              + "손으로 채워 주세요. 밤 수집이 좌표를 채우면 거리로 자동으로 잡힙니다.");
+  const m = byGeo && byGeo.stations ? Math.round(byGeo.stations[0].m).toLocaleString() : "";
+  $("parseMsg").innerHTML = (address ? `<b>${escHtml(address)}</b><br>` : "")
+    + (byGeo ? `가장 가까운 역(${m}m)과 옆 동네를 거리로 재어 넣었어요.`
+      : filledExtras ? "좌표를 몰라 동네 이름만 보고 역을 넣었어요. 인접 지역은 직접 골라 주세요."
+      : !area ? "주소에서 동네를 못 찾았어요. 동네와 역을 직접 적어 주세요."
+      : AREA_MAP[areaKey(area)] ? "" : `‘${escHtml(area)}’은 아직 동네 표에 없어요. 역과 인접 지역을 직접 적어 주세요.`);
 }
 
 function renderAc(hits) {
@@ -3250,7 +3136,7 @@ function renderAc(hits) {
   hits.forEach(row => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.innerHTML = `<span class="nm">${row[0]}</span><br><span class="ad">${row[1]}</span>`;
+    btn.innerHTML = `<span class="nm">${escHtml(row[0])}</span><br><span class="ad">${escHtml(row[1])}</span>`;
     btn.addEventListener("mousedown", e => { e.preventDefault(); fillFromShop(row); });
     box.append(btn);
   });
@@ -3407,8 +3293,8 @@ function drawSplit(got) {
     dl.append(dt, dd);
   });
   const p = document.createElement("p");
-  p.textContent = (empty.length ? `메모에 없는 것: ${empty.join(" · ")}. ` : "")
-    + "더하거나 고칠 말은 위 메모에 적으세요. 글에는 메모 원문이 그대로 들어갑니다.";
+  p.textContent = (empty.length ? `메모에 없는 것: ${empty.join(", ")}. ` : "")
+    + "더하거나 고칠 말은 위 메모에 적으세요. 글에는 메모 원문이 그대로 들어가요.";
   box.append(dl, p);
   box.hidden = false;
 }
@@ -3547,24 +3433,24 @@ $("fDump").addEventListener("input", refreshSplitCost);
 
 $("dumpRule").addEventListener("click", async () => {
   const text = ($("fDump").value || "").trim();
-  if (!text) { $("dumpMsg").textContent = "위 칸에 메모를 붙여넣어 주세요."; return; }
+  if (!text) { $("dumpMsg").textContent = "위 칸에 메모를 먼저 붙여넣어 주세요."; return; }
   const done = await applySplit(splitByRules(text));
   $("dumpMsg").textContent = done.length
-    ? `${done.join(" · ")} 칸을 채웠습니다. 낱말로 대충 고른 것이니 훑어보고 고쳐 주세요.`
-    : "아래 칸에 새로 채울 것은 없었습니다.";
+    ? `${done.join(", ")} 칸을 채웠어요. 낱말로 대충 고른 것이니 훑어보고 고쳐 주세요.`
+    : "새로 채울 것이 없었어요.";
 });
 
 $("dumpAI").addEventListener("click", async () => {
   const text = ($("fDump").value || "").trim();
-  if (!text) { $("dumpMsg").textContent = "위 칸에 메모를 붙여넣어 주세요."; return; }
+  if (!text) { $("dumpMsg").textContent = "위 칸에 메모를 먼저 붙여넣어 주세요."; return; }
   const key = $("apiKey").value.trim();
   if (!key) {
-    $("dumpMsg").textContent = "API 키가 없습니다. ‘메모 나누기’를 써 주세요.";
+    $("dumpMsg").textContent = "API 키가 없어요. ‘메모 나누기’를 써 주세요.";
     return;
   }
   const btn = $("dumpAI");
   btn.disabled = true;
-  $("dumpMsg").textContent = "나누는 중… 5초쯤 걸립니다.";
+  $("dumpMsg").textContent = "나누는 중… 5초쯤 걸려요.";
   try {
     const resp = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -3591,7 +3477,7 @@ $("dumpAI").addEventListener("click", async () => {
     let got;
     try { got = JSON.parse(body); }
     catch (e) {
-      $("dumpMsg").textContent = "AI가 낸 결과를 읽지 못했습니다. ‘메모 나누기’를 써 주세요.";
+      $("dumpMsg").textContent = "AI가 낸 결과를 읽지 못했어요. ‘메모 나누기’를 써 주세요.";
       return;
     }
     const done = await applySplit(got);
@@ -3599,8 +3485,8 @@ $("dumpAI").addEventListener("click", async () => {
     const price = PRICE[SPLIT_MODEL];
     const cost = price ? ((u.input_tokens || 0) * price.in + (u.output_tokens || 0) * price.out) / 1e6 : null;
     $("dumpMsg").textContent = (done.length
-      ? `${done.join(" · ")} 칸을 채웠습니다.`
-      : "아래 칸에 새로 채울 것은 없었습니다.")
+      ? `${done.join(", ")} 칸을 채웠어요.`
+      : "새로 채울 것이 없었어요.")
       + (cost != null ? ` 실제 ${won(cost)}원.` : "");
   } catch (e) {
     $("dumpMsg").textContent = `실패 — ${e.message}`;
@@ -3615,45 +3501,132 @@ $("parse").addEventListener("click", () => {
   // 들어 있지 않고, 브라우저에서 네이버를 직접 부를 수도 없어서 풀 방법이 없다.
   const onlyLink = raw && raw.split(/\s+/).every(x => /^https?:\/\//.test(x));
   if (onlyLink) {
-    $("parseMsg").textContent =
-      "링크만으로는 못 읽습니다 — 그 안에 가게 번호만 들어 있어요. "
-      + "지도 화면에서 가게 이름과 주소를 복사해 함께 붙여넣거나, 아래에 직접 넣어주세요.";
+    $("pasteMsg").textContent =
+      "링크만으로는 못 읽어요. 그 안에 가게 번호만 들어 있거든요. "
+      + "지도 화면에서 가게 이름과 주소를 복사해 함께 붙여넣거나, 위에 직접 적어 주세요.";
     return;
   }
   const got = parsePaste(raw);
   if (!got || (!got.name && !got.address)) {
-    $("parseMsg").textContent = "읽지 못했습니다. 아래에 직접 넣어주세요.";
+    $("pasteMsg").textContent = "읽지 못했어요. 위에 직접 적어 주세요.";
     return;
   }
   const filled = [];
   if (got.name && !$("fName").value) { $("fName").value = got.name; filled.push("가게 이름"); }
   if (got.area && !$("fArea").value) { $("fArea").value = got.area; filled.push("동네"); }
-  if (got.area && fillAreaExtras(got.area)) filled.push("가까운 역·인접 지역");
+  if (got.area && fillAreaExtras(got.area)) filled.push("가까운 역");
   if (got.type) {
     const opt = [...$("fType").options].find(o => o.value === got.type);
     if (opt) { $("fType").value = got.type; filled.push("업종"); }
   }
   save();
   const head = filled.length
-    ? `${filled.join(" · ")} 채웠습니다.`
-    : "이미 채워진 칸은 건드리지 않았습니다.";
-  $("parseMsg").textContent = got.looksComplete
-    ? `${head} 역·영업시간·주차는 손으로 넣어주세요.`
-    : `${head} 주소가 안 보입니다 — 지도 앱의 '공유'로 복사한 내용인지 확인해 주세요.`;
+    ? `${filled.join(", ")} 칸을 채웠어요.`
+    : "이미 채워진 칸은 건드리지 않았어요.";
+  $("pasteMsg").textContent = got.looksComplete
+    ? `${head} 영업시간과 주차는 직접 적어 주세요.`
+    : `${head} 주소가 안 보여요. 지도 앱의 '공유'로 복사한 내용인지 확인해 주세요.`;
 });
 
-/* 레이더에서 '글쓰기로 보내기'로 넘어오면 주소창에 정보가 실려 온다. */
-(function fromRadar() {
-  const q = new URLSearchParams(location.search);
-  if (![...q.keys()].length) return;
-  const map = { name: "fName", area: "fArea", type: "fType" };
-  let any = false;
-  Object.entries(map).forEach(([k, id]) => {
-    const v = q.get(k);
-    if (v) { $(id).value = v; any = true; }
+/* ── 가볼 곳에서 고르기 ──
+   다녀온 곳이 먼저다. 글은 다녀온 뒤에 쓴다. */
+const FROM_FIRST = 6;
+let fromAll = false;
+
+function fillFromPick(p) {
+  const w = Radar.forWrite(p);
+  if (AREA_MAP[w.area + "동"]) w.area += "동";
+  if (p.post) {                         // 블로그 글로 담은 곳은 가게 이름을 모른다
+    fillFromShop(["", "", "", 0, 0], w.area);
+    $("parseMsg").innerHTML = `블로그 글로 담은 곳이라 가게 이름은 직접 적어 주세요.<br><b>${escHtml(p.n)}</b>`;
+  } else {
+    fillFromShop([p.n, p.a || "", p.t, ...(p.c || [])], w.area);
+  }
+  $("fType").value = w.type;
+  save();
+}
+
+function drawFrom() {
+  const box = $("fromList"), list = [...Radar.picks.list("been"), ...Radar.picks.list("go")];
+  box.textContent = "";
+  $("fromNone").hidden = list.length > 0;
+  (fromAll ? list : list.slice(0, FROM_FIRST)).forEach(p => {
+    const b = document.createElement("button"), say = document.createElement("span"), small = document.createElement("small");
+    b.type = "button"; b.className = "one"; b.dataset.id = p.id;
+    b.innerHTML = Radar.mark(p.n, p.k);
+    say.textContent = p.n;
+    small.textContent = [Radar.forWrite(p).area, p.st === "been" ? "다녀왔어요" : ""].filter(Boolean).join(", ");
+    say.append(small); b.append(say);
+    b.addEventListener("click", () => fillFromPick(p));
+    box.append(b);
   });
-  if (any) { save(); history.replaceState(null, "", location.pathname); }
-})();
+  if (list.length > FROM_FIRST) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "seen-btn";
+    b.textContent = fromAll ? "접기" : `${list.length - FROM_FIRST}곳 더 보기`;
+    b.addEventListener("click", () => { fromAll = !fromAll; drawFrom(); });
+    box.append(b);
+  }
+  follow();
+}
+
+/** 지금 쓰는 가게가 가볼 곳에 담겨 있으면 그 한 줄. */
+function pickNow() {
+  const name = bare($("fName").value);
+  return (name && ["been", "go", "done"].flatMap(st => Radar.picks.list(st))
+    .find(p => !p.post && [p.n, koreanName(p.n)].some(n => bare(n) === name))) || null;
+}
+
+/** 담긴 말, 고른 가게, 옮기기 단추는 칸에 적힌 것을 따라간다. 저장할 때마다 부른다. */
+function follow() {
+  const has = splitList($("fTrait").value), p = pickNow();
+  document.querySelectorAll("#themeBox .chip").forEach(b => b.setAttribute("aria-pressed", String(has.includes(b.dataset.word))));
+  document.querySelectorAll("#fromList .one").forEach(b => b.setAttribute("aria-pressed", String(!!p && p.id === b.dataset.id)));
+  $("doneRow").hidden = !p;
+  if (!p) return;
+  const done = p.st === "done";
+  $("moveDone").className = done ? "btn ghost" : "btn";
+  $("moveDone").textContent = done ? "다녀온 곳으로 되돌리기" : "글 쓴 곳으로 옮기기";
+  $("doneMsg").textContent = done ? "가볼 곳의 ‘글 쓴 곳’에 넣어 뒀어요." : "발행했으면 누르세요. 가볼 곳에서 정리돼요.";
+}
+$("moveDone").addEventListener("click", () => {
+  const p = pickNow();
+  if (p) Radar.picks.put(p.id, { st: p.st === "done" ? "been" : "done" });
+});
+document.addEventListener("radar:picks", drawFrom);
+
+/** 만든 것 맨 위에 어느 가게 것인지 적는다. */
+function drawMade(v) {
+  const p = pickNow();
+  $("madeMark").innerHTML = Radar.mark(p ? p.n : v.name, p ? p.k : Radar.kindIn(v.name) || Radar.kindIn(v.menus.join(" ")) || Radar.kindIn(v.type) || "bowl");
+  $("madeName").textContent = v.name;
+  $("madeWhere").textContent = [v.area, v.type].filter(Boolean).join(" ");
+}
+
+/* 가볼 곳에서 '글쓰기'로 넘어오면 주소창에 가게가 실려 온다. 쓰던 글을 먼저 불러온 뒤에 채워야
+   앞 가게 메모가 지워지지 않는다. 역은 거리로 재므로 좌표 파일을 기다린다. */
+function arrive() {
+  const q = new URLSearchParams(location.search);
+  if (!["pick", "name", "area", "type"].some(k => q.get(k))) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  const p = Radar.picks.get(q.get("pick"));
+  placesReady.then(() => {
+    if (p) return fillFromPick(p);
+    fillFromShop([q.get("name") || "", "", "", 0, 0], q.get("area") || "");
+    if (q.get("type")) $("fType").value = q.get("type");
+    save();
+  });
+}
+
+/* ── 작은 부품 ── */
+const bitLine = bits => `<div class="n bits">${bits.map(x => `<span>${x}</span>`).join("")}</div>`;
+const dayText = iso => (iso ? new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }) : "");
+function howTo(title, lines) {
+  const el = document.createElement("details");
+  el.className = "how";
+  el.innerHTML = `<summary>${title}</summary>${lines.map(x => `<p>${x}</p>`).join("")}`;
+  return el;
+}
 
 /* ── 앤트로픽 API로 초안 만들기 ────────────────────────────────
    키는 이 브라우저에만 둔다. 저장소에도, 나에게도 가지 않는다.
@@ -3672,13 +3645,13 @@ fetch("data/style.json")
       $("styleCount").textContent = `내 글 예시 ${n}편 같이 붙이기`;
     } else {
       $("styleCount").textContent =
-        "말투 예시 없음 — 오늘 밤 수집이 돌면 내 글이 담깁니다";
+        "말투 예시 없음. 오늘 밤 수집이 돌면 내 글이 담겨요";
       $("useStyle").checked = false;
       $("useStyle").disabled = true;
     }
   })
   .catch(() => {
-    $("styleCount").textContent = "말투 예시를 불러오지 못했습니다";
+    $("styleCount").textContent = "말투 예시를 불러오지 못했어요";
     $("useStyle").checked = false;
     $("useStyle").disabled = true;
   });
@@ -3736,8 +3709,8 @@ function drawPicList() {
   PICS.forEach((pic, i) => {
     const tag = document.createElement("span");
     tag.className = "chip";
-    tag.textContent = pic.name.slice(0, 20) + " ✕";
-    tag.title = "누르면 뺍니다";
+    tag.textContent = pic.name.slice(0, 20) + " 빼기";
+    tag.title = "누르면 빼요";
     tag.style.cursor = "pointer";
     tag.addEventListener("click", () => {
       PICS.splice(i, 1);
@@ -3957,7 +3930,7 @@ async function makeDraft() {
     return;
   }
   const prompt = $("prompt").textContent;
-  if (!prompt) { setStatus("먼저 위에서 ‘만들기’를 눌러주세요."); return; }
+  if (!prompt) { setStatus("먼저 ‘만들기’를 눌러 주세요."); return; }
 
   const btn = $("askApi");
   btn.disabled = true;
@@ -4177,8 +4150,8 @@ function refreshTitleCost() {
     + (d == null ? "" : ` (약 ${won(d)}원)`);
   // 무엇을 보고 짓는지 늘 밝혀 둔다. 초안 전후로 결과가 달라지기 때문이다.
   $("titleHint").textContent = onDraft
-    ? "아래 초안을 읽고 제목을 붙입니다. 초안을 다시 만들면 제목도 다시 지으세요."
-    : "메모 원문을 읽고 지금 위 제목 대신 새로 짓습니다.";
+    ? "아래 초안을 읽고 제목을 붙여요. 초안을 다시 만들면 제목도 다시 지으세요."
+    : "메모 원문을 읽고 위 제목 대신 새로 지어요.";
 }
 
 async function makeTitles() {
@@ -4341,8 +4314,8 @@ $("clear").addEventListener("click", () => {
   SHOP_SPOT = null;
   PICS = [];
   $("picList").innerHTML = "";
-  $("parseMsg").textContent = "";
-  $("dumpMsg").textContent = "";
+  ["parseMsg", "pasteMsg", "dumpMsg", "goMsg"].forEach(id => { $(id).textContent = ""; });
+  document.querySelectorAll("#checks input").forEach(x => { x.checked = false; });
   $("splitView").hidden = true;
   $("splitView").innerHTML = "";
   $("draft").textContent = "";
@@ -4360,6 +4333,8 @@ $("clear").addEventListener("click", () => {
   $("copyDraft").hidden = true;
   refreshTitleCost();
   drawUndoClear();
+  drawAreaPicks("");
+  follow();
   $("fName").focus();
 });
 
@@ -4389,10 +4364,10 @@ $("copyPrompt").addEventListener("click", e => copy(fullPrompt(), e.target, "지
    사진은 그 창에 직접 올린다. */
 $("openGpt").addEventListener("click", () => {
   const text = fullPrompt();
-  if (!text) { $("claudeMsg").textContent = "먼저 위에서 ‘만들기’를 눌러주세요."; return; }
+  if (!text) { $("claudeMsg").textContent = "먼저 ‘만들기’를 눌러 주세요."; return; }
   copyText(text);
   window.open("https://chatgpt.com/", "_blank", "noopener");
-  $("claudeMsg").textContent = `지시문(${text.length.toLocaleString("ko-KR")}자)을 복사해 두었습니다. `
+  $("claudeMsg").textContent = `지시문(${text.length.toLocaleString("ko-KR")}자)을 복사해 뒀어요. `
     + "ChatGPT 입력칸에 붙여넣고(Ctrl+V) 사진을 함께 올린 뒤 보내세요.";
 });
 
@@ -4412,7 +4387,7 @@ $("useStyle").addEventListener("change", () => {
 const CLAUDE_URL_MAX = 6000;           // 인코딩한 주소 길이. 넘으면 서버가 거절하거나 자를 수 있다
 $("openClaude").addEventListener("click", () => {
   const text = fullPrompt();
-  if (!text) { $("claudeMsg").textContent = "먼저 위에서 ‘만들기’를 눌러주세요."; return; }
+  if (!text) { $("claudeMsg").textContent = "먼저 ‘만들기’를 눌러 주세요."; return; }
   copyText(text);
   const q = encodeURIComponent(text);
   const fits = q.length <= CLAUDE_URL_MAX;
@@ -4430,13 +4405,18 @@ $("nextTag").addEventListener("click", e => {
   copyText(tag);                       // #은 네이버가 붙인다
   USED_TAGS.add(tag);
   drawTagState();
-  e.target.textContent = `${tag} 복사됨 — 붙여넣고 스페이스`;
+  e.target.textContent = `${tag} 복사됨. 붙여넣고 스페이스`;
   setTimeout(() => { e.target.textContent = "다음 태그 복사"; }, 1400);
 });
 $("resetTag").addEventListener("click", () => { USED_TAGS.clear(); drawTagState(); });
 F.forEach(id => $(id).addEventListener("change", save));
 
 load();
+drawFrom();
+arrive();
+Radar.tall($("form"));
+/* 결과와 글감은 만들 때, 자료가 올 때마다 나타났다 사라진다. 옮겨 가기 줄도 그때 다시 맞춘다. */
+new MutationObserver(Radar.watch($("jump"))).observe($("work"), { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
 </script>
 </body>
 </html>

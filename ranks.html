@@ -4,176 +4,144 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>순위 추적 — 서울 신상 레이더</title>
+<meta name="theme-color" content="#29644d">
+<title>순위 | 서울 신상 레이더</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/radar.css?v=20261225">
 <style>
-  :root {
-    --bg: #faf7f2; --surface: #ffffff; --ink: #2d2419; --ink-soft: #6f6252;
-    --ink-faint: #a3968a; --accent: #8a5a2b; --accent-soft: #f0e4d6;
-    --line: #e8dfd3; --up: #3f6b34; --up-bg: #e7f0e4; --down: #a4453a;
-    --down-bg: #f5e4e2; --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1712; --surface: #262019; --ink: #f0e8dd; --ink-soft: #b5a794;
-      --ink-faint: #7d7163; --accent: #d9a469; --accent-soft: #3a2e20;
-      --line: #3a3128; --up: #a4cf97; --up-bg: #2c3a28; --down: #e5a49b;
-      --down-bg: #3d2926;
-    }
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    background: var(--bg); color: var(--ink); line-height: 1.55;
-  }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 80px; }
-  header .eyebrow {
-    font-size: 13px; letter-spacing: .12em; color: var(--accent);
-    font-weight: 700; text-transform: uppercase;
-  }
-  header h1 { font-size: 28px; margin-top: 4px; letter-spacing: -0.02em; }
-  header .period { color: var(--ink-soft); margin-top: 6px; font-size: 15px; }
+  .side { font-size: 14px; }
+  .side details, .side .summary, .side .marking { padding: 14px 0 16px; border-bottom: 1px solid var(--rule); }
+  .side summary, .side h2 { font-size: 15px; font-weight: 600; line-height: 1.5; }
+  .side summary { cursor: pointer; }
+  .side p, .side li { margin-top: 8px; color: var(--ink-2); }
+  .side b { color: var(--ink); font-weight: 600; }
+  .side .btn { margin-top: 12px; }
+  .summary table { margin-top: 6px; }
+  .summary td, .summary th { white-space: normal; padding-right: 6px; }
+  .summary td + td { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .summary .hint { margin-top: 8px; font-size: 13px; color: var(--ink-3); }
 
-  .crumb { margin-top: 20px; font-size: 13.5px; color: var(--ink-faint); }
-  .crumb a { color: var(--ink-soft); text-decoration: none; }
-  .crumb a:hover { color: var(--accent); }
-  .subtabs { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
-  .subtab {
-    font-size: 13.5px; font-weight: 600; text-decoration: none;
-    color: var(--ink-soft); background: var(--surface);
-    border: 1px solid var(--line); border-radius: 999px; padding: 5px 13px;
-  }
-  .subtab:hover { color: var(--ink); }
-  .subtab[aria-selected="true"] {
-    color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
-  }
+  .pickrow { display: flex; flex-wrap: wrap; gap: 7px; }
+  .legend { margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+  .legend svg { width: 52px; height: 20px; vertical-align: -5px; margin-right: 4px; }
 
-  .note {
-    margin-top: 18px; padding: 11px 14px; border-radius: 10px;
-    background: var(--accent-soft); color: var(--accent); font-size: 13.5px;
-  }
-
-  .post {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 14px 16px; margin-top: 12px;
-  }
-  .post h3 { font-size: 15.5px; font-weight: 600; word-break: keep-all; }
-  .post .when { font-size: 12.5px; color: var(--ink-faint); margin-top: 3px; }
-  .kwrow {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
-  }
-  .kwrow:first-of-type { border-top: none; }
-  .kwname { font-size: 14px; font-weight: 600; min-width: 130px; }
+  .post { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 0 20px; padding: 20px 0 18px; border-bottom: 1px solid var(--rule); }
+  .post > .mark { margin-top: 3px; }
+  .post .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 20px; }
+  .post h3 { font-size: 17.5px; font-weight: 600; line-height: 1.45; }
+  .post h3 a { color: inherit; text-decoration: none; }
+  .post h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .post .when { font-size: 13px; color: var(--ink-3); margin-top: 1px; }
+  .post.off { opacity: .5; }
+  .marks { flex: none; display: flex; gap: 5px; }
+  .marks .chip { padding: 3px 11px; font-size: 13px; }
+  .kwrow { display: grid; grid-template-columns: minmax(120px, 1fr) 300px 226px; align-items: center; gap: 0 20px; margin-top: 12px; }
+  .kwname { font-size: 15px; font-weight: 600; line-height: 1.4; }
   /* 얼마나 찾는 말인지. 순위만 보면 1위인데 조회수가 없는 까닭을 알 수 없다. */
-  .heat {
-    display: inline-block; margin-left: 6px; padding: 1px 7px;
-    border-radius: 999px; font-size: 11px; font-weight: 700;
-    vertical-align: middle; white-space: nowrap;
-  }
-  .heat.hot  { background: #f3d9c4; color: #8a4a1a; }
-  .heat.warm { background: var(--accent-soft); color: var(--accent); }
-  .heat.mild { background: var(--line); color: var(--ink-soft); }
-  .heat.cool { background: none; color: var(--ink-faint); border: 1px solid var(--line); }
-  .heat.own  { background: none; color: var(--ink-faint); border: 1px dashed var(--line); }
-  @media (prefers-color-scheme: dark) {
-    .heat.hot { background: #4a3520; color: #f0c9a0; }
-  }
-  .spark { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
-  .bar {
-    width: 9px; border-radius: 2px 2px 0 0; background: var(--accent-soft);
-    position: relative;
-  }
-  .bar.miss { background: var(--line); }
-  .now {
-    font-size: 13.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px;
-    background: var(--accent-soft); color: var(--accent);
-  }
-  .now.miss { background: none; color: var(--ink-faint); border: 1px solid var(--line); }
-  /* 통합검색 자리는 블로그탭 자리와 헷갈리면 안 되므로 테를 둘러 갈라 놓는다. */
-  .now.all { background: none; color: var(--ink); border: 1.5px solid var(--accent); }
-  .now.all.miss { border-color: var(--line); color: var(--ink-faint); }
-  .delta { font-size: 12.5px; font-weight: 700; }
+  .heat { display: table; margin-top: 3px; padding: 0 8px; border-radius: 8px 10px 7px 9px; border: 1px solid var(--rule); font-size: 12.5px; font-weight: 400; line-height: 20px; color: var(--ink-2); white-space: nowrap; }
+  .heat.hot { background: var(--sky); border-color: var(--sky); color: var(--on-sky); font-weight: 600; }
+  .heat.warm { background: var(--sky-2); border-color: var(--sky-2); color: var(--ink); }
+  .heat.own { border-style: dashed; }
+
+  /* 순위 선: 고양이와 같은 하늘색 스티커 위에 먹선 */
+  .line { display: block; width: 100%; max-width: 300px; height: auto; overflow: visible; border-radius: 6px; }
+  .line .glow, .legend .glow { fill: none; stroke: var(--sky); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+  .line .ink, .legend .ink { fill: none; stroke: var(--on-sky); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .line .dot, .legend .dot { fill: var(--on-sky); }
+  .line .miss, .legend .miss { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1.3; }
+  .line .at { fill: none; stroke: var(--red); stroke-width: 1.8; visibility: hidden; }
+  .line text { font: 600 12px var(--text); fill: var(--ink-2); }
+  .figs { display: grid; grid-template-columns: 74px 1fr; gap: 0 14px; }
+  .fig b { display: block; font: 400 25px/1.15 var(--display); white-space: nowrap; }
+  .fig.miss b { font: 400 14.5px/29px var(--text); color: var(--ink-3); }
+  .fig span { display: block; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+  .delta { grid-column: 1 / -1; margin-top: 2px; font-size: 12.5px; font-weight: 600; }
   .delta.up { color: var(--up); }
   .delta.down { color: var(--down); }
-  .empty { color: var(--ink-soft); margin-top: 20px; font-size: 15px; }
+  .empty { color: var(--ink-2); margin-top: 24px; }
 
-  .marks { display: flex; gap: 5px; margin-top: 9px; }
-  .mark {
-    font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-    background: none; color: var(--ink-faint);
-    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+  .duo { margin-top: 28px; }
+  @media (min-width: 1000px) {
+    .duo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 0 52px; align-items: start; }
+    .side { position: sticky; top: 14px; }
+    .side > :first-child { padding-top: 0; }
   }
-  .mark:hover { color: var(--ink); }
-  .mark[aria-pressed="true"] {
-    color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
+  @media (max-width: 999px) { .duo .main { margin-top: 24px; } }
+  @media (max-width: 760px) {
+    .post { grid-template-columns: minmax(0, 1fr); }
+    .post > .mark { display: none; }
+    .kwrow { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; margin-top: 18px; }
+    .line { grid-row: 2; grid-column: 1 / -1; max-width: none; }
+    .figs { grid-template-columns: 64px 64px; gap: 0 8px; }
   }
-  .post.off { opacity: .45; }
-
-  .summary {
-    background: var(--surface); border: 1px solid var(--accent);
-    border-radius: var(--radius); padding: 14px 16px; margin-top: 18px;
-  }
-  .summary h2 { font-size: 15px; color: var(--accent); margin-bottom: 8px; }
-  .summary table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .summary td, .summary th { padding: 5px 4px; text-align: left; }
-  .summary th { color: var(--ink-faint); font-weight: 600; font-size: 12.5px; }
-  .summary .num { font-weight: 700; }
-  .summary .hint { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
-  footer { margin-top: 44px; color: var(--ink-faint); font-size: 12.5px; }
 </style>
+<script src="assets/radar.js?v=20261225"></script>
 </head>
 <body>
+<div class="band">
+<header class="hero">
+  <div class="top">
+    <a class="brand" href="index.html">서울 신상 레이더</a>
+    <nav class="rooms" aria-label="메뉴">
+      <a href="index.html">신상 찾기</a>
+      <a href="index.html#picks">가볼 곳<span class="n" data-picks hidden></span></a>
+      <a href="write.html">글쓰기</a>
+      <a href="ranks.html" aria-current="page">순위</a>
+      <a href="analysis.html">분석</a>
+    </nav>
+  </div>
+  <div class="stage" id="stage"><div class="say"><div>
+    <h1 class="title">순위</h1>
+    <p class="period" id="period">불러오는 중…</p>
+  </div></div></div>
+</header>
+<div class="cloth"><svg id="weave" aria-hidden="true" focusable="false"></svg></div>
+</div>
+<script>Radar.band(document.getElementById("stage"), document.getElementById("weave"), .76);</script>
+
 <div class="wrap">
-  <header>
-    <div class="eyebrow">서울 신상 레이더</div>
-    <h1>순위 추적</h1>
-    <div class="period" id="period">불러오는 중…</div>
-  </header>
+  <div class="duo">
+    <aside class="side" aria-label="읽는 법과 표시">
+      <div class="summary" id="summary" hidden>
+        <h2>새 방식과 예전 방식</h2>
+        <div id="summaryBody"></div>
+      </div>
+      <details open>
+        <summary>순위 읽는 법</summary>
+        <p><b>블로그 탭</b>은 네이버 블로그 탭에서 몇 번째인지예요. 30위 안에 없으면 ‘30위 밖’이에요.</p>
+        <p><b>통합검색</b>은 검색창에 그냥 쳤을 때 나오는 <b>블로그 후기 칸</b>(사진 줄이 붙는 카드)에서 몇 번째인지예요.</p>
+        <p>‘사진 칸만’은 후기 칸엔 없고 이미지 모음에 사진 한 장만 뜬 것, ‘AI 인용’은 AI 브리핑 답 밑에 걸린 것이에요.</p>
+      </details>
+      <details open>
+        <summary>새 방식, 제외 표시</summary>
+        <p><b>아무것도 안 누른 글은 ‘예전 방식’으로 쳐요.</b> 새로 쓴 것만 표시하세요. 안 눌러도 순위는 계속 쌓여요.</p>
+        <p><b>새 방식</b>은 제목에 ‘동네+업종’을 붙이고 2,500자를 넘긴 글이에요.</p>
+        <p><b>제외</b>는 협찬글·일상글처럼 성격이 달라 견주기 어려운 글이에요.</p>
+        <button type="button" class="btn" id="exportMarks">표시 내보내기</button>
+        <p id="exportMsg">표시는 이 브라우저에 저장돼요. 기기를 바꿔도 남기려면 눌러서 <b>data/marks.json</b>에 붙여넣으세요.</p>
+      </details>
+    </aside>
 
-  <div class="crumb"><a href="index.html">← 서울 신상 레이더</a> · 블로그</div>
-  <div class="subtabs" role="tablist">
-    <a class="subtab" href="index.html#blog" role="tab" aria-selected="false">웹검색</a>
-    <a class="subtab" href="write.html" role="tab" aria-selected="false">글쓰기</a>
-    <span class="subtab" role="tab" aria-selected="true">순위</span>
-    <a class="subtab" href="analysis.html" role="tab" aria-selected="false">분석</a>
-  </div>
-
-  <div class="note">
-    막대는 날마다 잰 순위입니다. <b>높을수록 좋은 자리</b>이고, 회색은 30위 밖이라 못 찾은 날입니다.
-    <br><b>통합 N위</b>는 통합검색의 <b>블로그 후기 칸</b>(사진 줄이 붙는 카드)에서 몇 번째인지입니다.
-    ‘통합 사진 칸만’은 후기 칸엔 없고 이미지 모음에 사진 한 장만 뜬 것, ‘AI 인용’은 AI 브리핑 답 밑에 걸린 것입니다.
-    12/6 전 통합 막대는 이미지 모음까지 섞여 실제보다 높게 나와 있어요.
-  </div>
-
-  <div class="note" style="background:none;border:1px solid var(--line);color:var(--ink-soft)">
-    <b>아무것도 안 누른 글은 ‘예전 방식’으로 칩니다.</b> 새로 쓴 것만 표시하세요.
-    <br><b>새 방식</b> — 제목에 ‘동네+업종’을 붙이고 2,500자를 넘긴 글
-    <br><b>제외</b> — 협찬글·일상글처럼 성격이 달라 견주기 어려운 글
-    <br><span style="color:var(--ink-faint)">안 눌러도 순위는 계속 쌓입니다.</span>
-    <div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <button type="button" class="mark" id="exportMarks"
-              style="font-weight:700">표시 내보내기</button>
-      <span id="exportMsg" style="font-size:12.5px;color:var(--ink-faint)">
-        표시는 이 브라우저에 저장됩니다. 기기를 바꿔도 남기려면 눌러서
-        <b>data/marks.json</b>에 붙여넣으세요.
-      </span>
+    <div class="main">
+      <div class="pickrow" id="kinds" role="group" aria-label="골라 보기"></div>
+      <p class="legend" id="legend" hidden>
+        <svg viewBox="0 0 52 20" aria-hidden="true"><path class="glow" d="M8 13L22 6"/><path class="ink" d="M8 13L22 6"/><circle class="dot" cx="8" cy="13" r="2.7"/><circle class="dot" cx="22" cy="6" r="2.7"/><circle class="miss" cx="43" cy="14" r="2.7"/></svg>
+        최근 21일 동안 블로그 탭에서의 자리예요. 위에 있을수록 좋고, 빈 동그라미는 30위 밖이라 못 찾은 날이에요.
+      </p>
+      <div id="list"></div>
     </div>
   </div>
 
-  <div class="summary" id="summary" hidden>
-    <h2>새 방식 vs 예전 방식</h2>
-    <div id="summaryBody"></div>
-  </div>
-
-  <div id="list"></div>
-
   <footer>
-    새 글은 자동으로 추가됩니다. 목표 검색어는 제목에서 ‘동네 + 업종’과 가게 이름을 뽑아 정합니다.
+    <p>새 글은 자동으로 추가됩니다. 목표 검색어는 제목에서 ‘동네 + 업종’과 가게 이름을 뽑아 정합니다.</p>
   </footer>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
+if (window.innerWidth < 1000) document.querySelectorAll(".side details").forEach(d => { d.open = false; });   // 폰에서는 순위부터 보이게
 const MAX_RANK = 30;
 
 /* 어떤 글이 실험이고 어떤 글이 대조인지.
@@ -252,8 +220,10 @@ function render(data) {
     return;
   }
 
-  $("period").textContent = (data.generatedAt || "").slice(0, 10) + " 기준 · 글 "
-    + Object.keys(data.posts).length + "편";
+  const lastDay = Object.values(data.posts).flatMap(p => Object.keys(p.history || {})).sort().pop() || (data.generatedAt || "").slice(0, 10);
+  $("period").textContent = `글 ${Object.keys(data.posts).length}편이 네이버에서 몇 번째에 뜨는지 밤마다 재요. `
+    + `${lastDay.slice(5).split("-").map(Number).join("월 ")}일 기준이에요.`;
+  $("legend").hidden = false;
 
   const posts = Object.entries(data.posts)
     .sort((a, b) => (b[1].date || "").localeCompare(a[1].date || ""));
@@ -262,19 +232,24 @@ function render(data) {
     const box = document.createElement("div");
     box.className = "post";
 
+    box.innerHTML = Radar.mark(post.title, Radar.kindOf({ link: logNo, title: post.title }));
+    const body = document.createElement("div"), head = document.createElement("div"), names = document.createElement("div");
+    head.className = "head";
+    body.append(head);
+    box.append(body);
     const h = document.createElement("h3");
     const a = document.createElement("a");
     a.href = `https://blog.naver.com/${data.blogId}/${logNo}`;
     a.target = "_blank";
     a.rel = "noopener";
     a.textContent = post.title;
-    a.style.color = "inherit";
     h.append(a);
 
     const when = document.createElement("div");
     when.className = "when";
     when.textContent = post.date || "";
-    box.append(h, when, markButtons(logNo, box));
+    names.append(h, when);
+    head.append(names, markButtons(logNo, box));
 
     const days = Object.keys(post.history || {}).sort();
     (post.keywords || []).forEach(kw => {
@@ -290,13 +265,35 @@ function render(data) {
       const lastWhere = allDays.length
         ? ((post.whereAll || {})[allDays[allDays.length - 1]] || {})[kw] || []
         : [];
-      box.append(keywordRow(kw, days, series, lastAll, lastWhere));
+      body.append(keywordRow(kw, days, series, lastAll, lastWhere));
     });
     if (LABELS[logNo] === "off") box.classList.add("off");
     $("list").append(box);
   });
 
+  drawKinds();
   renderSummary();
+}
+
+/* 검색어가 쉰 개를 넘어서, 볼 것만 골라 보게 한다. 단추의 수가 곧 지금 형편이다. */
+const KINDS = [["", "모두"], ["seen", "통합검색에 뜬 말"], ["up", "올라간 말"], ["down", "내려간 말"], ["want", "많이 찾는 말"]];
+let kind = "";
+function drawKinds() {
+  const rows = [...document.querySelectorAll(".kwrow")], has = (r, k) => !k || r.dataset.is.split(" ").includes(k);
+  $("kinds").textContent = "";
+  KINDS.forEach(([k, name]) => {
+    const n = rows.filter(r => has(r, k)).length;
+    if (!n && k !== kind) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = `${name} ${n}`;
+    b.setAttribute("aria-pressed", String(k === kind));
+    b.addEventListener("click", () => { kind = kind === k ? "" : k; drawKinds(); });
+    $("kinds").append(b);
+  });
+  rows.forEach(r => { r.hidden = !has(r, kind); });
+  document.querySelectorAll(".post").forEach(p => { p.hidden = !p.querySelector(".kwrow:not([hidden])"); });
 }
 
 function markButtons(logNo, box) {
@@ -306,7 +303,7 @@ function markButtons(logNo, box) {
   [["exp", "새 방식"], ["off", "제외"]].forEach(([key, label]) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "mark";
+    btn.className = "chip";
     btn.textContent = label;
     btn.setAttribute("aria-pressed", String(LABELS[logNo] === key));
     btn.addEventListener("click", () => {
@@ -352,14 +349,14 @@ function renderSummary() {
   if (!exp.posts) { $("summary").hidden = true; return; }
 
   $("summary").hidden = false;
+  const line = (name, f) => `<tr><th>${name}</th><td>${f(exp)}</td><td>${f(ctl)}</td></tr>`;
   $("summaryBody").innerHTML = `
     <table>
-      <tr><th></th><th>글</th><th>검색어에 잡힘</th><th>30위 밖</th><th>평균 최고 순위</th></tr>
-      <tr><td>새 방식</td><td>${exp.posts}편</td><td>${exp.hit}개</td><td>${exp.missing}개</td>
-          <td class="num">${exp.avg ? exp.avg + "위" : "–"}</td></tr>
-      <tr><td>예전 방식 <span style="color:var(--ink-faint);font-size:12px">(표시 안 한 글)</span></td>
-          <td>${ctl.posts}편</td><td>${ctl.hit}개</td><td>${ctl.missing}개</td>
-          <td class="num">${ctl.avg ? ctl.avg + "위" : "–"}</td></tr>
+      <tr><th></th><th>새 방식</th><th>예전 방식</th></tr>
+      ${line("글", g => g.posts + "편")}
+      ${line("검색어에 잡힘", g => g.hit + "개")}
+      ${line("30위 밖", g => g.missing + "개")}
+      ${line("평균 최고 순위", g => (g.avg ? g.avg + "위" : "–"))}
     </table>
     <div class="hint">${
       exp.posts >= 3
@@ -459,57 +456,98 @@ function keywordRow(kw, days, series, lastAll, lastWhere = []) {
     name.append(tag);
   }
 
-  const spark = document.createElement("div");
-  spark.className = "spark";
-  series.slice(-21).forEach((rank, i) => {
-    const bar = document.createElement("div");
-    // 1위가 가장 높게 보이도록 뒤집는다.
-    const h = rank ? Math.max(4, (MAX_RANK - Math.min(rank, MAX_RANK) + 1) / MAX_RANK * 34) : 4;
-    bar.className = "bar" + (rank ? "" : " miss");
-    bar.style.height = h + "px";
-    bar.title = `${days.slice(-21)[i]} · ${rank ? rank + "위" : "30위 밖"}`;
-    spark.append(bar);
-  });
-
-  const last = series[series.length - 1];
-  const now = document.createElement("span");
-  now.className = "now" + (last ? "" : " miss");
-  now.textContent = last ? `${last}위` : "30위 밖";
-  now.title = "네이버 블로그 탭에서의 자리입니다.";
-
-  row.append(name, spark, now);
+  const last = series[series.length - 1], figs = document.createElement("div");
+  figs.className = "figs";
+  const fig = (value, label, tip, off) => {
+    const d = document.createElement("div"), b = document.createElement("b"), t = document.createElement("span");
+    d.className = "fig" + (off ? " miss" : "");
+    d.title = tip;
+    b.textContent = value; t.textContent = label;
+    d.append(b, t);
+    figs.append(d);
+  };
+  fig(last ? `${last}위` : "30위 밖", "블로그 탭", "네이버 블로그 탭에서의 자리입니다.", !last);
+  row.append(name, rankLine(kw, days.slice(-21), series.slice(-21)), figs);
+  const is = [];
 
   /* 통합검색 자리. 대부분의 사람이 보는 화면이 이쪽이다. lastAll 이 undefined 면
      아직 안 잰 것이고, null 이면 재었는데 30위 밖이라는 뜻이라 갈라 적는다. */
   if (lastAll !== undefined) {
-    const all = document.createElement("span");
     /* 통합검색 화면에는 칸이 여럿이다. 순위는 '블로그 후기 칸'(사진 줄이 붙는 카드) 안에서 센다.
        후기 칸엔 없어도 AI 브리핑 인용·이미지 칸에 뜰 수 있어 따로 적는다. */
     const ai = lastWhere.includes("ai_briefing");
     const other = lastWhere.some(w => ["intentblock", "influencer", "fuq"].includes(w));
     const img = lastWhere.includes("image");
-    let label = "통합 밖";
-    if (lastAll) label = `통합 ${lastAll}위` + (ai ? " · AI 인용" : "");
-    else if (ai) label = "통합 AI 인용";
-    else if (other) label = "통합 다른 칸";
-    else if (img) label = "통합 사진 칸만";
-    all.className = "now all" + (lastAll || ai || other ? "" : " miss");
-    all.textContent = label;
-    all.title = "네이버 통합검색(검색창에 그냥 쳤을 때)에서 블로그 후기 칸(사진 줄이 붙는 카드) 안의 자리입니다. "
-      + "'사진 칸만'은 후기 칸엔 없고 이미지 모음에 사진 한 장만 뜬 것, 'AI 인용'은 AI 브리핑 답 밑에 인용된 것입니다.";
-    row.append(all);
+    fig(lastAll ? `${lastAll}위` : ai ? "AI 인용" : other ? "다른 칸" : img ? "사진 칸만" : "안 뜸",
+      lastAll && ai ? "통합검색, AI 인용도" : "통합검색",
+      "네이버 통합검색(검색창에 그냥 쳤을 때)에서 블로그 후기 칸(사진 줄이 붙는 카드) 안의 자리입니다. "
+        + "'사진 칸만'은 후기 칸엔 없고 이미지 모음에 사진 한 장만 뜬 것, 'AI 인용'은 AI 브리핑 답 밑에 인용된 것입니다.",
+      !lastAll && !ai && !other);
+    if (lastAll || ai || other) is.push("seen");
   }
 
   // 처음 잰 날과 견주어 얼마나 움직였는지.
   const firstSeen = series.find(v => v);
   if (last && firstSeen && firstSeen !== last) {
     const diff = firstSeen - last;
-    const d = document.createElement("span");
+    const d = document.createElement("div");
     d.className = "delta " + (diff > 0 ? "up" : "down");
-    d.textContent = diff > 0 ? `▲ ${diff}칸 올라감` : `▼ ${-diff}칸 내려감`;
-    row.append(d);
+    d.textContent = diff > 0 ? `처음보다 ${diff}칸 올라감 ▲` : `처음보다 ${-diff}칸 내려감 ▼`;
+    figs.append(d);
+    is.push(diff > 0 ? "up" : "down");
   }
+  if (heat && ["hot", "warm"].includes(heat.cls)) is.push("want");
+  row.dataset.is = is.join(" ");
   return row;
+}
+
+/* 순위 선: 하루에 점 하나. 1위가 맨 위, 30위 밖은 아래쪽 빈 동그라미.
+   날마다 이어진 날끼리만 선을 긋는다. 못 찾은 날을 건너뛰어 이으면 그날도 있었던 것처럼 보인다. */
+function rankLine(kw, days, series) {
+  const W = 300, H = 66, NS = "http://www.w3.org/2000/svg", step = (W - 24) / 20, n = series.length;
+  const x = i => W - 12 - (n - 1 - i) * step;
+  const y = v => (v ? 20 + (Math.min(v, MAX_RANK) - 1) / (MAX_RANK - 1) * 27 : 59);
+  let runs = "", dots = "", glow = "";
+  series.forEach((v, i) => {
+    const at = `${x(i).toFixed(1)} ${y(v).toFixed(1)}`;
+    if (!v) { dots += `<circle class="miss" cx="${x(i).toFixed(1)}" cy="${y()}" r="2.7"/>`; return; }
+    runs += (series[i - 1] ? "L" : "M") + at;
+    if (!series[i - 1] && !series[i + 1]) glow += `M${at}h.01`;
+    dots += `<circle class="dot" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.7"/>`;
+  });
+  const seen = series.filter(v => v), best = seen.length ? Math.min(...seen) : null, bestAt = series.indexOf(best);
+  // 지금 순위는 옆에 크게 적혀 있으니, 그보다 높았던 날만 점 옆에 적는다.
+  const label = best && best !== series[n - 1]
+    ? `<text x="${x(bestAt).toFixed(1)}" y="${(y(best) - 9).toFixed(1)}" text-anchor="middle">${best}위</text>` : "";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("class", "line");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("tabindex", "0");
+  svg.setAttribute("aria-label", `${kw} 블로그 탭 순위 ${n}일치. `
+    + (best ? `가장 높았던 자리 ${best}위, 지금 ${series[n - 1] ? series[n - 1] + "위" : "30위 밖"}.` : "30위 안에 든 날이 아직 없어요."));
+  svg.innerHTML = `<path class="glow" d="${runs}${glow}"/><path class="ink" d="${runs}"/>${dots}${label}<circle class="at" r="6"/>`;
+  const ring = svg.querySelector(".at");
+  let now = n - 1;
+  const show = i => {
+    now = Math.max(0, Math.min(n - 1, i));
+    ring.setAttribute("cx", x(now)); ring.setAttribute("cy", y(series[now])); ring.style.visibility = "visible";
+    const b = svg.getBoundingClientRect(), k = b.width / W, [, m, d] = days[now].split("-").map(Number);
+    Radar.tipAt(b.left + x(now) * k, b.top + y(series[now]) * k - 12, [series[now] ? `${series[now]}위` : "30위 밖", `${m}월 ${d}일`], b.bottom);
+  };
+  const off = () => { ring.style.visibility = ""; Radar.tipAt(); };
+  svg.addEventListener("pointermove", e => {
+    const b = svg.getBoundingClientRect();
+    show(Math.round(n - 1 - (W - 12 - (e.clientX - b.left) / b.width * W) / step));
+  });
+  svg.addEventListener("pointerleave", off);
+  svg.addEventListener("focus", () => { if (svg.matches(":focus-visible")) show(now); });
+  svg.addEventListener("blur", off);
+  svg.addEventListener("keydown", e => {
+    const move = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (move) { e.preventDefault(); show(now + move); }
+  });
+  return svg;
 }
 
 /* 표시를 저장소에 옮겨 둘 수 있게 통째로 복사해 준다.
