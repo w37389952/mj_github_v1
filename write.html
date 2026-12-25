@@ -79,8 +79,11 @@
   #picPaste { margin-top: 8px; min-height: 40px; padding: 9px 12px; border: 1.5px solid var(--rule); border-radius: var(--cut); background: var(--paper-2); font-size: 13.5px; cursor: text; }
   #picPaste[data-show-hint="1"]::before { content: attr(data-empty); color: var(--ink-3); pointer-events: none; }
   #picDrop { padding: 12px; border: 1.5px dashed var(--ink-3); border-radius: var(--cut); }
-  .left-note { margin-top: 18px; padding: 13px 17px 14px; background: var(--down-bg); border-radius: 16px 20px 15px 18px; font-size: 14px; }
+  .start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+  .start .row { margin-top: 0; }
+  .left-note { margin-top: 14px; padding: 13px 17px 14px; background: var(--down-bg); border-radius: 16px 20px 15px 18px; font-size: 14px; }
   .left-note .row { margin-top: 9px; }
+  .left-note.did { background: var(--ok-bg); }
 
   /* 만든 것 */
   .made { display: flex; align-items: center; gap: 20px; }
@@ -206,8 +209,23 @@
   </nav>
 
   <section class="form" id="form">
-    <h2>가게 정보</h2>
+    <div class="start">
+      <h2>가게 정보</h2>
+      <div class="row">
+        <button type="button" class="btn ghost" id="clear">비우고 새 글 시작</button>
+        <button type="button" class="btn ghost" id="undoClear" hidden>방금 비운 글 되돌리기</button>
+      </div>
+    </div>
     <p class="sub">동네와 역은 꼭 채우세요. 제목 검색어가 여기서 나와요.</p>
+
+    <!-- 앞 가게 때 적은 것이 남아 있으면 쓰기 전에 알린다. 맨 아래에 두었더니 다 쓰고 나서야 보였다(2026-12-26). -->
+    <div class="left-note" id="leftNote" role="status" hidden>
+      <div id="leftText"></div>
+      <div class="row">
+        <button type="button" class="btn" id="leftClear">앞 가게 내용 비우기</button>
+        <button type="button" class="btn ghost" id="leftKeep">그대로 두기</button>
+      </div>
+    </div>
 
     <div class="from">
       <div class="chip-label">가볼 곳에서 고르기</div>
@@ -341,18 +359,8 @@
       </div>
     </details>
 
-    <div class="left-note" id="leftNote" role="status" hidden>
-      <div id="leftText"></div>
-      <div class="row">
-        <button type="button" class="btn ghost" id="leftClear">앞 가게 내용 비우기</button>
-        <button type="button" class="btn ghost" id="leftKeep">그대로 두기</button>
-      </div>
-    </div>
-
     <div class="row go">
       <button type="button" class="btn" id="go">만들기</button>
-      <button type="button" class="btn ghost" id="clear">새 글 쓰기 (입력 비우기)</button>
-      <button type="button" class="btn ghost" id="undoClear" hidden>방금 비운 글 되돌리기</button>
     </div>
     <p class="msg" id="goMsg" role="alert" style="margin-top:8px"></p>
     <p class="hint" style="margin:8px 0 0">입력은 이 브라우저에만 저장돼요.</p>
@@ -518,7 +526,7 @@
   <!-- 돈 주고 받은 것이라 지우기 전까지 남겨 둔다. 접어 두고 누를 때만 편다. -->
   <section id="histBox" hidden>
     <h2>지난 API 결과</h2>
-    <p class="sub">지우기 전까지 남아 있어요. ‘새 글 쓰기’를 눌러도 안 지워져요.</p>
+    <p class="sub">지우기 전까지 남아 있어요. ‘비우고 새 글 시작’을 눌러도 안 지워져요.</p>
     <details class="fold" id="histFold">
       <summary id="histSummary">지난 API 결과</summary>
       <div id="histList"></div>
@@ -553,7 +561,7 @@ function load() {
   if (saved.fIntent != null) $("fIntent").checked = Boolean(saved.fIntent);
   if (Array.isArray(saved.spot) && saved.spot.length === 2) SHOP_SPOT = saved.spot;
   /* 새로고침해도 API로 뽑아 둔 것이 살아 있어야 한다. 돈을 주고 받은
-     결과가 F5 한 번에 날아가면 안 된다. 지우는 것은 '새 글 쓰기'뿐이다. */
+     결과가 F5 한 번에 날아가면 안 된다. 지우는 것은 '비우고 새 글 시작'뿐이다. */
   if (saved.draft) {
     $("draft").textContent = saved.draft;
     $("draftBox").hidden = false;
@@ -2537,39 +2545,76 @@ const OWNER_STORE = "seoul-radar:writeOwner";
 const OWNED = [["fDump", "메모"], ["fMenu", "대표 메뉴"], ["fTrait", "특징"], ["fHours", "영업시간"],
                ["fPark", "주차·반려동물"], ["fInsta", "인스타"], ["fSound", "음악"], ["fTaste", "맛"], ["fMood", "분위기"],
                ["fSeat", "좌석"], ["fWait", "웨이팅"], ["fPrice", "가격"], ["fWho", "누구에게"], ["fMemo", "그 밖에"]];
-function setOwner(name) {
+function setOwner(name, made) {
   const text = {};
   OWNED.forEach(([id]) => { text[id] = $(id).value.trim(); });
-  try { localStorage.setItem(OWNER_STORE, JSON.stringify({ name, text })); } catch (e) {}
+  try { localStorage.setItem(OWNER_STORE, JSON.stringify({ name, text, made: !!made })); } catch (e) {}
+}
+function owner() {
+  try { return JSON.parse(localStorage.getItem(OWNER_STORE)); } catch (e) { return null; }
+}
+/** 가게를 새로 고르기 직전에 부른다. '만들기'를 안 누르고 넘어온 가게의 내용도 앞 가게 것으로 친다. */
+function keepOwner(typed) {
+  const name = koreanName((typed === undefined ? $("fName").value : typed).trim()), o = owner();
+  if (name && (!o || bare(o.name) !== bare(name))) setOwner(name);
 }
 function leftovers() {
-  let o = null;
-  try { o = JSON.parse(localStorage.getItem(OWNER_STORE)); } catch (e) {}
-  const now = koreanName($("fName").value.trim());
+  const o = owner(), now = koreanName($("fName").value.trim());
   if (!o || !o.text || !now || bare(o.name) === bare(now)) return null;
   const same = OWNED.filter(([id]) => o.text[id] && $(id).value.trim() === o.text[id]);
-  return same.length ? { name: o.name, same } : null;
+  return same.length ? { name: o.name, same, made: o.made !== false } : null;
 }
+/* 목록에서 가게를 고르는 것은 새 글을 시작한다는 뜻이라 앞 글('만들기'까지 한 것)의 내용은 바로 비운다.
+   이름을 손으로 고쳤거나 '만들기' 전이면 쓰던 글일 수 있어 먼저 묻는다. 어느 쪽이든 되돌릴 수 있다. */
+let wiped = null;
+const labelsOf = list => list.map(x => x[1]).join(", ");
 function drawLeftovers() {
   const left = leftovers();
-  $("leftNote").hidden = !left;
-  if (left) $("leftText").innerHTML = `<b>‘${escHtml(left.name)}’ 때 적은 내용이 남아 있어요.</b> ${left.same.map(x => x[1]).join(", ")}`;
+  if (left) wiped = null;
+  $("leftNote").hidden = !left && !wiped;
+  $("leftNote").classList.toggle("did", !left && !!wiped);
+  $("leftClear").textContent = left ? "앞 가게 내용 비우기" : "되돌리기";
+  $("leftClear").className = left ? "btn" : "btn ghost";
+  $("leftKeep").textContent = left ? "그대로 두기" : "닫기";
+  if (left) $("leftText").innerHTML = `<b>‘${escHtml(left.name)}’ 때 적은 내용이 남아 있어요.</b> ${labelsOf(left.same)}`;
+  else if (wiped) $("leftText").innerHTML = `<b>‘${escHtml(wiped.name)}’ 때 적은 내용을 비웠어요.</b> ${labelsOf(wiped.same)}`;
   return left;
 }
-$("leftClear").addEventListener("click", () => {
+/** 목록에서 가게를 골랐을 때. */
+function startShop() {
+  const left = drawLeftovers();
+  if (left && left.made) wipeLeftovers();
+}
+function wipeLeftovers() {
   const left = leftovers();
   if (!left) return;
   save();
   try { localStorage.setItem(CLEARED_STORE, localStorage.getItem(KEY)); } catch (e) {}
-  left.same.forEach(([id]) => { $(id).value = ""; });
-  const name = readForm().name;
-  setOwner(name);
-  drawLeftovers();
   drawUndoClear();
+  wiped = { name: left.name, same: left.same.map(([id, label]) => [id, label, $(id).value]) };
+  left.same.forEach(([id]) => { $(id).value = ""; });
+  setOwner(readForm().name);
+  drawLeftovers();
   save();
   if ($("out").classList.contains("show")) render({ quiet: true });
+}
+$("leftClear").addEventListener("click", () => {
+  if (leftovers()) return wipeLeftovers();
+  if (!wiped) return;
+  wiped.same.forEach(([id, , text]) => { if (!$(id).value.trim()) $(id).value = text; });
+  wiped = null;
+  setOwner(readForm().name);
+  drawLeftovers();
+  save();
 });
-$("leftKeep").addEventListener("click", () => { setOwner(readForm().name); drawLeftovers(); });
+$("leftKeep").addEventListener("click", () => {
+  if (leftovers()) setOwner(readForm().name);
+  wiped = null;
+  drawLeftovers();
+});
+let nameBefore = "";
+$("fName").addEventListener("focus", () => { nameBefore = $("fName").value; });
+$("fName").addEventListener("change", drawLeftovers);
 
 function render(opts) {
   const quiet = opts && opts.quiet;           // 새로고침으로 되살릴 때는 조용히
@@ -2582,7 +2627,7 @@ function render(opts) {
     return;
   }
   $("goMsg").textContent = "";
-  if (!drawLeftovers()) setOwner(v.name);
+  if (!drawLeftovers()) setOwner(v.name, true);
   drawMade(v);
   const cands = titleCandidates(v);
   renderBrief(v);
@@ -3137,7 +3182,14 @@ function renderAc(hits) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.innerHTML = `<span class="nm">${escHtml(row[0])}</span><br><span class="ad">${escHtml(row[1])}</span>`;
-    btn.addEventListener("mousedown", e => { e.preventDefault(); fillFromShop(row); });
+    btn.addEventListener("mousedown", e => {
+      e.preventDefault();
+      keepOwner(nameBefore);             // 칸에는 지금 치던 두세 글자가 들어 있어, 치기 전 이름으로 본다
+      fillFromShop(row);
+      nameBefore = $("fName").value;
+      save();
+      startShop();
+    });
     box.append(btn);
   });
   box.hidden = false;
@@ -3534,6 +3586,7 @@ const FROM_FIRST = 6;
 let fromAll = false;
 
 function fillFromPick(p) {
+  keepOwner();
   const w = Radar.forWrite(p);
   if (AREA_MAP[w.area + "동"]) w.area += "동";
   if (p.post) {                         // 블로그 글로 담은 곳은 가게 이름을 모른다
@@ -3544,6 +3597,7 @@ function fillFromPick(p) {
   }
   $("fType").value = w.type;
   save();
+  startShop();
 }
 
 function drawFrom() {
@@ -3612,9 +3666,11 @@ function arrive() {
   const p = Radar.picks.get(q.get("pick"));
   placesReady.then(() => {
     if (p) return fillFromPick(p);
+    keepOwner();
     fillFromShop([q.get("name") || "", "", "", 0, 0], q.get("area") || "");
     if (q.get("type")) $("fType").value = q.get("type");
     save();
+    startShop();
   });
 }
 
@@ -4327,7 +4383,8 @@ $("clear").addEventListener("click", () => {
     localStorage.removeItem(AUTO_STORE);
     localStorage.removeItem(OWNER_STORE);
   } catch (e) {}
-  $("leftNote").hidden = true;
+  wiped = null;
+  drawLeftovers();
   $("out").classList.remove("show");
   $("draftBox").hidden = true;
   $("copyDraft").hidden = true;

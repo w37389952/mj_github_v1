@@ -116,6 +116,9 @@
   .pinned-why { font-size: 14px; color: var(--ink-2); max-width: 84ch; padding-bottom: 12px; }
   .pinned-news { padding: 4px 20px 6px; background: var(--sky-2); border-radius: 22px 28px 20px 26px / 24px 20px 26px 22px; }
   .pinned-news h2 { position: static; background: none; }
+  .late-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 0 12px; }
+  .late-days { margin: 0 0 10px; font-size: 14px; }
+  .late-undo { margin-top: 20px; font-size: 14px; color: var(--ink-2); }
   .card { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 0 20px; align-items: start; padding: 17px 0 16px; border-top: 1px solid var(--rule); }
   .card .name { font-size: 18.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
   .card .addr { margin-top: 1px; font-size: 14.5px; color: var(--ink-2); }
@@ -153,6 +156,8 @@
   .insta-row:hover { background: var(--sky-2); }
   .insta-row a { font-weight: 600; text-decoration: none; }
   .insta-row .note { margin-left: auto; font-size: 12.5px; color: var(--ink-3); text-align: right; }
+  .insta-find { display: block; padding: 8px 10px; margin-bottom: 4px; border-radius: 8px; font-size: 14px; font-weight: 600; background: var(--sky-2); text-decoration: none; }
+  .insta-find:hover { text-decoration: underline; }
   .insta-note { padding: 6px 8px 2px; font-size: 12.5px; color: var(--ink-3); }
 
   .pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; margin-top: 34px; }
@@ -280,6 +285,8 @@
         <!-- 이미 본 날짜를 건너뛰면 늦게 끼어든 가게를 놓친다. 그래서 눈에 띄는 버튼으로 둔다. -->
         <button type="button" class="fresh-btn" id="onlyFreshBtn"
                 data-late="이미 지나간 날짜 칸에 나중에 끼어든 가게만 모아요(최근 90일). ‘모두 확인함’을 누르면 그 뒤에 끼어든 것만 남아요."></button>
+        <button type="button" class="fresh-btn" id="lateTopBtn" hidden
+                title="켜 두면 늦게 들어온 곳이 목록 맨 위에 먼저 나와요. 끄면 예전처럼 제 날짜 칸에만 있어요. 시범으로 넣은 기능이에요."></button>
         <!-- 신고하고 한 달 뒤에 여는 가게가 있다(세이메이). 지도에 올라온 날을 오픈 신호로 쓴다. -->
         <button type="button" class="fresh-btn" id="onlyMappedBtn" hidden
                 title="신고만 해 두었다가 이제 네이버 '새로 오픈'이나 카카오맵에 올라온 가게입니다. 실제로 문을 열었다는 신호예요."></button>
@@ -1371,7 +1378,11 @@ function markAllSeen() {
   store(t.baselineKey, mark);
   store(seenKey(t), mark);
   store(t.lastDayKey, today);
-  if (t.lateSeenKey) store(t.lateSeenKey, today);   // 끼어든 가게도 여기까지 다 봤다
+  if (t.lateSeenKey) {                              // 끼어든 가게도 여기까지 다 봤다
+    store(t.lateSeenKey, today);
+    lateConfirm(t, lateWaiting(t, t.places || [], {}));
+    lateUndo = null;
+  }
   t.baseline = readMark(mark);
   onlyFresh = false;
   refreshForTab();
@@ -1457,6 +1468,12 @@ function buildMulti(container, field, label, entries) {
  * 함께 보여주고 진하게 표시한다. 업종은 조용히 알리기만 한다. */
 const KEY_CHANGES = { name: "이전 상호", address: "이전 주소" };
 
+/** 다른 가게가 들어온 것인지(대독장 → 시키오리), 지점 말이나 영문을 더해 이름만 다듬은 것인지. */
+function newSign(before, now) {
+  const a = shopKeys(before), b = shopKeys(now);
+  return !a.some(x => b.some(y => keysMatch(x, y) || (x.length > 3 && x.slice(0, 4) === y.slice(0, 4))));
+}
+
 function addChangeMarks(card, place) {
   const changes = place.changes || [];
   if (!changes.length) return;
@@ -1474,9 +1491,11 @@ function addChangeMarks(card, place) {
 
   const meta = card.querySelector(".meta");
   changes.forEach(c => {
-    const badge = document.createElement("span");
-    badge.className = "badge change" + (KEY_CHANGES[c.field] ? " strong" : "");
-    badge.textContent = `${c.label} 바뀜`;
+    const badge = document.createElement("span"), sign = c.field === "name" && newSign(c.before, place.name);
+    badge.className = "badge change" + (sign || c.field === "address" ? " strong" : "");
+    badge.textContent = c.field === "name" ? (sign ? "간판 바뀜" : "이름 고침")
+      : c.field === "area" && Number(c.before) && Number(place.area)
+        ? `면적 ${Math.round(c.before)}㎡에서 ${Math.round(place.area)}㎡로` : `${c.label} 바뀜`;
     if (c.before) badge.title = `이전: ${c.before}`;
     meta.insertBefore(badge, meta.firstChild);
   });
@@ -1495,6 +1514,41 @@ function officialLink(place) {
   };
 }
 
+function accountLink(url, label, why) {
+  const link = document.createElement("a");
+  link.className = "map-link insta-official";
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = label;
+  link.title = why;
+  return link;
+}
+
+/* '산토'의 계정은 weresanto처럼 앞에 다른 말이 붙어 있어 이름으로는 못 맞힌다(2026-12-26).
+   인스타 탭에 레이더 이름과 함께 적힌 계정이 있으면 그것을 단다. */
+let waitingInsta = [];
+function instaAccountOf(place) {
+  const post = (TABS.insta.places || []).find(x => x.radar && x.radar === place.name
+    && (x.area || "").split(" ").some(w => w && `${place.address} ${place.district || ""}`.includes(w)));
+  const id = post && /instagram\.com\/([A-Za-z0-9._]+)/.exec(post.link);
+  return id ? accountLink(post.link, `@${id[1]}`, "인스타 탭에서 찾은 계정이에요") : null;
+}
+function attachInsta() {
+  const list = waitingInsta;
+  waitingInsta = [];
+  list.forEach(([btn, place]) => {
+    const link = btn.isConnected && instaAccountOf(place);
+    if (link) { btn.parentNode.querySelector(".insta-panel").hidden = true; btn.replaceWith(link); }
+  });
+}
+/** 도로명 주소가 나온 인스타 글을 구글에서 찾는 주소. 계정 이름을 몰라도 찾아진다. */
+function instaByAddress(place) {
+  const road = /([가-힣0-9]+(?:로|길))\s?(\d+(?:-\d+)?)/.exec(place.address || "");
+  const words = road ? `"${road[1]} ${road[2]}"` : `"${place.name.replace(/[（(].*$/, "").trim()}" ${Radar.dongIn(place.address) || place.district || ""}`;
+  return "https://www.google.com/search?q=" + encodeURIComponent(`site:instagram.com ${words.trim()}`);
+}
+
 function buildInstaMenu(card, place) {
   const btn = card.querySelector(".insta-btn");
   const panel = card.querySelector(".insta-panel");
@@ -1502,16 +1556,13 @@ function buildInstaMenu(card, place) {
   // 확실한 링크가 있으면 버튼 자체를 그 링크로 바꾼다.
   const official = officialLink(place);
   if (official && official.isInstagram) {
-    const link = document.createElement("a");
-    link.className = "map-link insta-official";
-    link.href = official.url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = official.label;
-    link.title = "네이버 플레이스에 등록된 계정입니다";
-    btn.replaceWith(link);
+    btn.replaceWith(accountLink(official.url, official.label, "네이버 플레이스에 등록된 계정입니다"));
     return;
   }
+  // 인스타 탭에서 찾은 곳이면 그 계정을 단다. 인스타 목록은 첫 화면보다 조금 늦게 온다.
+  const known = instaAccountOf(place);
+  if (known) { btn.replaceWith(known); return; }
+  if (!TABS.insta.places) waitingInsta.push([btn, place]);
 
   btn.addEventListener("click", e => {
     e.stopPropagation();
@@ -1530,6 +1581,13 @@ function buildInstaMenu(card, place) {
 }
 
 function fillInstaPanel(panel, place) {
+  const find = document.createElement("a");
+  find.className = "insta-find";
+  find.href = instaByAddress(place);
+  find.target = "_blank";
+  find.rel = "noopener";
+  find.textContent = "이 주소가 나온 인스타 글 찾기";
+  panel.append(find);
   instagramHandles(place).forEach(({ handle, note }) => {
     const row = document.createElement("div");
     row.className = "insta-row";
@@ -1545,7 +1603,7 @@ function fillInstaPanel(panel, place) {
   });
   const note = document.createElement("p");
   note.className = "insta-note";
-  note.textContent = "누르면 그 계정으로 가고, 옆 단추는 아이디를 복사해요";
+  note.textContent = "위 단추는 구글에서 주소로 찾아요. 아래는 이름으로 짐작한 아이디라 없는 계정일 수 있어요.";
   panel.appendChild(note);
 }
 
@@ -1867,6 +1925,13 @@ function render() {
       (!!a.radar - !!b.radar) || (b.date || "").localeCompare(a.date || ""));
   }
 
+  // 신규 오픈·간판 교체: 이미 지나간 날짜에 나중에 실린 곳을 맨 위에 모은다. 확인하면 제 날짜 칸으로 내려간다.
+  const late = lateWaiting(t, filtered, f);
+  if (late.length) {
+    const up = new Set(late);
+    filtered = filtered.filter(p => !up.has(p));
+  }
+
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   if (t.page > totalPages) t.page = totalPages;
   const start = (t.page - 1) * PAGE_SIZE;
@@ -1874,6 +1939,7 @@ function render() {
 
   $("resultCount").textContent = filtered.length === 0 ? ""
     : (pinned.length ? `오픈 소식 ${pinned.length}건은 따로, 나머지 ` : "") +
+      (late.length ? `늦게 들어온 ${late.length.toLocaleString("ko-KR")}곳은 위에, 나머지 ` : "") +
       `${filtered.length.toLocaleString("ko-KR")}${t.kind === "blog" ? "건" : "곳"} 중 ` +
       `${(start + 1).toLocaleString("ko-KR")}–${(start + page.length).toLocaleString("ko-KR")}`;
 
@@ -1906,6 +1972,7 @@ function render() {
     });
     list.appendChild(box);
   }
+  if (t.page === 1) drawLateTop(t, late, list);
   if (activeTab === "insta") {
     [["", "레이더에 없는 곳", "인허가·지도·블로그 탭 어디에도 아직 없는 곳이에요. 여기부터 보세요."],
      ["y", "레이더에 이미 있는 곳", "다른 탭에도 있는 곳이에요. 가오픈·정식 오픈 날짜를 확인할 때 쓰세요."]]
@@ -1938,7 +2005,7 @@ function render() {
   });
 
   renderPager(filtered.length);
-  $("empty").classList.toggle("show", filtered.length === 0 && !pinned.length);
+  $("empty").classList.toggle("show", filtered.length === 0 && !pinned.length && !late.length);
   drawCloth();
   drawSeoul();
   drawKinds();
@@ -2309,6 +2376,118 @@ function lateBadge(t, p) {
   return `<span class="badge change" title="${why}">${text}</span>`;
 }
 
+/* ---------- 늦게 들어온 곳을 맨 위에 (시범, 2026-12-26) ----------
+   '늦게 들어온 곳만' 단추가 있어도 누르지 않으면 지나친다. 그래서 목록을 열면 그런 곳이 먼저 나오게 한다.
+   '확인했어요'를 누를 때까지 남아 있고, 누르면 제 날짜 칸으로 내려간다. 들른 날을 기준으로 삼으면
+   못 보고 나갔을 때 사라지므로, 확인한 것만 따로 기억한다. 적는 꼴: "이날부터 들어온 것|확인한 꼬리표,…" */
+const LATE_TOP_KEY = "seoul-radar:lateTop";          // "off"면 끈 것
+const LATE_FIRST = 10;                               // 먼저 보여 줄 곳 수. 나머지는 '더 보기'
+const LATE_START = 14;                               // 처음 켰을 때는 최근 2주 치부터
+let lateOpen = false, lateUndo = null;
+const lateDoneKey = t => t.lateSeenKey.replace("lateSeen", "lateDone");
+const lateTopOn = () => { try { return localStorage.getItem(LATE_TOP_KEY) !== "off"; } catch (e) { return true; } };
+
+function lateDone(t) {
+  let text = "";
+  try { text = localStorage.getItem(lateDoneKey(t)) || ""; } catch (e) { /* 저장이 막힌 환경 */ }
+  if (!text && lateUndo && lateUndo.t === t) text = lateUndo.now;
+  const [since, tags] = (text || shiftDay(today, -LATE_START) + "|").split("|");
+  return { since, tags: new Set(tags ? tags.split(",") : []) };
+}
+/** 같은 날짜의 다른 가게 대부분보다 늦게 들어온 날. 아니면 "". */
+function lateBy(t, p) {
+  const day = p[t.dateField], got = arrivedOn(t, p);
+  return day && got && got > dayStats(t).bulk[day] ? got : "";
+}
+/** 아직 확인하지 않은 늦은 곳. 들어온 날이 가까운 것부터. */
+function lateWaiting(t, places, f) {
+  if (!t.lateSeenKey || !lateTopOn() || onlyFresh || recoveredBatch || f.month || f.from || f.to) return [];
+  const { since, tags } = lateDone(t);
+  return places.map(p => [lateBy(t, p), p]).filter(([got, p]) => got && got >= since && !tags.has(tagOf(p)))
+    .sort((a, b) => b[0].localeCompare(a[0]) || b[1][t.dateField].localeCompare(a[1][t.dateField])).map(([, p]) => p);
+}
+/** 몇 곳이 아니라 하루 치가 통째로 늦게 온 날짜 칸. 더 새 날짜 칸이 먼저 들어와 있었으면 못 보고 지나친다. */
+function lateDays(t) {
+  const { bulk } = dayStats(t), { since } = lateDone(t), size = {};
+  (t.places || []).forEach(p => { size[p[t.dateField]] = (size[p[t.dateField]] || 0) + 1; });
+  let first = "9999";
+  return Object.keys(bulk).sort().reverse().filter(day => {
+    if (size[day] < 5) return false;
+    const behind = bulk[day] > first && bulk[day] > since;
+    if (bulk[day] < first) first = bulk[day];
+    return behind;
+  }).map(day => [day, size[day]]);
+}
+function lateConfirm(t, shown) {
+  const { since, tags } = lateDone(t), key = lateDoneKey(t);
+  let before = "";
+  try { before = localStorage.getItem(key) || ""; } catch (e) { /* 저장이 막힌 환경 */ }
+  const all = lateWaiting(t, t.places || [], {}), only = new Set(shown);
+  const newest = (t.places || []).reduce((last, p) => { const g = arrivedOn(t, p); return g > last ? g : last; }, since);
+  // 조건을 걸어 놓고 눌렀으면 보이던 것만 확인한 것으로 친다.
+  const mark = all.every(p => only.has(p))
+    ? newest + "|" + (t.places || []).filter(p => lateBy(t, p) === newest).map(tagOf).join(",")
+    : since + "|" + [...tags, ...shown.map(tagOf)].join(",");
+  lateUndo = { t, key, before, now: mark, n: shown.length };
+  store(key, mark);
+  lateOpen = false;
+}
+function drawLateTop(t, late, list) {
+  const btn = $("lateTopBtn"), on = lateTopOn();
+  btn.hidden = !t.lateSeenKey;
+  btn.classList.toggle("on", on);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? "늦게 들어온 곳 맨 위에 두는 중" : "늦게 들어온 곳 맨 위에 두기";
+  if (lateUndo && lateUndo.t === t && !late.length) {
+    const p = document.createElement("p"), b = document.createElement("button");
+    p.className = "late-undo";
+    p.textContent = `늦게 들어온 ${lateUndo.n}곳을 확인했어요. 제 날짜 칸에 있어요. `;
+    b.type = "button"; b.className = "seen-btn"; b.textContent = "되돌리기";
+    b.addEventListener("click", () => {
+      const { key, before } = lateUndo;
+      lateUndo = null;
+      if (before) store(key, before); else { try { localStorage.removeItem(key); } catch (e) {} }
+      render();
+    });
+    p.append(b);
+    list.append(p);
+  }
+  if (!late.length) return;
+  const box = document.createElement("section"), days = lateDays(t);
+  box.className = "day-group pinned-news late-top";
+  box.innerHTML = `<h2>늦게 들어온 곳 <span class="count">${late.length.toLocaleString("ko-KR")}곳</span></h2>
+    <div class="pinned-why">이미 지나간 날짜에 나중에 실려서 놓치기 쉬운 곳이에요. 확인하면 아래 제 날짜 칸으로 내려가요.</div>`;
+  days.forEach(([day, n]) => {
+    const p = document.createElement("p"), b = document.createElement("button");
+    p.className = "late-days";
+    p.textContent = `${fmtDate(day)} 칸은 ${n}곳이 통째로 늦게 들어왔어요. `;
+    b.type = "button"; b.className = "seen-btn"; b.textContent = "그날만 보기";
+    b.addEventListener("click", () => { $("fromDate").value = $("toDate").value = day; tab().page = 1; refreshForTab(); });
+    p.append(b);
+    box.append(p);
+  });
+  (lateOpen ? late : late.slice(0, LATE_FIRST)).forEach(p => box.append(shopCard(p, t, lateBy(t, p))));
+  const acts = document.createElement("div");
+  acts.className = "late-acts";
+  if (!lateOpen && late.length > LATE_FIRST) {
+    const more = document.createElement("button");
+    more.type = "button"; more.className = "btn ghost"; more.textContent = `나머지 ${late.length - LATE_FIRST}곳 더 보기`;
+    more.addEventListener("click", () => { lateOpen = true; render(); });
+    acts.append(more);
+  }
+  const ok = document.createElement("button");
+  ok.type = "button"; ok.className = "btn"; ok.textContent = `${late.length}곳 다 확인했어요`;
+  ok.addEventListener("click", () => {
+    lateConfirm(t, late);
+    render();
+    const top = $("list").getBoundingClientRect().top + window.scrollY - 90;
+    if (window.scrollY > top) window.scrollTo({ top });
+  });
+  acts.append(ok);
+  box.append(acts);
+  list.append(box);
+}
+
 /** '새로 들어온 것만' 버튼. 없을 때도 자리는 지키고 눌리지만 않게 한다. */
 function drawMappedBtn(places) {
   const b = $("onlyMappedBtn");
@@ -2494,6 +2673,7 @@ function refreshForTab() {
   const freshCount = places.filter(isNewToVisitor).length;
   const lateCount = places.filter(inFreshBtn).length;
   if (lateCount === 0) onlyFresh = false;
+  if (!t.lateSeenKey) $("lateTopBtn").hidden = true;
   /* 새로 든 것이 없을 때 상자를 아예 감췄더니 '새로 들어온 것만 보기' 버튼이 어디
      있는지 모르겠다는 말을 들었다. 상자는 늘 두고, 없으면 0과 함께 버튼만 감춘다. */
   noteSeen(t);
@@ -2795,6 +2975,11 @@ function init(data) {
     })
   );
   $("markSeenBtn").addEventListener("click", markAllSeen);
+  $("lateTopBtn").addEventListener("click", () => {
+    store(LATE_TOP_KEY, lateTopOn() ? "off" : "on");
+    lateOpen = false;
+    resetPaging();
+  });
   $("onlyFreshBtn").addEventListener("click", () => {
     onlyFresh = !onlyFresh;
     tab().page = 1;
@@ -2859,7 +3044,7 @@ function init(data) {
   loadMappedSignals();               // 목록을 먼저 띄우고, 지도 신호는 받아지는 대로 붙인다
   // 아직 안 연 탭의 새 수를 세려고 천천히 받아 둔다. 데이터를 아끼는 폰에서는 받지 않는다.
   if (!(navigator.connection || {}).saveData) setTimeout(() =>
-    loadPlaces("insta").then(drawDots).then(() => loadPlaces("blog")).then(drawDots), 1800);
+    loadPlaces("insta").then(attachInsta).then(drawDots).then(() => loadPlaces("blog")).then(drawDots), 1800);
 }
 
 /* ---------- 천: 줄 하나가 하루 ----------
@@ -3069,7 +3254,7 @@ const INSTA_BOX = `
   </div>`;
 
 /** 신고 자료의 가게 한 곳(신규 오픈·간판 교체). */
-function shopCard(p, t) {
+function shopCard(p, t, lateOn) {
   const card = frame(p, "", `
     <div class="name"></div>
     <div class="addr"></div>
@@ -3078,7 +3263,7 @@ function shopCard(p, t) {
       <span class="badge">${p.category}</span>
       ${p.bizType && p.bizType !== p.category ? `<span class="badge biz-badge"></span>` : ""}
       <span class="badge district-badge"></span>
-      ${lateBadge(t, p)}
+      ${lateOn ? `<span class="badge change">${fmtShort(p[t.dateField])} ${t.dateLabel}, ${fmtShort(shiftDay(lateOn, 1))}에 들어옴</span>` : lateBadge(t, p)}
       ${recoveredBadge(p)}
       ${p.mapSeen ? `<a class="badge mapped" target="_blank" rel="noopener" title="신고 뒤 지도에 새로 올라온 날입니다. 문을 열었다는 신호예요.">지도 등록 ${fmtShort(p.mapSeen)}</a>` : ""}
       ${isPopupBooth(p) ? `<span class="badge change" title="상호에 '한시적'이 붙은 곳입니다. 백화점·행사장에서 며칠만 여는 부스라 신상 가게와는 다릅니다.">행사 부스</span>` : ""}
@@ -3354,8 +3539,8 @@ let syncDirty = new Set();
 let syncTimer = null;
 
 function syncKeys() {
-  return [...Object.values(TABS).flatMap(t => [t.baselineKey, seenKey(t), t.lastDayKey, t.lateSeenKey].filter(Boolean)),
-          FIRST_VISIT_KEY, ADDITION_SEEN_KEY, RECOVERED_SEEN_KEY, HIDDEN_KEY, Radar.picks.KEY];
+  return [...Object.values(TABS).flatMap(t => [t.baselineKey, seenKey(t), t.lastDayKey, t.lateSeenKey, t.lateSeenKey && lateDoneKey(t)].filter(Boolean)),
+          LATE_TOP_KEY, FIRST_VISIT_KEY, ADDITION_SEEN_KEY, RECOVERED_SEEN_KEY, HIDDEN_KEY, Radar.picks.KEY];
 }
 
 function syncStamps() {
