@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/radar.css?v=20261225">
+<link rel="stylesheet" href="assets/radar.css?v=20261226">
 <style>
   .bench { margin-top: 28px; }
-  h2 { font: 400 29px/1.25 var(--display); }
+  h2 { font: 600 22px/1.35 var(--text); }
   .sub { margin-top: 3px; font-size: 14px; line-height: 1.55; color: var(--ink-2); max-width: 72ch; }
   .work section { scroll-margin-top: 44px; }
   .work section:not([hidden]) ~ section, .made ~ section { margin-top: 32px; padding-top: 30px; border-top: 1px solid var(--rule); }
@@ -38,17 +38,6 @@
   .go { margin-top: 22px; }
   #go { padding: 11px 38px; font-size: 17px; }
 
-  .from { margin-top: 16px; }
-  .from-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
-  .from-list .one {
-    display: inline-flex; align-items: center; gap: 9px; max-width: 100%; padding: 4px 14px 4px 9px; border: 1.5px solid var(--rule);
-    border-radius: var(--cut); background: none; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: left;
-  }
-  .from-list .one:hover { border-color: var(--ink-2); }
-  .from-list .one[aria-pressed="true"] { border-color: var(--red); }
-  .from-list .mark { flex: none; width: 34px; height: 30px; }
-  .from-list .one > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .from-list small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
 
   .dump { margin-top: 20px; padding: 16px 18px 17px; background: var(--sky-2); border-radius: 20px 26px 18px 24px / 22px 18px 24px 20px; }
   .dump label { font-size: 15px; }
@@ -87,7 +76,7 @@
 
   /* 만든 것 */
   .made { display: flex; align-items: center; gap: 20px; }
-  .made h2 { font-size: 36px; line-height: 1.15; }
+  .made h2 { font-size: 27px; line-height: 1.3; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip { display: inline-flex; align-items: baseline; gap: 6px; }
   .chip .rate { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
@@ -168,8 +157,8 @@
     .work { margin-top: 44px; }
   }
   @media (max-width: 760px) {
-    h2 { font-size: 26px; }
-    .made h2 { font-size: 30px; }
+    h2 { font-size: 20px; }
+    .made h2 { font-size: 23px; }
     .grid { gap: 13px 12px; }
     .field.full { grid-column: 1 / -1; }
     .dump { margin-left: -6px; margin-right: -6px; padding: 14px 14px 15px; }
@@ -178,7 +167,7 @@
     .cand .title { font-size: 16.5px; }
   }
 </style>
-<script src="assets/radar.js?v=20261225"></script>
+<script src="assets/radar.js?v=20261226"></script>
 </head>
 <body>
 <div class="band">
@@ -187,7 +176,6 @@
     <a class="brand" href="index.html">서울 신상 레이더</a>
     <nav class="rooms" aria-label="메뉴">
       <a href="index.html">신상 찾기</a>
-      <a href="index.html#picks">가볼 곳<span class="n" data-picks hidden></span></a>
       <a href="write.html" aria-current="page">글쓰기</a>
       <a href="ranks.html">순위</a>
       <a href="analysis.html">분석</a>
@@ -225,12 +213,6 @@
         <button type="button" class="btn" id="leftClear">앞 가게 내용 비우기</button>
         <button type="button" class="btn ghost" id="leftKeep">그대로 두기</button>
       </div>
-    </div>
-
-    <div class="from">
-      <div class="chip-label">가볼 곳에서 고르기</div>
-      <div class="from-list" id="fromList"></div>
-      <p class="msg" id="fromNone" hidden><a href="index.html">신상 찾기</a>에서 ‘가볼 곳’을 누른 가게가 여기에 나와요.</p>
     </div>
 
     <div class="grid">
@@ -489,10 +471,6 @@
         <li><label><input type="checkbox"><span><b>붙여넣기는 Ctrl+Shift+V</b><span class="why">그냥 붙이면 눈에 안 보이는 서식이 함께 들어가요.</span></span></label></li>
       </ul>
       <p class="chip-hint">글 위쪽 <b>&lt;요약&gt; ✔</b> 블록은 1위 글 중 8%만 써요. 넣어도 빼도 괜찮아요.</p>
-      <div class="row" id="doneRow" hidden>
-        <button type="button" class="btn" id="moveDone">글 쓴 곳으로 옮기기</button>
-        <span class="msg" id="doneMsg" role="status"></span>
-      </div>
     </section>
   </div>
 
@@ -3580,92 +3558,26 @@ $("parse").addEventListener("click", () => {
     : `${head} 주소가 안 보여요. 지도 앱의 '공유'로 복사한 내용인지 확인해 주세요.`;
 });
 
-/* ── 가볼 곳에서 고르기 ──
-   다녀온 곳이 먼저다. 글은 다녀온 뒤에 쓴다. */
-const FROM_FIRST = 6;
-let fromAll = false;
-
-function fillFromPick(p) {
-  keepOwner();
-  const w = Radar.forWrite(p);
-  if (AREA_MAP[w.area + "동"]) w.area += "동";
-  if (p.post) {                         // 블로그 글로 담은 곳은 가게 이름을 모른다
-    fillFromShop(["", "", "", 0, 0], w.area);
-    $("parseMsg").innerHTML = `블로그 글로 담은 곳이라 가게 이름은 직접 적어 주세요.<br><b>${escHtml(p.n)}</b>`;
-  } else {
-    fillFromShop([p.n, p.a || "", p.t, ...(p.c || [])], w.area);
-  }
-  $("fType").value = w.type;
-  save();
-  startShop();
-}
-
-function drawFrom() {
-  const box = $("fromList"), list = [...Radar.picks.list("been"), ...Radar.picks.list("go")];
-  box.textContent = "";
-  $("fromNone").hidden = list.length > 0;
-  (fromAll ? list : list.slice(0, FROM_FIRST)).forEach(p => {
-    const b = document.createElement("button"), say = document.createElement("span"), small = document.createElement("small");
-    b.type = "button"; b.className = "one"; b.dataset.id = p.id;
-    b.innerHTML = Radar.mark(p.n, p.k);
-    say.textContent = p.n;
-    small.textContent = [Radar.forWrite(p).area, p.st === "been" ? "다녀왔어요" : ""].filter(Boolean).join(", ");
-    say.append(small); b.append(say);
-    b.addEventListener("click", () => fillFromPick(p));
-    box.append(b);
-  });
-  if (list.length > FROM_FIRST) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "seen-btn";
-    b.textContent = fromAll ? "접기" : `${list.length - FROM_FIRST}곳 더 보기`;
-    b.addEventListener("click", () => { fromAll = !fromAll; drawFrom(); });
-    box.append(b);
-  }
-  follow();
-}
-
-/** 지금 쓰는 가게가 가볼 곳에 담겨 있으면 그 한 줄. */
-function pickNow() {
-  const name = bare($("fName").value);
-  return (name && ["been", "go", "done"].flatMap(st => Radar.picks.list(st))
-    .find(p => !p.post && [p.n, koreanName(p.n)].some(n => bare(n) === name))) || null;
-}
-
-/** 담긴 말, 고른 가게, 옮기기 단추는 칸에 적힌 것을 따라간다. 저장할 때마다 부른다. */
+/** 이미 적은 특징은 단추도 눌린 채로 둔다. 저장할 때마다 부른다. */
 function follow() {
-  const has = splitList($("fTrait").value), p = pickNow();
+  const has = splitList($("fTrait").value);
   document.querySelectorAll("#themeBox .chip").forEach(b => b.setAttribute("aria-pressed", String(has.includes(b.dataset.word))));
-  document.querySelectorAll("#fromList .one").forEach(b => b.setAttribute("aria-pressed", String(!!p && p.id === b.dataset.id)));
-  $("doneRow").hidden = !p;
-  if (!p) return;
-  const done = p.st === "done";
-  $("moveDone").className = done ? "btn ghost" : "btn";
-  $("moveDone").textContent = done ? "다녀온 곳으로 되돌리기" : "글 쓴 곳으로 옮기기";
-  $("doneMsg").textContent = done ? "가볼 곳의 ‘글 쓴 곳’에 넣어 뒀어요." : "발행했으면 누르세요. 가볼 곳에서 정리돼요.";
 }
-$("moveDone").addEventListener("click", () => {
-  const p = pickNow();
-  if (p) Radar.picks.put(p.id, { st: p.st === "done" ? "been" : "done" });
-});
-document.addEventListener("radar:picks", drawFrom);
 
 /** 만든 것 맨 위에 어느 가게 것인지 적는다. */
 function drawMade(v) {
-  const p = pickNow();
-  $("madeMark").innerHTML = Radar.mark(p ? p.n : v.name, p ? p.k : Radar.kindIn(v.name) || Radar.kindIn(v.menus.join(" ")) || Radar.kindIn(v.type) || "bowl");
+  $("madeMark").innerHTML = Radar.mark(v.name, Radar.kindIn(v.name) || Radar.kindIn(v.menus.join(" ")) || Radar.kindIn(v.type) || "bowl");
   $("madeName").textContent = v.name;
   $("madeWhere").textContent = [v.area, v.type].filter(Boolean).join(" ");
 }
 
-/* 가볼 곳에서 '글쓰기'로 넘어오면 주소창에 가게가 실려 온다. 쓰던 글을 먼저 불러온 뒤에 채워야
+/* 분석 쪽의 1월 계획에서 넘어오면 주소창에 가게가 실려 온다. 쓰던 글을 먼저 불러온 뒤에 채워야
    앞 가게 메모가 지워지지 않는다. 역은 거리로 재므로 좌표 파일을 기다린다. */
 function arrive() {
   const q = new URLSearchParams(location.search);
-  if (!["pick", "name", "area", "type"].some(k => q.get(k))) return;
+  if (!["name", "area", "type"].some(k => q.get(k))) return;
   history.replaceState(null, "", location.pathname + location.hash);
-  const p = Radar.picks.get(q.get("pick"));
   placesReady.then(() => {
-    if (p) return fillFromPick(p);
     keepOwner();
     fillFromShop([q.get("name") || "", "", "", 0, 0], q.get("area") || "");
     if (q.get("type")) $("fType").value = q.get("type");
@@ -4469,7 +4381,7 @@ $("resetTag").addEventListener("click", () => { USED_TAGS.clear(); drawTagState(
 F.forEach(id => $(id).addEventListener("change", save));
 
 load();
-drawFrom();
+follow();
 arrive();
 Radar.tall($("form"));
 /* 결과와 글감은 만들 때, 자료가 올 때마다 나타났다 사라진다. 옮겨 가기 줄도 그때 다시 맞춘다. */

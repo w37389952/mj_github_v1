@@ -177,6 +177,7 @@ Object.assign(PIC, {
   sign: () => ({ s: [[[8, -10], [8, 102]], [[8, 92], [84, 92]], [[30, 92], [30, 76]], [[72, 92], [72, 76]], [[18, 76], [86, 76]], [[86, 76], [86, 22]], [[86, 22], [18, 22]], [[18, 22], [18, 76]], [[34, 58], [68, 58], [58, 67]], [[70, 40], [36, 40], [46, 31]]] }),
   pin: () => ({ s: [[[45, 0], [16, 48], [20, 84], [46, 98], [72, 84], [76, 48], [47, 0]], circ(46, 64, 12), [[8, 4], [20, -12], [46, -18], [74, -12], [86, 4]]], o: [[46, 64, 4]] }),
   page: () => ({ s: [[[14, -6], [14, 92]], [[14, 92], [68, 92]], [[14, -6], [68, -6]], [[68, 92], [68, 66]], [[68, 18], [68, -6]], [[26, 72], [54, 72]], [[26, 54], [48, 54]], [[26, 36], [42, 36]], [[104, 102], [78, 66], [56, 16]], [[104, 102], [92, 60], [64, 34]], [[92, 84], [76, 76]]] }),
+  seat: () => ({ s: [[[8, -14], [12, 44], [10, 98]], [[12, 44], [42, 44], [44, 98]], [[56, 28], [104, 28]], [[80, 28], [80, 98]], [[66, 98], [94, 98]]], o: [[80, 10, 5]] }),
   lens: () => ({ s: [[[4, 6], [4, 70]], [[4, 70], [26, 72], [34, 88], [60, 88], [68, 72], [92, 70]], [[92, 70], [92, 6]], [[92, 6], [4, 6]], circ(48, 38, 21), circ(48, 38, 9)], o: [[78, 57, 4.5]] }),
 });
 const sticker = (d, box, cls, halo) =>
@@ -203,7 +204,7 @@ R.icon = function (kind, cls) {
 /* 업종 말 → 그림. 업종을 먼저 보고, 없으면 상호, 그래도 없으면 신고 구분을 본다. */
 const KINDS = [
   ["loaf", /제과|베이커리|빵|도넛|케이크|디저트|베이글|떡(?!볶)|쿠키|타르트|과자|아이스크림/],
-  ["mug", /호프|맥주|주점|술집|포차|와인|위스키|칵테일|정종|소주|하이볼|비어/],
+  ["mug", /호프|맥주|주점|술집|포차|와인|위스키|칵테일|정종|소주|하이볼|비어|혼술|^바$|(?<!샐러드|요거트|디저트|초콜릿|커피|주스|에스프레소|오이스터)\s바(?=$|[\s,.·!?'"’”)\]])/],
   ["fish", /횟집|숙성회|물회|방어|생선|해물|해산물|초밥|스시|일식|참치(?!.{0,6}김밥)|장어|복어|꽃게|대게|조개|굴찜|과메기|이자카야|오마카세/],
   ["fire", /숯불|육류|고기|갈비|삼겹|곱창|막창|구이|치킨|통닭|닭/],
   ["noodle", /중국|중식|국수|라멘|우동|냉면|쌀국수|베트남|마라|짬뽕|소바|파스타/],
@@ -495,98 +496,9 @@ R.Map = class {
   }
 };
 
-/* ── 가볼 곳 ─────────────────────────────────────────────────
-   목록에서 고른 가게를 모은다. st: go(가볼 곳) → been(다녀옴) → done(글 씀), x(뺌).
-   뺀 것도 잠시 남겨 둬야 다른 기기에서 되살아나지 않는다(60일 뒤에 치운다). */
-const PICKS_KEY = "seoul-radar:picks";
-let spare = {};                                      // 저장이 막힌 브라우저에서는 이 화면에서만 기억한다
-const guIn = t => ((t || "").match(/([가-힣]+구)(?=\s|$)/) || [])[1] || "";
-const dongIn = t => (((t || "").match(/\(([^),]+(?:동|가))\s*[,)]/) || [])[1] || ((t || "").match(/\s([가-힣]+\d*가?동(?:\d+가)?)(?=\s|$)/) || [])[1] || "").trim();
-R.guIn = guIn; R.dongIn = dongIn;
-R.picks = {
-  KEY: PICKS_KEY,
-  all() {
-    try { return JSON.parse(localStorage.getItem(PICKS_KEY) || "null") || spare; } catch (e) { return spare; }
-  },
-  save(all, quiet) {
-    spare = all;
-    try { localStorage.setItem(PICKS_KEY, JSON.stringify(all)); } catch (e) { /* 저장이 막힌 환경 */ }
-    if (!quiet) document.dispatchEvent(new CustomEvent("radar:picks"));
-  },
-  /** 같은 가게는 어느 탭에서 골라도 한 곳으로 친다. 글은 링크로 가린다. */
-  idOf(p) {
-    if (p.link) return p.link;
-    return (p.name || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, "").toLowerCase() + "|" + (p.district || guIn(p.address));
-  },
-  get(id) { const p = this.all()[id]; return p && p.st !== "x" ? p : null; },
-  put(id, patch) {
-    const all = this.all(), now = Date.now();
-    all[id] = { ...(all[id] || {}), ...patch, at: now };
-    Object.keys(all).forEach(k => { if (all[k].st === "x" && now - all[k].at > 60 * 864e5) delete all[k]; });
-    this.save(all);
-  },
-  list(st) {
-    return Object.entries(this.all()).filter(([, p]) => p.st === st)
-      .map(([id, p]) => ({ id, ...p })).sort((a, b) => b.at - a.at);
-  },
-  /** 기기 둘의 목록을 합친다. 가게마다 더 나중에 만진 쪽을 따른다. */
-  merge(a, b) {
-    const out = { ...a };
-    Object.entries(b || {}).forEach(([id, p]) => { if (!out[id] || (p.at || 0) > (out[id].at || 0)) out[id] = p; });
-    return out;
-  },
-};
-/** 화면에 있는 가게 한 곳을 가볼 곳에 담을 꼴로 줄인다. */
-R.snap = p => ({
-  n: p.name || p.title, a: p.address || p.area || "", d: p.district || guIn(p.address) || "", t: p.bizType || p.category || "",
-  k: p.k || R.kindOf(p), u: p.url || p.link || "", c: p.lat ? [p.lat, p.lon || p.lng] : undefined,
-  o: p.day || "", post: p.link ? 1 : undefined,
-});
-/** 가볼 곳 한 곳을 글쓰기 칸에 넣을 말로 바꾼다. 블로그 글로 담은 곳은 가게 이름을 모른다. */
-const WRITE_TYPE = { cup: "카페", loaf: "베이커리", mug: "술집" };
-R.forWrite = p => {
-  const last = (p.a || "").trim().split(/\s+/).pop();        // 인스타와 블로그는 '서대문 연희'처럼 동네만 온다
-  return {
-    name: p.post ? "" : p.n,
-    area: dongIn(p.a) || (/^[가-힣]{2,6}$/.test(last) && !/[구층호]$/.test(last) ? last : "") || (p.d || "").replace(/구$/, ""),
-    type: WRITE_TYPE[p.k] || "맛집",
-  };
-};
-const RING = '<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><path pathLength="100" d="M31 5C15 1 4 12 4 26c0 14 11 22 24 22 13-1 21-11 20-24C47 11 35 2 19 7"/></svg>';
-/** 가게 글자. 누르면 신문 광고에 동그라미 치듯 둘러지고 가볼 곳에 담긴다. */
-R.seal = function (shop) {
-  const b = document.createElement("button");
-  b.type = "button"; b.className = "seal"; b.tabIndex = -1; b.title = "누르면 가볼 곳에 담아요";
-  b.setAttribute("aria-hidden", "true");
-  b.innerHTML = R.mark(shop.name || shop.n || shop.title || "", shop.k || R.kindOf(shop), shop.fresh ? "new" : "") + RING;
-  return b;
-};
-/** 글자 버튼(seal)과 글씨 버튼 둘을 같은 가게에 묶는다. */
-R.pickable = function (shop, seal, btn) {
-  const id = R.picks.idOf(shop);
-  const show = () => {
-    const p = R.picks.get(id), on = !!p;
-    seal.classList.toggle("on", on);
-    btn.setAttribute("aria-pressed", String(on));
-    btn.textContent = !p ? "가볼 곳" : p.st === "been" ? "다녀온 곳" : p.st === "done" ? "글 쓴 곳" : "담아 둠";
-  };
-  const flip = e => {
-    e.preventDefault(); e.stopPropagation();
-    R.picks.put(id, R.picks.get(id) ? { st: "x" } : { ...R.snap(shop), st: "go" });
-    show();
-  };
-  seal.addEventListener("click", flip); btn.addEventListener("click", flip);
-  show();
-  return show;
-};
-
-/* ── 메뉴: 가볼 곳 수 ────────────────────────────────────── */
-R.drawNav = function () {
-  const n = R.picks.list("go").length;
-  document.querySelectorAll("[data-picks]").forEach(el => { el.textContent = n || ""; el.hidden = !n; });
-};
-document.addEventListener("radar:picks", R.drawNav);
-window.addEventListener("storage", e => { if (e.key === PICKS_KEY) document.dispatchEvent(new CustomEvent("radar:picks")); });
+/* ── 주소에서 구와 동 읽기 ───────────────────────────────── */
+R.guIn = t => ((t || "").match(/([가-힣]+구)(?=\s|$)/) || [])[1] || "";
+R.dongIn = t => (((t || "").match(/\(([^),]+(?:동|가))\s*[,)]/) || [])[1] || ((t || "").match(/\s([가-힣]+\d*가?동(?:\d+가)?)(?=\s|$)/) || [])[1] || "").trim();
 
 /* ── 마우스 옆에 뜨는 쪽지 ───────────────────────────────── */
 let tip = null;
@@ -653,6 +565,4 @@ R.band = function (stage, svg, at = .8) {
   window.addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(lay, 120); });
   return cat;
 };
-
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", R.drawNav); else R.drawNav();
 })();

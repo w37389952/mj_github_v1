@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/radar.css?v=20261225">
+<link rel="stylesheet" href="assets/radar.css?v=20261226">
 <style>
   .side { font-size: 14px; }
   .side details, .side .summary, .side .marking { padding: 14px 0 16px; border-bottom: 1px solid var(--rule); }
@@ -30,7 +30,7 @@
 
   /* 새 글이 필요한 검색어 */
   .need { margin-bottom: 26px; padding: 16px 20px 18px; background: var(--sky-2); border-radius: 18px 22px 16px 20px; }
-  .need h2 { font: 400 23px/1.3 var(--display); }
+  .need h2 { font: 600 19px/1.4 var(--text); }
   .need p { margin-top: 4px; font-size: 14px; color: var(--ink-2); max-width: 70ch; }
   .need ul { list-style: none; margin-top: 10px; }
   .need li { display: grid; grid-template-columns: minmax(120px, 190px) 128px minmax(0, 1fr); gap: 0 16px; padding: 7px 0; border-top: 1px solid var(--rule); font-size: 14.5px; }
@@ -41,7 +41,7 @@
   .sheet-head, .row { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 262px) minmax(0, 262px); gap: 0 28px; }
   .sheet-head { position: sticky; top: 0; z-index: 5; margin-top: 18px; padding: 10px 0 8px; background: var(--paper); border-bottom: 1.5px solid var(--ink-3); font-size: 15px; font-weight: 600; }
   .sheet-head small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
-  .sheet h2 { padding: 26px 0 4px; font: 400 23px/1.3 var(--display); }
+  .sheet h2 { padding: 28px 0 4px; font: 600 19px/1.4 var(--text); }
   .row { padding: 17px 0 15px; border-bottom: 1px solid var(--rule); }
   .kwname { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
   .heat { display: table; margin-top: 5px; padding: 0 9px; border-radius: 8px 10px 7px 9px; border: 1px solid var(--rule); font-size: 13px; font-weight: 400; line-height: 22px; color: var(--ink-2); white-space: nowrap; }
@@ -49,7 +49,7 @@
   .heat.warm { background: var(--sky-2); border-color: var(--sky-2); color: var(--ink); }
 
   .now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-  .now b { font: 400 29px/1.15 var(--display); white-space: nowrap; }
+  .now b { font: 600 23px/1.35 var(--text); white-space: nowrap; }
   .now.miss b { font: 400 16px/33px var(--text); color: var(--ink-3); }
   .move { font-size: 13px; color: var(--ink-2); }
   .move.up { color: var(--up); font-weight: 600; }
@@ -99,7 +99,7 @@
     .post .head > .mark { display: none; }
   }
 </style>
-<script src="assets/radar.js?v=20261225"></script>
+<script src="assets/radar.js?v=20261226"></script>
 </head>
 <body>
 <div class="band">
@@ -108,7 +108,6 @@
     <a class="brand" href="index.html">서울 신상 레이더</a>
     <nav class="rooms" aria-label="메뉴">
       <a href="index.html">신상 찾기</a>
-      <a href="index.html#picks">가볼 곳<span class="n" data-picks hidden></span></a>
       <a href="write.html">글쓰기</a>
       <a href="ranks.html" aria-current="page">순위</a>
       <a href="analysis.html">분석</a>
