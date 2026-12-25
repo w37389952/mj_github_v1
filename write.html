@@ -1885,8 +1885,8 @@ const monthDay = iso => `${+iso.slice(5, 7)}월 ${+iso.slice(8, 10)}일`;
 
 const escHtml = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const bare = s => String(s || "").replace(/[\s·()]/g, "").toLowerCase();
-const menuKey = m => bare(m).replace("크로아상", "크루아상").replace("휘낭시애", "휘낭시에");
-const manCount = n => (n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1)}만` : n.toLocaleString("ko-KR"));
+const menuKey = m => bare(m).replace(/크로[아와]상/, "크루아상").replace("휘낭시애", "휘낭시에");
+const manCount = n => (n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "")}만` : n.toLocaleString("ko-KR"));
 
 /* 메모에 있는 메뉴 가운데 한 달 검색 수를 재어 둔 것. 많이 찾는 것이 앞이다.
    메뉴 칸이 비었을 때만 메모 줄글에서 찾는다(옆집 메뉴 이야기까지 줍지 않으려고). */
@@ -2329,12 +2329,15 @@ function realNote(v) {
 function seatOf(v, kind = kindGroup(v.type || "카페")) {
   return areaForms(v.area).map(a => mySeat(`${a} ${kind}`)).find(Boolean) || null;
 }
-/** 이 동네로 사람들이 실제로 찾는 말. 내가 적은 업종만, 두 꼴 중 많이 찾는 쪽 하나씩. */
+/** 이 동네로 사람들이 실제로 찾는 말. 내가 적은 업종만, 두 꼴 중 많이 찾는 쪽 하나씩.
+    seat는 그 말에 이미 떠 있는 내 글('망원동 카페'로 재도 '망원 카페'와 같은 자리로 본다). */
 function realQueries(v) {
   if (!PLAN) return [];
   const kinds = new Set([v.type || "카페", kindGroup(v.type || "카페"), ...writtenKinds(v)]);
-  return [v.area, v.near].filter(Boolean).flatMap(a => [...kinds].map(k => namesOf(a, k)[0]).filter(Boolean).map(([, r]) => r))
-    .filter((r, i, all) => all.indexOf(r) === i).sort((a, b) => !!mySeat(a.q) - !!mySeat(b.q) || b.monthly - a.monthly).slice(0, 4);      // 내 글이 떠 있는 말은 뒤로
+  return [v.area, v.near].filter(Boolean).flatMap(a => [...kinds].map(k => {
+    const [first] = namesOf(a, k), seat = seatOf({ area: a }, k);
+    return first && { r: first[1], seat: seat && seat.left > 5 ? seat : null };
+  })).filter((x, i, all) => x && all.findIndex(y => y && y.r === x.r) === i).sort((a, b) => b.r.monthly - a.r.monthly).slice(0, 4);
 }
 
 function areaNote(v) {
@@ -2377,12 +2380,13 @@ function renderPicks(v) {
 
   // 실제로 잰 말이 있으면 그것을 먼저 놓고, 어림값(관심도·기회)으로 고르던 줄은 접는다.
   const real = realQueries(v);
-  real.forEach(r => rows.push({
+  const say = ({ r, seat }) => rows.push({
     word: r.q,
-    note: [`한 달 ${manCount(r.monthly)}번 찾아요.`, roomSay(r), mySeat(r.q) ? "지금 내 글이 떠 있어요." : ""].filter(Boolean).join(" "),
+    note: [`한 달 ${manCount(r.monthly)}번 찾아요.`, seat ? `지금 내 글이 ${seat.rank}위라, ${monthDay(seat.until)}쯤까지는 다른 말을 앞에 두세요.` : roomSay(r)].filter(Boolean).join(" "),
     cls: "",
-  }));
-  const told = new Set(real.flatMap(({ q }) => {               // 실제 수로 이미 말한 동네와 업종은 다른 꼴('합정동 맛집')로 다시 권하지 않는다
+  });
+  real.filter(x => !x.seat).forEach(say);                      // 내 글이 이미 떠 있는 말은 맨 끝에 놓는다
+  const told = new Set(real.flatMap(({ r: { q } }) => {               // 실제 수로 이미 말한 동네와 업종은 다른 꼴('합정동 맛집')로 다시 권하지 않는다
     const at = q.lastIndexOf(" "), k = q.slice(at + 1);
     return areaForms(q.slice(0, at)).flatMap(a => [`${a} ${k}`, `${a} ${k} 추천`]);
   }));
@@ -2489,6 +2493,7 @@ function renderPicks(v) {
     cls: "easy",
   });
 
+  real.filter(x => x.seat).forEach(say);
   if (!rows.length) {
     const p = document.createElement("div");
     p.className = "note";
