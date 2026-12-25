@@ -1,0 +1,55 @@
+name: 해외여행 글 조사 (필요할 때, 크레딧)
+
+# 도시마다 많이 찾는 말, 위에 뜨는 글의 짜임, 자주 뜨는 블로그를 모은다. 글 읽기에만 크레딧을 쓰고 상한은 9천 원이다.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["trigger/travel.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: travel
+  cancel-in-progress: false
+
+jobs:
+  travel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 라이브러리
+        run: grep -qE "^(import|from) PIL|from PIL" scripts/thumbs.py && pip install -q pillow || true
+
+      - name: 여행 글 조사
+        env:
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_ACCESS_LICENSE: ${{ secrets.NAVER_AD_ACCESS_LICENSE }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY }}
+          CLOVA_STUDIO_KEY: ${{ secrets.CLOVA_STUDIO_KEY }}
+          MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
+        run: python -u scripts/travel.py
+
+      - name: 결과 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d analysis/travel ] && git add analysis/travel
+          git diff --staged --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "여행 글 조사: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1

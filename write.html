@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/radar.css?v=20261225">
+<link rel="stylesheet" href="assets/radar.css?v=20261226">
 <style>
   .bench { margin-top: 28px; }
-  h2 { font: 400 29px/1.25 var(--display); }
+  h2 { font: 600 22px/1.35 var(--text); }
   .sub { margin-top: 3px; font-size: 14px; line-height: 1.55; color: var(--ink-2); max-width: 72ch; }
   .work section { scroll-margin-top: 44px; }
   .work section:not([hidden]) ~ section, .made ~ section { margin-top: 32px; padding-top: 30px; border-top: 1px solid var(--rule); }
@@ -38,17 +38,6 @@
   .go { margin-top: 22px; }
   #go { padding: 11px 38px; font-size: 17px; }
 
-  .from { margin-top: 16px; }
-  .from-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 7px; }
-  .from-list .one {
-    display: inline-flex; align-items: center; gap: 9px; max-width: 100%; padding: 4px 14px 4px 9px; border: 1.5px solid var(--rule);
-    border-radius: var(--cut); background: none; font-size: 14.5px; font-weight: 600; line-height: 1.35; text-align: left;
-  }
-  .from-list .one:hover { border-color: var(--ink-2); }
-  .from-list .one[aria-pressed="true"] { border-color: var(--red); }
-  .from-list .mark { flex: none; width: 34px; height: 30px; }
-  .from-list .one > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .from-list small { display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
 
   .dump { margin-top: 20px; padding: 16px 18px 17px; background: var(--sky-2); border-radius: 20px 26px 18px 24px / 22px 18px 24px 20px; }
   .dump label { font-size: 15px; }
@@ -79,12 +68,15 @@
   #picPaste { margin-top: 8px; min-height: 40px; padding: 9px 12px; border: 1.5px solid var(--rule); border-radius: var(--cut); background: var(--paper-2); font-size: 13.5px; cursor: text; }
   #picPaste[data-show-hint="1"]::before { content: attr(data-empty); color: var(--ink-3); pointer-events: none; }
   #picDrop { padding: 12px; border: 1.5px dashed var(--ink-3); border-radius: var(--cut); }
-  .left-note { margin-top: 18px; padding: 13px 17px 14px; background: var(--down-bg); border-radius: 16px 20px 15px 18px; font-size: 14px; }
+  .start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+  .start .row { margin-top: 0; }
+  .left-note { margin-top: 14px; padding: 13px 17px 14px; background: var(--down-bg); border-radius: 16px 20px 15px 18px; font-size: 14px; }
   .left-note .row { margin-top: 9px; }
+  .left-note.did { background: var(--ok-bg); }
 
   /* 만든 것 */
   .made { display: flex; align-items: center; gap: 20px; }
-  .made h2 { font-size: 36px; line-height: 1.15; }
+  .made h2 { font-size: 27px; line-height: 1.3; }
   .chips { display: flex; flex-wrap: wrap; gap: 7px; }
   .chip { display: inline-flex; align-items: baseline; gap: 6px; }
   .chip .rate { font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
@@ -165,8 +157,8 @@
     .work { margin-top: 44px; }
   }
   @media (max-width: 760px) {
-    h2 { font-size: 26px; }
-    .made h2 { font-size: 30px; }
+    h2 { font-size: 20px; }
+    .made h2 { font-size: 23px; }
     .grid { gap: 13px 12px; }
     .field.full { grid-column: 1 / -1; }
     .dump { margin-left: -6px; margin-right: -6px; padding: 14px 14px 15px; }
@@ -175,7 +167,7 @@
     .cand .title { font-size: 16.5px; }
   }
 </style>
-<script src="assets/radar.js?v=20261225"></script>
+<script src="assets/radar.js?v=20261226"></script>
 </head>
 <body>
 <div class="band">
@@ -184,7 +176,6 @@
     <a class="brand" href="index.html">서울 신상 레이더</a>
     <nav class="rooms" aria-label="메뉴">
       <a href="index.html">신상 찾기</a>
-      <a href="index.html#picks">가볼 곳<span class="n" data-picks hidden></span></a>
       <a href="write.html" aria-current="page">글쓰기</a>
       <a href="ranks.html">순위</a>
       <a href="analysis.html">분석</a>
@@ -206,13 +197,22 @@
   </nav>
 
   <section class="form" id="form">
-    <h2>가게 정보</h2>
+    <div class="start">
+      <h2>가게 정보</h2>
+      <div class="row">
+        <button type="button" class="btn ghost" id="clear">비우고 새 글 시작</button>
+        <button type="button" class="btn ghost" id="undoClear" hidden>방금 비운 글 되돌리기</button>
+      </div>
+    </div>
     <p class="sub">동네와 역은 꼭 채우세요. 제목 검색어가 여기서 나와요.</p>
 
-    <div class="from">
-      <div class="chip-label">가볼 곳에서 고르기</div>
-      <div class="from-list" id="fromList"></div>
-      <p class="msg" id="fromNone" hidden><a href="index.html">신상 찾기</a>에서 ‘가볼 곳’을 누른 가게가 여기에 나와요.</p>
+    <!-- 앞 가게 때 적은 것이 남아 있으면 쓰기 전에 알린다. 맨 아래에 두었더니 다 쓰고 나서야 보였다(2026-12-26). -->
+    <div class="left-note" id="leftNote" role="status" hidden>
+      <div id="leftText"></div>
+      <div class="row">
+        <button type="button" class="btn" id="leftClear">앞 가게 내용 비우기</button>
+        <button type="button" class="btn ghost" id="leftKeep">그대로 두기</button>
+      </div>
     </div>
 
     <div class="grid">
@@ -341,18 +341,8 @@
       </div>
     </details>
 
-    <div class="left-note" id="leftNote" role="status" hidden>
-      <div id="leftText"></div>
-      <div class="row">
-        <button type="button" class="btn ghost" id="leftClear">앞 가게 내용 비우기</button>
-        <button type="button" class="btn ghost" id="leftKeep">그대로 두기</button>
-      </div>
-    </div>
-
     <div class="row go">
       <button type="button" class="btn" id="go">만들기</button>
-      <button type="button" class="btn ghost" id="clear">새 글 쓰기 (입력 비우기)</button>
-      <button type="button" class="btn ghost" id="undoClear" hidden>방금 비운 글 되돌리기</button>
     </div>
     <p class="msg" id="goMsg" role="alert" style="margin-top:8px"></p>
     <p class="hint" style="margin:8px 0 0">입력은 이 브라우저에만 저장돼요.</p>
@@ -481,10 +471,6 @@
         <li><label><input type="checkbox"><span><b>붙여넣기는 Ctrl+Shift+V</b><span class="why">그냥 붙이면 눈에 안 보이는 서식이 함께 들어가요.</span></span></label></li>
       </ul>
       <p class="chip-hint">글 위쪽 <b>&lt;요약&gt; ✔</b> 블록은 1위 글 중 8%만 써요. 넣어도 빼도 괜찮아요.</p>
-      <div class="row" id="doneRow" hidden>
-        <button type="button" class="btn" id="moveDone">글 쓴 곳으로 옮기기</button>
-        <span class="msg" id="doneMsg" role="status"></span>
-      </div>
     </section>
   </div>
 
@@ -518,7 +504,7 @@
   <!-- 돈 주고 받은 것이라 지우기 전까지 남겨 둔다. 접어 두고 누를 때만 편다. -->
   <section id="histBox" hidden>
     <h2>지난 API 결과</h2>
-    <p class="sub">지우기 전까지 남아 있어요. ‘새 글 쓰기’를 눌러도 안 지워져요.</p>
+    <p class="sub">지우기 전까지 남아 있어요. ‘비우고 새 글 시작’을 눌러도 안 지워져요.</p>
     <details class="fold" id="histFold">
       <summary id="histSummary">지난 API 결과</summary>
       <div id="histList"></div>
@@ -553,7 +539,7 @@ function load() {
   if (saved.fIntent != null) $("fIntent").checked = Boolean(saved.fIntent);
   if (Array.isArray(saved.spot) && saved.spot.length === 2) SHOP_SPOT = saved.spot;
   /* 새로고침해도 API로 뽑아 둔 것이 살아 있어야 한다. 돈을 주고 받은
-     결과가 F5 한 번에 날아가면 안 된다. 지우는 것은 '새 글 쓰기'뿐이다. */
+     결과가 F5 한 번에 날아가면 안 된다. 지우는 것은 '비우고 새 글 시작'뿐이다. */
   if (saved.draft) {
     $("draft").textContent = saved.draft;
     $("draftBox").hidden = false;
@@ -2537,39 +2523,76 @@ const OWNER_STORE = "seoul-radar:writeOwner";
 const OWNED = [["fDump", "메모"], ["fMenu", "대표 메뉴"], ["fTrait", "특징"], ["fHours", "영업시간"],
                ["fPark", "주차·반려동물"], ["fInsta", "인스타"], ["fSound", "음악"], ["fTaste", "맛"], ["fMood", "분위기"],
                ["fSeat", "좌석"], ["fWait", "웨이팅"], ["fPrice", "가격"], ["fWho", "누구에게"], ["fMemo", "그 밖에"]];
-function setOwner(name) {
+function setOwner(name, made) {
   const text = {};
   OWNED.forEach(([id]) => { text[id] = $(id).value.trim(); });
-  try { localStorage.setItem(OWNER_STORE, JSON.stringify({ name, text })); } catch (e) {}
+  try { localStorage.setItem(OWNER_STORE, JSON.stringify({ name, text, made: !!made })); } catch (e) {}
+}
+function owner() {
+  try { return JSON.parse(localStorage.getItem(OWNER_STORE)); } catch (e) { return null; }
+}
+/** 가게를 새로 고르기 직전에 부른다. '만들기'를 안 누르고 넘어온 가게의 내용도 앞 가게 것으로 친다. */
+function keepOwner(typed) {
+  const name = koreanName((typed === undefined ? $("fName").value : typed).trim()), o = owner();
+  if (name && (!o || bare(o.name) !== bare(name))) setOwner(name);
 }
 function leftovers() {
-  let o = null;
-  try { o = JSON.parse(localStorage.getItem(OWNER_STORE)); } catch (e) {}
-  const now = koreanName($("fName").value.trim());
+  const o = owner(), now = koreanName($("fName").value.trim());
   if (!o || !o.text || !now || bare(o.name) === bare(now)) return null;
   const same = OWNED.filter(([id]) => o.text[id] && $(id).value.trim() === o.text[id]);
-  return same.length ? { name: o.name, same } : null;
+  return same.length ? { name: o.name, same, made: o.made !== false } : null;
 }
+/* 목록에서 가게를 고르는 것은 새 글을 시작한다는 뜻이라 앞 글('만들기'까지 한 것)의 내용은 바로 비운다.
+   이름을 손으로 고쳤거나 '만들기' 전이면 쓰던 글일 수 있어 먼저 묻는다. 어느 쪽이든 되돌릴 수 있다. */
+let wiped = null;
+const labelsOf = list => list.map(x => x[1]).join(", ");
 function drawLeftovers() {
   const left = leftovers();
-  $("leftNote").hidden = !left;
-  if (left) $("leftText").innerHTML = `<b>‘${escHtml(left.name)}’ 때 적은 내용이 남아 있어요.</b> ${left.same.map(x => x[1]).join(", ")}`;
+  if (left) wiped = null;
+  $("leftNote").hidden = !left && !wiped;
+  $("leftNote").classList.toggle("did", !left && !!wiped);
+  $("leftClear").textContent = left ? "앞 가게 내용 비우기" : "되돌리기";
+  $("leftClear").className = left ? "btn" : "btn ghost";
+  $("leftKeep").textContent = left ? "그대로 두기" : "닫기";
+  if (left) $("leftText").innerHTML = `<b>‘${escHtml(left.name)}’ 때 적은 내용이 남아 있어요.</b> ${labelsOf(left.same)}`;
+  else if (wiped) $("leftText").innerHTML = `<b>‘${escHtml(wiped.name)}’ 때 적은 내용을 비웠어요.</b> ${labelsOf(wiped.same)}`;
   return left;
 }
-$("leftClear").addEventListener("click", () => {
+/** 목록에서 가게를 골랐을 때. */
+function startShop() {
+  const left = drawLeftovers();
+  if (left && left.made) wipeLeftovers();
+}
+function wipeLeftovers() {
   const left = leftovers();
   if (!left) return;
   save();
   try { localStorage.setItem(CLEARED_STORE, localStorage.getItem(KEY)); } catch (e) {}
-  left.same.forEach(([id]) => { $(id).value = ""; });
-  const name = readForm().name;
-  setOwner(name);
-  drawLeftovers();
   drawUndoClear();
+  wiped = { name: left.name, same: left.same.map(([id, label]) => [id, label, $(id).value]) };
+  left.same.forEach(([id]) => { $(id).value = ""; });
+  setOwner(readForm().name);
+  drawLeftovers();
   save();
   if ($("out").classList.contains("show")) render({ quiet: true });
+}
+$("leftClear").addEventListener("click", () => {
+  if (leftovers()) return wipeLeftovers();
+  if (!wiped) return;
+  wiped.same.forEach(([id, , text]) => { if (!$(id).value.trim()) $(id).value = text; });
+  wiped = null;
+  setOwner(readForm().name);
+  drawLeftovers();
+  save();
 });
-$("leftKeep").addEventListener("click", () => { setOwner(readForm().name); drawLeftovers(); });
+$("leftKeep").addEventListener("click", () => {
+  if (leftovers()) setOwner(readForm().name);
+  wiped = null;
+  drawLeftovers();
+});
+let nameBefore = "";
+$("fName").addEventListener("focus", () => { nameBefore = $("fName").value; });
+$("fName").addEventListener("change", drawLeftovers);
 
 function render(opts) {
   const quiet = opts && opts.quiet;           // 새로고침으로 되살릴 때는 조용히
@@ -2582,7 +2605,7 @@ function render(opts) {
     return;
   }
   $("goMsg").textContent = "";
-  if (!drawLeftovers()) setOwner(v.name);
+  if (!drawLeftovers()) setOwner(v.name, true);
   drawMade(v);
   const cands = titleCandidates(v);
   renderBrief(v);
@@ -3137,7 +3160,14 @@ function renderAc(hits) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.innerHTML = `<span class="nm">${escHtml(row[0])}</span><br><span class="ad">${escHtml(row[1])}</span>`;
-    btn.addEventListener("mousedown", e => { e.preventDefault(); fillFromShop(row); });
+    btn.addEventListener("mousedown", e => {
+      e.preventDefault();
+      keepOwner(nameBefore);             // 칸에는 지금 치던 두세 글자가 들어 있어, 치기 전 이름으로 본다
+      fillFromShop(row);
+      nameBefore = $("fName").value;
+      save();
+      startShop();
+    });
     box.append(btn);
   });
   box.hidden = false;
@@ -3528,93 +3558,31 @@ $("parse").addEventListener("click", () => {
     : `${head} 주소가 안 보여요. 지도 앱의 '공유'로 복사한 내용인지 확인해 주세요.`;
 });
 
-/* ── 가볼 곳에서 고르기 ──
-   다녀온 곳이 먼저다. 글은 다녀온 뒤에 쓴다. */
-const FROM_FIRST = 6;
-let fromAll = false;
-
-function fillFromPick(p) {
-  const w = Radar.forWrite(p);
-  if (AREA_MAP[w.area + "동"]) w.area += "동";
-  if (p.post) {                         // 블로그 글로 담은 곳은 가게 이름을 모른다
-    fillFromShop(["", "", "", 0, 0], w.area);
-    $("parseMsg").innerHTML = `블로그 글로 담은 곳이라 가게 이름은 직접 적어 주세요.<br><b>${escHtml(p.n)}</b>`;
-  } else {
-    fillFromShop([p.n, p.a || "", p.t, ...(p.c || [])], w.area);
-  }
-  $("fType").value = w.type;
-  save();
-}
-
-function drawFrom() {
-  const box = $("fromList"), list = [...Radar.picks.list("been"), ...Radar.picks.list("go")];
-  box.textContent = "";
-  $("fromNone").hidden = list.length > 0;
-  (fromAll ? list : list.slice(0, FROM_FIRST)).forEach(p => {
-    const b = document.createElement("button"), say = document.createElement("span"), small = document.createElement("small");
-    b.type = "button"; b.className = "one"; b.dataset.id = p.id;
-    b.innerHTML = Radar.mark(p.n, p.k);
-    say.textContent = p.n;
-    small.textContent = [Radar.forWrite(p).area, p.st === "been" ? "다녀왔어요" : ""].filter(Boolean).join(", ");
-    say.append(small); b.append(say);
-    b.addEventListener("click", () => fillFromPick(p));
-    box.append(b);
-  });
-  if (list.length > FROM_FIRST) {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "seen-btn";
-    b.textContent = fromAll ? "접기" : `${list.length - FROM_FIRST}곳 더 보기`;
-    b.addEventListener("click", () => { fromAll = !fromAll; drawFrom(); });
-    box.append(b);
-  }
-  follow();
-}
-
-/** 지금 쓰는 가게가 가볼 곳에 담겨 있으면 그 한 줄. */
-function pickNow() {
-  const name = bare($("fName").value);
-  return (name && ["been", "go", "done"].flatMap(st => Radar.picks.list(st))
-    .find(p => !p.post && [p.n, koreanName(p.n)].some(n => bare(n) === name))) || null;
-}
-
-/** 담긴 말, 고른 가게, 옮기기 단추는 칸에 적힌 것을 따라간다. 저장할 때마다 부른다. */
+/** 이미 적은 특징은 단추도 눌린 채로 둔다. 저장할 때마다 부른다. */
 function follow() {
-  const has = splitList($("fTrait").value), p = pickNow();
+  const has = splitList($("fTrait").value);
   document.querySelectorAll("#themeBox .chip").forEach(b => b.setAttribute("aria-pressed", String(has.includes(b.dataset.word))));
-  document.querySelectorAll("#fromList .one").forEach(b => b.setAttribute("aria-pressed", String(!!p && p.id === b.dataset.id)));
-  $("doneRow").hidden = !p;
-  if (!p) return;
-  const done = p.st === "done";
-  $("moveDone").className = done ? "btn ghost" : "btn";
-  $("moveDone").textContent = done ? "다녀온 곳으로 되돌리기" : "글 쓴 곳으로 옮기기";
-  $("doneMsg").textContent = done ? "가볼 곳의 ‘글 쓴 곳’에 넣어 뒀어요." : "발행했으면 누르세요. 가볼 곳에서 정리돼요.";
 }
-$("moveDone").addEventListener("click", () => {
-  const p = pickNow();
-  if (p) Radar.picks.put(p.id, { st: p.st === "done" ? "been" : "done" });
-});
-document.addEventListener("radar:picks", drawFrom);
 
 /** 만든 것 맨 위에 어느 가게 것인지 적는다. */
 function drawMade(v) {
-  const p = pickNow();
-  $("madeMark").innerHTML = Radar.mark(p ? p.n : v.name, p ? p.k : Radar.kindIn(v.name) || Radar.kindIn(v.menus.join(" ")) || Radar.kindIn(v.type) || "bowl");
+  $("madeMark").innerHTML = Radar.mark(v.name, Radar.kindIn(v.name) || Radar.kindIn(v.menus.join(" ")) || Radar.kindIn(v.type) || "bowl");
   $("madeName").textContent = v.name;
   $("madeWhere").textContent = [v.area, v.type].filter(Boolean).join(" ");
 }
 
-/* 가볼 곳에서 '글쓰기'로 넘어오면 주소창에 가게가 실려 온다. 쓰던 글을 먼저 불러온 뒤에 채워야
+/* 분석 쪽의 1월 계획에서 넘어오면 주소창에 가게가 실려 온다. 쓰던 글을 먼저 불러온 뒤에 채워야
    앞 가게 메모가 지워지지 않는다. 역은 거리로 재므로 좌표 파일을 기다린다. */
 function arrive() {
   const q = new URLSearchParams(location.search);
-  if (!["pick", "name", "area", "type"].some(k => q.get(k))) return;
+  if (!["name", "area", "type"].some(k => q.get(k))) return;
   history.replaceState(null, "", location.pathname + location.hash);
-  const p = Radar.picks.get(q.get("pick"));
   placesReady.then(() => {
-    if (p) return fillFromPick(p);
+    keepOwner();
     fillFromShop([q.get("name") || "", "", "", 0, 0], q.get("area") || "");
     if (q.get("type")) $("fType").value = q.get("type");
     save();
+    startShop();
   });
 }
 
@@ -4327,7 +4295,8 @@ $("clear").addEventListener("click", () => {
     localStorage.removeItem(AUTO_STORE);
     localStorage.removeItem(OWNER_STORE);
   } catch (e) {}
-  $("leftNote").hidden = true;
+  wiped = null;
+  drawLeftovers();
   $("out").classList.remove("show");
   $("draftBox").hidden = true;
   $("copyDraft").hidden = true;
@@ -4412,7 +4381,7 @@ $("resetTag").addEventListener("click", () => { USED_TAGS.clear(); drawTagState(
 F.forEach(id => $(id).addEventListener("change", save));
 
 load();
-drawFrom();
+follow();
 arrive();
 Radar.tall($("form"));
 /* 결과와 글감은 만들 때, 자료가 올 때마다 나타났다 사라진다. 옮겨 가기 줄도 그때 다시 맞춘다. */

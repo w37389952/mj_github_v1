@@ -9,78 +9,137 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/radar.css?v=20261225">
+<link rel="stylesheet" href="assets/radar.css?v=20261226">
 <style>
   .desk { margin-top: 28px; }
-  section { padding: 34px 0 6px; margin-top: 34px; border-top: 1px solid var(--rule); scroll-margin-top: 0; }
+  section { padding: 34px 0 8px; margin-top: 40px; border-top: 1px solid var(--rule); }
   section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-  section > h2 { font: 400 32px/1.25 var(--display); }
-  section > .sub { margin-top: 3px; font-size: 14px; color: var(--ink-2); max-width: 80ch; }
-  h3.t { margin-top: 26px; font-size: 17px; font-weight: 600; }
-  .hint { margin-top: 5px; font-size: 13px; line-height: 1.55; color: var(--ink-3); max-width: 84ch; }
-  .empty { margin-top: 12px; color: var(--ink-2); }
+  section > h2 { font: 600 25px/1.35 var(--text); }
+  section > .say { margin-top: 6px; font-size: 17px; line-height: 1.6; max-width: 46em; }   /* 결론 한 줄 */
+  section > .sub { margin-top: 4px; font-size: 14px; color: var(--ink-2); max-width: 78ch; }                     /* 언제, 무엇으로 쟀나 */
+  h3 { font-size: 16.5px; font-weight: 600; line-height: 1.45; }
+  .note { margin-top: 3px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); max-width: 72ch; }
+  .empty { margin-top: 14px; color: var(--ink-2); }
+  .bit { font-size: 13.5px; color: var(--ink-2); }
+  .tnum { font-variant-numeric: tabular-nums; }
 
-  .md { max-width: 78ch; }
-  .md h1 { font-size: 18px; margin-top: 20px; }
-  .md h2 { font-size: 17px; margin-top: 24px; }
-  .md h3 { font-size: 15.5px; margin-top: 16px; }
-  .md p, .md li { margin-top: 7px; }
-  .md ul, .md ol { padding-left: 20px; }
-  .md li::marker, ul.plain li::marker { color: var(--sky); }
-  .md b { font-weight: 600; }
-  .md code { font: inherit; font-size: .94em; background: var(--sky-2); padding: 0 5px; border-radius: 5px; }
+  /* 하늘색 상자는 '그래서 이렇게 해요'에만 쓴다 */
+  .so { margin-top: 28px; padding: 17px 22px 20px; background: var(--sky-2); border-radius: 20px 26px 18px 24px / 22px 18px 24px 20px; }
+  .so h3 { font: 600 17px/1.4 var(--text); }
+  .so ul { list-style: none; }
+  .so li { margin-top: 11px; font-size: 15px; line-height: 1.6; max-width: 74ch; }
+  .so li b { display: block; font-weight: 600; }
 
-  td .hint { margin-top: 3px; font-size: 12.5px; line-height: 1.5; white-space: normal; }
-  td.num .hint { display: block; }
-  td.num span.hint { display: inline; }
-  .bar { display: inline-block; height: 9px; border-radius: 2px 5px 4px 2px; background: var(--sky); vertical-align: middle; margin-right: 7px; }
-  .bar.mine { background: var(--ok); }
-  td.num .bar { float: left; margin: 7px 14px 0 0; }        /* 막대는 한 줄에서 시작해야 길이를 견줄 수 있다 */
-  .rise { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 8px 10px 7px 9px; background: var(--sky); color: var(--on-sky); font-size: 12px; line-height: 19px; font-weight: 600; }
-  .room-ok { color: var(--ok); font-weight: 600; } .room-mid { color: var(--ink-2); } .room-big { color: var(--ink-3); }
-  .shops a { font-weight: 600; text-decoration: none; }
-  .shops a:hover { text-decoration: underline; }
-  .shops div { font-size: 13px; margin-top: 2px; }
-  .up { color: var(--up); font-weight: 600; } .down { color: var(--down); font-weight: 600; }
-  ul.plain { padding-left: 18px; margin-top: 8px; max-width: 82ch; }
-  ul.plain li { margin-top: 7px; }
-  ul.plain b { font-weight: 600; }
-  .pill { display: inline-block; margin: 6px 5px 0 0; padding: 0 8px; border: 1px solid var(--rule); border-radius: 8px 10px 7px 9px; font-size: 12.5px; line-height: 21px; color: var(--ink-2); }
+  .fig { margin-top: 30px; }
+  .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .fig svg text { font: 400 13px var(--text); fill: var(--ink-2); }
+  .fig svg .strong { font-weight: 600; fill: var(--ink); }
+  .fig svg .grid { stroke: var(--rule); stroke-width: 1; }
+  .fig svg .cut { stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 4 4; }
+  .fig svg .cutlabel { fill: var(--red); font-weight: 600; }
+  .sky { fill: var(--sky); } .pale { fill: var(--rule); }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 48px; }
 
-  /* 이번 주 할 일 */
-  .headline { margin-top: 14px; padding: 15px 22px 16px; background: var(--sky-2); border-radius: 20px 26px 18px 24px / 22px 18px 24px 20px; font: 400 25px/1.35 var(--display); }
-  .write { margin-top: 6px; }
-  .write div { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 2px 20px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
-  .write b { font-weight: 600; }
-  .write span { grid-column: 2; font-size: 13.5px; color: var(--ink-2); }
-  .write div > :first-child { color: var(--blue); }
+  /* 가로 막대: 이름, 막대, 숫자 */
+  .bars { margin-top: 12px; }
+  .bars > * { display: grid; grid-template-columns: var(--name, 104px) minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 5px 0; font-size: 14.5px; }
+  .bars i { display: block; height: 15px; min-width: 3px; border-radius: 2px 6px 5px 2px; background: var(--sky); }
+  .bars b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .find { margin-top: 16px; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .find input { flex: 1 1 220px; max-width: 320px; }
+  .find .gap { flex-basis: 100%; height: 0; }
+  .more { margin-top: 18px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--ink-2); }
+  .pill { display: inline-block; padding: 0 8px; border: 1px solid var(--rule); border-radius: 8px 10px 7px 9px; font-size: 12.5px; line-height: 21px; color: var(--ink-2); white-space: nowrap; }
+  .pill.on { background: var(--sky); border-color: var(--sky); color: var(--on-sky); font-weight: 600; }
+  .pill.me { background: var(--ok-bg); border-color: var(--ok-bg); color: var(--ok); font-weight: 600; }
+
+  /* 통합검색과 블로그 탭: 화면 모형 */
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 20px; }
+  .screen .glass { max-width: 300px; padding: 10px 12px 14px; border: 1.5px solid var(--ink-3); border-radius: 22px 18px 20px 24px; background: var(--paper-2); font-size: 13px; }
+  .screen .ask { padding: 5px 12px; border: 1.5px solid var(--green); border-radius: 14px; font-weight: 600; }
+  .screen .tabs { display: flex; gap: 13px; margin: 9px 4px 0; color: var(--ink-3); white-space: nowrap; overflow: hidden; }
+  .screen .tabs b { color: var(--ink); font-weight: 600; border-bottom: 2.5px solid var(--sky); }
+  .screen .blk { margin-top: 7px; padding: 6px 11px; border-radius: 9px 11px 8px 10px; background: var(--paper); color: var(--ink-3); }
+  .screen .blk.on { background: var(--sky); color: var(--on-sky); font-weight: 600; }
+  .screen .tall { padding-block: 17px !important; }
+  .screen h3 { margin-top: 14px; font: 600 19px/1.4 var(--text); }
+  .screen dl { margin-top: 8px; }
+  .screen dt { margin-top: 9px; font-size: 13px; color: var(--ink-3); }
+  .screen dd { font-size: 15px; line-height: 1.5; }
+
+  /* 1~3위에 뜬 글 */
+  .seats { margin-top: 10px; }
+  .seat { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .seat .q { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
+  .seat .q a { color: inherit; text-decoration: none; }
+  .seat .q a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .seat ol { list-style: none; }
+  .seat li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 0 8px; padding: 2px 0; font-size: 14.5px; line-height: 1.5; }
+  .seat li > span:first-child { color: var(--ink-3); font-size: 13px; line-height: 22px; }
+  .seat li a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .seat li .bit { white-space: nowrap; font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums; }
+
+  /* 앞쪽 사진 네 장 */
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; max-width: 620px; }
+  .strip div { padding: 13px 6px 10px; text-align: center; background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 12px 15px 11px 14px; font-size: 14px; line-height: 1.35; }
+  .strip .mark { width: 50px; height: 50px; margin: 0 auto 7px; }
+  .strip b { display: block; font-weight: 600; }
+
+  /* 참고할 블로그 */
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 13px; color: var(--ink-2); }
+  .legend i { display: inline-block; width: 13px; height: 13px; margin-right: 5px; border-radius: 3px 5px 4px 3px; vertical-align: -2px; }
+  .a1 { background: var(--sky); } .a2 { background: color-mix(in srgb, var(--sky) 42%, var(--paper)); } .a3 { background: var(--rule); }
+  .blogs h3 { margin-top: 30px; font: 600 19px/1.4 var(--text); }
+  .blog { display: grid; grid-template-columns: minmax(0, 1.15fr) 168px minmax(0, 1.25fr); gap: 4px 28px; padding: 15px 0 14px; border-bottom: 1px solid var(--rule); }
+  .blog .nm { font-size: 16.5px; font-weight: 600; line-height: 1.4; }
+  .blog .nm a { color: inherit; text-decoration-thickness: 1px; }
+  .blog .nums { margin-top: 2px; font-size: 14px; color: var(--ink-2); }
+  .blog .nums b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .blog .pill { margin: 5px 3px 0 0; }
+  .share { display: flex; gap: 2px; height: 15px; margin-top: 5px; }
+  .share i { display: block; min-width: 2px; border-radius: 2px; }
+  .share i:first-child { border-radius: 6px 2px 2px 5px; } .share i:last-child { border-radius: 2px 5px 6px 2px; }
+  .blog .tops { font-size: 14px; line-height: 1.6; }
+  .blog .tops a { font-weight: 600; margin-right: 12px; white-space: nowrap; }
 
   /* 가게 한 곳 */
   .spots { margin-top: 6px; }
-  .spot { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 0 18px; align-items: start; padding: 16px 0 15px; border-bottom: 1px solid var(--rule); }
+  .spot { display: grid; grid-template-columns: 66px minmax(0, 1fr) auto; gap: 0 16px; align-items: start; padding: 16px 0 15px; border-bottom: 1px solid var(--rule); }
   .spot .nm { font-size: 17px; font-weight: 600; line-height: 1.4; }
   .spot .nm a { color: inherit; text-decoration: none; }
   .spot .nm a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-  .spot .lbl { font-size: 14px; color: var(--ink-2); }
-  .spot .mn { margin-top: 5px; font-size: 14px; line-height: 1.5; }
-  .spot .why { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
-  .find { margin-top: 14px; display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
-  .find input { flex: 1 1 260px; max-width: 340px; }
-  .more { margin-top: 18px; display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--ink-2); }
+  .spot .mn { margin-top: 4px; font-size: 14px; line-height: 1.5; }
 
+  .md { max-width: 78ch; }
+  .md h2 { font-size: 17px; margin-top: 26px; }
+  .md h3 { margin-top: 18px; }
+  .md p, .md li { margin-top: 7px; }
+  .md ul, .md ol { padding-left: 20px; }
+  .md li::marker { color: var(--sky); }
+  .md b { font-weight: 600; }
+  .fold { margin-top: 18px; }
+  .fold > summary { cursor: pointer; font-size: 15px; font-weight: 600; color: var(--blue); }
+
+  .src { margin-top: 12px; }
+  .src div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 170px; gap: 2px 24px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; }
+  .src b { font-weight: 600; }
+  .src span { color: var(--ink-2); }
   .cards { display: flex; flex-wrap: wrap; gap: 8px 48px; margin-top: 14px; }
-  .cards .big { font: 400 34px/1.2 var(--display); }
-  .cards .lbl { font-size: 14px; color: var(--ink-2); }
+  .cards .big { font: 600 29px/1.3 var(--text); }
 
+  @media (min-width: 760px) { .pair { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) {
+    .screen { display: grid; grid-template-columns: 218px minmax(0, 1fr); gap: 0 22px; align-items: center; }
+    .screen h3 { margin-top: 0; }
+  }
   @media (min-width: 1000px) {
     .desk { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 0 56px; align-items: start; }
     .jump { position: sticky; top: 20px; margin-left: -12px; }
     .jump b { display: block; margin: 20px 12px 3px; font-size: 13px; font-weight: 400; color: var(--ink-3); }
     .jump div:first-child b { margin-top: 0; }
     .jump a { display: block; }
-    section { scroll-margin-top: 0; }
-    #shopsBody .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
-    #shopsBody .spot { gap: 0 14px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
   }
   @media (max-width: 999px) {
     .desk { margin-top: 14px; }
@@ -91,18 +150,33 @@
     section { scroll-margin-top: 36px; }
   }
   @media (max-width: 760px) {
-    section > h2 { font-size: 27px; }
-    .headline { font-size: 21px; padding: 13px 17px 14px; }
+    section > h2 { font-size: 22px; }
+    section > .say { font-size: 16px; }
+    .so { padding: 14px 17px 17px; }
+    .screens { gap: 0 14px; }
+    .screen .glass { padding: 8px 8px 11px; font-size: 12px; }
+    .screen .ask { padding: 4px 9px; }
+    .screen .tabs { gap: 8px; margin-inline: 2px; }
+    .screen .blk { padding: 5px 8px; }
+    .screen h3 { font-size: 17px; }
+    .screen dd { font-size: 14px; }
+    .seat { grid-template-columns: minmax(0, 1fr); }
+    .seat .q { display: flex; flex-wrap: wrap; gap: 0 9px; align-items: baseline; }
+    .seat li { grid-template-columns: 30px minmax(0, 1fr); }
+    .seat li a { white-space: normal; }
+    .seat li .bit { grid-column: 2; line-height: 1.4; }
+    .strip { gap: 6px; }
+    .strip div { font-size: 13px; padding-inline: 3px; }
+    .strip .mark { width: 42px; height: 42px; }
+    .blog { grid-template-columns: minmax(0, 1fr); }
+    .share { max-width: 260px; }
     .spot { grid-template-columns: 52px minmax(0, 1fr); gap: 0 14px; }
-    .spot .seal, .spot .seal .mark { width: 52px; height: 46px; }
-    .spot .seal .ring { width: 60px; height: 58px; left: -4px; top: -6px; }
     .spot .pick { grid-column: 2; justify-self: start; margin-top: 9px; }
-    .write div { grid-template-columns: minmax(0, 1fr); }
-    .write span { grid-column: 1; }
     .find input { max-width: none; flex-basis: 100%; }
+    .src div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
-<script src="assets/radar.js?v=20261225"></script>
+<script src="assets/radar.js?v=20261226"></script>
 </head>
 <body>
 <div class="band">
@@ -111,7 +185,6 @@
     <a class="brand" href="index.html">서울 신상 레이더</a>
     <nav class="rooms" aria-label="메뉴">
       <a href="index.html">신상 찾기</a>
-      <a href="index.html#picks">가볼 곳<span class="n" data-picks hidden></span></a>
       <a href="write.html">글쓰기</a>
       <a href="ranks.html">순위</a>
       <a href="analysis.html" aria-current="page">분석</a>
@@ -119,7 +192,7 @@
   </div>
   <div class="stage" id="stage"><div class="say"><div>
     <h1 class="title">분석</h1>
-    <p class="period" id="period">불러오는 중…</p>
+    <p class="period">다음에 무엇을 쓰고 어디에 갈지, 잘 뜨는 글은 무엇이 다른지 모아 뒀어요.</p>
   </div></div></div>
 </header>
 <div class="cloth"><svg id="weave" aria-hidden="true" focusable="false"></svg></div>
@@ -129,78 +202,109 @@
 <div class="wrap">
   <div class="desk">
     <nav class="jump" id="jump" aria-label="이 쪽 안에서 옮겨 가기">
-      <div><b>갈 곳 고르기</b>
-        <a href="#weekly">이번 주 할 일</a><a href="#hotmenu">찾아갈 메뉴</a><a href="#shops">신상 가게</a></div>
+      <div><b>다음에 쓸 글</b>
+        <a href="#plan" id="planLink">다음 달 글감</a><a href="#menu">찾아갈 메뉴</a><a href="#shops">신상 가게</a></div>
       <div><b>잘 뜨는 글</b>
-        <a href="#anatomy">후기 칸 해부</a><a href="#notes">한눈에</a><a href="#topics">주제 지도</a><a href="#thumbs">사진 줄</a></div>
+        <a href="#where">통합검색과 블로그 탭</a><a href="#board">1~3위 글</a><a href="#photos">사진</a><a href="#blogs">참고할 블로그</a></div>
+      <div><b>해외여행</b>
+        <a href="#travel">여행 글</a></div>
       <div><b>참고</b>
-        <a href="#trend">신상 글 말</a><a href="#mate">메이트 글</a><a href="#credit">크레딧</a></div>
+        <a href="#mate">메이트 글과 내 글</a><a href="#notes">12월 초 결론</a><a href="#sources">자료 출처</a><a href="#credit">크레딧</a></div>
     </nav>
 
     <main>
-    <section id="weekly">
-      <h2>이번 주 할 일</h2>
-      <div class="sub" id="weeklySub">매주 월요일 아침, 아래 자료를 읽고 이번 주에 갈 곳과 쓸 글을 골라요.</div>
-      <div id="weeklyBody"><p class="empty">불러오는 중…</p></div>
+    <section id="plan" hidden>
+      <h2 id="planName">다음 달 글감</h2>
+      <p class="say" id="planSay"></p>
+      <p class="sub" id="planSub"></p>
+      <div id="planBody"></div>
     </section>
 
-    <section id="hotmenu">
+    <section id="menu" hidden>
       <h2>찾아갈 메뉴</h2>
-      <div class="sub" id="hotmenuSub">요즘 찾는 사람이 많거나 느는 메뉴 중, 작은 블로그도 통합검색에 들어갈 틈이 있는 것. 매주 월요일 아침에 새로 재요.</div>
-      <div id="hotmenuBody"><p class="empty">불러오는 중…</p></div>
+      <p class="say" id="menuSay"></p>
+      <p class="sub" id="menuSub"></p>
+      <div id="menuBody"></div>
     </section>
 
-    <section id="shops">
-      <h2>신상 가게 카드</h2>
-      <div class="sub" id="shopsSub">새로 문 연 서울 가게. 신상 글을 읽고 가게마다 메뉴·가격·오픈일을 모았어요. 매일 아침 늘어요.</div>
-      <div id="shopsBody"><p class="empty">불러오는 중…</p></div>
+    <section id="shops" hidden>
+      <h2>신상 가게</h2>
+      <p class="say">새로 열었고, 사람들이 이름으로 찾기 시작한 가게예요.</p>
+      <p class="sub" id="shopsSub"></p>
+      <div id="shopsBody"></div>
     </section>
 
-    <section id="anatomy">
-      <h2>후기 칸 해부</h2>
-      <div class="sub" id="anatomySub">같은 검색어에서 통합검색 후기 칸에 든 글과 못 든 글은 무엇이 다를까요? 매일 밤 쌓여요.</div>
-      <div id="anatomyBody"><p class="empty">불러오는 중…</p></div>
+    <section id="where" hidden>
+      <h2>통합검색과 블로그 탭</h2>
+      <p class="say">둘 다 새 글만 띄워요. 통합검색은 그중에서 큰 블로그를 앞세우고, 블로그 탭은 크기를 안 봐요.</p>
+      <p class="sub" id="whereSub"></p>
+      <div id="whereBody"></div>
     </section>
 
-    <section id="notes">
-      <h2>한눈에: 무엇을 쓰면 좋을까</h2>
-      <div class="sub">아래 자료를 읽고 정리한 결론</div>
-      <div class="md" id="notesBody"><p class="empty">불러오는 중…</p></div>
+    <section id="board" hidden>
+      <h2>1~3위에 뜬 글</h2>
+      <p class="say">쓰려는 검색어를 골라, 지금 위에 있는 글을 바로 읽어 보세요.</p>
+      <p class="sub" id="boardSub"></p>
+      <div id="boardBody"></div>
     </section>
 
-    <section id="topics">
-      <h2>주제 지도</h2>
-      <div class="sub" id="topicsSub">잘 나오는 블로그는 무엇을 쓰고, 그 글이 통합검색에 실제로 뜨나</div>
-      <div id="topicsBody"><p class="empty">불러오는 중…</p></div>
+    <section id="photos" hidden>
+      <h2>사진</h2>
+      <p class="say">1~3위 글은 먹을 것 사진을 맨 앞에 두고, 내 글은 가게 안 사진이 많아요.</p>
+      <p class="sub" id="photosSub"></p>
+      <div id="photosBody"></div>
     </section>
 
-    <section id="thumbs">
-      <h2>사진 줄</h2>
-      <div class="sub" id="thumbsSub">통합검색 위쪽 글·메이트·내 글의 대표 사진과 앞쪽 사진 4장</div>
-      <div id="thumbsBody"><p class="empty">불러오는 중…</p></div>
+    <section id="blogs" hidden>
+      <h2>참고할 블로그</h2>
+      <p class="say" id="blogsSay"></p>
+      <p class="sub" id="blogsSub"></p>
+      <div id="blogsBody" class="blogs"></div>
     </section>
 
-    <section id="trend">
-      <h2>신상 글에 많이 나온 말</h2>
-      <div class="sub" id="trendSub">밤마다 모으는 신상 글 제목과 요약에서 뽑은 말이에요. 남들도 많이 쓰는 말이에요.</div>
-      <div id="trendBody"><p class="empty">불러오는 중…</p></div>
+    <section id="travel" hidden>
+      <h2>해외여행 글</h2>
+      <p class="say" id="travelSay"></p>
+      <p class="sub" id="travelSub"></p>
+      <div id="travelBody"></div>
     </section>
 
-    <section id="mate">
-      <h2>메이트 글 분석</h2>
-      <div class="sub">메이트 글과 내 글의 생김새·제목 비교</div>
-      <div class="md" id="mateBody"><p class="empty">불러오는 중…</p></div>
+    <section id="mate" hidden>
+      <h2>메이트 글과 내 글</h2>
+      <p class="say">가격, 영업시간, 주차는 내 글이 더 꼼꼼해요. 빠진 건 웨이팅과 예약 한 줄이에요.</p>
+      <p class="sub" id="mateSub"></p>
+      <div id="mateBody"></div>
     </section>
 
-    <section id="credit">
-      <h2>크레딧 쓴 돈(어림)</h2>
-      <div class="sub">쓴 양으로 계산한 어림값. 12/31에 만료되고, 12/28 뒤로는 쓰지 않아요.</div>
-      <div id="creditBody"><p class="empty">불러오는 중…</p></div>
+    <section id="notes" hidden>
+      <h2>12월 초 결론</h2>
+      <p class="sub">12월 3일과 6일에 정리한 글이에요. 그때 쓰던 말로는 통합검색의 블로그 글 묶음을 ‘후기 칸’이라고 불렀어요.</p>
+      <details class="fold"><summary>펼쳐 보기</summary><div class="md" id="notesBody"></div></details>
+    </section>
+
+    <section id="sources">
+      <h2>자료 출처</h2>
+      <p class="say">크레딧이 드는 건 AI가 글과 사진을 읽을 때뿐이에요. 나머지는 모두 무료예요.</p>
+      <div class="src">
+        <div><b>한 달 검색 수</b><span>네이버 검색광고 ‘키워드 도구’ API</span><span>매주 월요일, 무료</span></div>
+        <div><b>달마다 오르내림, 나이와 성별</b><span>네이버 ‘검색어트렌드(데이터랩)’ API</span><span>매일 밤과 월요일, 무료</span></div>
+        <div><b>쌓인 블로그 글 수</b><span>네이버 블로그 검색 API</span><span>매일 밤, 무료</span></div>
+        <div><b>통합검색과 블로그 탭 순위</b><span>API가 없어서, 로그인하지 않은 네이버 검색 화면을 열어 읽어요</span><span>매일 밤, 무료</span></div>
+        <div><b>블로그 방문자 수와 요즘 글</b><span>블로그가 공개한 방문자 수와 RSS</span><span>매주 월요일, 무료</span></div>
+        <div><b>메뉴와 가격, 사진 종류, 글의 짜임</b><span>하이퍼클로바X(네이버 클라우드의 AI)가 글을 읽고 적어요</span><span>12월 28일까지, 크레딧</span></div>
+      </div>
+      <p class="note" style="margin-top:12px">글 하나하나의 조회수는 네이버가 공개하지 않아요. 그래서 조회수 대신 검색 순위와 블로그 방문자 수를 봐요.</p>
+    </section>
+
+    <section id="credit" hidden>
+      <h2>크레딧</h2>
+      <p class="say">20만 원 중 17만 원까지만 쓰고 멈춰요. 돈이 나가는 일은 없어요.</p>
+      <div id="creditBody"></div>
     </section>
     </main>
   </div>
 
-  <footer><p>결과 파일은 GitHub의 analysis 폴더에서 바로 읽어요. 분석을 새로 돌리면 몇 분 안에 여기에 나와요.</p></footer>
+  <footer><p>결과 파일은 GitHub의 analysis 폴더에서 바로 읽어요. 조사를 새로 돌리면 몇 분 안에 여기에 나와요.</p></footer>
 </div>
 
 <script>
@@ -208,7 +312,6 @@
    사이트에 딸린 사본은 늦을 수 있다. 그래서 저장소 원본을 먼저 읽고, 안 되면 사이트 사본을 읽는다. */
 const RAW = "https://raw.githubusercontent.com/w37389952/mj_github_v1/main/";
 const $ = id => document.getElementById(id);
-
 async function load(path, kind = "json") {
   for (const base of [RAW, ""]) {
     try {
@@ -220,20 +323,247 @@ async function load(path, kind = "json") {
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const pct = v => (v === null || v === undefined ? "—" : `${v}%`);
-const day = iso => (iso ? iso.slice(0, 10) : "");
-const on = iso => (iso ? new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }) : "");
+const day = iso => (iso ? new Date(iso).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric" }) : "");
+const md2 = iso => { const [, m, d] = iso.split("-"); return `${+m}/${+d}`; };
+const num = n => (n >= 100000 ? `${Math.round(n / 10000)}만` : n >= 10000 ? `${(n / 10000).toFixed(1).replace(/\.0$/, "")}만` : Math.round(n).toLocaleString("ko-KR"));
+const out = (href, text, cls = "") => `<a href="${esc(href)}" target="_blank" rel="noopener"${cls && ` class="${cls}"`}>${esc(text)}</a>`;
+const onNaver = q => `https://search.naver.com/search.naver?query=${encodeURIComponent(q)}`;
+const onBlog = key => `https://blog.naver.com/${key}`;
+const small = 1000;                                        // 하루 방문자가 이보다 적으면 작은 블로그
+const flat = s => String(s || "").replace(/\s/g, "").toLowerCase();
 
-/* 아주 작은 마크다운 읽개: 제목, 목록, 표, 굵게, 코드. */
-function md(text) {
-  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
-  const lines = text.replace(/\r/g, "").split("\n");
-  let html = "", list = null, table = null;
-  const close = () => {
-    if (list) { html += `</${list}>`; list = null; }
-    if (table) { html += "</tbody></table></div>"; table = null; }
+/** 폭에 맞춰 다시 그린다. 화면이 좁아도 글씨 크기는 그대로다. */
+function fig(el, draw, after) {
+  let last = 0;
+  const go = () => {
+    const w = Math.round(el.clientWidth);
+    if (!w || w === last) return;
+    last = w;
+    el.innerHTML = draw(w);
+    if (after) after(el);
   };
-  for (const raw of lines) {
+  go();
+  new ResizeObserver(go).observe(el);
+}
+/** 하나만 켜지는 단추 줄 */
+function chips(box, names, now, pick) {
+  names.forEach(([key, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.setAttribute("aria-pressed", String(key === now));
+    b.addEventListener("click", () => {
+      box.querySelectorAll(".chip").forEach(x => x.parentElement === b.parentElement && x.dataset.set === b.dataset.set && x.setAttribute("aria-pressed", String(x === b)));
+      pick(key);
+    });
+    b.dataset.set = names.set || "";
+    box.append(b);
+  });
+}
+/** 앞쪽 몇 개만 보여 주고 '더 보기'로 이어 붙인다. */
+function list(box, rows, step, draw, bind) {
+  box.innerHTML = '<div class="rows"></div><div class="more"><button type="button" class="btn ghost">더 보기</button><span></span></div>';
+  const [here, more] = box.children;
+  let n = 0;
+  const grow = by => {
+    const part = rows.slice(n, n + by), from = here.children.length;
+    here.insertAdjacentHTML("beforeend", part.map(draw).join(""));
+    if (bind) part.forEach((r, i) => bind(here.children[from + i], r));
+    n += part.length;
+    more.hidden = n >= rows.length;
+    more.lastChild.textContent = `${rows.length.toLocaleString("ko-KR")}개 중 ${n.toLocaleString("ko-KR")}개`;
+  };
+  more.firstChild.addEventListener("click", () => grow(step * 2));
+  grow(step);
+}
+const bars = (rows, max, name) => `<div class="bars"${name ? ` style="--name:${name}"` : ""}>` + rows.map(([k, v, text]) =>
+  `<div><span>${esc(k)}</span><i style="width:${Math.max(1, v / max * 100)}%"></i><b>${esc(text ?? v + "%")}</b></div>`).join("") + "</div>";
+const so = (...rows) => `<div class="so"><h3>그래서</h3><ul>` + rows.filter(Boolean).map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join("") + "</ul></div>";
+
+/* ── 통합검색과 블로그 탭 ────────────────────────────────── */
+/* 뜬 글의 나이가 뚝 끊기는 날. 2026-12-26에 날마다 따로 재도 스무 편 중 열아홉이 통합검색은 25~27일,
+   블로그 탭은 15일 안이었다. 날짜가 아니라 글 나이로 끊긴다. */
+const LIVES = { all: 26, tab: 15 };
+
+function ages(hist, cut, name) {
+  return w => {
+    const n = 46, gap = w / n, h = 118, foot = 20, head = 26, max = Math.max(...hist.slice(0, n)), x = (cut + 1) * gap;
+    const near = x > w * .62;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}에 뜬 글은 대부분 올린 지 ${cut}일 안쪽이에요">`
+      + hist.slice(0, n).map((v, i) => { const t = Math.max(1, v / max * (h - foot - head)); return `<rect class="${i > cut ? "pale" : "sky"}" x="${(i * gap + .7).toFixed(1)}" y="${(h - foot - t).toFixed(1)}" width="${(gap - 1.4).toFixed(1)}" height="${t.toFixed(1)}" rx="1.5"/>`; }).join("")
+      + `<line class="grid" x1="0" x2="${w}" y1="${h - foot}" y2="${h - foot}"/><line class="cut" x1="${x}" x2="${x}" y1="${head - 14}" y2="${h - foot}"/>`
+      + `<text class="cutlabel" x="${x + (near ? -8 : 8)}" y="${head - 4}" text-anchor="${near ? "end" : "start"}">${cut}일에서 끊겨요</text>`
+      + [0, 7, 14, 21, 28, 35, 42].map(d => `<text x="${(d + .5) * gap}" y="${h - 4}" text-anchor="${d ? "middle" : "start"}">${d ? d + "일" : "오늘"}</text>`).join("") + "</svg>";
+  };
+}
+const ageTip = (hist, total) => el => {
+  const svg = el.firstChild;
+  svg.addEventListener("pointermove", e => {
+    const b = svg.getBoundingClientRect(), i = Math.max(0, Math.min(45, Math.floor((e.clientX - b.left) / b.width * 46)));
+    Radar.tipAt(b.left + (i + .5) / 46 * b.width, b.top + 8, [i ? `올린 지 ${i}일` : "오늘 올린 글", `${hist[i].toLocaleString("ko-KR")}편, 뜬 글의 ${(hist[i] / total * 100).toFixed(1)}%`], b.bottom);
+  });
+  svg.addEventListener("pointerleave", () => Radar.tipAt());
+};
+
+/** 자리마다 블로그가 얼마나 큰가. 통합검색은 먹선, 블로그 탭은 점선. */
+function sizes(all, tab) {
+  return w => {
+    const h = 218, left = 8, right = 14, top = 34, foot = 24, n = 7, max = Math.max(...all.map(r => r.visitors)) * 1.04;
+    const X = i => left + 14 + i * (w - left - right - 28) / (n - 1), Y = v => h - foot - v / max * (h - foot - top);
+    const path = rows => rows.map((r, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(r.visitors).toFixed(1)}`).join("");
+    const t = tab.slice(0, n), say = v => `${num(v)}명`;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="통합검색 1위 블로그는 하루 ${say(all[0].visitors)}, 7위는 ${say(all[6].visitors)}. 블로그 탭은 1위부터 7위까지 ${say(Math.min(...t.map(r => r.visitors)))}에서 ${say(Math.max(...t.map(r => r.visitors)))} 사이">`
+      + [500, 1000, 1500].map(v => `<line class="grid" x1="0" x2="${w}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${w}" y="${Y(v) - 4}" text-anchor="end">${v.toLocaleString()}명</text>`).join("")
+      + `<line class="grid" x1="0" x2="${w}" y1="${h - foot}" y2="${h - foot}"/>`
+      + `<path d="${path(all)}" fill="none" stroke="var(--sky)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<path d="${path(all)}" fill="none" stroke="var(--on-sky)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<path d="${path(t)}" fill="none" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`
+      + all.map((r, i) => `<circle cx="${X(i)}" cy="${Y(r.visitors)}" r="3" fill="var(--on-sky)"/><text x="${X(i)}" y="${h - 6}" text-anchor="middle">${i + 1}위</text>`).join("")
+      + `<text class="strong" x="${X(0) + 12}" y="${Y(all[0].visitors) + 1}">통합검색 1위 ${say(all[0].visitors)}</text>`
+      + `<text class="strong" x="${X(0) - 4}" y="${Y(t[0].visitors) - 12}">블로그 탭 ${say(t[0].visitors)}</text></svg>`;
+  };
+}
+
+function renderWhere(s) {
+  if (!s) return;
+  $("where").hidden = false;
+  $("whereSub").textContent = `검색어 ${s.queries}개에서 ${day(s.from)}부터 ${day(s.to)}까지 밤마다 모은 글 ${s.posts.toLocaleString("ko-KR")}편을 세었어요. 매주 다시 세요.`;
+  const r = s.ranks, t = s.tab, kinds = s.types.filter(x => x.type !== "그 밖").sort((a, b) => b.small - a.small);
+  const nice = { "동네 카페": "동네 + 카페", "동네 맛집": "동네 + 맛집", "동네 브런치": "동네 + 브런치", "동네 술집": "동네 + 술집", "동네 빵·디저트": "동네 + 빵·디저트", "메뉴": "메뉴 + 맛집", "신상": "신상카페" };
+  const help = s.effects.filter(e => e.effect >= 2 && e.effect > 2 * e.se), same = s.effects.filter(e => Math.abs(e.effect) < 2 * e.se && Math.abs(e.effect) < 3.2 && e.se < 2);
+  $("whereBody").innerHTML = `
+    <div class="screens">
+      <div class="screen"><div class="glass" aria-hidden="true"><div class="ask">연희동 카페</div><div class="tabs"><b>전체</b><span>블로그</span><span>카페</span><span>이미지</span></div>
+        <div class="blk">지도와 가게</div><div class="blk on tall">블로그 글 7편</div><div class="blk">그 밖의 칸</div></div>
+        <div><h3>통합검색</h3><p class="note">검색창에 그냥 쳤을 때 나오는 첫 화면</p>
+        <dl><dt>뜨는 글</dt><dd>올린 지 ${LIVES.all}일까지</dd><dt>블로그 크기</dt><dd>1위는 하루 ${num(r[0].visitors)}명, 7위는 ${num(r[6].visitors)}명</dd></dl></div></div>
+      <div class="screen"><div class="glass" aria-hidden="true"><div class="ask">연희동 카페</div><div class="tabs"><span>전체</span><b>블로그</b><span>카페</span><span>이미지</span></div>
+        <div class="blk on">1위 글</div><div class="blk on">2위 글</div><div class="blk on">3위 글</div></div>
+        <div><h3>블로그 탭</h3><p class="note">거기서 ‘블로그’를 눌렀을 때 나오는 화면</p>
+        <dl><dt>뜨는 글</dt><dd>올린 지 ${LIVES.tab}일까지</dd><dt>블로그 크기</dt><dd>1위도 7위도 하루 ${Math.round(t.ranks[0].visitors / 100) * 100}명 안팎</dd></dl></div></div>
+    </div>
+    <p class="note" style="margin-top:16px">줄 세우는 법이 서로 달라요. 통합검색에 뜬 글 넷 중 셋은 블로그 탭 위쪽에 없어요.</p>
+    <div class="pair">
+      <div class="fig"><h3>통합검색에 뜬 글의 나이</h3><div id="ageAll"></div></div>
+      <div class="fig"><h3>블로그 탭 위쪽 글의 나이</h3><div id="ageTab"></div></div>
+      <div class="fig"><h3>자리마다 블로그가 얼마나 큰가</h3><p class="note">하루 방문자의 가운데값</p><div id="sizeFig" style="margin-top:4px"></div></div>
+      <div class="fig"><h3>작은 블로그가 1~3위에 든 비율</h3><p class="note">통합검색 기준. 작은 블로그는 하루 방문자 1,000명 아래</p>${bars(kinds.map(k => [nice[k.type] || k.type, k.small]), 75, "118px")}</div>
+    </div>
+    ${so(["한 검색어로 한 번 1위를 했어도, 26일쯤 뒤엔 새 글이 필요해요.", `같은 검색어로 쓸 가게를 한 달에 한 곳씩 남겨 두면 자리가 이어져요. 어느 검색어가 급한지는 <a href="ranks.html#need">순위</a> 맨 위에 나와요.`],
+      ["들어가기 쉬운 쪽은 브런치, 술집, 메뉴 검색어예요.", "‘동네 + 맛집’은 1~3위 열 곳 중 일곱 곳이 큰 블로그라 가장 어려워요."],
+      ["글 쓰는 방식은 순위를 거의 안 갈라요.", `글 나이와 블로그 크기를 맞춰 견주면 ${help.slice(0, 2).map(e => `‘${esc(e.label)}’`).join("와 ")}만 조금 도움이 됐어요. ${same.filter(e => /영상|글자를|주차|여러 장|아쉬운/.test(e.label)).slice(0, 4).map(e => `‘${esc(e.label)}’`).join(", ")}는 있으나 없으나 같았어요.`])}`;
+  fig($("ageAll"), ages(s.ageHist, LIVES.all, "통합검색"), ageTip(s.ageHist, s.ageHist.reduce((a, b) => a + b)));
+  fig($("ageTab"), ages(t.ageHist, LIVES.tab, "블로그 탭"), ageTip(t.ageHist, t.posts));
+  fig($("sizeFig"), sizes(r, t.ranks));
+}
+
+/* ── 1~3위에 뜬 글 ───────────────────────────────────────── */
+function renderBoard(s, volume) {
+  if (!s) return;
+  $("board").hidden = false;
+  const last = s.board.map(b => b.d).sort().pop();
+  $("boardSub").textContent = `통합검색 기준이에요. 밤마다 돌아가며 재서 ${s.board.length}개 검색어의 가장 최근 순위를 담았어요(${day(last)}까지).`;
+  const kinds = ["카페", "맛집", "빵·디저트", "브런치", "술집", "메뉴", "신상"], kindOf = b => b.type.replace("동네 ", "");
+  const rows = s.board.map(b => ({ ...b, k: kindOf(b), v: volume[b.q] || 0 })).sort((a, b) => b.v - a.v || a.q.localeCompare(b.q, "ko"));
+  $("boardBody").innerHTML = `<div class="find" id="boardFind"><input type="search" id="boardQ" placeholder="동네나 메뉴" aria-label="검색어 찾기"></div><div class="seats" id="boardList"></div>`;
+  let kind = "카페";
+  const draw = () => {
+    const q = flat($("boardQ").value), hit = rows.filter(b => (q ? flat(b.q).includes(q) : b.k === kind));
+    if (!hit.length) { $("boardList").innerHTML = '<p class="empty">아직 재지 않은 검색어예요. 동네나 메뉴 하나만 넣어 보세요.</p>'; return; }
+    list($("boardList"), hit, 8, b => `<div class="seat"><div class="q">${out(onNaver(b.q), b.q)}${b.v ? `<div class="bit tnum">한 달 ${num(b.v)}번</div>` : ""}</div><ol>`
+      + b.top.map(([rank, key, title, age, v]) => `<li><span>${rank}위</span>${out(onBlog(key), title)}<span class="bit">${age == null ? "" : age ? `${age}일 전` : "오늘"}${v == null ? "" : `, 하루 ${num(v)}명`}</span></li>`).join("") + "</ol></div>");
+  };
+  chips($("boardFind"), kinds.map(k => [k, k]), kind, k => { kind = k; $("boardQ").value = ""; draw(); });
+  $("boardQ").addEventListener("input", draw);
+  draw();
+}
+
+/* ── 사진 ────────────────────────────────────────────────── */
+function renderPhotos(p) {
+  const top = p && p["통합검색 1~3위"], me = p && p["내 글"];
+  if (!top || !me) return;
+  $("photos").hidden = false;
+  $("photosSub").textContent = `12월 6일에 통합검색 1~3위 글 ${top.n}편과 내 글 ${me.n}편의 앞쪽 사진 네 장을 견줬어요.`;
+  const art = { "먹을 것": "cup", "가게 밖": "door", "가게 안": "seat" };
+  const strip = g => `<div class="strip">` + g.seats.map((s, i) => {
+    const [k, v] = Object.entries(s).sort((a, b) => b[1] - a[1])[0];
+    return `<div>${Radar.icon(art[k] || "lens")}<b>${esc(k)}</b><span class="bit">${v}%</span></div>`; }).join("") + "</div>";
+  $("photosBody").innerHTML = `
+    <div class="pair">
+      <div class="fig"><h3>1~3위 글의 앞쪽 네 장</h3><p class="note">자리마다 가장 흔한 사진</p>${strip(top)}</div>
+      <div class="fig"><h3>내 글의 앞쪽 네 장</h3><p class="note">자리마다 가장 흔한 사진</p>${strip(me)}</div>
+    </div>
+    ${so(["첫 사진은 대표 메뉴나 가게 외관으로 골라요.", `1~3위 글 셋 중 둘은 첫 사진이 먹을 것이었어요(${top.seats[0]["먹을 것"]}%, 내 글은 ${me.seats[0]["먹을 것"]}%). 외관으로 시작한 글도 통합검색에 조금 더 잘 떴어요.`],
+      ["앞 네 장 안에 먹을 것을 한 장은 넣어요.", `내 글은 절반(${me.noFood}%)이 앞 네 장에 먹을 것이 없었어요. 1~3위 글은 ${top.noFood}%예요.`],
+      ["사진에 글자를 얹거나 여러 장을 이어 붙이는 일은 안 해도 돼요.", `1~3위 글의 ${top.text}%가 글자를 얹었지만, 순위에는 차이가 없었어요.`])}`;
+}
+
+/* ── 참고할 블로그 ───────────────────────────────────────── */
+function renderBlogs(s) {
+  if (!s) return;
+  $("blogs").hidden = false;
+  const food = s.blogs.filter(b => b.near < 3).length;
+  $("blogsSay").textContent = "카페만 쓰는 블로그는 드물어요. 잘 뜨는 블로그는 대부분 맛집을 함께 써요.";
+  $("blogsSub").textContent = `통합검색 1~3위에 자주 든 블로그와 카페·맛집 메이트 ${s.blogs.length}곳. 최근 글 50편의 제목으로 무엇을 쓰는지 나눴어요(${day(s.generatedAt)} 기준).`;
+  $("blogsBody").innerHTML = `<div class="find" id="blogFind"></div>
+    <div class="legend"><span><i class="a1"></i>카페·빵</span><span><i class="a2"></i>맛집·술집</span><span><i class="a3"></i>그 밖</span></div><div id="blogList"></div>`;
+  const groups = [[1, "나와 가장 비슷한 블로그", "카페와 빵을 자주, 서울 위주로 써요."], [2, "먹고 마시는 글 위주", "절반 넘게 카페·맛집·술집 글이에요."], [3, "여러 가지를 쓰는 블로그", "생활 정보나 여행을 섞어 써요."]];
+  let sort = "tops", only = "";
+  const row = b => {
+    const [x, y] = [b.cafe, b.food - b.cafe], rest = 100 - b.food;
+    const tags = [b.groups.includes("내가 고른 메이트") && '<span class="pill me">내가 고른 메이트</span>', b.groups.includes("메이트") && '<span class="pill on">메이트</span>'].filter(Boolean).join("");
+    return `<div class="blog"><div><div class="nm">${out(onBlog(b.blog), b.name)}</div><div class="nums">하루 <b>${b.visitors == null ? "비공개" : num(b.visitors) + "명"}</b>${b.tops ? `, 1~3위에 든 검색어 <b>${b.tops}개</b>` : ""}</div>${tags}</div>`
+      + `<div><div class="share" role="img" aria-label="카페·빵 ${x}%, 맛집·술집 ${y}%, 그 밖 ${rest}%"><i class="a1" style="flex:${x}"></i><i class="a2" style="flex:${y}"></i><i class="a3" style="flex:${rest}"></i></div><div class="bit" style="margin-top:4px">카페·빵 ${x}%, 서울 ${b.seoul}%</div></div>`
+      + `<div class="tops">${b.posts.map(p => `<a href="${onBlog(p.key)}" target="_blank" rel="noopener" title="${esc(p.t)}">${esc(p.q)} ${p.r}위</a>`).join(" ") || '<span class="bit">1~3위에 든 글은 아직 못 봤어요.</span>'}</div></div>`;
+  };
+  const draw = () => {
+    const box = $("blogList");
+    box.innerHTML = "";
+    const pool = s.blogs.filter(b => !only || b.groups.includes(only) || (only === "메이트" && b.groups.includes("내가 고른 메이트")));
+    const by = sort === "tops" ? (a, b) => b.tops - a.tops || (b.visitors || 0) - (a.visitors || 0) : (a, b) => (b.visitors || 0) - (a.visitors || 0);
+    groups.forEach(([k, name, about]) => {
+      const rows = pool.filter(b => b.near === k).sort(by);
+      if (!rows.length) return;
+      box.insertAdjacentHTML("beforeend", `<h3>${name}</h3><p class="note">${about}</p><div></div>`);
+      list(box.lastChild, rows, k === 1 ? 12 : 8, row);
+    });
+  };
+  const one = [["tops", "1~3위에 많이 든 순"], ["visitors", "방문자 많은 순"]], two = [["", "모두"], ["메이트", "메이트만"]];
+  one.set = "sort"; two.set = "only";
+  chips($("blogFind"), one, sort, k => { sort = k; draw(); });
+  $("blogFind").insertAdjacentHTML("beforeend", "<span class=\"gap\"></span>");
+  chips($("blogFind"), two, only, k => { only = k; draw(); });
+  draw();
+}
+
+/* ── 메이트 글과 내 글 ───────────────────────────────────── */
+function renderMate(m) {
+  if (!m || !m.info) return;
+  $("mate").hidden = false;
+  $("mateSub").textContent = `메이트 글 ${m.read}편을 모두 읽고, 그중 카페·맛집 글 ${m.food}편을 내 글 ${m.mine}편과 견줬어요(12월 초).`;
+  const rows = [...m.info].sort((a, b) => (a[2] - a[1]) - (b[2] - b[1]));
+  $("mateBody").innerHTML = `
+    <div class="pair">
+      <div class="fig"><h3>글에 적은 정보</h3><div class="legend"><span><i style="background:var(--sky);border-radius:50%"></i>메이트</span><span><i style="background:var(--ok);border-radius:50%"></i>내 글</span></div><div id="mateFig" style="margin-top:8px"></div></div>
+      <div class="fig"><h3>메이트 글이 답하는 질문</h3><p class="note">글마다 AI가 뽑은 질문 3~5개를 묶었어요.</p>${bars(m.asked.map(([k, v]) => [k, v]), 100, "112px")}</div>
+    </div>
+    ${so(["웨이팅과 예약을 한 줄씩 적어요.", "메이트 글은 넷 중 하나가 적는데 내 글엔 거의 없어요. ‘평일 3시엔 바로 앉았어요’, ‘예약은 안 받아요’ 한 줄이면 돼요."],
+      ["제목의 ㅣ는 넣어도 빼도 같아요.", "메이트는 거의 안 쓰고, 1~3위 글도 열에 한둘만 써요. 그 자리에 대표 메뉴를 하나 더 적는 편이 나아요."],
+      ["제목 앞쪽엔 동네와 업종, 그다음에 가게 이름과 메뉴를 둬요.", "사람들이 가장 많이 묻는 건 ‘어디 갈까’라서, 그 말이 제목 앞에 있어야 걸려요."])}`;
+  fig($("mateFig"), w => {
+    const lh = 27, name = 62, right = 8, X = v => name + 8 + v / 100 * (w - name - 8 - right), h = rows.length * lh + 20;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${rows.map(([k, a, b]) => `${k} 메이트 ${a}%, 내 글 ${b}%`).join(". ")}">`
+      + [0, 50, 100].map(v => `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h - 18}"/><text x="${X(v)}" y="${h - 3}" text-anchor="${v === 100 ? "end" : "middle"}">${v}%</text>`).join("")
+      + rows.map(([k, a, b], i) => { const y = i * lh + 14; return `<text class="strong" x="0" y="${y + 4}">${k}</text><line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="4"/>`
+        + `<circle cx="${X(a)}" cy="${y}" r="6" fill="var(--sky)"/><circle cx="${X(b)}" cy="${y}" r="6" fill="var(--ok)" stroke="var(--paper)" stroke-width="1.5"/><rect x="0" y="${y - 13}" width="${w}" height="${lh}" fill="transparent" data-t="${k}|메이트 ${a}%|내 글 ${b}%"/>`; }).join("") + "</svg>";
+  }, el => el.querySelectorAll("[data-t]").forEach(x => Radar.tip(x, x.dataset.t.split("|"))));
+}
+
+/* 아주 작은 마크다운 읽개: 제목, 목록, 표, 굵게 */
+function md(text) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "$1");
+  let html = "", open = "", table = false;
+  const close = () => { if (open) html += `</${open}>`; if (table) html += "</tbody></table></div>"; open = ""; table = false; };
+  for (const raw of text.replace(/\r/g, "").split("\n")) {
     const line = raw.trimEnd();
     let m;
     if (/^\s*\|/.test(line)) {
@@ -244,401 +574,13 @@ function md(text) {
       continue;
     }
     if (table) close();
-    if ((m = line.match(/^(#{1,3})\s+(.*)/))) { close(); html += `<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`; continue; }
-    if ((m = line.match(/^\s*[-*]\s+(.*)/))) { if (list !== "ul") { close(); html += "<ul>"; list = "ul"; } html += `<li>${inline(m[1])}</li>`; continue; }
-    if ((m = line.match(/^\s*\d+\.\s+(.*)/))) { if (list !== "ol") { close(); html += "<ol>"; list = "ol"; } html += `<li>${inline(m[1])}</li>`; continue; }
-    if (!line.trim()) { close(); continue; }
+    if ((m = line.match(/^(#{1,3})\s+(.*)/))) { close(); const n = Math.min(3, m[1].length + 1); html += `<h${n}>${inline(m[2])}</h${n}>`; continue; }
+    if ((m = line.match(/^\s*(?:([-*])|\d+\.)\s+(.*)/))) { const tag = m[1] ? "ul" : "ol"; if (open !== tag) { close(); html += `<${tag}>`; open = tag; } html += `<li>${inline(m[2])}</li>`; continue; }
     close();
-    html += `<p>${inline(line)}</p>`;
+    if (line.trim()) html += `<p>${inline(line)}</p>`;
   }
   close();
   return html;
-}
-
-function bar(v, max, mine = false) {
-  if (!v || !max) return "";
-  const w = Math.max(2, Math.round(v / max * 70));
-  return `<span class="bar${mine ? " mine" : ""}" style="width:${w}px"></span>`;
-}
-
-/* 표 읽는 법. 처음 볼 때만 필요한 말이라 접어 둔다. */
-const how = (...lines) => `<details class="how"><summary>표 읽는 법</summary>${lines.map(x => `<p>${x}</p>`).join("")}</details>`;
-
-/* ── 주제 지도 ───────────────────────────────────────────── */
-function topicTable(rows, mineRows, head) {
-  if (!rows || !rows.length) return "";
-  const mine = Object.fromEntries((mineRows || []).map(r => [r.value, r]));
-  const maxShare = Math.max(...rows.map(r => r.share || 0), ...(mineRows || []).map(r => r.share || 0));
-  let h = `<div class="scroll"><table><thead><tr><th>${esc(head)}</th><th class="num">메이트 비중</th>`
-    + `<th class="num">넓은 검색에 보임</th><th class="num">넓은 검색 1~3위·AI 인용</th><th class="num">AI 브리핑 뜨는 화면</th>`
-    + `<th class="num">관심도</th><th class="num">내 글 비중</th><th class="num">내 글 보임</th></tr></thead><tbody>`;
-  for (const r of rows) {
-    const m = mine[r.value] || {};
-    h += `<tr><td>${esc(r.value)}</td><td class="num">${bar(r.share, maxShare)}${pct(r.share)} <span class="hint">(${r.posts})</span></td>`
-      + `<td class="num">${pct(r.broadShownPct)}</td><td class="num">${pct(r.broadTop3Pct)}</td><td class="num">${pct(r.aiPagePct)}</td>`
-      + `<td class="num">${r.demandMedian ?? "—"}</td><td class="num">${bar(m.share, maxShare, true)}${pct(m.share)}</td>`
-      + `<td class="num">${pct(m.broadShownPct)}</td></tr>`;
-  }
-  return h + "</tbody></table></div>";
-}
-
-function renderTopics(s) {
-  if (!s) {
-    $("topicsBody").innerHTML = '<p class="empty">아직 안 돌렸어요. Actions의 ‘주제 지도’를 Run workflow 하면 2시간쯤 뒤에 여기에 나와요.</p>';
-    return;
-  }
-  const base = s.base || "mate";
-  const names = s.groupNames || {};
-  const B = s[base] || s.mate || {};
-  $("topicsSub").textContent = `잘 나오는 블로그가 무엇을 쓰고, 그 글이 통합검색에 실제로 뜨는지 봤어요. ${names[base] || "메이트"} 글 ${s.counts[base] || s.counts.mate}편, 내 글 ${s.counts.mine}편(${on(s.generatedAt)} 기준).`;
-  let h = how(`‘넓은 검색’은 가게·상품 이름을 뺀 말(예: 목동 뷔페, 제주 아이랑 실내)로 통합검색을 열었을 때다. `
-    + `‘보임’은 블로그 후기 칸 10위 안·AI 브리핑·주제 묶음·인플루언서 칸 어딘가에 뜬 비율. 관심도는 성수동 카페를 100으로 놓은 값.`);
-  h += `<h3 class="t">주제</h3>` + topicTable(B["주제"], s.mine["주제"], "주제");
-  h += `<h3 class="t">글 종류</h3>` + topicTable(B["글꼴"], s.mine["글꼴"], "글 종류");
-  h += `<h3 class="t">누구랑</h3>` + topicTable(B["누구랑"], s.mine["누구랑"], "누구랑");
-  h += `<h3 class="t">지역</h3>` + topicTable(B["지역"], s.mine["지역"], "지역");
-  if (s.mateSub && s.mateSub.length) {
-    h += `<h3 class="t">자주 쓰는 세부 주제</h3><div class="scroll"><table><thead><tr><th>세부</th><th class="num">글</th>`
-      + `<th class="num">넓은 검색에 보임</th><th class="num">1~3위·AI</th><th class="num">관심도</th></tr></thead><tbody>`;
-    for (const r of s.mateSub) h += `<tr><td>${esc(r.value)}</td><td class="num">${r.posts}</td><td class="num">${pct(r.broadShownPct)}</td><td class="num">${pct(r.broadTop3Pct)}</td><td class="num">${r.demandMedian ?? "—"}</td></tr>`;
-    h += "</tbody></table></div>";
-  }
-  if (s.mateHits && s.mateHits.length) {
-    h += `<h3 class="t">메이트가 넓은 검색에서 1~3위·AI 인용을 차지한 말 (관심도 큰 차례)</h3><div class="scroll"><table><thead><tr>`
-      + `<th>넓은 검색어</th><th>이름 든 검색어</th><th>주제</th><th>글 종류</th><th>자리</th><th class="num">관심도</th></tr></thead><tbody>`;
-    for (const r of s.mateHits) {
-      const spot = Object.entries(r.seen || {}).map(([k, v]) => ({ review: `후기 ${v}위`, ai_briefing: "AI 인용", image: "사진 칸", intentblock: "주제 묶음", influencer: "인플루언서", fuq: "함께 찾는 질문" }[k] || k)).join(", ");
-      h += `<tr><td>${esc(r.query)}</td><td>${esc(r.narrow)}</td><td>${esc(r.topic)}</td><td>${esc(r.form || "")}</td><td>${esc(spot)}</td><td class="num">${r.demand ?? "—"}</td></tr>`;
-    }
-    h += "</tbody></table></div>";
-  }
-  if (s.blogs && s.blogs.length) {
-    h += `<h3 class="t">블로그별 분야</h3><div class="scroll"><table><thead><tr><th>블로그</th><th>무리</th><th>많이 쓰는 주제</th>`
-      + `<th>세부</th><th class="num">넓은 검색 보임</th><th class="num">하루 방문자</th></tr></thead><tbody>`;
-    for (const b of s.blogs) {
-      const tops = b.topics.map(t => `${t.topic} ${t.share}%`).join(", ");
-      h += `<tr><td>${esc(b.blog)}</td><td>${esc(names[b.group] || b.group)}</td><td class="tw">${esc(tops)}</td>`
-        + `<td class="tw">${esc((b.sub || []).join(", "))}</td><td class="num">${pct(b.broadShownPct)}</td><td class="num">${b.visitors ? b.visitors.toLocaleString() : "—"}</td></tr>`;
-    }
-    h += "</tbody></table></div>";
-  }
-  $("topicsBody").innerHTML = h;
-}
-
-/* ── 사진 줄 ─────────────────────────────────────────────── */
-function renderThumbs(s) {
-  if (!s || !s.groups || !Object.keys(s.groups).length) {
-    $("thumbsBody").innerHTML = '<p class="empty">아직 결과가 없어요.</p>';
-    return;
-  }
-  const groups = Object.entries(s.groups);
-  $("thumbsSub").textContent = `통합검색 위쪽 글과 메이트 글, 내 글의 앞쪽 사진을 견줬어요. 글 ${s.posts}편 중 ${s.labeled}편을 읽었어요(${on(s.generatedAt)} 기준).`;
-  let h = how("칸마다 그 무리 대표 사진(첫 장) 중 몇 %인지. ‘통합검색 위쪽’은 블로그 후기 칸(사진 줄이 붙는 카드) 1~3위 글이다.");
-  const strip = groups.filter(([, g]) => g["사진줄"] && g["사진줄"]["글수"]);
-  if (strip.length) {
-    const key = Object.keys(strip[0][1]["사진줄"]).find(k => k.startsWith("앞"));
-    h += `<h3 class="t">앞쪽 사진 4장 중 먹을 것 사진</h3><div class="scroll"><table><thead><tr><th>무리</th><th class="num">글</th>`
-      + `<th class="num">평균 몇 장</th><th class="num">한 장도 없는 글</th></tr></thead><tbody>`;
-    for (const [name, g] of strip) {
-      const st = g["사진줄"];
-      h += `<tr><td>${esc(name)}</td><td class="num">${st["글수"]}</td><td class="num">${st[key] ?? "—"}</td><td class="num">${st["먹을것0장인글"]}</td></tr>`;
-    }
-    h += "</tbody></table></div>";
-  }
-  for (const field of ["종류", "글자", "사람", "거리", "밝기", "계절감", "모음"]) {
-    const values = {};
-    groups.forEach(([, g]) => Object.entries(g[field] || {}).forEach(([v, n]) => { values[v] = (values[v] || 0) + n; }));
-    const order = Object.keys(values).sort((a, b) => values[b] - values[a]).slice(0, 8);
-    if (!order.length) continue;
-    h += `<h3 class="t">대표 사진 — ${esc(field)}</h3><div class="scroll"><table><thead><tr><th>무리</th><th class="num">사진</th>`
-      + order.map(v => `<th class="num">${esc(v)}</th>`).join("") + "</tr></thead><tbody>";
-    for (const [name, g] of groups) {
-      const n = g.n || 0;
-      h += `<tr><td>${esc(name)}</td><td class="num">${n}</td>` + order.map(v => {
-        const c = (g[field] || {})[v] || 0;
-        return `<td class="num">${n ? Math.round(c * 100 / n) + "%" : "—"}</td>`;
-      }).join("") + "</tr>";
-    }
-    h += "</tbody></table></div>";
-  }
-  $("thumbsBody").innerHTML = h;
-}
-
-/* ── 찾아갈 메뉴 ─────────────────────────────────────────── */
-function renderHotmenu(s) {
-  if (!s || !s.items || !s.items.length) {
-    $("hotmenuBody").innerHTML = '<p class="empty">아직 안 돌렸어요. Actions의 ‘찾아갈 메뉴’를 Run workflow 하면 30분쯤 뒤에 나와요. 그다음부터는 매주 월요일 아침에 저절로 새로 잽니다.</p>';
-    return;
-  }
-  $("hotmenuSub").textContent = `${on(s.generatedAt)}에 메뉴 ${s.candidates}개 중 ${s.searched}개를 통합검색으로 확인했어요. 작은 블로그도 들어갈 틈이 있는 메뉴부터 보여요.`;
-  const times = (v, label) => (v && v >= 1.2 ? `${label} ${v >= 10 ? Math.round(v) : v.toFixed(1)}배` : "");
-  const flow = r => [times(r.week, "지난주"), times(r.trend, "석 달")].filter(Boolean).join(", ") || "그대로";
-  const roomCell = r => {
-    if (!r.room) return '<span class="room-mid">이번 주엔 못 봄</span>';
-    const cls = r.room === "틈 있음" ? "room-ok" : r.room === "큰 블로그 판" ? "room-big" : "room-mid";
-    const detail = r.known ? `<div class="hint">위 ${r.known}곳 중 작은 블로그 ${r.small}곳<br>가운데 방문자 ${r.median.toLocaleString()}명</div>` : "";
-    return `<span class="${cls}">${esc(r.room)}</span>${detail}`;
-  };
-  const cardShops = r => (window.SHOPCARDS || []).filter(c => (c.menus || []).some(m => m.name.replace(/\s/g, "").includes(r.menu.replace(/\s/g, "")))).slice(0, 3);
-  const shops = r => { const cs = cardShops(r); if (cs.length) return cs.map(c => {
-      const m = c.menus.find(m => m.name.replace(/\s/g, "").includes(r.menu.replace(/\s/g, "")));
-      return `<div><a href="${esc((c.posts[0] || {}).link)}" target="_blank" rel="noopener">${esc(c.name)}</a> <span class="hint">${esc(c.area || "")}${m && m.price && m.price !== "모름" ? ", " + esc(m.name) + " " + esc(m.price) : ""}</span></div>`; }).join("");
-    return (r.examples || []).map(e =>
-    `<div><a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.title.slice(0, 30))}</a> <span class="hint">${esc(e.date.slice(5).replace("-", "/"))}</span></div>`).join("")
-    + (r.posts > 3 ? `<div class="hint">최근 2주 신상 글 ${r.posts}편</div>` : ""); };
-  /* 2026-12-14: 검색광고 키워드 도구(실제 한 달 검색 수·연관 검색어)와 데이터랩 층별 흐름을 붙였다. */
-  const man = n => n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1)}만` : n.toLocaleString();
-  const real = r => {
-    const a = r.ad, q = r.adQuery;
-    if (!a && !q) return "";
-    const parts = [];
-    if (a) parts.push(`한 달 ${man(a.monthly)}회` + (a.mobileShare != null ? `, 모바일 ${Math.round(a.mobileShare * 100)}%` : ""));
-    if (q) parts.push(`‘${esc(r.query)}’ ${man(q.monthly)}회`);
-    /* 2026-12-16: '연남동머랭롤'·'머랭롤맛집'처럼 그 말을 품은 검색까지 더한 수. 그대로 친 것만 세면 적게 보인다. */
-    const w = r.wide;
-    if (w && w.variants) {
-      parts.push(`붙여 찾은 것까지 ${man(w.monthly)}회`);
-      if (w.local) parts.push(`그중 동네 붙여 ${man(w.local)}회`);
-    }
-    return `<div class="hint">${parts.join("<br>")}</div>`;
-  };
-  const who = r => {
-    const top = Object.entries(r.who || {}).filter(([, v]) => v >= 1.2).sort((a, b) => b[1] - a[1]).slice(0, 2);
-    return top.length ? `<div class="hint">많이 는 층: ${top.map(([k, v]) => `<br>${esc(k)} ${v.toFixed(1)}배`).join("")}</div>` : "";
-  };
-  const sat = r => {
-    const bits = [];
-    if (r.saturation != null) bits.push(`글 ÷ 검색 ${r.saturation}`);
-    else if (r.blogTotal != null) bits.push(`쌓인 글 ${man(r.blogTotal)}편`);
-    if (r.adQuery && r.adQuery.comp) bits.push(`광고 경쟁 ${esc(r.adQuery.comp)}`);
-    return bits.length ? `<div class="hint">${bits.join("<br>")}</div>` : "";
-  };
-  const list = xs => xs.slice(0, 3).map(x => `${esc(x.keyword)} ${man(x.monthly)}`).join("<br>");
-  const rel = r => {
-    const local = (r.wide && r.wide.localTop) || [];
-    const shown = new Set(local.slice(0, 3).map(x => x.keyword));
-    const other = (r.related || []).filter(x => !shown.has(x.keyword));
-    let out = "";
-    if (local.length) out += `<div class="hint">동네로 찾는 말<br>${list(local)}</div>`;
-    if (other.length) out += `<div class="hint">연관 검색어<br>${list(other)}</div>`;
-    return out;
-  };
-  /* 2026-12-24: 그 주에 관심도를 못 받은 메뉴(머랭롤 29만 회 등 14개)가 점수 0이 되어 표에서 사라졌다.
-     관심도가 비면 검색광고의 한 달 검색 수로 어림해(관심도 1 = 한 달 약 91회) 제자리에 끼운다.
-     우리 쪽 수집이 실패해 틈을 못 본 것이라 벌점 없이 '보통'(0.6)으로 친다. */
-  const monthlyOf = r => (r.ad && r.ad.monthly) || 0;
-  const guess = r => (r.demand == null && monthlyOf(r) ? monthlyOf(r) / 91 : r.demand || 0);
-  const scoreOf = r => (r.demand == null ? Math.sqrt(Math.min(guess(r), 1500)) * (r.rising ? 1.6 : 1)
-    * ({ "틈 있음": 1, "보통": 0.6, "모름": 0.4 }[r.room] || 0.6) * (1 + Math.min(r.posts || 0, 10) / 20) : r.score || 0);
-  const able = s.items.filter(r => r.room !== "큰 블로그 판" && (r.demand || r.posts));
-  const ranked = [...able].sort((a, b) => scoreOf(b) - scoreOf(a)).slice(0, 25);
-  /* 한 달 10만 회가 넘는 메뉴는 점수가 밀려도 빼지 않는다. */
-  const good = [...ranked, ...able.filter(r => !ranked.includes(r) && monthlyOf(r) >= 100000)];
-  const maxD = Math.max(...good.map(r => Math.min(guess(r), 1500)), 1);
-  let h = how(`‘찾는 사람’은 네이버에서 그 메뉴를 찾는 양이다(‘${esc(s.anchor)}’=100). ‘들어갈 틈’은 ‘메뉴 + 맛집’으로 통합검색을 열었을 때 블로그 후기 칸 위 7곳 중 하루 방문자 1천 명 아래 블로그가 몇 곳인지다. ‘신상 글’은 밤마다 모으는 신상 가게 블로그 글 중 그 메뉴가 나온 글이다(서울 가게, 제목에 메뉴가 나온 글). 위에 있을수록 쓰기 좋다.`,
-    `‘한 달 N회’는 네이버 검색광고 키워드 도구의 지난 30일 실제 검색 수다(PC+모바일). 그 말 그대로 친 것만 세므로, ‘연남동 머랭롤’·‘머랭롤 맛집’처럼 앞뒤에 붙여 찾은 것을 모두 더한 수를 ‘붙여 찾은 것까지’로 따로 적었다. ‘글 ÷ 검색’은 ‘메뉴 + 맛집’에 쌓인 블로그 글 수를 한 달 검색 수로 나눈 값으로, 작을수록 글에 견줘 찾는 사람이 많다(블로그 포화도). ‘많이 는 층’은 데이터랩을 나이·성별로 걸러 최근 4주가 그 앞 8주보다 몇 배인지다. 어느 층에서 오르는지는 알 수 있지만, 여성이 몇 %인지 같은 비중은 데이터랩이 알려 주지 않는다.`);
-  if (s.searchad && !s.searchad.searchad) h += `<p class="hint">실제 검색 수·연관 검색어는 검색광고 API 키를 넣으면 다음 월요일부터 나온다.</p>`;
-  else if (s.searchad && s.searchad.error) h += `<p class="hint">검색광고 키워드 도구를 못 불렀다: ${esc(s.searchad.error)}</p>`;
-  h += `<div class="scroll"><table><thead><tr><th>메뉴</th><th>찾는 사람</th><th>요즘</th><th>들어갈 틈</th><th>이 메뉴가 나온 신상 가게</th></tr></thead><tbody>`;
-  for (const r of good) {
-    h += `<tr><td><b>${esc(r.menu)}</b>${r.rising ? '<span class="rise">뜨는 중</span>' : ""}${rel(r)}</td>`
-      + `<td>${guess(r) ? bar(Math.min(guess(r), 1500), maxD) + (r.demand == null ? "약 " : "") + Math.round(guess(r)).toLocaleString() : "—"}${real(r)}</td>`
-      + `<td>${r.demand != null ? flow(r) : r.week ? times(r.week, "지난주") || "지난주와 비슷" : "—"}${who(r)}</td><td class="tw">${roomCell(r)}${sat(r)}</td>`
-      + `<td class="tw shops">${shops(r) || '<span class="hint">아직 없음</span>'}</td></tr>`;
-  }
-  h += "</tbody></table></div>";
-  const big = s.items.filter(r => r.room === "큰 블로그 판");
-  if (big.length) {
-    h += `<p class="hint" style="margin-top:10px">큰 블로그 판이라 피할 메뉴(후기 칸이 전부 하루 1천 명 넘는 블로그): `
-      + big.map(r => `${esc(r.menu)}(${r.median.toLocaleString()}명)`).join(", ") + "</p>";
-  }
-  $("hotmenuBody").innerHTML = h;
-}
-
-/* ── 뜨는 메뉴 ───────────────────────────────────────────── */
-function renderTrend(s) {
-  if (!s) { $("trendBody").innerHTML = '<p class="empty">아직 결과가 없어요.</p>'; return; }
-  $("trendSub").textContent = `신상 글 ${s.postsRead ?? s.posts}편의 제목과 요약에서 뽑은 말이에요. 남들도 많이 쓰는 말이에요(${on(s.generatedAt)} 기준).`;
-  const list = (rows, title) => {
-    if (!rows || !rows.length) return "";
-    const max = Math.max(...rows.map(r => r.posts));
-    let h = `<h3 class="t">${title}</h3><div class="scroll"><table><thead><tr><th>말</th><th class="num">나온 글</th>`
-      + `<th class="num">검색 관심도</th><th class="num">석 달 새</th></tr></thead><tbody>`;
-    for (const r of rows.slice(0, 25)) {
-      h += `<tr><td>${esc(r.word)}</td><td class="num">${bar(r.posts, max)}${r.posts}</td><td class="num">${r.demand ?? "—"}</td>`
-        + `<td class="num">${r.trend ? r.trend + "배" : "—"}</td></tr>`;
-    }
-    return h + "</tbody></table></div>";
-  };
-  $("trendBody").innerHTML = how("‘나온 글’은 신상 글 몇 편에 나왔는지. 검색 관심도·석 달 새는 밤 수집이 재는 말에만 있다.")
-    + list(s.menus, "메뉴") + list(s.concepts, "컨셉");
-}
-
-/* ── 가게 한 곳 ─────────────────────────────────────────────
-   분석이 읽어 낸 값이라 이름이나 동네가 여러 개로 오기도 하고, 날짜 칸에 '정보 없음'이 적혀 오기도 한다. */
-const one = v => String((Array.isArray(v) ? v[0] : v) ?? "").trim();
-const thisYear = new Date().getFullYear();
-function openedOn(v) {
-  const m = one(v).match(/(\d{4})-(\d\d)(?:-(\d\d))?/);
-  if (!m) return "";
-  return +m[1] === thisYear && m[3] ? `${+m[2]}월 ${+m[3]}일` : +m[1] === thisYear ? `${+m[2]}월` : `${m[1]}년 ${+m[2]}월`;
-}
-const menuLine = (menus, n = 9) => (menus || []).slice(0, n)
-  .map(m => esc(m.name) + (m.price && m.price !== "모름" ? " " + esc(m.price) : "")).join(", ");
-const spot = (c, lines) => {
-  const link = c.link, about = [one(c.kind), one(c.area), [one(c.open), openedOn(c.openDate)].filter(Boolean).join(" ")].filter(Boolean).join(", ");
-  return `<article class="spot"><div><div class="nm">${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">${esc(one(c.name))}</a>` : esc(one(c.name))}</div>`
-    + `<div class="lbl">${esc(about)}</div>${lines.filter(Boolean).join("")}</div><button type="button" class="pick"></button></article>`;
-};
-/* 주소가 없는 카드는 같은 동네 다른 카드들의 주소로 구를 짐작한다. 가볼 곳이 구별로 묶이기 때문이다. */
-let guOfArea = {};
-function learnAreas(list) {
-  const votes = {};
-  list.forEach(c => { const gu = Radar.guIn(one(c.address)), a = one(c.area); if (gu && a) (votes[a] = votes[a] || {})[gu] = (votes[a][gu] || 0) + 1; });
-  guOfArea = Object.fromEntries(Object.entries(votes).map(([a, v]) => [a, Object.keys(v).reduce((x, y) => (v[y] > v[x] ? y : x))]));
-}
-function toShop(c) {
-  const kind = one(c.kind), address = one(c.address), area = one(c.area), name = one(c.name);
-  return { name, address: address || area, district: Radar.guIn(address) || Radar.guIn(area) || guOfArea[area] || "", bizType: kind,
-    k: [/^(식당|기타)$/.test(kind) ? "" : kind, name, ...(c.menus || []).map(m => m.name)].map(Radar.kindIn).find(Boolean) || "bowl",
-    url: c.link || ((c.posts || [])[0] || {}).link || "" };
-}
-/** 가게 줄마다 그림과 '가볼 곳' 단추를 단다. */
-function bindSpots(box, shops) {
-  box.querySelectorAll(".spot").forEach((el, i) => {
-    const shop = toShop(shops[i]), seal = Radar.seal(shop);
-    el.prepend(seal);
-    el.showPick = Radar.pickable(shop, seal, el.querySelector(".pick"));
-  });
-}
-document.addEventListener("radar:picks", () => document.querySelectorAll(".spot").forEach(el => el.showPick && el.showPick()));
-
-/* ── 이번 주 할 일 ───────────────────────────────────────── */
-function renderWeekly(s) {
-  if (!s || !s.headline) {
-    $("weeklyBody").innerHTML = '<p class="empty">첫 정리는 월요일 아침에 나와요.</p>';
-    return;
-  }
-  $("weeklySub").textContent = `${on(s.week)}부터 한 주. 찾아갈 메뉴, 신상 가게, 후기 칸 해부를 읽고 골랐어요.`;
-  let h = `<div class="headline">${esc(s.headline)}</div>`;
-  if (s.go && s.go.length) h += `<h3 class="t">찾아갈 곳</h3><div class="spots">` + s.go.map(g => spot(g, [
-    menuLine(g.menus) && `<div class="mn">${menuLine(g.menus)}</div>`, g.why && `<div class="why">${esc(g.why)}</div>`])).join("") + "</div>";
-  const todo = (s.write || []).filter(w => w.query || w.title);
-  if (todo.length) h += `<h3 class="t">쓸 글</h3><div class="write">`
-    + todo.map(w => `<div><b>${esc(w.query)}</b><b>${esc(w.title || "제목은 글쓰기에서 골라요")}</b>${w.why ? `<span>${esc(w.why)}</span>` : ""}</div>`).join("") + "</div>";
-  if (s.how && s.how.length) {
-    h += `<h3 class="t">이렇게 쓰면 후기 칸에 들 가능성이 높아요</h3><ul class="plain">` + s.how.map(x => `<li>${esc(x)}</li>`).join("") + "</ul>";
-  }
-  $("weeklyBody").innerHTML = h;
-  if (s.go) bindSpots($("weeklyBody"), s.go);
-}
-
-/* ── 신상 가게 카드 ──────────────────────────────────────── */
-function renderShops(s) {
-  const list = (s && s.shops) || [];
-  window.SHOPCARDS = list;
-  learnAreas(list);
-  if (!list.length) {
-    $("shopsBody").innerHTML = '<p class="empty">첫 카드는 내일 아침에 나와요. 그다음부터 매일 아침 늘어요.</p>';
-    return;
-  }
-  $("shopsSub").textContent = `최근 30일 신상 글에서 찾은 서울 가게 ${list.length.toLocaleString()}곳. 매일 아침 늘어요(${on(s.generatedAt)} 기준).`;
-  const kinds = ["전체", "새로 연 곳", "카페", "빵·디저트", "식당", "술집", "가오픈"];
-  let h = `<div class="find"><input id="shopQ" type="search" placeholder="메뉴, 동네, 가게 이름" aria-label="메뉴, 동네, 가게 이름으로 찾기">`
-    + kinds.map((k, i) => `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${i === 0}">${esc(k)}</button>`).join("") + `</div>`
-    + `<div class="spots" id="shopCards"></div><div class="more"><button type="button" class="btn ghost" id="shopNext">더 보기</button><span id="shopMore"></span></div>`;
-  $("shopsBody").innerHTML = h;
-  const STEP = 24;
-  let kind = "전체", upTo = STEP;
-  const draw = () => {
-    const q = ($("shopQ").value || "").replace(/\s/g, "").toLowerCase();
-    const rows = list.filter(c => {
-      if (kind === "가오픈" ? c.open !== "가오픈" : kind === "새로 연 곳" ? !c.open || c.open === "오래된 가게" : kind !== "전체" && c.kind !== kind) return false;
-      if (!q) return true;
-      const hay = [c.name, c.area, c.kind, c.address, c.feature, ...(c.menus || []).map(m => m.name)].join(" ").replace(/\s/g, "").toLowerCase();
-      return hay.includes(q);
-    });
-    const seen = rows.slice(0, upTo);
-    $("shopCards").innerHTML = seen.map(c => {
-      const pills = [c.waiting === "있음" ? "웨이팅 있음" : "", c.reserve === "가능" ? "예약 가능" : "", c.parking === "가능" ? "주차 가능" : ""].filter(Boolean);
-      const menu = menuLine(c.menus, 4), hours = one(c.hours);
-      const posts = (c.posts || []).map((p, i) => `<a href="${esc(p.link)}" target="_blank" rel="noopener">글${i + 1}</a>`).join(" ");
-      return spot(c, [
-        menu && `<div class="mn">${menu}</div>`,
-        c.feature && `<div class="why">${esc(one(c.feature))}</div>`,
-        c.photoSpot && `<div class="hint">사진 찍을 곳: ${esc(one(c.photoSpot))}</div>`,
-        hours && hours !== "정보 없음" && `<div class="hint">${esc(hours)}</div>`,
-        `<div class="hint">${posts}${c.n > (c.posts || []).length ? ` 외 ${c.n - c.posts.length}편` : ""}</div>`,
-        pills.length && `<div>${pills.map(p => `<span class="pill">${p}</span>`).join("")}</div>`]);
-    }).join("") || '<p class="empty">맞는 가게가 없어요. 검색어를 줄이거나 ‘전체’를 눌러 보세요.</p>';
-    bindSpots($("shopCards"), seen);
-    $("shopNext").hidden = rows.length <= upTo;
-    $("shopMore").textContent = rows.length ? `${rows.length.toLocaleString()}곳 중 ${seen.length.toLocaleString()}곳` : "";
-  };
-  $("shopQ").addEventListener("input", () => { upTo = STEP; draw(); });
-  $("shopNext").addEventListener("click", () => { upTo += STEP; draw(); });
-  for (const b of document.querySelectorAll("#shopsBody .chip")) {
-    b.addEventListener("click", () => {
-      kind = b.dataset.k;
-      upTo = STEP;
-      for (const x of document.querySelectorAll("#shopsBody .chip")) x.setAttribute("aria-pressed", String(x === b));
-      draw();
-    });
-  }
-  draw();
-}
-
-/* ── 후기 칸 해부 ────────────────────────────────────────── */
-const UNIT = { visitors: "명", chars: "자", photos: "장", hashtags: "개", comments: "개", ageDays: "일", titleLen: "자",
-  bodyExact: "번", bodyCore: "번", infoCount: "가지", food4: "장" };
-function aval(r, v) {
-  if (v === null || v === undefined) return "—";
-  return r.kind === "pct" ? `${v}%` : `${Number(v).toLocaleString()}${UNIT[r.key] || ""}`;
-}
-function renderAnatomy(s) {
-  if (!s || !s.compared || !s.compared.in) {
-    $("anatomyBody").innerHTML = '<p class="empty">오늘 밤 처음 돌아요. 내일 아침에 첫 결과가 나오고, 매일 밤 쌓여요.</p>';
-    return;
-  }
-  const c = s.compared;
-  $("anatomySub").textContent = `검색어 ${s.keywords}개에서 후기 칸에 든 글 ${c.in.toLocaleString()}편과 못 든 글 ${c.out.toLocaleString()}편을 견줬어요. ${s.nights}일째 쌓는 중이에요(${on(s.generatedAt)} 기준).`;
-  let h = how("‘든 글’은 통합검색 블로그 후기 칸 위 7편, ‘못 든 글’은 같은 검색어 블로그 탭 1~30위 중 후기 칸에 없는 글이에요.",
-    "‘작은 블로그끼리’는 하루 방문자 1천 명 아래 블로그만 견준 값이라, 블로그 크기와 상관없이 글이 달라서 생기는 차이를 볼 수 있어요.",
-    "제목 속 검색어 칸은 견주는 기준이 아니에요. 못 든 글은 블로그 탭 상위 글이라 제목에 검색어가 거의 다 들어 있어요. 후기 칸에 든 글도 대부분 넣었으니, 검색어는 기본으로 넣고 차이는 다른 칸에서 찾아요.");
-  if (c.in < 100 || c.out < 100) h += `<p class="hint">아직 글이 적어요. 며칠 쌓이면 더 믿을 만해져요.</p>`;
-  const hl = (s.highlights || []).filter(r => !["titleKw", "titleFront", "bodyExact", "bodyCore"].includes(r.key));
-  if (hl.length) {
-    h += `<h3 class="t">차이가 큰 것</h3><ul class="plain">`;
-    for (const r of hl) {
-      const cls = r.gap > 0 ? "up" : "down";
-      const small = r.smallIn !== null && r.smallIn !== undefined && r.nSmallIn >= 25 && r.nSmallOut >= 25
-        ? ` <span class="hint">(작은 블로그끼리 ${aval(r, r.smallIn)} 대 ${aval(r, r.smallOut)})</span>` : "";
-      h += `<li><b>${esc(r.label)}</b> 든 글 <span class="${cls}">${aval(r, r.in)}</span>, 못 든 글 ${aval(r, r.out)}${small}</li>`;
-    }
-    h += "</ul>";
-  }
-  h += `<h3 class="t">항목별</h3><div class="scroll"><table><thead><tr><th>항목</th><th class="num">든 글</th><th class="num">못 든 글</th>`
-    + `<th class="num">작은 블로그끼리: 든 글</th><th class="num">못 든 글</th></tr></thead><tbody>`;
-  for (const r of s.features || []) {
-    const cls = Math.abs(r.gap || 0) >= 8 ? (r.gap > 0 ? "up" : "down") : "";
-    h += `<tr><td>${esc(r.label)}</td><td class="num ${cls}">${aval(r, r.in)}</td><td class="num">${aval(r, r.out)}</td>`
-      + `<td class="num">${aval(r, r.smallIn)}</td><td class="num">${aval(r, r.smallOut)}</td></tr>`;
-  }
-  h += "</tbody></table></div>";
-  const types = Object.entries(s.byType || {}).filter(([, t]) => t.nIn >= 20 && t.top && t.top.length);
-  if (types.length) {
-    h += `<h3 class="t">검색어 묶음별로 차이가 큰 것</h3><ul class="plain">`;
-    for (const [name, t] of types) {
-      h += `<li><b>${esc(name)}</b> <span class="hint">(든 글 ${t.nIn} · 못 든 글 ${t.nOut})</span> `
-        + t.top.slice(0, 4).map(r => `${esc(r.label)} ${aval(r, r.in)} 대 ${aval(r, r.out)}`).join(", ") + "</li>";
-    }
-    h += "</ul>";
-  }
-  if (s.firstPhoto && s.firstPhoto.length) {
-    h += `<h3 class="t">첫 사진 종류</h3><div class="scroll"><table><thead><tr><th>종류</th><th class="num">든 글</th><th class="num">못 든 글</th></tr></thead><tbody>`
-      + s.firstPhoto.map(r => `<tr><td>${esc(r.kind)}</td><td class="num">${r.in}%</td><td class="num">${r.out}%</td></tr>`).join("") + "</tbody></table></div>";
-  }
-  $("anatomyBody").innerHTML = h;
 }
 
 /* ── 크레딧 ──────────────────────────────────────────────── */
@@ -646,41 +588,84 @@ function renderCredit(logs) {
   const rows = [];
   let total = 0;
   for (const [name, log] of logs) {
-    if (!Array.isArray(log)) continue;
+    if (!Array.isArray(log) || !log.length) continue;
     // 메이트 분석 기록엔 wonGuess가 없어 토큰 수로 계산한다(입력 1천 토큰 1.25원, 출력 5원).
     const won = log.reduce((a, e) => a + (e.wonGuess ?? ((e.promptTokens || 0) * 1.25 + (e.completionTokens || 0) * 5) / 1000), 0);
     total += won;
-    rows.push([name, log.length, won, log.length ? day(log[log.length - 1].at) : ""]);
+    rows.push([name, won]);
   }
-  if (!rows.length) { $("creditBody").innerHTML = '<p class="empty">기록이 없어요.</p>'; return; }
-  let h = `<div class="cards"><div><div class="big">${Math.round(total).toLocaleString()}원</div><div class="lbl">지금까지 쓴 돈(어림)</div></div>`
-    + `<div><div class="big">${Math.round(200000 - total).toLocaleString()}원</div><div class="lbl">남은 크레딧(어림, 20만 원에서)</div></div></div>`
-    + `<p class="hint">매일 밤 남은 돈을 12/28까지 나눠 써요. 모두 합쳐 17만 원이 되면 멈춰서, 크레딧을 넘겨 돈이 나가는 일은 없어요.</p>`;
-  h += `<div class="scroll"><table><thead><tr><th>분석</th><th class="num">회차</th><th class="num">쓴 돈(어림)</th><th>마지막</th></tr></thead><tbody>`;
-  for (const [name, n, won, last] of rows) h += `<tr><td>${esc(name)}</td><td class="num">${n}</td><td class="num">${Math.round(won).toLocaleString()}원</td><td>${last}</td></tr>`;
-  $("creditBody").innerHTML = h + "</tbody></table></div>";
+  if (!rows.length) return;
+  $("credit").hidden = false;
+  rows.sort((a, b) => b[1] - a[1]);
+  $("creditBody").innerHTML = `<div class="cards"><div><div class="big">${Math.round(total).toLocaleString("ko-KR")}원</div><div class="bit">지금까지 쓴 돈(어림)</div></div>`
+    + `<div><div class="big">${Math.max(0, Math.round(170000 - total)).toLocaleString("ko-KR")}원</div><div class="bit">더 쓸 수 있는 돈. 12월 28일에 멈춰요</div></div></div>`
+    + bars(rows.map(([k, v]) => [k, v, `${Math.round(v).toLocaleString("ko-KR")}원`]), rows[0][1], "116px");
 }
 
+/* ── 다음 달 글감 ────────────────────────────────────────────
+   latest.json의 next·expect는 유행이 지난 말(두쫀쿠처럼)을 계절로 잘못 읽어 크게 부풀 때가 있다.
+   그래서 화면에는 지난 한 달에 실제로 검색한 수만 쓴다. */
+function renderPlan(plan) {
+  const seen = ((plan && plan.queries) || []).filter(r => r.n && r.known >= 2);
+  if (!seen.length) return;
+  const name = `${+plan.month.slice(5)}월 글감`;
+  $("plan").hidden = false;
+  $("planName").textContent = $("planLink").textContent = name;
+  $("planSay").textContent = "많이 찾으면서, 작은 블로그가 통합검색 자리의 절반 이상을 차지한 검색어예요.";
+  $("planSub").textContent = `숫자는 지난 한 달에 네이버에서 검색한 수예요. 작은 블로그는 하루 방문자 1,000명 아래를 말해요(${day(plan.generatedAt)} 조사, 매주 월요일에 다시 해요).`;
+  $("planBody").innerHTML = '<div class="find" id="planFind"></div><div class="seats" id="planList"></div>';
+  const kinds = [["동네 카페", "카페"], ["동네 브런치", "브런치"], ["동네 디저트", "디저트"], ["동네 베이커리", "베이커리"], ["동네 술집", "술집"], ["동네 맛집", "맛집"], ["메뉴", "메뉴"], ["주제", "주제"]];
+  let kind = "동네 카페", easy = true;
+  const draw = () => {
+    const rows = seen.filter(r => r.type === kind && (!easy || r.small / r.known >= .5)).sort((a, b) => b.monthly - a.monthly);
+    if (!rows.length) { $("planList").innerHTML = '<p class="empty">여기는 큰 블로그가 자리를 잡고 있어요. ‘모두’를 누르면 볼 수 있어요.</p>'; return; }
+    list($("planList"), rows, 12, r => `<div class="seat"><div class="q">${out(onNaver(r.q), r.q)}<div class="bit tnum">한 달 ${num(r.monthly)}번</div></div>`
+      + `<div><div>방문자를 아는 ${r.known}곳 중 <b>${r.small}곳</b>이 작은 블로그예요.${r.blogAt ? ` 블로그 글은 화면 위에서 ${r.blogAt}번째 칸에 나와요.` : ""}</div>`
+      + `<div class="bit" style="margin-top:3px">${(r.blogs || []).slice(0, 3).map((k, i) => out(onBlog(k), `${i + 1}위 글`)).join(", ")}</div></div></div>`);
+  };
+  const one = [[true, "작은 블로그도 뜨는 말"], [false, "모두"]];
+  kinds.set = "kind"; one.set = "easy";
+  chips($("planFind"), kinds, kind, k => { kind = k; draw(); });
+  $("planFind").insertAdjacentHTML("beforeend", '<span class="gap"></span>');
+  chips($("planFind"), one, easy, k => { easy = k; draw(); });
+  draw();
+}
+
+/* ── 찾아갈 메뉴 ─────────────────────────────────────────── */
+function renderMenu(plan) {
+  const rows = ((plan && plan.queries) || []).filter(r => r.type === "메뉴" && r.monthly).sort((a, b) => b.monthly - a.monthly).slice(0, 20);
+  if (!rows.length) return;
+  $("menu").hidden = false;
+  $("menuSay").textContent = "‘칼국수 맛집’처럼 먹으러 갈 곳을 찾는 검색만 세었어요.";
+  $("menuSub").textContent = "메뉴 이름만 친 검색에는 요리법과 택배를 찾는 사람이 섞여서 뺐어요. 지난 한 달에 검색한 수예요.";
+  $("menuBody").innerHTML = bars(rows.map(r => [r.q.replace(/ 맛집$/, ""), r.monthly, num(r.monthly) + "번"]), rows[0].monthly, "96px");
+}
+function renderShops() {}
+function renderTravel() {}
+
+
 (async () => {
-  const [notes, topics, thumbs, trend, mate, u1, u2, u3, u4, hot, weekly, cards, anat, u5, u6, u7] = await Promise.all([
-    load("analysis/notes.md", "text"), load("analysis/topics/summary.json"), load("analysis/thumbs/summary.json"),
-    load("analysis/trend/summary.json"), load("analysis/mate/findings.md", "text"),
-    load("analysis/thumbs/usage.json"), load("analysis/trend/usage.json"), load("analysis/topics/usage.json"),
-    load("analysis/mate/usage.json"), load("analysis/hotmenu/summary.json"),
-    load("analysis/weekly/latest.json"), load("analysis/shops/cards.json"), load("analysis/anatomy/summary.json"),
-    load("analysis/anatomy/usage.json"), load("analysis/shops/usage.json"), load("analysis/weekly/usage.json"),
+  const USED = [["글 해부", "anatomy"], ["신상 가게 읽기", "shops"], ["해외여행 글", "travel"], ["주제 지도", "topics"], ["사진", "thumbs"], ["이번 주 할 일", "weekly"], ["메이트 글", "mate"], ["신상 글 말", "trend"]];
+  const [serp, blogs, notes, plan, month, travel, hot, ...used] = await Promise.all([
+    load("analysis/report/serp.json"), load("analysis/report/blogs.json"), load("analysis/notes.md", "text"), load("analysis/plan/latest.json"),
+    load("analysis/plan/month.json"), load("analysis/travel/report.json"), load("analysis/hotmenu/summary.json"),
+    ...USED.map(([, d]) => load(`analysis/${d}/usage.json`)),
   ]);
-  renderShops(cards);
-  renderWeekly(weekly);
-  renderAnatomy(anat);
-  renderHotmenu(hot);
-  $("notesBody").innerHTML = notes ? md(notes.replace(/^# .*\n/, "")) : '<p class="empty">아직 없어요.</p>';
-  $("mateBody").innerHTML = mate ? md(mate) : '<p class="empty">아직 없어요.</p>';
-  renderTopics(topics);
-  renderThumbs(thumbs);
-  renderTrend(trend);
-  renderCredit([["후기 칸 해부", u5], ["신상 가게 카드", u6], ["이번 주 할 일", u7], ["사진(썸네일)", u1], ["신상 글 말", u2], ["주제 지도", u3], ["메이트 글", u4]]);
-  $("period").textContent = "이번 주에 갈 곳과 쓸 글, 통합검색에 잘 뜨는 글의 공통점을 모았어요.";
+  const volume = Object.fromEntries(((plan && plan.queries) || []).map(r => [r.q, r.monthly]));
+  renderPlan(plan, month);
+  renderMenu(plan, hot);
+  renderShops(plan);
+  renderWhere(serp);
+  renderBoard(serp, volume);
+  renderPhotos(serp && serp.photos);
+  renderBlogs(blogs);
+  renderTravel(travel);
+  renderMate(serp && serp.mate);
+  if (notes) { $("notes").hidden = false; $("notesBody").innerHTML = md(notes.replace(/^# .*\n/, "")); }
+  renderCredit(USED.map(([name], i) => [name, used[i]]));
+  // 아직 채울 자료가 없는 칸은 메뉴에서도 뺀다
+  $("jump").querySelectorAll("a").forEach(a => { if ($(a.hash.slice(1)).hidden) a.remove(); });
+  $("jump").querySelectorAll("div").forEach(d => { if (!d.querySelector("a")) d.remove(); });
   const to = location.hash && document.getElementById(location.hash.slice(1));
   if (to) to.scrollIntoView();          // 다 그린 뒤에야 제자리가 정해진다
   Radar.watch($("jump"));

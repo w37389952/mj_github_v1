@@ -5,12 +5,15 @@
 :root {
   color-scheme: light dark;
   --green: #29644d; --green-2: #1e4c3a;
-  --paper: #f7f0dc; --paper-2: #fdf9ec; --rule: #dcd1b0;
-  --ink: #17332a; --ink-2: #435a50; --ink-3: #5b6d64;
+  --paper: #f7f0dc; --paper-2: #fffdf5; --rule: #dcd1b0;
+  --ink: #122b23; --ink-2: #33493f; --ink-3: #4f6158; --seen: #5f6f67;   /* --seen: 전에 본 곳의 글씨 */
   --sky: #7bb1ec; --sky-hot: #a6cdf6; --sky-2: #d2e3f2; --on-sky: #17402f;
   --white: #f6efd9; --black: #12251d; --lobe: #5f9ada;
   --new: #f3bd3c; --on-new: #3a2a00;
   --blue: #1f5a99; --red: #b93a22;
+  /* 신고 구분: 일반음식점, 휴게음식점, 제과점영업. 즉석판매는 테두리만 두른다. */
+  --lic-a: #3d47a0; --lic-b: #1f7a50; --lic-c: #d97b3c; --on-lic: #ffffff; --on-lic-c: #2b1705;
+  --lic-a-2: #dcdcea; --lic-b-2: #cfe3d2; --lic-c-2: #f3d9bd;                /* 전에 본 곳의 구분: 같은 색을 옅게 */
   --display: "Diphylleia", "Song Myung", "Nanum Myeongjo", "Batang", serif;
   --text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cut: 13px 17px 12px 16px / 15px 12px 16px 13px;      /* 가위로 오린 스티커 모서리 */
@@ -25,7 +28,9 @@
   :root {
     --green: #1f4f3c; --green-2: #2a6650;
     --paper: #101c17; --paper-2: #182820; --rule: #2c4036;
-    --ink: #e7ecdd; --ink-2: #b4c3b7; --ink-3: #8fa297;
+    --ink: #eff3e6; --ink-2: #c3d0c5; --ink-3: #9db0a5; --seen: #8b9d93;
+    --lic-a: #8088e8; --lic-b: #3aa574; --lic-c: #dd9658; --on-lic: #0c1411; --on-lic-c: #0c1411;
+    --lic-a-2: #2b3357; --lic-b-2: #1c4030; --lic-c-2: #4b3420;
     --sky-2: #1d3b53; --blue: #9ac7f4; --red: #ff9b84;
     --ok: #8fd3ad; --ok-bg: #1d3b2d; --up: #8fd3ad; --up-bg: #1d3b2d; --down-bg: #442a22; --warn: #e8b85a;
   }
@@ -59,7 +64,6 @@ a { color: var(--blue); text-underline-offset: 3px; }
 }
 .rooms a:hover { background: var(--green-2); }
 .rooms a[aria-current] { background: var(--sky); color: var(--on-sky); }
-.rooms .n { display: inline-block; min-width: 20px; margin-left: 4px; padding: 0 6px; border-radius: 10px; background: var(--white); color: var(--on-sky); font-size: 12.5px; text-align: center; }
 .stage { position: relative; height: 176px; overflow: hidden; }
 .cloth { position: relative; z-index: 2; margin-top: -17px; }
 .cloth svg { display: block; width: 100%; height: 100%; }
@@ -94,14 +98,6 @@ a { color: var(--blue); text-underline-offset: 3px; }
 .mark { display: block; width: 66px; height: 58px; overflow: visible; }
 .mark path { fill: var(--on-sky); stroke: var(--sky); paint-order: stroke; stroke-linejoin: round; stroke-linecap: round; }
 .mark.new path { stroke: var(--new); }
-.seal { position: relative; display: block; width: 66px; height: 58px; border: 0; background: none; }
-.seal .ring { position: absolute; left: -5px; top: -7px; width: 76px; height: 72px; overflow: visible; pointer-events: none; }
-.seal .ring path {
-  fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round;
-  stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset .4s ease-out;
-}
-.seal:hover .ring path { stroke-dashoffset: 74; opacity: 1; }
-.seal.on .ring path { stroke-dashoffset: 0; opacity: 1; }
 
 /* ── 단추와 칸 ── */
 .btn {
@@ -110,18 +106,16 @@ a { color: var(--blue); text-underline-offset: 3px; }
 }
 .btn:hover { background: var(--green-2); }
 .btn:disabled { opacity: .5; cursor: default; }
-.btn.ghost, .chip, .fresh-btn, .stats-toggle, .multi-btn, .reset-btn, .pick, .map-link {
+.btn.ghost, .chip, .fresh-btn, .stats-toggle, .multi-btn, .reset-btn, .map-link {
   border: 1.5px solid var(--rule); background: var(--paper-2); color: var(--ink); border-radius: var(--cut);
   padding: 5px 13px; font-size: 14px; font-weight: 500; line-height: 1.5; text-decoration: none; text-align: center;
 }
-.btn.ghost:hover, .chip:hover, .fresh-btn:hover, .stats-toggle:hover, .multi-btn:hover, .reset-btn:hover, .pick:hover, .map-link:hover { border-color: var(--ink-2); }
+.btn.ghost:hover, .chip:hover, .fresh-btn:hover, .stats-toggle:hover, .multi-btn:hover, .reset-btn:hover, .map-link:hover { border-color: var(--ink-2); }
 .fresh-btn.on, .chip[aria-pressed="true"], .multi-btn.active, .fresh-btn[aria-pressed="true"] {
   background: var(--sky); border-color: var(--sky); color: var(--on-sky); font-weight: 600;
 }
 .chip.ghost { background: none; }
 .fresh-btn:disabled, .stats-toggle:disabled { opacity: .6; cursor: default; border-color: var(--rule); }
-.pick { font-weight: 600; }
-.pick[aria-pressed="true"] { border-color: var(--red); color: var(--red); background: none; }
 .seen-btn {
   border: 0; background: none; padding: 2px 0; font-size: 13.5px; font-weight: 600; color: var(--blue);
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;

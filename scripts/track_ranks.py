@@ -7,6 +7,18 @@
 뽑아낸다. 사람이 손댈 것이 없어야 빠뜨리지 않는다.
 
 검색 결과는 로그인 없이 긁는다. 인증키가 필요 없다.
+
+2026-12-26부터 '블로그'가 아니라 '글'을 센다. 전에는 화면에서 내 블로그 주소가 처음 나오는
+자리를 그 검색어를 쓴 모든 글에 똑같이 적었다. 그래서 '연희동 카페'로 쓴 글 여섯 편이 전부
+1위로 찍혔다(실제로는 12월 4일 글 한 편만 떠 있었다). 이제 검색어마다 화면을 한 번만 열고,
+거기 뜬 내 글의 번호와 자리를 있는 그대로 적는다.
+
+data/ranks-by-query.json
+  posts    {글번호: {title, date, name, keywords}}
+  queries  {검색어: {monthly, days: {날짜: {all: [[자리, 글번호]…], n, tab: [[자리, 글번호]…], where: {칸: [글번호…]}}},
+                     old: {날짜: [통합검색, 블로그 탭]}}}
+  days의 all은 통합검색의 블로그 글 묶음, tab은 블로그 탭. 못 읽은 화면은 칸 자체가 없다(빈 목록은 '안 떴음').
+  old는 12월 25일까지의 옛 기록이다. 어느 글의 자리인지 모르고 '내 블로그에서 가장 위에 뜬 글'이라는 것만 안다.
 """
 
 import json
@@ -20,11 +32,13 @@ from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import searchad  # noqa: E402
 import serp  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-STORE = DATA / "ranks.json"
+STORE = DATA / "ranks-by-query.json"
+OLD_STORE = DATA / "ranks.json"        # 12월 25일까지의 기록. 더 쓰지 않고 읽기만 한다
 
 BLOG_ID = "haranalice"
 KEEP_POSTS = 24          # 최근 글 몇 편까지 좇을지
@@ -41,16 +55,16 @@ TYPE_TIERS = [
     # 1. 무엇을 파는지
     ["빙수", "파르페", "젤라또", "바베큐", "야장", "곱창", "막창", "삼겹살",
      "국수", "칼국수", "쌀국수", "냉면", "파스타", "라멘", "우동", "초밥",
-     "돈까스", "치킨", "피자", "김밥", "떡볶이", "덮밥", "약과", "소금빵"],
+     "돈까스", "치킨", "피자", "김밥", "떡볶이", "덮밥", "약과", "소금빵", "케이크"],
     # 2. 어떤 집인지 · 무엇으로 내리는지
     #    '핸드드립 맛집'이라 적었더니 '맛집'을 집어 '상수동 맛집'을 쟀다.
     #    카페 글을 맛집으로 잰 셈이다. 커피 말들도 업종 노릇을 한다.
-    ["북카페", "LP카페", "감성카페", "대형카페", "베이커리", "브런치",
+    ["북카페", "LP카페", "한옥카페", "감성카페", "대형카페", "베이커리", "브런치",
      "디저트", "찻집", "와인바", "위스키바", "이자카야", "고기집", "빵집",
      "포차", "호프",
      "핸드드립", "드립커피", "스페셜티", "로스터리", "에스프레소", "무인카페"],
     # 3. 뭉뚱그린 말. 위에 아무것도 없을 때만 쓴다.
-    ["카페", "맛집", "술집", "바", "레스토랑"],
+    ["카페", "맛집", "술집", "바", "펍", "레스토랑"],
 ]
 TYPE_WORDS_ALL = [w for tier in TYPE_TIERS for w in tier]
 
@@ -89,7 +103,7 @@ AREA_RE = re.compile(r"[가-힣]{2,4}동\d*가?|[가-힣]{2,5}\d+가")
 # '여의도 맛집', '해방촌 카페' 같은 목표 검색어를 놓치고 있었다.
 AREA_WORDS = {
     "합정", "여의도", "해방촌", "서촌", "북촌", "성수", "서울숲", "뚝섬",
-    "연남", "홍대", "을지로", "명동", "종로", "신촌", "이대", "압구정",
+    "연남", "연희", "홍대", "을지로", "명동", "종로", "신촌", "이대", "압구정",
     "청담", "삼청", "익선", "후암", "한남", "이태원", "강남", "역삼",
     "마포", "문래", "망원", "상수", "서교", "구산", "응암", "불광",
     "연신내", "가산", "독산", "효창공원", "봉천", "신림", "화곡", "등촌",
@@ -176,19 +190,94 @@ def recent_posts():
     return posts
 
 
+def tokens(text):
+    """괄호 속과 기호를 걷어내고 낱말로 자른다. 가게 이름 뒤에 붙는 안 보이는 글자(U+FE0E)도 떨어진다."""
+    text = re.sub(r"\([^)]*\)", " ", text)
+    return [w for w in re.sub(r"[^\w가-힣A-Za-z0-9 ]|[\uFE0E\uFE0F]", " ", text).split() if w]
+
+
+def known_names():
+    """레이더가 아는 가게 이름들(붙여 쓴 꼴). 두 낱말짜리 이름을 어디까지 끊을지 여기서 본다."""
+    out = set()
+    for name in ("shops", "kakao-new", "naver-new"):
+        try:
+            data = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for row in data.get("rows") or data.get("places") or []:
+            raw = row[0] if isinstance(row, list) else row.get("name")
+            out.add("".join(re.sub(r"\([^)]*\)", " ", str(raw or "")).split()).lower())
+    return out
+
+
+_KNOWN = None
+# 이름 앞에 붙어 업종을 꾸미는 말. '연남동 루프탑 와인바 이테티'의 '루프탑'.
+BEFORE_NAME = set(TYPE_WORDS_ALL) | {"루프탑", "신상", "감성", "대형", "조용한", "이색", "숨은"}
+
+
+def front_name(title):
+    """요즘 제목은 '동네 업종 가게이름 설명' 꼴이다. 동네와 업종 바로 다음이 가게 이름이다.
+
+    2026-12-26까지는 이모지 뒤나 제목 끝에서 이름을 찾았다. 그 규칙은 옛 제목
+    ('…빙수 맛집 카페⛅ 틸데')에 맞춘 것이라, 요즘 제목에서는 '크레페', '감각적인',
+    'LP음악' 같은 설명을 가게 이름으로 집었다.
+    """
+    global _KNOWN
+    sep = next((c for c in ("ㅣ", "|", "｜") if c in title), "")
+    head = title.split(sep)[0] if sep else title
+    words = tokens(head)
+    i = 0
+    while i < len(words) and is_area(words[i]):
+        i += 1
+    if not i and len(words) > 1 and words[1] in TYPE_WORDS_ALL:      # '서래마을 맛집 …', '양재천 카페 …'
+        i = 1
+    kinds = i
+    # '연희동 크리스마스 케이크 맛집 애니브'처럼 업종이 조금 뒤에 나오기도 한다. 앞 네 낱말 안에서 찾는다.
+    at = next((j for j in range(i, min(len(words), i + 4)) if words[j] in TYPE_WORDS_ALL), None) if i else None
+    if at is not None:
+        i = at + 1
+    while i < len(words) and words[i] in BEFORE_NAME:
+        i += 1
+    if not i or i >= len(words):                  # 동네로도 업종으로도 시작하지 않거나, 뒤에 남은 말이 없다
+        return ""
+    if i == kinds and not sep:                    # '서촌 우마뭉 …'처럼 업종이 없으면 다음 낱말 하나만 본다
+        return "" if NOT_A_NAME.search(words[i]) or re.search(r"호점|[을를]$", words[i]) else words[i]
+    rest = words[i:]
+    if sep and len(rest) <= 4:                    # ㅣ 앞은 통째로 이름이다
+        return " ".join(rest)
+    if _KNOWN is None:
+        _KNOWN = known_names()
+    for n in (3, 2):                              # '피아짜 안티카'처럼 두세 낱말짜리로 등록된 이름
+        if len(rest) >= n and "".join(rest[:n]).lower() in _KNOWN:
+            while n > 1 and (is_area(rest[n - 1]) or rest[n - 1].endswith("점")):     # '크레페보이 연희'
+                n -= 1
+            return " ".join(rest[:n])
+    return rest[0]
+
+
+def shop_name(title):
+    """제목에서 가게 이름을 집는다. 요즘 꼴이 아니면 옛 꼴(이모지 뒤가 이름)로 본다."""
+    got = front_name(title)
+    if got and got not in TOO_COMMON and got not in GENERIC_TAIL:
+        return got
+    marks = list(re.finditer(r"[\U0001F300-\U0001FAFF☀-➿]", title))
+    if marks:
+        bits = [w for w in tokens(title[marks[-1].end():]) if w not in GENERIC_TAIL and not NOT_A_NAME.search(w)]
+        if bits and not is_area(bits[0]):
+            return bits[0] if len(bits[0]) >= MIN_NAME_LEN or len(bits) < 2 else f"{bits[0]} {bits[1]}"
+    return ""
+
+
 def target_keywords(title):
-    """제목에서 이 글이 노렸을 검색어를 뽑는다.
+    """제목에서 이 글이 노렸을 검색어를 뽑는다. (검색어들, 가게 이름)
 
     사람들이 실제로 치는 말은 '동네 + 업종'과 가게 이름이다.
     낱말 단위로만 본다. '유진막국수'를 '유진막 국수'로 쪼개던 실수를
     되풀이하지 않기 위해서다.
     """
-    text = re.sub(r"\([^)]*\)", " ", title)
-    text = re.sub(r"[^\w가-힣A-Za-z0-9 ]", " ", text)
-    words = [w for w in text.split() if w]
+    words = tokens(title)
     if not words:
-        return []
-
+        return [], ""
     out = []
     areas = [bare_area(w) for w in words if is_area(w)]
 
@@ -199,6 +288,8 @@ def target_keywords(title):
         for w in words:
             if w in tier and w not in kinds:
                 kinds.append(w)
+    if "카페" not in kinds and any(k.endswith("카페") for k in kinds):      # '한옥카페'만 적었어도 '서촌 카페'로 찾는다
+        kinds.append("카페")
     # 카페 글에 '맛집'을 같이 달지 않는다. 찾는 사람이 다르다 —
     # '상수동 맛집'을 치는 사람은 밥집을 찾는 것이지 카페를 찾는 것이 아니다.
     if "카페" in kinds:
@@ -209,7 +300,7 @@ def target_keywords(title):
     # 동네를 하나도 못 찾았으면 첫 낱말을 동네로 본다. 내 제목은 늘
     # 동네로 시작한다. '까치산 카페 맥파이마운틴'의 까치산이 표에 없어
     # 목표 검색어가 가게 이름 하나뿐이던 일이 있었다.
-    if not areas and words and kinds:
+    if not areas and kinds:
         head = words[0]
         if (re.fullmatch(r"[가-힣]{2,5}", head) and head not in TYPE_WORDS_ALL
                 and head not in TOO_COMMON and not NOT_A_NAME.search(head)):
@@ -219,98 +310,14 @@ def target_keywords(title):
         if areas:
             out.append(f"{areas[0]} {kind}")
 
-    name = shop_name(title, words)
-    if name and name not in out:
-        out.append(name)
-
-    return out[:4]     # 동네+업종 둘 + 가게 이름
-
-
-def shop_name(title, words):
-    """제목에서 가게 이름을 집는다.
-
-    내 제목은 두 가지 꼴이다.
-      예전 : 후암동에 2호점을 오픈한 빙수 맛집 카페⛅ 틸데   (이모지 뒤가 이름)
-      요즘 : 상수동 카페 에드로스트웍스ㅣ⛅ 햇살이…          (ㅣ 앞이 이름)
-    그래서 ㅣ가 있으면 그 앞 토막에서, 없으면 이모지 뒤에서 찾는다.
-    둘 다 없으면 예전처럼 뒤에서 일반 낱말을 걷어내며 찾는다.
-    """
-    def pick(chunk):
-        chunk = re.sub(r"\([^)]*\)", " ", chunk)      # (캐치테이블 팁) 같은 것은 뺀다
-        bits = [w for w in re.sub(r"[^\w가-힣A-Za-z0-9 ]", " ", chunk).split() if w]
-        # 뒤에서부터 걷어낸다. 동네 이름도 가게 이름이 아니다 —
-        # '육즙관리소 더룸 을지로 내돈내산 솔직후기'에서 '을지로'를 집은 일이 있었다.
-        while bits and (bits[-1] in GENERIC_TAIL
-                        or NOT_A_NAME.search(bits[-1])
-                        or is_area(bits[-1])):
-            bits.pop()
-        if not bits:
-            return ""
-        last = bits[-1]
-        if last in TOO_COMMON:
-            if len(bits) >= 2 and bits[-2] not in GENERIC_TAIL:
-                return f"{bits[-2]} {last}"
-            return ""
-        # 두 글자 이름이 많다 — 틸데·소로·뚜뚜·미유·퍼슨·라하. 앞 낱말이
-        # 이름의 일부로 보이면 붙이고(한강 토오베), 아니면 그대로 쓴다.
-        if len(last) < MIN_NAME_LEN and len(bits) >= 2:
-            prev = bits[-2]
-            if prev not in GENERIC_TAIL and not is_area(prev) \
-                    and not NOT_A_NAME.search(prev) and len(prev) >= 2:
-                return f"{prev} {last}"
-        return last
-
-    def pick_front(chunk):
-        """ㅣ 앞 토막은 '동네 업종 가게이름' 꼴이다. 앞에서 동네와 업종을
-        걷어내고 남은 것이 통째로 가게 이름이다.
-
-        뒤에서 한 낱말씩 집던 때에는 '동교동 카페 쿄아 커피 로스터스'에서
-        '로스터스'만 집었다. 세 낱말짜리 이름을 담을 수가 없는 방식이었다.
-        """
-        chunk = re.sub(r"\([^)]*\)", " ", chunk)
-        bits = [w for w in re.sub(r"[^\w가-힣A-Za-z0-9 ]", " ", chunk).split() if w]
-        while bits and (bits[-1] in GENERIC_TAIL
-                        or NOT_A_NAME.search(bits[-1])
-                        or is_area(bits[-1])):
-            bits.pop()
-        while bits and (is_area(bits[0]) or bits[0] in GENERIC_TAIL):
-            bits.pop(0)
-        # 다섯 낱말이 남으면 '동네 업종 이름' 꼴이 아니다. 뒤에서 집던 길로 보낸다.
-        if not bits or len(bits) > 4:
-            return ""
-        if len(bits) == 1 and bits[0] in TOO_COMMON:
-            return ""
-        return " ".join(bits)
-
-    # 1) ㅣ 나 | 로 나뉘면 앞 토막이 '동네 업종 가게이름'이다.
-    for sep in ("ㅣ", "|", "｜"):
-        if sep in title:
-            head = title.split(sep)[0]
-            got = pick_front(head) or pick(head)
-            if got:
-                return got
-
-    # 2) 이모지가 있으면 그 뒤가 통째로 가게 이름이다. 내 제목 120편이 그 꼴이다.
-    #    여기서는 뒤가 아니라 앞에서 집는다. '카르마커피 더 블랙 청담'에서
-    #    뒤부터 걷어내면 '블랙'만 남아, 아무 글이나 걸리는 검색어가 된다.
-    marks = list(re.finditer(r"[\U0001F300-\U0001FAFF☀-➿️]", title))
-    if marks:
-        after = re.sub(r"\([^)]*\)", " ", title[marks[-1].end():])
-        bits = [w for w in re.sub(r"[^\w가-힣A-Za-z0-9 ]", " ", after).split() if w]
-        bits = [w for w in bits if w not in GENERIC_TAIL]
-        if bits:
-            head = bits[0]
-            if len(head) >= MIN_NAME_LEN:
-                return head
-            if len(bits) >= 2:
-                return f"{head} {bits[1]}"
-            return head
-
-    # 3) 그 밖에는 뒤에서부터 걷어낸다.
-    got = pick(title)
-    # 한 글자는 가게 이름일 수 없다. '동교동 카페ㅣ필터커피가 맛있는 곳'에서
-    # '곳'을 집어 검색어로 삼은 일이 있었다.
-    return got if len(got) >= 2 else ""
+    name = shop_name(title)
+    if name:
+        # '하긴', '결', '러프'처럼 짧은 이름은 그냥 치면 딴 뜻이 나온다. 사람들도 동네를 붙여 찾는다.
+        short = len("".join(name.split())) < MIN_NAME_LEN or name.lower() == "ddd"
+        q = f"{areas[0]} {name}" if short and areas else name
+        if q not in out:
+            out.append(q)
+    return out[:4], name
 
 
 def breath():
@@ -323,65 +330,72 @@ def breath():
     return random.uniform(2.0, 5.0)
 
 
-# 통합검색에서 후기 칸 말고 어느 칸에 떴는지(이미지 칸·AI 브리핑 등). rank_of(surface="all")가 채운다.
-LAST_WHERE = {}
+def look(query, attempts=3):
+    """검색어 하나의 두 화면을 읽는다. {"all": …, "n": …, "where": …, "tab": …}. 못 읽은 화면은 빠진다.
 
+    '상수동 카페'는 블로그 탭 1위인데 통합검색에는 아예 없었다. 유입분석을 보면 통합검색이
+    19.2%, 블로그 검색이 8.2%다. 사람이 더 많이 오는 쪽까지 둘 다 잰다.
 
-def rank_of(query, blog_id=BLOG_ID, attempts=3, surface="tab"):
-    """블로그 탭에서 몇 번째로 나오는지. 안 보이면 None.
-
-    surface="all"이면 통합검색을 본다. 2026-09-16에 재어 보니 둘이 크게 다르다 —
-    '상수동 카페'는 블로그탭 1위인데 통합검색에는 아예 없었다. 그런데 유입분석을
-    보면 통합검색이 19.2%, 블로그검색이 8.2%다. 사람이 더 많이 오는 쪽을
-    안 재고 있었던 셈이라 둘 다 잰다.
-
-    두 번째 값은 결과에서 찾은 블로그 수다. 0이면 '30위 밖'이 아니라
-    '못 읽었다'는 뜻이므로 부르는 쪽에서 갈라 써야 한다.
-
-    네이버는 한 IP에서 검색이 잦으면 빈 화면을 준다. 2026-09-12에 마흔 번을
-    내리 그렇게 받아 순위가 다 무너진 것처럼 찍혔다. 같은 시각에 집 인터넷에서는
-    멀쩡히 됐으니 IP를 보고 막은 것이다. 그래서 빈 화면이면 좀 쉬었다 다시 묻는다.
+    네이버는 한 IP에서 검색이 잦으면 빈 화면을 준다. 2026-09-12에 마흔 번을 내리 그렇게 받아
+    순위가 다 무너진 것처럼 찍혔다. 그래서 빈 화면이면 쉬었다 다시 묻고, 그래도 비면 안 적는다.
     """
     q = urllib.parse.quote(query)
-    url = (f"https://search.naver.com/search.naver?query={q}" if surface == "all"
-           else f"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_jum&query={q}")
-    for attempt in range(1, attempts + 1):
-        try:
-            html = fetch(url).replace("\\u002F", "/").replace("\\u002f", "/")
-        except Exception:
-            html = ""
-
-        # 2026-12-06부터 블로그 후기 칸 안에서만 센다(serp.py). 그 전에는 화면 전체에서 셌기 때문에
-        # 통합검색은 이미지 칸·AI 브리핑·함께 찾는 질문에 나온 블로그까지 앞자리로 잡혔다.
-        # 두 번째 값(화면에서 찾은 블로그 수)은 '읽었나'를 가르는 데 쓰므로 화면 전체로 센다.
-        secs = serp.sections(html)
-        if surface == "all":
-            LAST_WHERE.clear()
-            LAST_WHERE.update({k: v for k, v in serp.where(secs, blog_id).items() if k != serp.MAIN})
-        everywhere = {b for name, items in secs.items() if not name.startswith("_") for b, _ in items}
-        seen = []
-        for found, _ in serp.main_posts(html):
-            if found not in seen:
-                seen.append(found)
-
-        pool = max(len(everywhere), len(seen))
-        if pool:
-            if blog_id in seen:
-                return seen.index(blog_id) + 1, pool
-            return None, pool
-
-        if attempt < attempts:
-            time.sleep(5 * attempt)          # 5초, 10초 쉬었다 다시
-    return None, 0
+    out = {}
+    for surface, url in (("tab", f"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_jum&query={q}"),
+                         ("all", f"https://search.naver.com/search.naver?query={q}")):
+        for attempt in range(1, attempts + 1):
+            try:
+                html = fetch(url)
+            except Exception:
+                html = ""
+            secs = serp.sections(html)
+            posts = serp.main_posts(html)
+            if posts or secs["_order"]:
+                out[surface] = [[i + 1, n] for i, (b, n) in enumerate(posts) if b.lower() == BLOG_ID]
+                if surface == "all":
+                    out["n"] = len(posts)
+                    where = {}
+                    for name, items in secs.items():       # 블로그 글 묶음 말고 AI 브리핑·이미지 칸 등에 뜬 것
+                        if name.startswith("_") or name == serp.MAIN:
+                            continue
+                        mine = [n for b, n in items if b.lower() == BLOG_ID]
+                        if mine:
+                            where[name] = mine
+                    if where:
+                        out["where"] = where
+                break
+            if attempt < attempts:
+                time.sleep(5 * attempt)
+        time.sleep(breath())
+    return out
 
 
 def load_store():
-    if not STORE.exists():
-        return {"posts": {}}
     try:
-        return json.loads(STORE.read_text(encoding="utf-8"))
-    except Exception:
-        return {"posts": {}}
+        store = json.loads(STORE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        store = {}
+    store.setdefault("posts", {})
+    store.setdefault("queries", {})
+    return store
+
+
+def bring_old(store):
+    """옛 기록(블로그 기준)을 검색어마다 한 줄로 옮긴다. 처음 한 번만."""
+    if store.get("oldUntil") or not OLD_STORE.exists():
+        return
+    try:
+        posts = drop_blind_days((json.loads(OLD_STORE.read_text(encoding="utf-8")) or {}).get("posts") or {})
+    except ValueError:
+        return
+    last = ""
+    for post in posts.values():
+        for day, row in (post.get("history") or {}).items():
+            wide = (post.get("historyAll") or {}).get(day) or {}
+            for q, tab in row.items():
+                store["queries"].setdefault(q, {}).setdefault("old", {})[day] = [wide.get(q), tab]
+                last = max(last, day)
+    store["oldUntil"] = last
 
 
 def drop_blind_days(posts):
@@ -413,128 +427,65 @@ def drop_blind_days(posts):
 def main():
     today = date.today().isoformat()
     store = load_store()
-    posts = drop_blind_days(store.get("posts") or {})
+    bring_old(store)
 
     fresh = recent_posts()
     if not fresh:
         print("최근 글을 읽지 못해 이번 회차는 건너뜁니다.", file=sys.stderr)
         return
 
-    print(f"글 {len(fresh)}편의 순위를 잽니다")
-    measured = 0
-    blind = 0                 # 검색 결과를 아예 못 읽은 횟수
-
+    posts, wanted = {}, []
     for post in fresh:
-        entry = posts.setdefault(post["logNo"], {
-            "title": post["title"],
-            "date": post["date"],
-            "keywords": [],
-            "history": {},
-        })
-        entry["title"] = post["title"]
-        if post["date"]:
-            entry["date"] = post["date"]
-        # 한 번 뽑고 그대로 두었더니, 뽑는 규칙을 고쳐도 예전 글에는 안 먹혔다.
-        # '커피가 카페', '감각적인', '솔직후기' 같은 것이 계속 남아 있었다.
-        # 규칙은 정해진 대로 도는 것이니 회차마다 다시 뽑는다.
-        fresh_kw = target_keywords(post["title"])
-        if fresh_kw and fresh_kw != entry["keywords"]:
-            gone = [k for k in entry["keywords"] if k not in fresh_kw]
-            entry["keywords"] = fresh_kw
-            # 더 안 재는 검색어의 지난 기록은 지운다. 표에 남아 헷갈린다.
-            for row_day in entry["history"].values():
-                for k in gone:
-                    row_day.pop(k, None)
-        if not entry["keywords"]:
+        kws, name = target_keywords(post["title"])
+        posts[post["logNo"]] = {"title": post["title"], "date": post["date"], "name": name, "keywords": kws}
+        wanted += [q for q in kws if q not in wanted]
+    print(f"글 {len(posts)}편, 검색어 {len(wanted)}개를 잽니다")
+
+    queries = store["queries"]
+    blind = 0
+    for q in wanted:
+        done = (queries.get(q, {}).get("days") or {}).get(today) or {}
+        if "all" in done and "tab" in done:      # 오늘 이미 잰 말(다시 돌린 날)
             continue
-
-        row = {}
-        row_all, where_all = {}, {}
-        marks = []
-        for query in entry["keywords"]:
-            place, pool = rank_of(query)
-            measured += 1
-            if pool == 0:
-                # 검색 결과에 블로그가 한 건도 없다는 것은 '내 글이 30위 밖'이
-                # 아니라 '못 읽었다'는 뜻이다. 네이버가 막았거나 화면이 바뀐 것이다.
-                # 그것을 '없음'으로 적으면 순위가 무너진 것처럼 보인다.
-                blind += 1
-                marks.append(f"{query} 못 쟀음")
-                time.sleep(breath())
-                continue
-            row[query] = place
-            time.sleep(0.8)
-
-            # 통합검색도 잰다. 여기서 못 읽더라도 블로그탭 값은 그대로 남긴다.
-            place_all, pool_all = rank_of(query, surface="all")
-            measured += 1
-            if pool_all == 0:
-                blind += 1
-                said_all = "통합 못 쟀음"
-            else:
-                row_all[query] = place_all
-                if LAST_WHERE:                     # 이미지 칸·AI 브리핑 등 다른 칸에 뜬 것
-                    where_all[query] = sorted(LAST_WHERE)
-                said_all = f"통합 {('%d위' % place_all) if place_all else '없음'}"
-            said_tab = ("%d위" % place) if place else "없음"
-            marks.append(f"{query} 블로그 {said_tab} · {said_all}")
-            time.sleep(0.8)
-
-        # 한 글의 검색어를 하나도 못 쟀으면 그 날짜를 아예 남기지 않는다.
-        if row:
-            entry["history"][today] = row
-        if row_all:
-            entry.setdefault("historyAll", {})[today] = row_all
-        if where_all:
-            entry.setdefault("whereAll", {})[today] = where_all
-        print(f"  {post['title'][:34]:<34} {', '.join(marks)}")
-
-    # 한 번도 못 읽었으면 파일을 건드리지 않는다.
-    #
-    # 2026-09-12에 마흔 번을 다 못 읽고 전부 '없음'으로 적혀, 7일 연속 1위였던
-    # 글까지 30위 밖으로 찍혔다. 그것을 막으려고 '절반 넘게 못 읽으면 통째로
-    # 버린다'고 했더니 이번엔 반대로 지나쳤다. 2026-09-14에 절반쯤 읽었는데도
-    # 회차를 통째로 버려, 검색어를 고친 것조차 반영되지 않았다.
-    #
-    # 못 읽은 검색어는 이미 위에서 안 적고 넘어간다. 그러니 하나라도 읽었으면
-    # 읽은 만큼 남기는 것이 맞다. 잘못된 값이 섞일 일은 없다.
-    # 못 읽은 검색어는 위에서 이미 안 적고 넘어갔다. 그러니 잘못된 값이 섞일
-    # 일이 없고, 파일을 안 쓸 이유도 없다. 검색어를 고친 것·글 목록이 바뀐 것은
-    # 네이버를 못 읽어도 남겨야 한다.
+        got = look(q)
+        if not got:                       # 못 읽은 것을 '안 떴음'으로 적으면 순위가 무너진 것처럼 보인다
+            blind += 1
+            continue
+        queries.setdefault(q, {}).setdefault("days", {})[today] = got
+        say = lambda k: "못 읽음" if k not in got else ", ".join(
+            f"{posts.get(n, {}).get('name') or n} {i}위" for i, n in got[k]) or "없음"
+        print(f"  {q:<14} 통합 {say('all')} · 블로그 탭 {say('tab')}")
     if blind:
-        print(f"  검색 {measured}번 중 {blind}번은 못 읽어 그 검색어만 건너뜁니다.",
-              file=sys.stderr)
-    if blind == measured and measured:
-        print("  이번엔 하나도 못 읽었습니다. 순위는 안 쌓이고 검색어만 고쳐 둡니다.",
-              file=sys.stderr)
+        print(f"  검색어 {len(wanted)}개 중 {blind}개는 못 읽어 건너뜁니다.", file=sys.stderr)
 
-    # 오래된 기록은 버린다. 파일이 계속 부풀면 화면이 무거워진다.
-    cutoff = (date.today().toordinal() - KEEP_DAYS)
-    for entry in posts.values():
-        for key in ("history", "historyAll", "whereAll"):
-            if key in entry:
-                entry[key] = {
-                    day: row for day, row in entry[key].items()
-                    if date.fromisoformat(day).toordinal() >= cutoff
-                }
+    # 한 달에 몇 번 찾는 말인지(검색광고 키워드 도구, 무료). 키가 없으면 지난 값을 둔다.
+    if searchad.enabled():
+        for q, v in searchad.stats(wanted).items():
+            if q in queries:
+                queries[q]["monthly"] = v["monthly"]
 
-    # 좇는 글도 최근 것만 남긴다.
-    keep = {p["logNo"] for p in fresh}
-    posts = {k: v for k, v in posts.items() if k in keep}
+    # 오래된 기록과 더 안 재는 검색어는 버린다. 파일이 계속 부풀면 화면이 무거워진다.
+    cutoff = date.fromordinal(date.today().toordinal() - KEEP_DAYS).isoformat()
+    for q in list(queries):
+        for key in ("days", "old"):
+            if key in queries[q]:
+                queries[q][key] = {d: v for d, v in sorted(queries[q][key].items()) if d >= cutoff}
+        if q not in wanted:
+            del queries[q]
+    # 지금은 24편 밖이지만 아직 떠 있는 옛 글의 제목은 남겨 둔다
+    alive = {n for v in queries.values() for day in v.get("days", {}).values()
+             for k in ("all", "tab") for _, n in day.get(k, [])}
+    for n in alive - set(posts):
+        if n in store["posts"]:
+            posts[n] = {**store["posts"][n], "keywords": []}
 
     DATA.mkdir(exist_ok=True)
-    STORE.write_text(
-        json.dumps({
-            "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
-            "blogId": BLOG_ID,
-            "note": "history는 블로그 탭, historyAll은 통합검색 순위다. "
-                    "30위 밖은 '없음'(null)으로 적는다. 둘은 크게 다르다 — "
-                    "'상수동 카페'는 블로그탭 1위인데 통합검색에는 없었다.",
-            "posts": posts,
-        }, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    print(f"검색 {measured}회, 글 {len(posts)}편을 기록했습니다.")
+    STORE.write_text(json.dumps({
+        "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "blogId": BLOG_ID, "oldUntil": store.get("oldUntil", ""),
+        "posts": posts, "queries": queries,
+    }, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    print(f"검색어 {len(wanted) - blind}개, 글 {len(posts)}편을 기록했습니다.")
 
 
 if __name__ == "__main__":

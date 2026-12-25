@@ -27,6 +27,7 @@
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -389,7 +390,54 @@ TRACKED = {
 }
 
 
-def stamp_history(items, seen, today, mark_recovered=False, recover_by="licenseDate", known=None):
+# 목록(최근 90일)에서 빠진 곳도 마지막 값을 이만큼 기억한다. 2022년에 허가받은 '디켄트'가 7월과 12월에
+# 바뀌었는데, 90일이 지나 10월에 기억에서 지워 버려 12월에 무엇이 바뀌었는지 말해 주지 못했다(2026-12-26).
+OLD_DAYS = 400
+
+
+def plain(field, value):
+    """띄어쓰기·쉼표·소수점 끝자리만 다른 것은 바뀐 것으로 치지 않는다(서울시·전국 자료가 서로 다르게 적는다)."""
+    if value is None:
+        return None
+    if field == "area":
+        try:
+            return round(float(str(value).replace(",", "")), 1)
+        except ValueError:
+            return str(value).strip()
+    return re.sub(r"[\s,.·()\-]", "", str(value)).lower()
+
+
+def changes_of(item, was, prior, today):
+    """이번에 바뀐 것 + 전에 알아낸 것(90일 안). 같은 칸은 가장 최근 것만.
+
+    전에는 바뀐 날 하룻밤만 보여 주고 지웠다. 다음 날이면 견줄 값이 이미 새 값이라 바뀐 것이 없어 보였기 때문이다.
+    그래서 3,902곳 가운데 '바뀐 내용을 아는 곳'이 늘 한두 곳뿐이었다(2026-12-26).
+    """
+    new = []
+    for field, label in TRACKED.items():
+        old, now = plain(field, (was or {}).get(field)), plain(field, item.get(field))
+        if old is not None and now is not None and old != now:
+            new.append({"field": field, "label": label, "before": was[field], "on": today})
+    cutoff = (date.fromisoformat(today) - timedelta(days=WINDOW_DAYS)).isoformat()
+    moved = {c["field"] for c in new}
+    kept = [c for c in prior or [] if c["field"] not in moved and c.get("on", today) >= cutoff
+            and plain(c["field"], c["before"]) != plain(c["field"], item.get(c["field"]))]
+    return new, new + kept
+
+
+def remember(old, seen_before, now_ids, today):
+    """목록에서 빠진 곳의 마지막 값을 옮겨 적는다. 다시 나타난 곳은 뺀다."""
+    out = dict(old)
+    for key, v in seen_before.items():
+        if v.get("name"):
+            out[key] = {**{f: v.get(f) for f in TRACKED},
+                        "day": max(v.get("modifiedDate") or "", v.get("first") or ""),
+                        **({"changes": v["changes"]} if v.get("changes") else {})}
+    cutoff = (date.fromisoformat(today) - timedelta(days=OLD_DAYS)).isoformat()
+    return {k: v for k, v in sorted(out.items()) if k not in now_ids and (v.get("day") or "") >= cutoff}
+
+
+def stamp_history(items, seen, today, mark_recovered=False, recover_by="licenseDate", known=None, old=None):
     """처음 등장한 날짜, 마지막으로 달라진 날짜, 바뀐 항목을 표시한다.
 
     상호가 바뀌었다는 것은 대개 그 자리에 다른 가게가 들어왔다는 뜻이라
@@ -427,14 +475,12 @@ def stamp_history(items, seen, today, mark_recovered=False, recover_by="licenseD
             item["recovered"] = {"on": today,
                                  "why": "national" if item.get("src") == "n" else "late"}
 
-        changes = []
-        if before:
-            for field, label in TRACKED.items():
-                old = before.get(field)
-                if old is not None and old != item.get(field):
-                    changes.append({"field": field, "label": label, "before": old})
-        if changes:
-            item["changes"] = changes
+        # 이 목록에서 처음 보는 곳이면 신규 오픈 목록(known)이나 오래전 기억(old)에서 옛 값을 찾는다.
+        long_ago = (old or {}).get(item["id"]) or {}
+        was = before if (before or {}).get("name") else (known or {}).get(item["id"]) or long_ago
+        changes, told = changes_of(item, was, (before or {}).get("changes") or long_ago.get("changes"), today)
+        if told:
+            item["changes"] = told
 
         prev_mod = (before or {}).get("modifiedDate")
         if before is None:
@@ -688,10 +734,17 @@ def snapshot(items):
             # 찾아본 결과를 남긴다. 빈 dict는 '없었다'는 뜻이라 다시 안 부른다.
             **({"naver": p["naver"]} if "naver" in p else {}),
             **({"recovered": p["recovered"]} if p.get("recovered") else {}),
+            **({"changes": p["changes"]} if p.get("changes") else {}),
             **{f: p.get(f) for f in TRACKED},
         }
         for p in items
     }
+
+
+def write_lines(path, payload):
+    """한 곳에 한 줄. 날마다 바뀌는 줄만 저장소에 더해지게 한다."""
+    body = ",\n".join(f"{json.dumps(k)}:{json.dumps(v, ensure_ascii=False, separators=(',', ':'))}" for k, v in payload.items())
+    path.write_text("{\n" + body + "\n}\n", encoding="utf-8")
 
 
 def write_json(path, payload):
@@ -781,9 +834,10 @@ def main():
     DATA_DIR.mkdir(exist_ok=True)
     seen_opened = load_seen(DATA_DIR / "seen.json")
     seen_changed = load_seen(DATA_DIR / "seen-changed.json")
-    stamp_history(opened, seen_opened, today.isoformat(), mark_recovered=True)
+    old = load_seen(DATA_DIR / "seen-old.json")
+    stamp_history(opened, seen_opened, today.isoformat(), mark_recovered=True, old=old)
     stamp_history(changed, seen_changed, today.isoformat(), mark_recovered=True,
-                  recover_by="modifiedDate", known=seen_opened)
+                  recover_by="modifiedDate", known=seen_opened, old=old)
 
     # 네이버 지역 검색으로 공식 링크를 채운다. 목록이 최신순이라 앞쪽부터
     # 채워지고, 나머지는 다음 회차에 이어서 본다.
@@ -826,9 +880,11 @@ def main():
     })
     write_json(DATA_DIR / "changed.json", {**meta, "places": changed})
 
-    # 조회 기간에서 빠진 건은 다시 나타날 일이 없으므로 기억할 필요도 없다.
     write_json(DATA_DIR / "seen.json", snapshot(opened))
     write_json(DATA_DIR / "seen-changed.json", snapshot(changed))
+    # 90일이 지나 빠진 곳도 다시 바뀌면 간판 교체에 또 나온다. 그때 견줄 옛 값을 남겨 둔다.
+    write_lines(DATA_DIR / "seen-old.json",
+                remember(old, {**seen_opened, **seen_changed}, {p["id"] for p in opened + changed}, today.isoformat()))
 
     print(f"\n최근 {WINDOW_DAYS}일")
     print(f"  신규 오픈: {len(opened):,}곳")
