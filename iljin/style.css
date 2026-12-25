@@ -435,8 +435,10 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; background: var
 /* ── 아래 탭 ──────────────────────────────────── */
 .tabs {
   position: fixed; inset: auto 0 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
-  max-width: 560px; margin: 0 auto; padding: 9px 6px calc(7px + env(safe-area-inset-bottom)); background: var(--종이);
-  border-top: 4px solid var(--먹); box-shadow: inset 0 2px 0 var(--종이), inset 0 3px 0 var(--먹);
+  max-width: 560px; margin: 0 auto; padding: 9px 6px calc(7px + env(safe-area-inset-bottom));
+  border-top: 4px solid var(--먹);
+  /* 둘째 줄은 배경으로 긋는다. 안쪽 그림자로 그으면 창 폭이 홀수일 때 옆으로 가는 세로줄이 샌다. */
+  background: linear-gradient(var(--먹), var(--먹)) 0 2px / 100% 1px no-repeat var(--종이);
 }
 .tabs button { display: grid; justify-items: center; gap: 3px; min-height: 54px; font-size: 13.5px; font-weight: 700; line-height: 1.2; }
 .tab-mark { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--먹); font: 25px/1 var(--붓); -webkit-text-stroke: .5px currentColor; }
@@ -462,7 +464,7 @@ body.first .chip-link, body.step2 .chip-link { display: none; }
   .frame { max-width: 1120px; padding: 12px 40px 90px; display: grid; grid-template-columns: 384px minmax(0, 580px); column-gap: 72px; justify-content: center; align-items: start; }
   .top { grid-column: 1 / -1; margin-bottom: 14px; }
   .front { grid-column: 1; grid-row: 2 / span 3; position: sticky; top: 22px; }
-  .tabs { grid-column: 2; grid-row: 2; position: static; inset: auto; width: 100%; max-width: none; margin: 0 0 34px; padding: 8px 0 14px; border-top: 0; border-bottom: 4px solid var(--먹); box-shadow: inset 0 -2px 0 var(--종이), inset 0 -3px 0 var(--먹); }
+  .tabs { grid-column: 2; grid-row: 2; position: static; inset: auto; width: 100%; max-width: none; margin: 0 0 34px; padding: 8px 0 14px; border-top: 0; border-bottom: 4px solid var(--먹); background-position: 0 calc(100% - 2px); }
   .tabs button { grid-auto-flow: column; justify-content: center; align-items: center; gap: 9px; font-size: 16px; }
   .pages { grid-column: 2; grid-row: 3; }
   .welcome { grid-column: 2; grid-row: 2; margin-top: 0; }
