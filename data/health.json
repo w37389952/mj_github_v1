@@ -1,8 +1,22 @@
 {
-  "checkedAt": "2026-12-24",
-  "checkedThrough": "2026-12-19",
-  "status": "warn",
+  "checkedAt": "2026-12-25",
+  "checkedThrough": "2026-12-20",
+  "status": "alert",
   "problems": [
+    {
+      "level": "open",
+      "kind": "source",
+      "source": "national",
+      "failed": [
+        {
+          "category": "즉석판매제조가공업",
+          "code": "6110000",
+          "page": 1,
+          "error": "<urlopen error timed out>"
+        }
+      ],
+      "message": "전국 자료에서 못 받은 자치구 묶음이 1개 있어요. 다음 밤 수집 때 다시 받아요."
+    },
     {
       "level": "fixed",
       "kind": "gap",
@@ -24,8 +38,8 @@
       "to": "2026-11-23",
       "days": 12,
       "expected": 456,
-      "got": 24,
-      "message": "서울시 자료 일반음식점: 11/6~11/23 인허가가 24곳만 들어왔어요(평소라면 약 456곳). 다른 출처로 메웠어요."
+      "got": 25,
+      "message": "서울시 자료 일반음식점: 11/6~11/23 인허가가 25곳만 들어왔어요(평소라면 약 456곳). 다른 출처로 메웠어요."
     },
     {
       "level": "fixed",
@@ -85,37 +99,43 @@
         }
       },
       "즉석판매제조가공업": {
-        "calls": 34,
+        "calls": 33,
         "rows": 2235,
-        "failedCodes": [],
+        "failedCodes": [
+          {
+            "code": "6110000",
+            "page": 1,
+            "error": "<urlopen error timed out>"
+          }
+        ],
         "latestUpdate": "20261224224620",
         "updateHours": {
           "22": 2235
         }
       }
     },
-    "matchedById": 3293,
+    "matchedById": 3365,
     "matchedByName": 6,
-    "added": 712,
+    "added": 640,
     "errors": [],
     "changed": {
       "services": {
         "휴게음식점": {
           "calls": 50,
-          "rows": 3529,
+          "rows": 3519,
           "failedCodes": [],
           "latestUpdate": "20261224224801",
           "updateHours": {
-            "22": 3529
+            "22": 3519
           }
         },
         "일반음식점": {
           "calls": 116,
-          "rows": 10260,
+          "rows": 10255,
           "failedCodes": [],
           "latestUpdate": "20261224224751",
           "updateHours": {
-            "22": 10260
+            "22": 10255
           }
         },
         "제과점영업": {
@@ -130,16 +150,16 @@
         },
         "즉석판매제조가공업": {
           "calls": 46,
-          "rows": 3428,
+          "rows": 3407,
           "failedCodes": [],
           "latestUpdate": "20261224224621",
           "updateHours": {
-            "22": 3428
+            "22": 3407
           }
         }
       },
-      "matched": 2738,
-      "added": 1150,
+      "matched": 2876,
+      "added": 1007,
       "errors": []
     }
   },
@@ -151,10 +171,10 @@
       "제과점영업": "2026-12-23"
     },
     "seoul": {
-      "휴게음식점": "2026-12-22",
-      "일반음식점": "2026-12-22",
-      "제과점영업": "2026-12-22",
-      "즉석판매제조가공업": "2026-12-22"
+      "휴게음식점": "2026-12-23",
+      "일반음식점": "2026-12-23",
+      "제과점영업": "2026-12-23",
+      "즉석판매제조가공업": "2026-12-23"
     },
     "national": {
       "휴게음식점": "2026-12-23",
@@ -168,12 +188,22 @@
     "2026-12-05": 175
   },
   "dropped": {
-    "영업 아님": 689546,
+    "영업 아님": 689679,
     "인허가일 없음": 0,
     "인허가일 깨짐": 0,
     "다른 지역": 0,
-    "면적 없음": 626
+    "면적 없음": 616
   },
-  "excluded": 623,
-  "late": null
+  "excluded": 634,
+  "late": {
+    "date": "2026-12-24",
+    "label": "12/24(목)",
+    "union": 0,
+    "seoul": 0,
+    "national": 0,
+    "firstSeenAt": "2026-12-26T06:02+09:00",
+    "checks": [],
+    "found": false,
+    "message": "12/24(목) 인허가가 서울시·전국 원본 모두에 아직 없어요. 원본이 늦는 날이에요(공휴일이면 원래 없어요). 오늘 몇 번 더 확인하고, 들어오면 바로 받아요."
+  }
 }
