@@ -9,6 +9,8 @@ const App = window.App, $ = (id) => document.getElementById(id);
 const { 기록, 읽기, 쓰기, 알림, 나있음 } = App;
 const 둘 = (n) => String(n).padStart(2, "0");
 const 까닭 = (e) => e?.message ?? String(e);
+// 잘 된 일까지 빨갛게 쓰면 무엇이 잘못된 줄 안다. 고쳐야 할 것(탓)만 빨갛게 쓴다.
+const 말하기 = (id, 글, 탓 = false) => { $(id).textContent = 글; $(id).classList.toggle("bad", 탓); };
 
 // 로그인이 실패하면 Supabase는 에러를 주소에 실어 돌려보낸다. 그걸 화면에 띄우지 않으면 사용자에게는
 // 아무 일도 없었던 것처럼 보이므로, SDK가 주소를 치우기 전에 먼저 읽어 둔다.
@@ -38,9 +40,10 @@ let 세션 = null;
 // 드러나는 것은 없고, 올 때마다 비밀번호를 묻지 않아도 된다.
 const KEY_열쇠 = "iljin:dk";
 let 데이터열쇠 = null;   // 글을 잠그고 푸는 열쇠
+let 잠긴날 = new Set();   // 서버에 잠긴 글이 있는데 이 기기에는 열쇠가 없는 날
 let 열쇠원본 = null;     // 비밀번호·복구 코드로 다시 잠글 때 쓰는 32바이트
 let 금고 = null;         // 서버의 vault 한 줄
-let 금고읽음 = false;
+let 금고읽음 = false, 금고못읽음 = false;
 
 const 글바이트 = (s) => new TextEncoder().encode(s);
 const 난수 = (n) => crypto.getRandomValues(new Uint8Array(n));
@@ -209,22 +212,21 @@ const 금고칸들 = ["vaultSetup", "vaultCode", "vaultUnlock", "vaultRecover", 
 let 보인칸 = null;
 function 금고그리기(보일칸) {
   보인칸 = 보일칸;
-  // 첫 화면에서는 생년월일시를 넣는 게 먼저다. 풀어야 할 잠금이 있을 때만 보인다.
-  $("vaultBox").hidden = !세션 || (!나있음() && !금고);
   for (const id of 금고칸들) $(id).hidden = id !== 보일칸;
   동기화UI();
 }
-const 금고말 = (s) => { $("vaultMsg").textContent = s; };
+const 금고말 = (글, 탓) => 말하기("vaultMsg", 글, 탓);
 
 async function 금고확인() {
   금고말("");
   await 열쇠불러오기();
   const { data, error } = await sb.from("vault").select("*").maybeSingle();
   if (error) {
+    금고못읽음 = true;
     금고그리기(null);
     금고말(/vault|relation|schema/i.test(error.message)
       ? "일기 잠금용 표가 아직 없어. Supabase에서 supabase.sql을 다시 한 번 실행해줘."
-      : "잠금 상태를 못 읽었어. " + error.message);
+      : "잠금 상태를 못 읽었어. " + error.message, true);
     return;
   }
   금고 = data;
@@ -244,7 +246,7 @@ async function 서버모양(날짜, r, 서버글, 서버순간) {
   const 줄 = {
     date: 날짜,
     score: r.점수,
-    areas: r.영역 ?? [],
+    areas: App.답얹기(r),   // 태그 뒤에 성과와 마음의 답을 '성과=4'처럼 얹는다
     iljin: r.일진 ?? null,
     gan_ohaeng: r.천간오행 ?? null,
     ji_ohaeng: r.지지오행 ?? null,
@@ -272,7 +274,7 @@ async function 서버모양(날짜, r, 서버글, 서버순간) {
 // 서버에서 내려온 줄을 이 기기의 모양으로 되돌린다. 글은 따로 푼다.
 const 로컬모양 = (s) => ({
   점수: s.score,
-  영역: s.areas ?? [],
+  ...App.답떼기(s.areas),   // 영역, 성과, 마음
   일진: s.iljin,
   천간오행: s.gan_ohaeng,
   지지오행: s.ji_ohaeng,
@@ -307,18 +309,32 @@ function 칩그리기() {
   $("syncChip").textContent = !세션 ? "이 기기에만 저장 중"
     : 서버나 ? "생년월일시 고르기"
     : 보인칸 === "vaultUnlock" || 보인칸 === "vaultRecover" ? "일기 잠금 풀기"
-    : 보인칸 === "vaultSetup" ? "일기 잠금 만들기"
+    : 보인칸 === "vaultSetup" && App.잠글글() ? "일기 잠금 만들기"
     : 상태 === "하는중" ? "동기화하는 중" : 상태 === "못함" ? "동기화 못 했어" : "서버에도 저장 중";
 }
+// 첫 화면에서 할 일은 하나만 보인다. 쓰던 사람이 새 브라우저로 들어왔으면 비밀번호 한 칸, 처음 온 사람이면
+// 생년월일시다. 예전에는 둘을 한 화면에 늘어놓아서, 쓰던 사람도 생년월일시부터 다시 넣어야 하는 줄 알았다.
+// 비밀번호 없이도 생년월일시만 다시 넣으면 들어갈 수 있다. 그 칸은 접어서 아래에 둔다.
+function 첫화면그리기() {
+  const 처음 = !나있음(), 풀것 = 처음 && Boolean(세션 && 금고 && !데이터열쇠), 보는중 = 처음 && Boolean(세션 && !금고읽음 && !금고못읽음);
+  document.body.classList.toggle("back", 풀것);
+  $("wBack").hidden = !풀것;
+  $("wNewFold").hidden = !풀것;
+  $("wNewHome").hidden = 보는중;
+  $("wLoginBox").hidden = $("wHave").hidden = !동기화켜짐 || Boolean(세션);
+  $("wWait").hidden = !처음 || !세션 || 풀것;
+  $("wWait").textContent = 보는중 ? "로그인됐어. 저장해 둔 것이 있는지 보고 있어."
+    : 금고못읽음 ? "로그인은 됐는데 저장해 둔 것을 못 읽었어. 새로 고쳐 보거나, 생년월일시를 넣고 시작해도 돼."
+    : "로그인됐어. 저장해 둔 생년월일시는 없네. 넣고 시작해줘.";
+  const 집 = $(풀것 ? "wNewFoldBody" : "wNewHome");
+  if ($("wNew").parentElement !== 집) 집.append($("wNew"));
+}
 function 동기화UI() {
-  // 첫 화면의 로그인 칸. 다른 기기에서 쓰던 사람은 여기서 로그인하고 잠금을 풀면 생년월일시를 다시
-  // 넣지 않아도 된다.
-  $("wLoginBox").hidden = !동기화켜짐;
-  $("wLogin").hidden = Boolean(세션);
-  $("wLoginText").textContent = !세션 ? "카카오로 로그인하고 일기 비밀번호를 넣으면 생년월일시와 기록이 따라와. 다시 안 넣어도 돼."
-    : 금고 ? "로그인됐어. 다른 기기에서 정한 일기 비밀번호를 넣으면 생년월일시와 기록이 따라와."
-    : 금고읽음 ? "로그인됐어. 저장해 둔 생년월일시는 없네. 위에 넣고 시작해줘." : "로그인됐어. 저장해 둔 것이 있는지 보고 있어.";
+  첫화면그리기();
   자리옮기기();
+  // 첫 화면에서는 풀어야 할 잠금이 있을 때만 보인다. 생년월일시를 넣고 들어온 뒤에는 늘 보여야 하므로
+  // 잠금 상태가 바뀔 때뿐 아니라 화면을 다시 그릴 때마다 따진다.
+  $("vaultBox").hidden = !세션 || (!나있음() && (!금고 || 보인칸 === "vaultReady"));
 
   $("syncMeta").textContent = !동기화켜짐 ? "꺼짐. 이 기기에만 저장 중" : 세션 ? "카카오 로그인됨. 서버에도 저장 중" : "로그인 안 함. 이 기기에만 저장 중";
   $("syncHint").textContent = !동기화켜짐 ? "config.js에 Supabase 주소와 anon 키를 넣으면 켜져. 지금은 이 브라우저 안에만 기록이 남아."
@@ -326,7 +342,6 @@ function 동기화UI() {
     : "로그인하면 기록이 서버에도 남아서 기기를 바꿔도 이어져. 일기 글과 생년월일시는 이 기기에서 잠근 뒤에만 올라가니까 서버도 운영자도 읽지 못해.";
   $("syncLogin").hidden = !동기화켜짐 || Boolean(세션);
   $("syncActions").hidden = !세션;
-  if (!세션) $("vaultBox").hidden = true;
   칩그리기();
 }
 // 잠금 칸과 가져오기 칸은 첫 화면에서도 쓴다. 똑같은 칸을 두 벌 만들지 않고 자리만 옮긴다.
@@ -337,13 +352,26 @@ function 자리옮기기() {
   }
 }
 
+// 열쇠 없이 쓴 글(열쇠없이)은 서버에 잠긴 글이 있는 줄 모르고 쓴 것일 수 있다. 비밀번호를 넣어 둘이 만나면
+// 새것으로 덮지 않고 이어 붙인다. 일기는 한쪽이라도 말없이 사라지면 안 된다.
+async function 이어붙이기(r, s) {
+  const 답 = {}, 글 = s.note_cipher ? await 글풀기(s.note_cipher) : null, 내글 = r.글 ?? "";
+  if (글 && 글 !== 내글 && !내글.includes(글)) 답.글 = !내글 || 글.includes(내글) ? 글 : `${글}\n\n${내글}`;
+  let 순간 = null;
+  try { 순간 = s.moments_cipher ? JSON.parse(await 글풀기(s.moments_cipher)) : null; } catch {}
+  if (Array.isArray(순간) && 순간.length) {
+    const 있던 = new Set((r.순간 ?? []).map((x) => JSON.stringify(x))), 새 = 순간.filter((x) => !있던.has(JSON.stringify(x)));
+    if (새.length) 답.순간 = [...(r.순간 ?? []), ...새].sort((a, b) => (a.시각 < b.시각 ? -1 : a.시각 > b.시각 ? 1 : 0));
+  }
+  return 답;
+}
+
 // ── 동기화 ────────────────────────────────────────────────
 // 양쪽을 맞춘다. 같은 날짜가 겹치면 수정시각이 새것인 쪽을 쓴다.
 async function 동기화() {
-  const msg = $("syncMsg");
   if (!sb || !세션) return;
   상태 = "하는중"; 칩그리기();
-  msg.textContent = "동기화하는 중이야.";
+  말하기("syncMsg", "동기화하는 중이야.");
   try {
     await 시각칸확인();
     const { data, error } = await sb.from("records").select("*");
@@ -352,6 +380,11 @@ async function 동기화() {
     const 서버맵 = Object.fromEntries((data ?? []).map((r) => [r.date, r]));
     const 새것 = (a, b) => new Date(a ?? 0) > new Date(b ?? 0);
 
+    // 열쇠 없이 들어온 기기에서는 글이 안 보인다. 사라진 줄 알지 않게 어느 날에 잠긴 글이 있는지 적어 둔다.
+    const 잠김 = new Set(데이터열쇠 ? [] : (data ?? []).filter((s) => s.note_cipher || s.moments_cipher).map((s) => s.date));
+    const 잠김바뀜 = 잠김.size !== 잠긴날.size;
+    잠긴날 = 잠김;
+
     let 내림 = 0;
     for (const s of data ?? []) {
       const r = 기록[s.date];
@@ -359,6 +392,12 @@ async function 동기화() {
       if (서버가새것) {
         기록[s.date] = { ...(r ?? {}), ...로컬모양(s) };
         내림++;
+      }
+      if (데이터열쇠 && 기록[s.date].열쇠없이) {
+        const 합친 = await 이어붙이기(기록[s.date], s);
+        if (Object.keys(합친).length) { Object.assign(기록[s.date], 합친, { 수정시각: new Date().toISOString() }); 내림++; }
+        delete 기록[s.date].열쇠없이;
+        continue;
       }
       // 잠긴 글은 풀 수 있을 때만 받는다. 서버 쪽이 새것이거나 이 기기의 글이 비어 있을 때.
       // 서버에 글이 없으면 이 기기의 글을 그대로 둔다.
@@ -382,6 +421,7 @@ async function 동기화() {
     // 없이 쓰던 기기가 이제 열쇠를 얻은 경우다.
     const 올릴것 = [];
     for (const [날짜, r] of Object.entries(기록)) {
+      if (데이터열쇠) delete r.열쇠없이;
       const s = 서버맵[날짜];
       const 새로 = !s || 새것(r.수정시각, s.updated_at);
       const 글만빠짐 = Boolean(데이터열쇠 && r.글 && s && !s.note_cipher);
@@ -399,12 +439,12 @@ async function 동기화() {
     }
 
     쓰기(App.KEY_기록, 기록);
-    if (내림) App.기록바뀜();
+    if (내림 || 잠김바뀜) App.기록바뀜();
     상태 = "됨";
-    msg.textContent = `${올릴것.length}개를 서버로 보내고 ${내림}개를 받아 왔어. 이 기기에는 ${Object.keys(기록).length}일 치가 있어.`;
+    말하기("syncMsg", `${올릴것.length}개를 서버로 보내고 ${내림}개를 받아 왔어. 이 기기에는 ${Object.keys(기록).length}일 치가 있어.`);
   } catch (e) {
     상태 = "못함";
-    msg.textContent = "동기화하지 못했어. " + 까닭(e);
+    말하기("syncMsg", "동기화하지 못했어. " + 까닭(e), true);
   }
   칩그리기();
 }
@@ -423,37 +463,49 @@ async function 서버로밀기(날짜) {
 
 // ── 로그인 ────────────────────────────────────────────────
 // 카카오에 다녀오면 페이지가 처음부터 다시 열린다. 첫 화면에서 로그인했다는 표시를 남겨 두었다가,
-// 돌아오면 동기화 칸을 펴 바로 일기 비밀번호를 정하게 잇는다.
+// 돌아왔을 때 다른 기기에서 잠가 둔 글이 있으면 바로 풀 수 있게 잇는다.
 const KEY_로그인뒤 = "iljin:after-login";
 const 표시지우기 = () => { try { localStorage.removeItem(KEY_로그인뒤); } catch {} };
 async function 로그인(어디) {
   $(어디).textContent = "";
   const { error } = await sb.auth.signInWithOAuth({ provider: "kakao", options: { redirectTo: location.href.split("#")[0] } });
-  if (error) $(어디).textContent = "로그인을 시작하지 못했어. " + error.message;
+  if (error) 로그인못함(어디, "로그인을 시작하지 못했어. " + error.message);
+}
+// 첫 화면에서는 말이 나오는 자리가 화면 아래라 못 보고 지나칠 수 있다. 눈에 띄는 쪽지로도 알린다.
+function 로그인못함(어디, 글) {
+  말하기(어디, 글, true);
+  if (!나있음()) 알림("로그인이 안 됐어. 까닭은 아래에 적어 뒀어");
 }
 $("syncLogin").addEventListener("click", () => 로그인("syncMsg"));
 $("wLogin").addEventListener("click", () => 로그인("wLoginMsg"));
+$("wGoLogin").addEventListener("click", () => 로그인("wLoginMsg"));
 $("wsLogin").addEventListener("click", () => { 쓰기(KEY_로그인뒤, "lock"); 로그인("wsMsg"); });
 $("syncNow").addEventListener("click", 동기화);
 $("syncOut").addEventListener("click", async () => {
   await sb.auth.signOut();
-  세션 = null; 데이터열쇠 = null; 열쇠원본 = null; 금고 = null; 금고읽음 = false; 서버나 = null; 보인칸 = null; 상태 = "";
+  세션 = null; 데이터열쇠 = null; 잠긴날 = new Set(); 열쇠원본 = null; 금고 = null; 금고읽음 = false; 금고못읽음 = false; 서버나 = null; 보인칸 = null; 상태 = "";
   나다름보이기();
   동기화UI();
-  $("syncMsg").textContent = "로그아웃했어. 기록은 이 기기에 그대로 있어.";
+  말하기("syncMsg", "로그아웃했어. 기록은 이 기기에 그대로 있어.");
 });
 
 function 잠금권하기() {
-  if (!세션 || !금고읽음 || 금고) return false;
+  if (!세션 || !금고읽음 || 금고) return;
   App.열기("syncBox");
-  금고말("로그인됐어. 이제 일기 비밀번호를 하나 정해줘. 다른 기기에서 열 때 쓰는 비밀번호야.");
-  return true;
+  $("vpNew").focus({ preventScroll: true });
 }
+// 처음 온 사람에게 로그인하자마자 비밀번호부터 정하라고 하지 않는다. 잠글 글이 아직 없어서 왜 필요한지
+// 알 수 없다. 글을 처음 남긴 바로 그때 권한다(잠금쪽지).
 function 로그인뒤이어가기() {
   if (읽기(KEY_로그인뒤, null) !== "lock") return;
   표시지우기();
-  if (!잠금권하기()) App.열기("syncBox");
+  if (금고 && !데이터열쇠) App.열기("syncBox");
+  else if (!금고 && App.잠글글()) 잠금권하기();
+  else 알림("로그인됐어. 이제 서버에도 저장돼");
 }
+const 잠금쪽지 = () => (!세션 || !금고읽음 || 금고 ? "" : `<div class="slip"><p class="strong">이 글은 아직 이 기기에만 있어</p>
+  <p>점수와 태그는 서버에도 남았어. 글까지 다른 기기에서 보려면 비밀번호를 하나 정해 둬. 잠근 채로만 올라가서 운영자도 못 읽어.</p>
+  <button type="button" class="btn line" data-lock>비밀번호 정하기</button></div>`);
 
 // ── 일기 잠금 버튼들 ──────────────────────────────────────
 const 값 = (id) => $(id).value;
@@ -466,8 +518,8 @@ async function 잠깐막고(버튼id, 일) {
   try { await 일(); } finally { b.disabled = false; }
 }
 function 새비번확인(a, b) {
-  if (a.length < 8) { 금고말("일기 비밀번호는 8자 이상으로 해줘."); return false; }
-  if (b !== undefined && a !== b) { 금고말("두 번 넣은 비밀번호가 달라."); return false; }
+  if (a.length < 8) { 금고말("일기 비밀번호는 8자 이상으로 해줘.", true); return false; }
+  if (b !== undefined && a !== b) { 금고말("두 번 넣은 비밀번호가 달라.", true); return false; }
   return true;
 }
 function 복구코드보여주기(코드) {
@@ -487,7 +539,7 @@ $("vpCreate").addEventListener("click", () => 잠깐막고("vpCreate", async () 
     나맞추기();
     동기화();   // 지금까지 이 기기에 쓴 글을 잠가서 올린다
   } catch (e) {
-    금고말("잠금을 만들지 못했어. " + 까닭(e));
+    금고말("잠금을 만들지 못했어. " + 까닭(e), true);
   }
 }));
 $("vcCopy").addEventListener("click", async () => {
@@ -495,7 +547,7 @@ $("vcCopy").addEventListener("click", async () => {
     await navigator.clipboard.writeText($("vcText").textContent);
     금고말("복사했어. 카톡 '나에게 보내기' 같은 곳에 붙여 둬.");
   } catch {
-    금고말("복사가 안 됐어. 코드를 길게 눌러 직접 복사해줘.");
+    금고말("복사가 안 됐어. 코드를 길게 눌러 직접 복사해줘.", true);
   }
 });
 $("vcDone").addEventListener("click", () => {
@@ -506,7 +558,7 @@ $("vcDone").addEventListener("click", () => {
 
 $("vpUnlock").addEventListener("click", () => 잠깐막고("vpUnlock", async () => {
   const 넣은것 = 값("vpIn");
-  if (!넣은것) { 금고말("일기 비밀번호를 넣어줘."); return; }
+  if (!넣은것) { 금고말("일기 비밀번호를 넣어줘.", true); return; }
   금고말("여는 중이야.");
 
   // 잠금을 만들 때 복구 코드를 크게 보여주므로, 그걸 비밀번호 칸에 넣는 일이 잦다. 비밀번호로 안
@@ -524,32 +576,32 @@ $("vpUnlock").addEventListener("click", () => 잠깐막고("vpUnlock", async () 
       } catch {}
     }
   }
-  if (!무엇으로) { 금고말("비밀번호가 맞지 않아. 네가 정한 일기 비밀번호를 넣어줘."); return; }
+  if (!무엇으로) { 금고말("비밀번호가 맞지 않아. 네가 정한 일기 비밀번호를 넣어줘.", true); return; }
   비우기("vpIn");
   금고말(무엇으로 === "코드"
     ? "복구 코드로 열었어. 비밀번호는 그대로야. 다음 기기에선 네가 정한 비밀번호를 넣으면 돼."
     : "풀렸어. 다른 기기에서 쓴 글을 받아올게.");
+  await 나맞추기();   // 생년월일시를 먼저 받아야 첫 화면에 빈 칸이 스쳐 보이지 않는다
   금고그리기("vaultReady");
-  await 나맞추기();
   동기화();
 }));
 
 $("vpForgot").addEventListener("click", () => { 금고말(""); 금고그리기("vaultRecover"); });
 $("vrBack").addEventListener("click", () => { 금고말(""); 금고그리기("vaultUnlock"); });
 $("vrRun").addEventListener("click", () => 잠깐막고("vrRun", async () => {
-  if (코드다듬기(값("vrCode")).length !== 20) { 금고말("복구 코드는 20글자야. 다시 확인해줘."); return; }
+  if (코드다듬기(값("vrCode")).length !== 20) { 금고말("복구 코드는 20글자야. 다시 확인해줘.", true); return; }
   if (!새비번확인(값("vrNew"))) return;
   금고말("되찾는 중이야.");
   try {
     await 코드로열기(값("vrCode"), 값("vrNew"));
   } catch {
-    금고말("복구 코드가 맞지 않아.");
+    금고말("복구 코드가 맞지 않아.", true);
     return;
   }
   비우기("vrCode", "vrNew");
   금고말("되찾았어. 이제 새 비밀번호로 열려.");
-  금고그리기("vaultReady");
   await 나맞추기();
+  금고그리기("vaultReady");
   동기화();
 }));
 
@@ -563,7 +615,7 @@ $("vpChangeSave").addEventListener("click", () => 잠깐막고("vpChangeSave", a
   try {
     await 금고고치기(await 비번자물쇠(a, 열쇠원본));
   } catch (e) {
-    금고말("바꾸지 못했어. " + 까닭(e));
+    금고말("바꾸지 못했어. " + 까닭(e), true);
     return;
   }
   비우기("vpC1", "vpC2");
@@ -576,7 +628,7 @@ $("vcRenew").addEventListener("click", () => 잠깐막고("vcRenew", async () =>
   try {
     await 금고고치기(await 코드자물쇠(코드, 열쇠원본));
   } catch (e) {
-    금고말("만들지 못했어. " + 까닭(e));
+    금고말("만들지 못했어. " + 까닭(e), true);
     return;
   }
   금고말("");
@@ -607,13 +659,15 @@ $("expText").addEventListener("click", () => {
 // 밖에서 들어온 기록 한 줄에서 제 모양인 것만 남긴다. 남이 손댄 파일이어도 글이 있을 자리에 다른
 // 것이 끼어들지 못한다.
 const 날짜꼴 = (k) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(k); if (!m) return false; const t = new Date(+m[1], m[2] - 1, +m[3]); return t.getMonth() === m[2] - 1 && t.getDate() === +m[3]; };
+const 답꼴 = (v) => ([1, 2, 3, 4, 5].includes(v) ? v : null);
 const 시각꼴 = (t) => (/^([01]\d|2[0-3]):[0-5]\d$/.test(t) ? t : null);
 function 줄다듬기(r) {
   if (!r || typeof r !== "object" || !Number.isFinite(r.점수)) return null;
+  const 뗀 = App.답떼기((Array.isArray(r.영역) ? r.영역 : []).filter((t) => typeof t === "string"));
   return {
     ...r,
     점수: Math.max(0, Math.min(100, Math.round(r.점수))),
-    영역: (Array.isArray(r.영역) ? r.영역 : []).filter((t) => typeof t === "string"),
+    영역: 뗀.영역, 성과: 답꼴(r.성과) ?? 뗀.성과, 마음: 답꼴(r.마음) ?? 뗀.마음,
     글: typeof r.글 === "string" ? r.글 : "",
     시각: 시각꼴(r.시각),
     순간: (Array.isArray(r.순간) ? r.순간 : []).filter((x) => x && 시각꼴(x.시각))
@@ -622,10 +676,9 @@ function 줄다듬기(r) {
 }
 // 가져온 것과 지금 것을 합친다. 겹치는 날은 가져온 쪽을 쓴다.
 function 가져오기(글) {
-  const msg = $("impMsg");
   let 짐;
-  try { 짐 = JSON.parse(글); } catch { msg.textContent = "읽을 수 없는 파일이야. 내보낸 파일이 맞는지 봐줘."; return; }
-  if (짐?.앱 !== "일진일기" || typeof 짐.기록 !== "object" || 짐.기록 === null) { msg.textContent = "일진일기에서 내보낸 파일이 아닌 것 같아."; return; }
+  try { 짐 = JSON.parse(글); } catch { 말하기("impMsg", "읽을 수 없는 파일이야. 내보낸 파일이 맞는지 봐줘.", true); return; }
+  if (짐?.앱 !== "일진일기" || typeof 짐.기록 !== "object" || 짐.기록 === null) { 말하기("impMsg", "일진일기에서 내보낸 파일이 아닌 것 같아.", true); return; }
 
   let 더함 = 0, 덮음 = 0;
   for (const [k, v] of Object.entries(짐.기록)) {
@@ -645,7 +698,7 @@ function 가져오기(글) {
   if (나있음()) App.기록바뀜();
   비우기("impBox");
   const 결과 = `${더함}개를 새로 넣고 ${덮음}개를 바꿨어. 지금 기록은 ${Object.keys(기록).length}개야.`;
-  msg.textContent = 결과;
+  말하기("impMsg", 결과);
   알림(결과);
   동기화();
 }
@@ -654,33 +707,47 @@ $("impFile").addEventListener("change", (e) => {
   if (!f) return;
   const r = new FileReader();
   r.onload = () => { 가져오기(String(r.result)); e.target.value = ""; };
-  r.onerror = () => { $("impMsg").textContent = "파일을 못 읽었어."; };
+  r.onerror = () => 말하기("impMsg", "파일을 못 읽었어.", true);
   r.readAsText(f);
 });
 $("impRun").addEventListener("click", () => {
   const 글 = $("impBox").value.trim();
-  if (!글) { $("impMsg").textContent = "파일을 고르거나 내용을 붙여넣어줘."; return; }
+  if (!글) { 말하기("impMsg", "파일을 고르거나 내용을 붙여넣어줘.", true); return; }
   가져오기(글);
 });
 
 // ── app.js가 부르는 것 ────────────────────────────────────
 Object.assign(App, {
-  서버로밀기, 자리옮기기, 잠금권하기,
+  서버로밀기, 동기화UI, 잠금권하기, 잠금쪽지,
+  잠긴글: (날짜) => !데이터열쇠 && 잠긴날.has(날짜),
+  열쇠있어: () => Boolean(데이터열쇠),
+  잠금풀러() { App.열기("syncBox"); $("vpIn").focus({ preventScroll: true }); },
   // 생년월일시를 손으로 정했다. 그 값이 곧 답이므로 서버로 올리고 엇갈림을 푼다.
   나정해짐() { 서버나 = null; 나다름보이기(); return 나올리기(); },
   권할까: () => 동기화켜짐 && !세션,
   칩갈곳: () => (서버나 ? "meBox" : "syncBox"),
 });
 
+// 카톡에서 링크를 누르면 카톡 안의 브라우저가 열린다. 크롬이나 사파리와 저장 공간이 따로라서 쓰던 기록도
+// 로그인도 보이지 않는다. 밖으로 나가는 단추를 먼저 보이되, 듣지 않는 폰도 있어서 손으로 여는 법을 늘
+// 같이 적는다.
+if (/KAKAOTALK/i.test(navigator.userAgent)) {
+  $("wKakao").hidden = false;
+  $("wKakaoOut").href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.origin + location.pathname);
+  $("wKakaoHow").textContent = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+    ? "안 열리면 오른쪽 아래 공유 단추를 누르고 사파리를 골라." : "안 열리면 오른쪽 아래 점 세 개를 누르고 '다른 브라우저로 열기'를 골라.";
+}
+
 동기화UI();
 if (로그인에러) {
   표시지우기();
   const 글 = "로그인이 안 됐어. " + 로그인에러;
-  if (나있음()) { App.열기("syncBox"); $("syncMsg").textContent = 글; } else $("wLoginMsg").textContent = 글;
+  if (나있음()) App.열기("syncBox");
+  로그인못함(나있음() ? "syncMsg" : "wLoginMsg", 글);
 }
 if (sb) {
   sb.auth.getSession().then(async ({ data, error }) => {
-    if (error) $(나있음() ? "syncMsg" : "wLoginMsg").textContent = "로그인이 안 됐어. " + error.message;
+    if (error) 로그인못함(나있음() ? "syncMsg" : "wLoginMsg", "로그인이 안 됐어. " + error.message);
     세션 = data?.session ?? null;
     동기화UI();
     if (세션) {

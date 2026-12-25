@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <!-- 붓글씨는 간지 스물두 자와 탭에 쓰는 몇 자만 있으면 되므로 그 글자만 골라 받는다. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%E4%BB%8A%E6%96%87%E6%9C%88%E4%B8%AD%E5%91%BD&display=block">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-tab="today">
 <div class="frame" id="frame">
@@ -30,22 +30,44 @@
 
   <article class="front" id="front"></article>
 
-  <!-- 처음 온 사람. 생년월일시가 없으면 사주를 세울 수 없으므로 그것부터 청한다. -->
+  <!-- 처음 온 사람. 생년월일시가 없으면 사주를 세울 수 없으므로 그것부터 청한다. 쓰던 사람이 새 브라우저로
+       들어왔으면(#wBack) 비밀번호 한 칸만 청하고, 생년월일시 칸(#wNew)은 접힌 자리(#wNewFold)로 옮긴다. -->
   <section class="welcome" id="welcome" hidden>
-    <h2 class="title">너한테는 어떤 날일까?</h2>
-    <p class="lead">태어난 날과 시각을 넣으면 네 사주를 세우고, 오늘이 너한테 어떤 날인지 셈해 줄게.</p>
-    <div class="fields" id="wFields"></div>
-    <button type="button" class="btn" id="wStart">시작하기</button>
-    <p class="msg" id="wMsg" role="alert"></p>
-    <p class="small">넣은 값은 이 기기에 저장돼. 로그인해서 일기 잠금을 쓰면 잠긴 채로만 다른 기기로 옮겨져.</p>
+    <div class="slip" id="wKakao" hidden>
+      <h3 class="sub">카톡 안에서 열었네</h3>
+      <p>카톡 안 화면은 크롬이나 사파리와 따로야. 거기서 쓰던 기록이 여기선 안 보이고, 여기서 쓴 것도 거기선 안 보여. 늘 쓰는 브라우저로 여는 게 좋아.</p>
+      <a class="btn line" id="wKakaoOut">늘 쓰는 브라우저로 열기</a>
+      <p class="small" id="wKakaoHow"></p>
+    </div>
+
+    <p class="lead" id="wWait" hidden>로그인됐어. 저장해 둔 것이 있는지 보고 있어.</p>
+
+    <div id="wBack" hidden>
+      <h2 class="title">비밀번호만 넣으면 이어서 쓸 수 있어</h2>
+      <p class="lead">이 브라우저는 처음이라 한 번만 물어볼게. 일기를 잠글 때 네가 정한 <b>일기 비밀번호</b>야. 넣으면 생년월일시와 기록이 따라오고, 이 브라우저는 그다음부터 안 물어봐.</p>
+    </div>
+    <div id="wVault"></div>
+
+    <div id="wNewHome"><div id="wNew">
+      <h2 class="title">너한테는 어떤 날일까?</h2>
+      <p class="lead">태어난 날과 시각을 넣으면 네 사주를 세우고, 오늘이 너한테 어떤 날인지 셈해 줄게.</p>
+      <p id="wHave" hidden>쓰던 게 있으면 다시 넣지 말고 <button type="button" class="link" id="wGoLogin">카카오로 로그인</button>해. 그대로 따라와.</p>
+      <div class="fields" id="wFields"></div>
+      <button type="button" class="btn" id="wStart">시작하기</button>
+      <p class="msg" id="wMsg" role="alert"></p>
+      <p class="small">넣은 값은 이 기기에 저장돼. 로그인해서 일기 잠금을 쓰면 잠긴 채로만 다른 기기로 옮겨져.</p>
+    </div></div>
 
     <div class="slip" id="wLoginBox" hidden>
       <h3 class="sub">다른 기기에서 이미 쓰고 있어?</h3>
       <p id="wLoginText">카카오로 로그인하고 일기 비밀번호를 넣으면 생년월일시와 기록이 따라와. 다시 안 넣어도 돼.</p>
       <button type="button" class="btn kakao" id="wLogin">카카오로 로그인</button>
       <p class="msg" id="wLoginMsg" role="alert"></p>
-      <div id="wVault"></div>
     </div>
+    <details class="fold" id="wNewFold" hidden>
+      <summary>비밀번호 없이 들어갈래<span>생년월일시를 다시 넣으면 돼. 점수와 태그는 보이고, 글은 잠긴 채로 있어</span></summary>
+      <div class="fold-body" id="wNewFoldBody"></div>
+    </details>
     <details class="fold" id="wImpBox">
       <summary>파일로 빼 둔 기록이 있어?<span>골라서 그대로 이어 쓰기</span></summary>
       <div class="fold-body" id="wImp"></div>
@@ -59,7 +81,7 @@
     <p class="msg" id="wsMsg" role="alert"></p>
     <div class="slip">
       <h3 class="sub">로그인하면 뭐가 달라져?</h3>
-      <p>폰을 바꾸거나 PC에서 열어도 기록이 그대로 이어져. 점수와 태그는 서버에 함께 남고, 일기 글과 생년월일시는 네 기기에서 잠근 뒤에만 올라가서 운영자도 못 읽어. 로그인한 다음 일기 비밀번호를 하나만 정하면 돼.</p>
+      <p>폰을 바꾸거나 PC에서 열어도 기록이 그대로 이어져. 점수와 태그, 성과와 마음에 답한 것은 서버에 함께 남아. 일기 글과 생년월일시는 네가 정한 비밀번호로 잠근 뒤에만 올라가서 운영자도 못 읽어. 비밀번호는 지금 말고, 글을 처음 쓴 날에 정하면 돼.</p>
     </div>
     <button type="button" class="link" id="wsLater">나중에 할게</button>
     <p class="small">안 해도 이 기기에서는 전부 쓸 수 있어. 나중에 '내 사주' 탭 아래 '동기화'에서 언제든 로그인할 수 있고.</p>
@@ -112,6 +134,12 @@
         <p class="small" id="rateHint">도장을 하나 누르거나 막대를 밀어 줘.</p>
       </fieldset>
 
+      <fieldset class="ask" id="axes">
+        <legend>둘로 나누면 어땠어?</legend>
+        <p class="small">일은 잘됐는데 마음은 눌리는 날도 있고, 이룬 건 없어도 편한 날도 있잖아. 따로 답하면 둘을 따로 맞혀 봐. 안 골라도 돼.</p>
+        <div class="fields" id="axBox"></div>
+      </fieldset>
+
       <fieldset class="ask">
         <legend>무슨 일이 있었어?</legend>
         <div id="tagBox"></div>
@@ -119,6 +147,7 @@
 
       <label class="field"><span>일기</span>
         <textarea id="note" placeholder="오늘 있었던 일을 적어 둬. 나중에 어떤 기운의 날에 쓴 글인지 되짚어볼 수 있어."></textarea></label>
+      <p class="small" id="noteLock" hidden>이 날에는 잠긴 글이 있어. 여기에 새로 써도 안 지워지고, 비밀번호를 넣으면 둘을 이어 줄게. <button type="button" class="link" data-unlock>비밀번호 넣고 보기</button></p>
 
       <label class="check"><input type="checkbox" id="momentOn"> 특정 시각에 있었던 일도 따로 적기</label>
       <div class="moments" id="moments" hidden>
@@ -176,16 +205,16 @@
             <div id="vaultHome"><div id="vaultBox" hidden>
               <div id="vaultSetup" hidden>
                 <h3 class="sub">일기 잠금 만들기</h3>
-                <p class="small">글을 다른 기기에서도 보려면 일기 잠금을 하나 만들어. 새 기기에서 비밀번호를 한 번만 넣으면 그 기기는 기억해서 다시 묻지 않아.</p>
-                <div class="slip">
-                  <h4>로그인했는데 비밀번호가 왜 또 필요해?</h4>
-                  <p>카카오 로그인은 네가 누구인지만 확인해 줄 뿐, 너만 아는 비밀은 아니야. 로그인만으로 글이 풀리게 하면 서버도 풀 수 있게 되고, 그러면 운영자도 네 글을 읽을 수 있어. 그래서 글은 이 기기에서 잠긴 채로만 올라가고, 푸는 비밀번호는 너만 알게 했어. 카톡 비밀채팅과 같은 방식이야.</p>
-                </div>
+                <p class="small">글까지 다른 기기에서 보려면 비밀번호를 하나 정해 둬. 새 브라우저에서 한 번만 넣으면 기억해서 다시 묻지 않아.</p>
                 <div class="fields">
                   <input type="password" id="vpNew" placeholder="일기 비밀번호 (8자 이상)" aria-label="일기 비밀번호" autocomplete="new-password">
                   <input type="password" id="vpNew2" placeholder="한 번 더" aria-label="일기 비밀번호 한 번 더" autocomplete="new-password">
                 </div>
                 <button type="button" class="btn" id="vpCreate">잠금 만들기</button>
+                <details class="fold thin">
+                  <summary>로그인했는데 비밀번호가 왜 또 필요해?</summary>
+                  <div class="fold-body"><p>카카오 로그인은 네가 누구인지만 확인해 줄 뿐, 너만 아는 비밀은 아니야. 로그인만으로 글이 풀리게 하면 서버도 풀 수 있게 되고, 그러면 운영자도 네 글을 읽을 수 있어. 그래서 글은 이 기기에서 잠긴 채로만 올라가고, 푸는 비밀번호는 너만 알게 했어. 카톡 비밀채팅과 같은 방식이야.</p></div>
+                </details>
               </div>
 
               <div id="vaultCode" hidden>
@@ -199,17 +228,19 @@
               </div>
 
               <div id="vaultUnlock" hidden>
-                <h3 class="sub">일기 비밀번호</h3>
-                <p class="small">이 기기에서는 처음이야. 네가 정한 일기 비밀번호를 넣으면 다른 기기에서 쓴 글이 풀려서 보여. 한 번만 넣으면 이 기기는 기억해. 복구 코드를 넣어도 열려.</p>
-                <div class="slip">
-                  <h4>로그인했는데 비밀번호가 왜 또 필요해?</h4>
-                  <p>네 글은 잠긴 채로 서버에 있고, 푸는 비밀번호는 너만 알아. 로그인만으로 풀리게 하면 서버도, 운영자도 읽을 수 있게 되거든. 카톡 비밀채팅처럼 너 말고는 아무도 못 읽게 한 거야.</p>
+                <div class="vault-say">
+                  <h3 class="sub">일기 비밀번호</h3>
+                  <p class="small">이 브라우저는 처음이라 한 번만 물어볼게. 일기를 잠글 때 네가 정한 비밀번호를 넣으면 다른 기기에서 쓴 글이 풀려서 보여.</p>
                 </div>
                 <div class="fields">
                   <input type="password" id="vpIn" placeholder="일기 비밀번호 (또는 복구 코드)" aria-label="일기 비밀번호 또는 복구 코드" autocomplete="current-password">
                 </div>
                 <button type="button" class="btn" id="vpUnlock">풀기</button>
                 <button type="button" class="link" id="vpForgot">비밀번호를 잊었어</button>
+                <details class="fold thin">
+                  <summary>로그인했는데 왜 또 물어봐?</summary>
+                  <div class="fold-body"><p>네 글은 잠긴 채로 서버에 있고, 푸는 비밀번호는 너만 알아. 로그인만으로 풀리게 하면 서버도, 운영자도 읽을 수 있게 되거든. 카톡 비밀채팅처럼 너 말고는 아무도 못 읽게 한 거야.</p></div>
+                </details>
               </div>
 
               <div id="vaultRecover" hidden>
@@ -286,10 +317,10 @@
 <script src="config.js"></script>
 <script src="manse.js?v=6"></script>
 <script src="lunar.js?v=1"></script>
-<script src="pan.js?v=1"></script>
-<script src="learn.js?v=1"></script>
+<script src="pan.js?v=2"></script>
+<script src="learn.js?v=2"></script>
 <script src="orn.js?v=1"></script>
-<script src="app.js?v=1"></script>
-<script src="sync.js?v=1"></script>
+<script src="app.js?v=2"></script>
+<script src="sync.js?v=2"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ create table if not exists public.records (
   user_id     uuid        not null references auth.users(id) on delete cascade,
   date        date        not null,
   score       smallint    not null,
-  areas       text[]      not null default '{}',   -- 십성 영역 태그
+  areas       text[]      not null default '{}',   -- 십성 영역 태그. 성과와 마음의 답도 '성과=4'처럼 여기 얹힌다
   iljin       text,                                -- 그날 일진. 예: 갑신
   gan_ohaeng  text,
   ji_ohaeng   text,

@@ -19,7 +19,17 @@ const 쓰기 = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } c
 const 기본나 = { y: null, m: null, d: null, hour: 12, minute: 0, 시모름: false, 성별: "여", 쌍둥이: false, 순서: "첫째" };
 let 나 = { ...기본나, ...읽기(KEY_나, {}) };
 const 나있음 = () => [나.y, 나.m, 나.d].every(Number.isInteger);
+// 성과와 마음의 답(1에서 5까지)은 서버의 태그 칸에 '성과=4'처럼 얹혀 다닌다. 표를 새로 만들지 않아도 되고,
+// 이걸 모르는 옛 화면이 받아도 잃어버리지 않는다. 이 기기에서는 떼어서 따로 둔다.
+const 축이름 = P.축들;
+const 답떼기 = (태그들) => {
+  const 답 = Object.fromEntries(축이름.map((k) => [k, null])), 영역 = [];
+  for (const t of 태그들 ?? []) { const m = /^(성과|마음)=([1-5])$/.exec(t); m ? (답[m[1]] = +m[2]) : 영역.push(t); }
+  return { 영역, ...답 };
+};
+const 답얹기 = (r) => [...(r.영역 ?? []), ...축이름.filter((k) => r[k] >= 1 && r[k] <= 5).map((k) => `${k}=${r[k]}`)];
 const 기록 = 읽기(KEY_기록, {});
+for (const r of Object.values(기록)) if (Array.isArray(r?.영역) && r.영역.some((t) => /^(성과|마음)=/.test(t))) Object.assign(r, 답떼기(r.영역));
 // 자동이면 '맞춤'. 종합에서 시작해 기록이 쌓일수록 이 사람 쪽으로 기운다. 손으로 고르면 그 이론 하나로만 잰다.
 let 적용 = { 자동: true, 고른: "종합", ...읽기(KEY_적용, {}) };
 적용.고른 = P.해석법(적용.고른).id;
@@ -65,13 +75,13 @@ function 알림(글) {
   알림타이머 = setTimeout(() => { el.hidden = true; }, 2600);
 }
 
-// ── 십자수 부품 ───────────────────────────────────────────
-// 칸이 채워진 만큼 땀을 놓고, 남은 칸은 바늘구멍만 보인다.
-function 땀줄(찬, 모든, 색) {
-  let d = "", 구멍 = "";
-  for (let i = 0; i < 모든; i++) i < 찬 ? (d += O.엑스(i * 20, 0, 20)) : (구멍 += `<circle cx="${i * 20 + 10}" cy="10" r="1.7"/>`);
-  return `<svg viewBox="0 0 ${모든 * 20} 20" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="땀" d="${d}" stroke="${색}" stroke-width="4"/><g fill="var(--줄)">${구멍}</g></svg>`;
-}
+// ── 막대 ──────────────────────────────────────────────────
+// 얼마나인지는 모두 막대로 보인다. 예전에는 십자수 땀으로 보였는데, 땀은 저도 모르게 하나씩 세게 되어서
+// 개수로 읽혔다. 땀은 정말로 세는 것, 곧 하루가 한 칸인 수틀에만 쓴다.
+const 막대 = (v, 색, 표 = "") => `<span class="bar ${표}" style="--v:${v};--c:${색}" aria-hidden="true"><i></i></span>`;
+// 가운데에서 갈라지는 막대. 오른쪽은 보탬, 왼쪽은 부담이다. v는 -1에서 1까지.
+const 갈래막대 = (v, 색) => 막대(Math.round(Math.min(1, Math.abs(v)) * 100), 색, v < 0 ? "mid 왼" : "mid");
+const 길흉색 = (v, 틈) => (v >= 틈 ? "var(--길)" : v <= -틈 ? "var(--흉)" : "var(--먹2)");
 
 // ── 태그 ──────────────────────────────────────────────────
 // 태그는 십성이 가리키는 삶의 영역 그대로다. 사람이 아니라 사건의 성격으로 받는다. 코드는 '십성:이름'
@@ -104,18 +114,24 @@ const 태그십성 = (t) => (성별태그[t] ? 성별태그[t][1][성별로()] :
 
 // ── 원국과 배움 ───────────────────────────────────────────
 let 원국 = null, 판 = null;       // 판은 pan.js가 쓰는 문맥(원국·격·대운)
-let 배움 = { 서명: null, 모델: null, 성적: null };
+const 빈배움 = () => ({ 서명: null, 모델: null, 갈: null, 성적: null, 축성적: null, 축들: new Map() });
+let 배움 = 빈배움();
 function 원국계산() {
   원국 = M.saju(나.y, 나.m, 나.d, 나.시모름 ? 12 : 나.hour, 나.시모름 ? 0 : 나.minute, { 시모름: 나.시모름, 쌍둥이둘째: 나.쌍둥이 && 나.순서 === "둘째" });
   판 = P.문맥(원국, 나.성별);
-  배움 = { 서명: null, 모델: null, 성적: null };
+  배움 = 빈배움();
   $("meMeta").textContent = [원국.연주, 원국.월주, 원국.일주, 원국.시주 ?? "시주 모름"].join(" ");
 }
 const 기록키들 = () => Object.keys(기록).filter((k) => /^\d{4}-\d\d-\d\d$/.test(k) && Number.isFinite(기록[k].점수)).sort();
 const 배울것 = (키들) => 키들.map((k) => ({ 날짜: k, 점수: 기록[k].점수, 확실성: 기록[k].확실성, 소급: 기록[k].소급, 영역: (기록[k].영역 ?? []).map(태그십성) }));
+const 축답 = (r) => 축이름.map((k) => (r?.[k] >= 1 && r[k] <= 5 ? r[k] : null));
 function 모델() {
-  const 키들 = 기록키들(), 서명 = 키들.map((k) => [k, 기록[k].점수, 기록[k].확실성, 기록[k].소급, 기록[k].영역].join()).join("|");
-  if (배움.서명 !== 서명) 배움 = { 서명, 모델: L.배우기(판, 배울것(키들)), 성적: null };
+  const 키들 = 기록키들(), 서명 = 키들.map((k) => [k, 기록[k].점수, 기록[k].확실성, 기록[k].소급, 기록[k].영역, ...축답(기록[k])].join()).join("|");
+  if (배움.서명 !== 서명) {
+    // 둘을 다 답한 날에서는 '성과에서 마음을 뺀 것'도 배운다. 한 칸 차이를 열 점으로 친다.
+    const 갈린 = 배울것(키들.filter((k) => 축답(기록[k]).every(Boolean))).map((x) => ({ ...x, 점수: 50 + 10 * (기록[x.날짜].성과 - 기록[x.날짜].마음) }));
+    배움 = { ...빈배움(), 서명, 모델: L.배우기(판, 배울것(키들)), 갈: L.배우기(판, 갈린, "갈림") };
+  }
   return 배움.모델;
 }
 const 성적 = () => { const m = 모델(); return (배움.성적 ??= L.채점(m)); };
@@ -143,12 +159,35 @@ function 예측하기(y, m, d, 시각 = null, 더할 = 0) {
   const 아래 = Math.round(p * n);
   return { z, p, 점수: 자리점수(p), 등급: L.등급(p), 순위: n - 아래, 끝순위: 아래 + 1, 날수: n };
 }
+
+// ── 성과와 마음 ───────────────────────────────────────────
+// 하루 전체의 값에서 갈림만큼 올리면 성과, 내리면 마음이다. 그래서 하루 점수는 대개 둘 사이에 있다. 점수는
+// 하루 점수와 똑같이 '올해 안에서의 자리'다. 이론 하나만 골라 볼 때는 그 이론에 두 쪽이 없으므로 여러
+// 이론을 합친 종합으로 가른다.
+function 축해(y) {
+  모델();
+  const 키 = `${y}${적용.자동}`;
+  if (배움.축들.has(키)) return 배움.축들.get(키);
+  const h = P.한해(판, y), 해 = 배움.모델.해(y), 갈 = 배움.갈.해(y), 정렬 = [[], []];
+  for (const s of h.성분) {
+    const z = 적용.자동 ? (해.값.get(s.md).t - 해.평균) / 해.퍼짐 : s.z.종합, g = (갈.값.get(s.md).t - 갈.평균) / 갈.퍼짐 * h.갈퍼짐;
+    정렬[0].push(z + g); 정렬[1].push(z - g);
+  }
+  정렬.forEach((a) => a.sort((p, q) => p - q));
+  배움.축들.set(키, 정렬);
+  return 정렬;
+}
+function 축보기(y, m, d, 시각 = null) {
+  const 정렬 = 축해(y), 몫 = 시각 ? P.시운몫(판, y, m, d, 시각) : 0;
+  const z = (적용.자동 ? 배움.모델.예측(y, m, d).z : P.하루(판, y, m, d).z.종합) + 몫, g = 배움.갈.예측(y, m, d).z * P.한해(판, y).갈퍼짐;
+  return 축이름.map((이름, i) => { const v = i ? z - g : z + g, p = P.백분위(정렬[i], v); return { 이름, z: v, p, 점수: 자리점수(p), 등급: L.등급(p) }; });
+}
 const 순위말 = (예) => (예.p >= .5 ? `올해 ${예.날수}일 가운데 ${예.순위}번째로 좋은 날` : `올해 ${예.날수}일 가운데 ${예.끝순위}번째로 힘든 날`);
 
 // 점수가 어디서 왔는지. 맞춤으로 볼 때는 종합의 몫을 줄이고 기록에서 배운 몫을 한 줄 더한다.
 function 점수근거(y, m, d, 풀) {
   let 비중 = 1, 배운 = 0;
-  if (적용.자동 && 모델().n) { const q = 모델().예측(y, m, d); 비중 = q.종합비중; 배운 = q.기록몫 * 15; }
+  if (적용.자동 && 모델().n) { const q = 모델().예측(y, m, d); 비중 = q.바탕비중; 배운 = q.기록몫 * 15; }
   const 줄 = 풀.칸.map((k) => ({ ...k, 점: k.점 * 비중 }));
   if (Math.abs(배운) >= .05) 줄.push({ 이름: "네 기록", 점: 배운, 말: `기록 ${모델().n}일에서 배운 몫이야. 비슷한 기운이 든 날에 네가 매긴 점수를 따라 옮겼어.` });
   return 줄.sort((a, b) => Math.abs(b.점) - Math.abs(a.점));
@@ -185,6 +224,40 @@ function 하루글(y, m, d) {
   const 피할일 = [...영역].sort((a, b) => a.백분위 - b.백분위).filter((x) => x.백분위 <= .4).slice(0, 3).map((x) => 할말[x.이름][1][짝]);
   return { 예, 풀, 근거, 제목, 조언: 조언들[g], 영역, 할일: 할일.length ? 할일 : ["무리하지 않고 쉬기"], 피할일: 피할일.length ? 피할일 : ["딱히 없어. 하던 대로 해"] };
 }
+// 성과와 마음을 한마디로. 둘의 차이는 열다섯 점을 넘을 때만 말한다. 그보다 작으면 느끼기 어렵다.
+const 벌어짐 = 15;
+function 축말([성, 맘]) {
+  const a = 성.등급, b = 맘.등급, 차 = 성.점수 - 맘.점수, 벌 = Math.abs(차) >= 벌어짐, 나은 = 차 > 0 ? "일" : "마음";
+  if (a >= 3 && b >= 3) return "일도 풀리고 마음도 편한 날이야." + (벌 ? ` 둘 가운데는 ${나은} 쪽이 더 좋아.` : "");
+  if (a <= 1 && b <= 1) return "일도 더디고 마음도 무거운 날이야." + (벌 ? ` 그래도 ${나은} 쪽이 덜 힘들어.` : "");
+  if (a >= 3 && b <= 1) return "일은 되는데 마음은 눌리는 날이야. 해내더라도 쉬어 가면서 해.";
+  if (a <= 1 && b >= 3) return "일은 더뎌도 마음은 편한 날이야. 결과를 재촉하지만 않으면 돼.";
+  if (a === 2 && b === 2) return "일도 마음도 보통인 날이야." + (벌 ? ` 굳이 고르면 ${나은} 쪽이 나아.` : "");
+  if (b === 2) return a >= 3 ? "일은 풀리고 마음은 보통인 날이야." : "일은 더디고 마음은 보통인 날이야.";
+  return b >= 3 ? "마음은 편하고 일은 보통인 날이야." : "일은 보통인데 마음이 눌리는 날이야.";
+}
+// 왜 벌어졌는지. 기록에서 배운 것이 이론을 뒤집었으면 이론의 까닭을 대지 않는다.
+function 축까닭(y, m, d, [성, 맘], 언제) {
+  const 차 = 성.점수 - 맘.점수, 쪽 = Math.sign(차);
+  if (Math.abs(차) < 벌어짐) return "";
+  if (Math.sign(P.하루(판, y, m, d).갈) === 쪽) return `${언제} 글자가 ${P.갈림까닭(판, y, m, d, 쪽)}`;
+  return 배움.갈.n ? `네가 답한 것으로 보면, 이런 기운이 든 날에는 ${쪽 > 0 ? "일" : "마음"} 쪽이 나았어.` : "";
+}
+const 축뜻 = { 성과: "하려던 일이 풀리는 정도", 마음: "속이 편한 정도" };
+const 이론점 = (id, y, m, d) => 자리점수(P.재다(판, id, y, m, d).백분위);
+function 축판(y, m, d, 언제) {
+  const 축 = 축보기(y, m, d), 까닭 = 축까닭(y, m, d, 축, 언제);
+  const 이론 = (id) => { const 점 = 이론점(id, y, m, d), g = 내등급(점); return `<li class="g${g}"><span class="n">${P.해석법(id).이름}</span>${막대(점, "var(--도)")}<span class="v"><b>${점}</b>${등급이름[g]}</span></li>`; };
+  const n = 적용.자동 ? 모델().n : 0;   // 기록이 이론을 뒤집은 날에는 아래 막대들과 어긋나 보인다. 까닭을 적는다.
+  const 출발 = n ? `이 다섯을 합친 뒤 네 기록 ${n}일에 맞춰 고친 하루 점수에서 출발해. 그래서 막대들과 어긋나 보이는 날도 있어.` : "이 다섯을 합친 하루 점수에서 출발해.";
+  return `<div class="axes">${축.map((x) => `<div class="axis g${x.등급}"><p class="h"><b>${x.이름}</b><small>${축뜻[x.이름]}</small><span class="v"><b>${x.점수}</b>${등급이름[x.등급]}</span></p>${막대(x.점수, "var(--도)")}</div>`).join("")}</div>
+    <p class="say">${축말(축)}</p>${까닭 ? `<p>${까닭}</p>` : ""}
+    <details class="fold thin"><summary>${언제}을 이론마다 따로 보면</summary><div class="fold-body">
+      <h4>성과를 보는 이론</h4><ul class="gauge">${P.쪽이론.성과.map(이론).join("")}</ul>
+      <h4>마음을 보는 이론</h4><ul class="gauge">${P.쪽이론.마음.map(이론).join("")}</ul>
+      <h4>둘 다에 똑같이 들어가는 것</h4><ul class="gauge">${이론("합충")}</ul>
+      <p class="small">성과도 마음도 ${출발} 거기서 성과는 억부 쪽으로, 마음은 순환 쪽으로 옮겨서 매겼어. 격국과 조후 쪽으로는 조금만 옮겼어. 옛 사례로 시험해 보니 순환은 마음 쪽을 뚜렷이 더 잘 맞혔는데, 격국이 성과를 보고 조후가 마음을 본다는 말은 확인되지 않았거든.${적용.자동 ? "" : ` 지금은 '${P.해석법(적용.고른).이름}' 하나로 보고 있지만, 성과와 마음은 여러 이론을 합쳐서 갈라.`}</p></div></details>`;
+}
 const 의기 = (글) => {
   const 머리 = (글자, 말) => `<h3><svg viewBox="0 0 36 36" aria-hidden="true"><path d="${O.획[글자]}"/></svg>${말}</h3>`;
   const 줄 = (들) => `<ul>${들.map((x) => `<li>${x}</li>`).join("")}</ul>`;
@@ -192,11 +265,12 @@ const 의기 = (글) => {
 };
 const 옛달력 = (택, 언제) => `<p class="almanac">옛 달력으로 ${언제}은 ${택.이름}일(${택.한자}日). 권하는 일은 ${택.좋은일}, 말리는 일은 ${택.피할일}.${택.충띠 || 택.충일 ? ` 네 ${택.충띠 ? "띠" : "일지"}와 부딪치는 날이라 큰일은 피하라고 해.` : ""}</p>`;
 
-// 왜 이 점수인지. 까닭마다 밀어 올린 만큼 땀을 놓는다.
+// 왜 이 점수인지. 까닭마다 점수를 올린 만큼은 오른쪽으로, 깎은 만큼은 왼쪽으로 막대를 긋는다.
 function 근거판(글) {
   const { 예, 풀, 근거 } = 글, 합 = 근거.reduce((a, x) => a + x.점, 0);
   const 손 = 적용.자동 ? "" : `<p class="slip">지금은 '${P.해석법(적용.고른).이름}' 하나로만 점수를 매기고 있어. 아래 풀이는 여러 이론을 합친 '종합'으로 읽은 거야.</p>`;
-  return `${손}<ul class="why">${근거.map((x) => `<li><div class="h"><span>${x.이름}</span>${땀줄(Math.min(10, Math.round(Math.abs(x.점) / 1.6)), 10, x.점 >= 0 ? "var(--길)" : "var(--흉)")}<b class="${x.점 >= .05 ? "good" : x.점 <= -.05 ? "bad" : ""}">${부호(x.점)}</b></div><p>${x.말}</p></li>`).join("")}</ul>
+  return `${손}<ul class="why">${근거.map((x) => `<li><div class="h"><span>${x.이름}</span>${갈래막대(x.점 / 16, 길흉색(x.점, .05))}<b class="${x.점 >= .05 ? "good" : x.점 <= -.05 ? "bad" : ""}">${부호(x.점)}</b></div><p>${x.말}</p></li>`).join("")}</ul>
+    <p class="small">가운데 줄에서 오른쪽은 점수를 올린 만큼, 왼쪽은 깎은 만큼이야.</p>
     ${적용.자동 ? `<p class="sum">다 더하면 ${부호(합)}. ${순위말(예)}이라서 ${예.점수}점이야.</p>` : ""}
     ${풀.사건.length > 2 ? `<h3 class="sub" style="margin-top:22px">오늘 글자가 일으킨 일 전부</h3><div class="names">${풀.사건.map((x) => `<p>${x.말}</p>`).join("")}</div>` : ""}
     <h3 class="sub" style="margin-top:22px">신살과 12운성</h3>
@@ -275,12 +349,30 @@ function 시간고르기(칸, 말) {
   $("dialMid").innerHTML = `<text class="c1" x="172" y="142">${말 ? 말 + " " : ""}${M.JI[j]}시</text><text class="c2" x="172" y="164">${시진말(j)}</text><text class="c3" x="172" y="199">${칸.dataset.s}점</text><g class="g${차 > 0 ? 3 : 차 < 0 ? 1 : 2}"><text class="c4" x="172" y="221">${차 ? `하루보다 ${Math.abs(차)}점 ${차 > 0 ? "높아" : "낮아"}` : "하루 점수와 같아"}</text></g>`;
 }
 
-// 영역별 운. 열 칸 가운데 몇 칸이 찼는지로 보인다.
-const 영역줄 = (영역) => `<ul class="stitch">${[...영역].sort((a, b) => b.백분위 - a.백분위).map((x) => { const g = L.등급(x.백분위); return `<li class="g${g}"><span class="n">${x.이름}</span>${땀줄(Math.max(1, Math.round(x.백분위 * 10)), 10, "var(--도)")}<span class="v">${등급이름[g]}</span></li>`; }).join("")}</ul>`;
+// 영역별 운. 하루 점수처럼 올해 안에서의 자리다.
+const 영역줄 = (영역) => `<ul class="gauge">${[...영역].sort((a, b) => b.백분위 - a.백분위).map((x) => { const g = L.등급(x.백분위), 점 = 자리점수(x.백분위); return `<li class="g${g}"><span class="n">${x.이름}</span>${막대(점, "var(--도)")}<span class="v"><b>${점}</b>${등급이름[g]}</span></li>`; }).join("")}</ul>`;
 
 // 예측과 내 점수를 한 줄에 겹쳐 찍는다. 둘이 맞을수록 보라가 길어진다.
 const 겹쳐찍기 = (예점, 내점) => `<div class="over" aria-hidden="true"><i class="y" style="--v:${예점}"></i><i class="n" style="--v:${Math.max(1, 내점)}"></i></div>
   <p class="pairkey"><span><i style="background:var(--예측)"></i>예측 <b>${예점}</b> ${등급이름[내등급(예점)]}</span><span><i style="background:var(--내)"></i>내 점수 <b>${내점}</b> ${등급이름[내등급(내점)]}</span></p>`;
+// 성과와 마음의 답은 다섯 칸이라 칸의 한가운데 점수로 놓고 겹쳐 찍는다.
+const 축물음 = { 성과: ["하려던 일은 잘 풀렸어?", ["꽉 막힘", "더딤", "보통", "잘됨", "아주 잘됨"]], 마음: ["마음은 편했어?", ["힘듦", "눌림", "보통", "편함", "아주 편함"]] };
+const 답점 = (a) => a * 20 - 10;
+function 축겹쳐찍기(y, m, d, 시각, 답) {
+  if (!답.some(Boolean)) return "";
+  const 축 = 축보기(y, m, d, 시각);
+  return `<ul class="twice">${축.map((x, i) => (답[i] ? `<li><b class="n">${x.이름}</b><div class="over s" aria-hidden="true"><i class="y" style="--v:${x.점수}"></i><i class="n" style="--v:${답점(답[i])}"></i></div><span class="v">예측 <b>${x.점수}</b>, 답 <b>${축물음[x.이름][1][답[i] - 1]}</b></span></li>` : "")).join("")}</ul>`;
+}
+// 그날의 답에 가장 가까운 점수를 준 이론. 하루만으로는 우연이기 쉬워서 '가까웠다'고만 말한다.
+function 가까운이론(y, m, d, 답) {
+  const 말 = 축이름.map((k, i) => {
+    if (!답[i]) return null;
+    const [첫] = L.견줄이론.map((id) => { const 점 = 이론점(id, y, m, d); return { id, 점, 차: Math.abs(점 - 답점(답[i])) }; }).sort((a, b) => a.차 - b.차);
+    return 첫.차 <= 20 ? `${k}에 제일 가까웠던 이론은 ${P.해석법(첫.id).이름}(${첫.점}점)` : `${은는(k)} 어느 이론도 못 맞혔`;
+  }).filter(Boolean);
+  if (!말.length) return "";
+  return 말.map((x, i) => x + (i < 말.length - 1 ? (/못 맞혔$/.test(x) ? "고, " : "이고, ") : /못 맞혔$/.test(x) ? "어." : "이야.")).join("");
+}
 const 판정말 = (예등급, 내점) => { const 차 = Math.abs(예등급 - 내등급(내점)); return 차 <= 1 ? "맞았어" : 차 === 2 ? "엇나갔어" : "정반대였어"; };
 
 const 도장단추들 = (고른 = null, 고르는칸 = true) => 등급이름.map((말, g) => `<button type="button" class="g${g}" data-g="${g}"${고르는칸 ? ` role="radio" aria-checked="${고른 === g}"` : ""}>${O.도장(O.등급글[g], 고른 === g)}${말}</button>`).join("");
@@ -297,6 +389,7 @@ function 오늘탭() {
   const 이레 = Array.from({ length: 7 }, (_, i) => { const 날 = 옮긴날(오늘.키, i + 1), 예 = 예측하기(날.y, 날.m, 날.d); return `<button type="button" class="g${예.등급}" data-day="${날.키}" aria-label="${날말(날)}, ${예.점수}점 ${등급이름[예.등급]}"><span class="d">${요일글[날.요일]}<small>${날.d}</small></span>${딱지로(간지(M.iljin(날.y, 날.m, 날.d).이름))}<span class="s">${예.점수}</span></button>`; }).join("");
   const 저녁 = 켠때.getHours() >= 17 || 켠때.getHours() < 6;
   $("todayPage").innerHTML = `
+    <section class="split"><h2 class="title">성과와 마음을 나누면</h2>${축판(y, m, d, "오늘")}</section>
     ${의기(글)}${옛달력(글.풀.택일, "오늘")}
     ${어제쪽}
     ${저녁 ? 적기 : ""}
@@ -318,7 +411,7 @@ function 오늘탭() {
 }
 
 // ── 기록 ──────────────────────────────────────────────────
-const 폼 = { 키: null, 점수: null, 태그: new Set(), 다른날: false, 고침: false };
+const 폼 = { 키: null, 점수: null, 답: {}, 태그: new Set(), 다른날: false, 고침: false };   // 답: 성과와 마음, 1에서 5까지
 const 쓰던것 = new Map();                                    // 날짜를 오갈 때 쓰던 글이 날아가지 않게 한다
 const 초안들 = 읽기(KEY_초안, {});                              // 아직 안 남긴 날에 쓰다 만 글. 화면을 닫아도 남는다.
 const 초안두기 = (키, r) => { if (r) 초안들[키] = r; else delete 초안들[키]; 쓰기(KEY_초안, 초안들); };
@@ -331,7 +424,10 @@ function 날단추그리기() {
 }
 // 날짜를 다 고르는 즉시 그날이 무슨 날이었는지 보여준다. 적기 전에 먼저 알아야 '아 그래서 그랬나'
 // 하는 생각이 드는데, 그 생각까지가 이 앱의 재미다. 예측 점수는 적고 난 다음에 견줘 보인다.
+// 잠긴 글이 있는 날은 일기 칸이 비어 보인다. 지워진 것이 아니라고 알린다.
+const 글잠김쪽지 = () => { $("noteLock").hidden = !(폼.키 && !기록[폼.키]?.글 && App.잠긴글?.(폼.키)); };
 function 그날쪽지() {
+  글잠김쪽지();
   const el = $("writeSlip");
   if (!폼.키 || !나있음()) { el.innerHTML = ""; return; }
   const 날 = 날로(폼.키), g = 간지(M.iljin(날.y, 날.m, 날.d).이름), 십 = M.sipseongOf(원국.raw.day.gan, g);
@@ -346,6 +442,10 @@ function 점수그리기() {
   if (!없) $("rateRange").value = 폼.점수;
   $("rateSeals").innerHTML = 도장단추들(없 ? null : 내등급(폼.점수));
   $("rateHint").textContent = 없 ? "도장을 하나 누르거나 막대를 밀어 줘." : "막대를 밀면 더 잘게 매길 수 있어.";
+}
+// 성과와 마음. 안 골라도 되므로 고른 칸을 다시 누르면 풀린다.
+function 축그리기() {
+  $("axBox").innerHTML = 축이름.map((k) => `<div class="field"><span class="q" id="ax${k}">${축물음[k][0]}</span><div class="pick five" role="radiogroup" aria-labelledby="ax${k}" data-axis="${k}">${축물음[k][1].map((말, i) => `<button type="button" role="radio" data-v="${i + 1}" aria-checked="${폼.답[k] === i + 1}">${말}</button>`).join("")}</div></div>`).join("");
 }
 // 태그가 서른 개 가까이 되어 늘 펼쳐 두면 일기 칸이 저 아래로 밀린다. 자주 쓰는 것만 먼저 보인다.
 function 태그그리기() {
@@ -392,8 +492,8 @@ function 순간읽기() {
   return { 순간: 순간.sort((a, b) => a.시각.localeCompare(b.시각)) };
 }
 
-const 폼내용 = () => ({ 점수: 폼.점수, 영역: [...폼.태그], 글: $("note").value, 순간: 순간날것(), 시각: 폼.다른날 && $("wrKnowTime").checked ? $("wrTime").value : null, 확실성: $("wrSure").value });
-const 빈내용 = (r) => r.점수 === null && !r.영역.length && !r.글.trim() && !r.순간.length;
+const 폼내용 = () => ({ 점수: 폼.점수, 성과: 폼.답.성과, 마음: 폼.답.마음, 영역: [...폼.태그], 글: $("note").value, 순간: 순간날것(), 시각: 폼.다른날 && $("wrKnowTime").checked ? $("wrTime").value : null, 확실성: $("wrSure").value });
+const 빈내용 = (r) => r.점수 === null && !r.성과 && !r.마음 && !r.영역.length && !r.글.trim() && !r.순간.length;
 function 쓰던것두기() {
   if (!폼.키 || !폼.고침) return;
   const r = 폼내용();
@@ -409,6 +509,7 @@ function 초안쪽지() {
 }
 function 폼채우기(r) {
   폼.점수 = r?.점수 ?? null;
+  폼.답 = { 성과: r?.성과 ?? null, 마음: r?.마음 ?? null };
   폼.태그 = new Set(r?.영역 ?? []);
   $("note").value = r?.글 ?? "";
   $("rateRange").value = 폼.점수 ?? 50;
@@ -417,7 +518,7 @@ function 폼채우기(r) {
   $("wrTime").value = r?.시각 ?? "";
   $("wrSure").value = r?.확실성 ?? "정확";
   순간채우기(r?.순간);
-  점수그리기(); 태그그리기();
+  점수그리기(); 축그리기(); 태그그리기();
 }
 // 날짜를 고르면 쓰던 글, 저장된 기록, 쓰다 만 글 차례로 찾아 채운다.
 function 폼열기(키, 다른날 = !빠른날.some(([, k]) => k === 키)) {
@@ -463,12 +564,13 @@ function 담기(키, 점수, 태그들, 글, opts = {}) {
   const { y, m, d, 요일 } = 날로(키), 그날 = M.iljin(y, m, d), 운 = M.fortune(원국, 나.성별, y, m, d);
   const 예측 = 예측하기(y, m, d, 시각쌍(opts.시각)).점수;
   기록[키] = {
-    점수, 영역: [...태그들], 글,
+    점수, 성과: opts.성과 ?? null, 마음: opts.마음 ?? null, 영역: [...태그들], 글,
     일진: 그날.이름, 천간오행: 그날.천간오행, 지지오행: 그날.지지오행, 십성: 운.일운.십성,
     세운: 운.세운.이름, 월운: 운.월운.이름, 대운: 운.대운.이름,
     예측, 모델: 모델번호, 적용법: 적용.자동 ? "맞춤" : 적용.고른,
     요일, 소급: opts.소급 === true, 확실성: opts.확실성 ?? "정확", 시각: opts.시각 ?? null, 순간: opts.순간 ?? [],
     적은날: 기록[키]?.적은날 ?? 오늘.키,   // 고쳐도 처음 적은 날은 그대로 둔다
+    ...(opts.열쇠없이 ? { 열쇠없이: true } : {}),
     수정시각: new Date().toISOString(),   // 같은 날이 이 기기와 서버에 다 있을 때 어느 쪽이 새것인지 가린다
   };
   쓰기(KEY_기록, 기록);
@@ -498,17 +600,24 @@ function 저장하기() {
   // 어제·그저께를 적는 건 하루를 마치고 제때 적은 것이지, 기억을 되살려 적은 게 아니다. 소급으로
   // 치면 자정 넘어 적는 사람은 수틀이 영영 안 찬다. 제때 적은 기록을 나중에 고친 것도 소급이 아니다.
   const 키 = 폼.키, 소급 = 옛 ? 옛.소급 === true : 키 < 그저께키, 고침 = Boolean(옛);
-  담기(키, 폼.점수, 폼.태그, $("note").value.trim(), { 소급, 확실성: 폼.다른날 ? $("wrSure").value : 옛?.확실성 ?? "정확", 시각, 순간: 읽.순간 });
+  // 서버의 잠긴 글을 못 보고 쓴 글이면 표시해 둔다. 나중에 열쇠를 얻었을 때 sync.js가 덮지 않고 잇는다. 이미
+  // 이 기기에 있던 글을 고친 것은 그 글을 보고 고친 것이라 표시하지 않는다.
+  const 글 = $("note").value.trim(), 보던글 = Boolean(옛 && (옛.글 || 옛.순간?.length) && !옛.열쇠없이);
+  const 열쇠없이 = Boolean(글 || 읽.순간.length) && !App.열쇠있어?.() && !보던글;
+  담기(키, 폼.점수, 폼.태그, 글, { 소급, 확실성: 폼.다른날 ? $("wrSure").value : 옛?.확실성 ?? "정확", 시각, 순간: 읽.순간, 열쇠없이, ...폼.답 });
   쓰던것.delete(키);
   초안두기(키, null);
   폼.고침 = false;
   msg.textContent = "";
   $("save").textContent = "고쳐서 다시 남기기";
   낡게(); 앞면그리기(); 기록탭(); 초안쪽지();
-  const 날 = 날로(키), 예 = 예측하기(날.y, 날.m, 날.d, 시각쌍(시각)), 칸 = 수틀칸();
+  const 날 = 날로(키), 때 = 시각쌍(시각), 예 = 예측하기(날.y, 날.m, 날.d, 때), 칸 = 수틀칸(), 답 = 축답(기록[키]);
+  const 답한날 = 기록키들().filter((k) => 축답(기록[k]).some(Boolean)).length;
+  const 가른 = 답.some(Boolean) ? `<h4>성과와 마음을 나누면</h4>${축겹쳐찍기(날.y, 날.m, 날.d, 때, 답)}<p>${가까운이론(날.y, 날.m, 날.d, 답)}${답한날 < L.판정최소 ? ` 하루로는 우연일 수 있어. ${L.판정최소}일 모이면 맞나 탭에서 가려 줄게.` : ""}</p>`
+    : `<p><button type="button" class="link" id="goAxes">성과와 마음도 답해 볼래?</button> 이날을 둘로 나눠서 맞혀 봐 줄게.</p>`;
   $("afterSave").innerHTML = `<div class="slip result 쾅"><p class="strong">${날말(날)} 기록을 남겼어</p>
     <div class="judge g${내등급(폼.점수)}">${O.도장(O.등급글[내등급(폼.점수)], true)}<p class="sub">예측은 ${판정말(예.등급, 폼.점수)}</p></div>
-    ${겹쳐찍기(예.점수, 폼.점수)}<p style="margin-top:8px">수틀 일흔 칸 가운데 ${칸.찬}칸이 찼어. <button type="button" class="link" data-tab="check">맞나 보러 가기</button></p></div>`;
+    ${겹쳐찍기(예.점수, 폼.점수)}${가른}<p>수틀 일흔 칸 가운데 ${칸.찬}칸이 찼어. <button type="button" class="link" data-tab="check">맞나 보러 가기</button></p></div>${기록[키].글 || 읽.순간.length ? App.잠금쪽지?.() ?? "" : ""}`;
   $("afterSave").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   알림(`${날말(날)} ${고침 ? "고쳤어" : "기록했어"}, ${폼.점수}점`);
   setTimeout(배움알리기, 900);
@@ -526,8 +635,10 @@ function 기록한줄(k, 간단 = false) {
     ${간단 ? "" : `<p class="when">${날말(날)} ${요일글[날.요일]}${시각쌍(r.시각) ? ` ${r.시각}` : ""}<span class="gz">${색한자(일진)} ${일진}</span>${r.소급 ? `<small>나중에 떠올려 적음${r.확실성 && r.확실성 !== "정확" ? `, ${r.확실성 === "며칠" ? "며칠 틀릴 수 있음" : "그 무렵"}` : ""}</small>` : ""}</p>`}
     ${겹쳐찍기(예.점수, r.점수)}
     <p class="verdict">예측은 ${판정말(예.등급, r.점수)}${끝 ? `<span class="small">. ${끝}이었어</span>` : ""}</p>
+    ${축겹쳐찍기(날.y, 날.m, 날.d, 시각쌍(r.시각), 축답(r))}
     ${r.영역?.length ? `<p class="areas">${r.영역.map((t) => `<span>${이스케이프(태그이름[t] ?? t)}</span>`).join("")}</p>` : ""}
     ${r.글 ? `<p class="txt">${이스케이프(r.글)}</p>` : ""}${순간 ? `<div class="mo">${순간}</div>` : ""}
+    ${!r.글 && !순간 && App.잠긴글?.(k) ? `<p class="small">잠긴 글이 있어. <button type="button" class="link" data-unlock>비밀번호 넣고 보기</button></p>` : ""}
     ${펼친날.has(k) && !간단 ? 여덟글자(날.y, 날.m, 날.d, 시각쌍(r.시각)) + 근거판(하루글(날.y, 날.m, 날.d)) : ""}
     <div class="do">${간단 ? "" : `<button type="button" class="link" data-unfold="${k}" aria-expanded="${펼친날.has(k)}">${펼친날.has(k) ? "그날 사주 접기" : "그날 사주 보기"}</button>`}<button type="button" class="link" data-write="${k}">고치기</button></div>
   </div>`;
@@ -542,7 +653,10 @@ function 기록탭() { 날단추그리기(); 태그그리기(); 목록그리기(
 
 // ── 달력 ──────────────────────────────────────────────────
 const 볼 = { y: 오늘.y, m: 오늘.m, 무엇: "하루", 고른: 오늘.키 };
-const 볼값 = (날) => { const 예 = 예측하기(날.y, 날.m, 날.d); return { 예, p: 볼.무엇 === "하루" ? 예.p : P.영역별(판, 날.y, 날.m, 날.d).find((x) => x.이름 === 볼.무엇).백분위 }; };
+const 볼값 = (날) => {
+  const 예 = 예측하기(날.y, 날.m, 날.d), 축 = 축이름.indexOf(볼.무엇);
+  return { 예, p: 볼.무엇 === "하루" ? 예.p : 축 >= 0 ? 축보기(날.y, 날.m, 날.d)[축].p : P.영역별(판, 날.y, 날.m, 날.d).find((x) => x.이름 === 볼.무엇).백분위 };
+};
 const 별작은 = `<svg class="top5" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0L6.4 3.6L10 5L6.4 6.4L5 10L3.6 6.4L0 5L3.6 3.6Z" fill="currentColor"/></svg>`;
 function 달력탭() {
   const { y, m } = 볼, 끝 = new Date(y, m, 0).getDate(), 앞 = new Date(y, m - 1, 1).getDay(), 하루만 = 볼.무엇 === "하루";
@@ -558,11 +672,11 @@ function 달력탭() {
   const 이번달 = y === 오늘.y && m === 오늘.m, 지난달 = 키로(y, m, 끝) < 오늘.키;
   const 볼날들 = 이번달 ? Array.from({ length: 30 }, (_, i) => { const 날 = 옮긴날(오늘.키, i); return { ...날, ...볼값(날) }; }) : 날들;
   const 고를 = 볼날들.filter((x) => x.p >= .6 && x.예.등급 > 0).sort((a, b) => (b.p + .25 * b.예.p) - (a.p + .25 * a.예.p)).slice(0, 3);
-  const 고를제목 = 지난달 ? `${m}월에 ${하루만 ? "" : 볼.무엇 + " 운이 "}가장 좋았던 날` : `${이번달 ? "앞으로 30일 가운데" : `${m}월에`} ${하루만 ? "큰일을 둘" : 고를말[볼.무엇]} 날`;
+  const 고를제목 = 지난달 ? `${m}월에 ${하루만 ? "" : 축이름.includes(볼.무엇) ? 이가(볼.무엇) + " " : 볼.무엇 + " 운이 "}가장 좋았던 날` : `${이번달 ? "앞으로 30일 가운데" : `${m}월에`} ${하루만 ? "큰일을 둘" : 고를말[볼.무엇]} 날`;
   $("monthPage").innerHTML = `
     <div class="cal-head"><button type="button" data-move="-1" aria-label="앞 달"${y <= 1901 ? " disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3L7 12L16 21"/></svg></button><h2 class="title">${y}년 ${m}월</h2><button type="button" data-move="1" aria-label="다음 달"${y >= 2099 ? " disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L17 12L8 21"/></svg></button></div>
     ${!이번달 ? `<p style="text-align:center"><button type="button" class="link" data-move="0">이번 달로</button></p>` : ""}
-    <div class="wants" role="group" aria-label="무엇을 볼까">${["하루", ...P.영역들].map((k) => `<button type="button" data-want="${k}" aria-pressed="${볼.무엇 === k}">${k === "하루" ? "하루 전체" : k}</button>`).join("")}</div>
+    <div class="wants" role="group" aria-label="무엇을 볼까">${["하루", ...축이름, ...P.영역들].map((k) => `<button type="button" data-want="${k}" aria-pressed="${볼.무엇 === k}">${k === "하루" ? "하루 전체" : k}</button>`).join("")}</div>
     <div class="cal">${[...요일글].map((w) => `<span class="w">${w}</span>`).join("")}${앞 ? `<span style="grid-column:span ${앞}"></span>` : ""}${칸}</div>
     <p class="keys"><span><i style="background:var(--길)"></i>좋은 날</span><span><i style="background:var(--흉)"></i>힘든 날</span><span>${별작은.replace('class="top5"', 'width="13" height="13" style="margin-right:7px;vertical-align:-1px"')}올해 손꼽히는 날</span><span><i style="background:var(--내);height:6px;width:22px;vertical-align:3px"></i>내 점수, 길수록 좋음</span></p>
     <section class="detail sec" id="dayDetail" tabindex="-1"></section>
@@ -571,7 +685,7 @@ function 달력탭() {
     </section>`;
   자세히그리기();
 }
-const 고를말 = { 돈: "돈 일을 둘", 일: "직장 일을 둘", 공부: "공부하고 서류 챙길", 표현: "말하고 발표할", 사람: "사람 만날", 연애: "마음을 전할", 몸: "몸을 쓸" };
+const 고를말 = { 성과: "성과를 낼", 마음: "마음 편히 쉴", 돈: "돈 일을 둘", 일: "직장 일을 둘", 공부: "공부하고 서류 챙길", 표현: "말하고 발표할", 사람: "사람 만날", 연애: "마음을 전할", 몸: "몸을 쓸" };
 function 자세히그리기() {
   const el = $("dayDetail"), 키 = 볼.고른, 날 = 키 && 날로(키);
   el.hidden = !날 || 날.y !== 볼.y || 날.m !== 볼.m;
@@ -579,6 +693,7 @@ function 자세히그리기() {
   const 글 = 하루글(날.y, 날.m, 날.d), g = 간지(M.iljin(날.y, 날.m, 날.d).이름), r = 기록[키], 언제 = 키 === 오늘.키 ? "오늘" : "이날";
   el.innerHTML = `<div class="mini g${글.예.등급}">${딱지로(g)}<div><h2 class="title">${날말(날)} ${요일글[날.요일]}요일</h2><p>${g.이름}일, ${음력말(날.y, 날.m, 날.d)}</p><p class="strong" style="color:var(--도글)">${글.예.점수}점 ${등급이름[글.예.등급]}</p></div></div>
     <p class="say">${글.제목}.</p><p>${순위말(글.예)}</p>
+    <div class="split">${축판(날.y, 날.m, 날.d, 언제)}</div>
     ${r ? `<div class="slip"><p class="strong">내가 적은 ${언제}</p>${기록한줄(키, true)}</div>` : 키 <= 오늘.키 ? `<button type="button" class="btn line" data-write="${키}">${언제 === "오늘" ? "오늘 적기" : "이날 적기"}</button>` : ""}
     ${의기(글)}${옛달력(글.풀.택일, 언제)}
     <details class="fold"><summary>무엇이 풀리고 무엇이 막혀?</summary><div class="fold-body">${영역줄(글.영역)}</div></details>
@@ -622,6 +737,26 @@ function 겹친그림() {
   const 줄 = 키들.map((k, i) => { const 날 = 날로(k), 예 = 예측하기(날.y, 날.m, 날.d).점수, [a, b] = 막(예), [e, f] = 막(기록[k].점수), x = i * w; return `<rect class="y" x="${(x + w * .1).toFixed(1)}" y="${a.toFixed(1)}" width="${(w * .62).toFixed(1)}" height="${b.toFixed(1)}"/><rect class="n" x="${(x + w * .28).toFixed(1)}" y="${e.toFixed(1)}" width="${(w * .62).toFixed(1)}" height="${f.toFixed(1)}"/>`; }).join("");
   return `<svg class="chart" viewBox="0 0 ${W} ${H + 22}" role="img" aria-label="최근 ${n}일의 예측과 내 점수">${줄}<path class="axis" d="M0 ${가}H${W}"/><text x="0" y="${H + 16}">${날말(날로(키들[0]))}</text>${n > 5 ? `<text x="${W}" y="${H + 16}" text-anchor="end">${날말(날로(키들[n - 1]))}</text>` : ""}</svg>`;
 }
+// 앱의 예측과 이론들이 네 성과를 맞히는지, 네 마음을 맞히는지 따로 센다.
+function 축맞나() {
+  const 키들 = 기록키들().filter((k) => 축답(기록[k]).some(Boolean)), 제목 = `<section class="sec"><h2 class="title">성과와 마음, 따로 맞히나</h2>`;
+  if (!키들.length) return `${제목}<p>기록할 때 성과와 마음을 따로 답해 두면 여기서 둘을 따로 맞혀 봐. ${L.판정최소}일쯤 모이면 어느 이론이 네 성과를 맞히고, 어느 이론이 네 마음을 맞히는지 가려 줄게. 지난 기록도 '고치기'로 답을 보탤 수 있어.</p></section>`;
+  모델();
+  const s = (배움.축성적 ??= L.축채점(판, 키들.map((k) => { const 날 = 날로(k), r = 기록[k]; return { y: 날.y, m: 날.m, d: 날.d, 점수: r.점수, 답: 축답(r), 예: 축보기(날.y, 날.m, 날.d).map((x) => x.z) }; })));
+  const 큰말 = { 모름: "아직은 우연과 구별이 안 돼.", 기움: "맞는 쪽으로 기울고 있어.", 뚜렷: "우연이라고 보기 어려울 만큼 맞고 있어.", 거꾸로: "거꾸로 가고 있어." };
+  const 칸말 = { 뚜렷: ["맞아", "good"], 기움: ["맞는 쪽", "good"], 모름: ["아직 몰라", ""], 거꾸로: ["거꾸로", "bad"], 모자람: ["아직 적어", ""] };
+  const 줄 = s.축.map((x, i) => `<div><dt>${축이름[i]}</dt><dd>${x.말 === "모자람" ? `${x.n}일 답했어. ${L.판정최소 - x.n}일만 더 답하면 첫 답을 볼 수 있어.` : `${x.n}일 답했어. 예측은 ${큰말[x.말]}`}</dd></div>`).join("");
+  const 으뜸 = s.축.map((x, i) => {
+    const y = [...x.이론].sort((a, b) => b.r - a.r)[0], 누가 = `네 ${은는(축이름[i])} ${이가(P.해석법(y.id).이름)}`;
+    return y.말 === "뚜렷" ? `${누가} 제일 잘 맞혔어.` : y.말 === "기움" ? `${누가} 맞는 쪽으로 기우는데, 아직 우연일 수도 있어.` : null;
+  }).filter(Boolean);
+  const 표 = s.축.some((x) => x.말 !== "모자람") ? `<table class="table"><thead><tr><th>이론</th><th>네 성과</th><th>네 마음</th></tr></thead><tbody>${L.견줄이론.map((id, j) => `<tr><td>${P.해석법(id).이름}</td>${s.축.map((x) => { const [말, 색] = 칸말[x.이론[j].말]; return `<td class="strong ${색}">${말}</td>`; }).join("")}</tr>`).join("")}</tbody></table>
+    <p class="small" style="margin-top:8px">'맞아'는 우연으로는 스무 번에 한 번도 나오기 어려울 만큼 맞았다는 뜻이고, '맞는 쪽'은 아직 우연일 수도 있는 만큼이야.</p>
+    ${으뜸.length ? `<p style="margin-top:10px">${으뜸.join(" ")}</p>` : ""}` : "";
+  const 차 = s.축[1].하루와 - s.축[0].하루와;
+  const 따름 = s.둘다 >= 10 ? `<p style="margin-top:12px">네 하루 점수는 ${Math.abs(차) < .15 ? "성과와 마음을 비슷하게 따라가." : 차 > 0 ? "성과보다 마음을 따라가. 마음이 편한 날에 더 높게 줬어." : "마음보다 성과를 따라가. 일이 풀린 날에 더 높게 줬어."} 둘이 두 칸 넘게 갈린 날은 ${s.둘다}일 가운데 ${s.갈린날}일이야.</p>` : "";
+  return `${제목}<dl class="facts">${줄}</dl>${표}${따름}</section>`;
+}
 const 무리말 = { 비겁: "사람 일", 식상: "표현하고 노는 일", 재성: "돈 일", 관성: "직장과 압박", 인성: "공부와 도움", 역마: "이동" };
 function 맞나탭() {
   const el = $("checkPage"), n = 기록키들().length, 틀 = 수틀();
@@ -650,10 +785,12 @@ function 맞나탭() {
     <section class="sec"><h2 class="title">예측 위에 네 점수를 겹쳐 찍으면</h2>
       <p>가운데 줄 위는 좋은 날, 아래는 힘든 날이야. 둘이 같은 쪽이면 겹쳐서 보라가 돼.</p>${겹친그림()}
       <p class="keys"><span><i style="background:var(--예측)"></i>예측</span><span><i style="background:var(--내)"></i>내 점수</span></p></section>
+    ${축맞나()}
     ${틀쪽(`수틀 일흔 칸 가운데 ${틀.찬}칸`)}
     <section class="sec"><h2 class="title">네 기록이 말하는 반가운 기운</h2>
       <p>그 기운이 든 날에 네가 매긴 점수의 평균이야. 전체 평균은 ${Math.round(모델().평균)}점.${n < 30 ? " 아직 날이 적어서 많이 흔들려." : ""}</p>
-      <ul class="tilt">${기운.map((x) => `<li><span class="o" style="background:var(--${x.이름})">${x.이름}</span>${땀줄(Math.round(Math.abs(x.당긴) / 큰 * 10), 10, x.당긴 >= 2 ? "var(--길)" : x.당긴 <= -2 ? "var(--흉)" : "var(--먹2)")}<span class="v"><b class="${x.당긴 >= 2 ? "good" : x.당긴 <= -2 ? "bad" : ""}">${Math.round(x.평균)}점</b>${x.날}일${Math.abs(x.당긴) < 2 ? ", 비슷해" : ""}</span></li>`).join("")}</ul></section>
+      <ul class="tilt">${기운.map((x) => `<li><span class="o" style="background:var(--${x.이름})">${x.이름}</span>${갈래막대(x.당긴 / 큰, 길흉색(x.당긴, 2))}<span class="v"><b class="${x.당긴 >= 2 ? "good" : x.당긴 <= -2 ? "bad" : ""}">${Math.round(x.평균)}점</b>${x.날}일${Math.abs(x.당긴) < 2 ? ", 비슷해" : ""}</span></li>`).join("")}</ul>
+      <p class="small" style="margin-top:8px">가운데 줄이 네 평균이고, 오른쪽은 더 좋았던 만큼, 왼쪽은 더 힘들었던 만큼이야.</p></section>
     ${사건.length ? `<section class="sec"><h2 class="title">그 일이 있던 날, 정말 그 기운이 들었나</h2>
       <p>태그를 붙인 날에 그 일을 맡은 십성이 들어 있었는지 셌어. '우연'은 아무 날이나 골랐을 때 나올 수야.</p>
       <table class="table"><thead><tr><th>있었던 일</th><th>적은 날</th><th>기운이 든 날</th><th>우연</th></tr></thead><tbody>${사건.map((x) => `<tr><td>${무리말[x.무리]} <span class="small">${x.무리}</span></td><td>${x.날}일</td><td class="strong">${x.든}일</td><td>${x.우연.toFixed(1)}일</td></tr>`).join("")}</tbody></table>
@@ -668,13 +805,14 @@ function 견주기판(s) {
   return `<section class="sec"><h2 class="title">해석법</h2>
     <p>지금은 <b>${적용.자동 ? "맞춤" : P.해석법(적용.고른).이름}</b>${적용.자동 ? "이야. 여러 이론을 합친 '종합'에서 시작해서 네 기록을 따라 조금씩 옮겨 가." : " 하나로만 보고 있어. 맞춤으로 되돌리면 기록에서 다시 배워."}</p>
     <details class="fold"><summary>이론마다 견줘 보기<span>안 골라도 돼. 궁금할 때만 봐</span></summary><div class="fold-body">
-      <p class="small">'옛 사례'는 청나라 명리서 《적천수천미》에 실린 322명의 운 857개야. 책이 좋았다 나빴다고 적은 말을 그 이론이 맞히는지 셌어. 동전 던지기가 50%야. 종합은 이 사례를 보며 다듬어서 실제보다 조금 후한 값일 수 있어.</p>
-      <div class="laws">${줄("맞춤", "맞춤 (추천)", "종합에서 시작해 네 기록이 가리키는 쪽으로 기울어.", s?.맞춤)}${P.해석법들.map((x) => 줄(x.id, x.이름, x.설명, s?.법[x.id], `${x.책}${x.옛 ? `. 옛 사례에서 ${x.옛}% 맞음` : ""}`)).join("")}</div>
+      <p class="small">'옛 사례'는 청나라 명리서 《적천수천미》에 실린 322명의 운 857개야. 책이 좋았다 나빴다고 적은 말을 그 이론이 맞히는지 셌어. 동전 던지기가 50%야. 종합은 이 사례를 보며 다듬어서 실제보다 조금 후한 값일 수 있어. '성과'는 벼슬과 재물을, '평안'은 편안함과 병, 상을 말한 운만 센 거야.</p>
+      <div class="laws">${줄("맞춤", "맞춤 (추천)", "종합에서 시작해 네 기록이 가리키는 쪽으로 기울어.", s?.맞춤)}${P.해석법들.map((x) => 줄(x.id, x.이름, x.설명, s?.법[x.id], `${x.책}${x.옛 ? `. 옛 사례에서 ${x.옛}% 맞음${x.갈 ? ` (성과 ${x.갈[0]}, 평안 ${x.갈[1]})` : ""}` : ""}`)).join("")}</div>
     </div></details></section>`;
 }
 function 해석고르기(값) {
   적용 = { ...적용, 자동: 값 === "맞춤", 고른: 값 === "맞춤" ? "종합" : 값, 본모델: 모델번호, 본수: 적용.본수 ?? 기록키들().length };
   쓰기(KEY_적용, 적용);
+  배움.축성적 = null;   // 성과와 마음의 예측도 어느 방식으로 보느냐에 따라 달라진다
   낡게(); 앞면그리기(); 맞나탭(); 낡음.delete("check");
   document.querySelector(".laws")?.closest("details").setAttribute("open", "");
   document.querySelector(`.laws input[value="${값}"]`)?.focus();
@@ -722,28 +860,56 @@ function 사주탭() {
   const 만나이 = 오늘.y - 나.y - (오늘.m * 100 + 오늘.d < 나.m * 100 + 나.d ? 1 : 0);
   const 격 = 표.격, 대운들 = P.대운들(판), 지금 = M.daeunAt(판.대.목록, M.dayPillars(오늘.y, 오늘.m, 오늘.d).jd);
   const 답 = (들) => (들.length ? 들.map((x) => { const i = P.간자.indexOf(x); return i >= 0 ? `<span class="hz" style="background:var(--${M.GAN_OHAENG[i]})">${x}</span>` : `<span style="background:var(--${x})">${x}</span>`; }).join("") : "<b>없음</b>");
-  const 반 = 풀.반가움.map((v, i) => ({ 이름: P.오행[i], v })).sort((a, b) => b.v - a.v);
+  const 글자수 = P.오행.map(() => 0);
+  for (const x of [원국.연주, 원국.월주, 원국.일주, 원국.시주].filter(Boolean)) { const g = 간지(x); 글자수[P.오행.indexOf(g.간색)]++; 글자수[P.오행.indexOf(g.지색)]++; }
+  const 반 = P.축반가움(P.하루(판, 오늘.y, 오늘.m, 오늘.d).판).map((x, i) => ({ ...x, v: 풀.반가움[i] })).sort((a, b) => b.v - a.v);
+  const 반말 = (v) => (v >= .35 ? "반가워" : v >= .05 ? "조금 반가워" : v > -.05 ? "그냥" : v > -.35 ? "조금 부담" : "부담");
+  const 엇갈림 = 반.filter((x) => x.성과 * x.마음 < 0 && Math.min(Math.abs(x.성과), Math.abs(x.마음)) >= .12);
+  const 엇말 = 엇갈림.length ? 엇갈림.map((x) => `${은는(x.이름)} ${x.성과 > 0 ? "일에는 반가운데 마음에는 부담이야." : "마음에는 반가운데 일에는 부담이야."}`).join(" ") : "지금은 일에 반가운 기운과 마음에 반가운 기운이 서로 어긋나지 않아.";
+  // 성과를 보는 이론과 마음을 보는 이론이 같은 기운을 꼽는지
+  const 견 = P.용신견줌(표), 성만 = 견.성과.filter((o) => !견.함께.includes(o)), 맘만 = 견.마음.filter((o) => !견.함께.includes(o));
+  const 견말 = {
+    같음: `네 사주는 두 쪽의 용신이 같아. 똑같이 ${을를(와과(견.함께))} 반겨. 그래서 일이 풀리는 날에 마음도 같이 편하기 쉽다고 봐.`,
+    겹침: `네 사주는 두 쪽이 ${을를(와과(견.함께))} 함께 반겨. ${[성만.length ? `${은는(와과(성만))} 성과 쪽만` : "", 맘만.length ? `${은는(와과(맘만))} 마음 쪽만` : ""].filter(Boolean).join(", ")} 반겨서, 그런 기운이 드는 날에는 일과 마음이 갈리기 쉽다고 봐.`,
+    다름: `네 사주는 두 쪽의 용신이 달라. 성과 쪽은 ${을를(와과(견.성과))}, 마음 쪽은 ${을를(와과(견.마음))} 반겨. 그래서 일이 풀리는 날과 마음이 편한 날이 따로 오기 쉽다고 봐.`,
+    빔: `네 사주는 성과 쪽에서 딱히 급한 기운이 없고, 마음 쪽은 ${을를(와과(견.마음))} 반겨.`,
+  }[견.결];
+  const 네이론 = [...P.쪽이론.성과, ...P.쪽이론.마음], 답들 = Object.fromEntries(표.줄.map((x) => [x.id, x.답]));
+  const 올해날 = P.한해(판, 오늘.y).성분, 벌어진 = 올해날.filter((s) => { const [a, b] = 축보기(오늘.y, Math.floor(s.md / 100), s.md % 100); return Math.abs(a.점수 - b.점수) >= 벌어짐; }).length;
+  // 무작위 사주 420개로 재 보니 이런 날은 한 해의 39%가 가운데고, 넷에 둘은 30%에서 52% 사이였다.
+  const 벌몫 = 벌어진 / 올해날.length, 견준말 = 벌몫 <= .3 ? "다른 사주는 보통 140일쯤이니까 적은 편이야." : 벌몫 >= .52 ? "다른 사주는 보통 140일쯤이니까 많은 편이야." : "다른 사주도 보통 140일쯤이야.";
+  const 용신줄 = (ids) => `<ul class="gods">${ids.map((id) => 표.줄.find((x) => x.id === id)).map((x) => `<li><div class="q">${P.해석법(x.id).이름}<small>${x.물음}</small></div><div class="a">${답(x.답)}</div><p>${x.까닭}${/[.?]$/.test(x.까닭) ? "" : "."}</p></li>`).join("")}</ul>`;
   const 바탕말 = { 좋음: "좋은", 보통: "보통인", 고단함: "고단한" }, 이번 = 바탕.filter((x) => x.이름 !== "대운").map((x) => `${x.이름 === "세운" ? "올해" : "이달"} ${M.GAN[x.gan]}${M.JI[x.ji]}${x.이름 === "세운" ? "년은" : "월은"} 네게 ${바탕말[x.말]} ${x.이름 === "세운" ? "해" : "달"}`).join("고, ");
   $("mePage").innerHTML = `
     <h2 class="title">너는 ${원국.일간}${원국.일간오행} <span class="brush" style="color:var(--${원국.일간오행}글)">${P.간자[일간]}</span> 일간이야</h2>
     <div class="eight big">${기둥}</div>
     <p class="small" style="margin-top:8px">딱지 위아래가 십성, 그 아래가 읽는 소리, 지지 속에 숨은 천간, 12운성이야.${원국.쌍둥이둘째 ? " 동생이라 시주를 한 칸 뒤로 봤어." : ""}${원국.시모름 ? " 시각을 몰라서 여섯 글자로만 봤어." : ""}</p>
     <section class="sec"><h2 class="title">어느 기운이 세?</h2>
-      <ul class="stitch">${P.오행.map((o, i) => `<li><span class="n">${o}</span>${땀줄(Math.round(표.세기[i] * 20), 10, `var(--${o})`)}<span class="v"><b>${Math.round(표.세기[i] * 100)}</b>${세기말(표.세기[i])}</span></li>`).join("")}</ul>
-      <p class="small" style="margin-top:6px">글자 수가 아니라 태어난 달과 뿌리까지 따진 세기야. 한 땀이 5%.</p>
+      <ul class="gauge power">${P.오행.map((o, i) => `<li><span class="n" style="color:var(--${o}글)">${o}</span>${막대(Math.round(표.세기[i] * 100), `var(--${o})`, "fifth")}<span class="v"><b>${Math.round(표.세기[i] * 100)}%</b>${세기말(표.세기[i])}<small>${글자수[i] ? `글자 ${글자수[i]}개` : "글자 없음"}</small></span></li>`).join("")}</ul>
+      <p class="small" style="margin-top:6px">막대는 네 사주의 힘을 모두 100으로 놓고 다섯 기운이 나눠 가진 몫이야. 태어난 달과 뿌리까지 따지기 때문에 글자 수와는 달라. 세로줄이 20%, 다섯이 똑같이 나눴을 때의 자리야.</p>
       <dl class="facts"><div><dt>네 힘</dt><dd>${표.힘말} (${Math.round(표.힘 * 100)}%). 40에서 50 사이면 알맞은 거야.</dd></div>
         <div><dt>온도</dt><dd>${표.온도말}.</dd></div>
         <div><dt>격</dt><dd>${격.격}이고 ${격말[격.성패] ?? 격.성패}. ${[...격.도움, ...격.구함].map((x) => x + ".").join(" ")} ${격.흠.map((x) => x + ".").join(" ")}</dd></div></dl></section>
+    <section class="sec"><h2 class="title">성과의 용신, 마음의 용신</h2>
+      <p>${견말}</p>
+      <table class="match"><thead><tr><td></td><th colspan="2" scope="colgroup">성과를 보는 이론</th><th colspan="2" scope="colgroup">마음을 보는 이론</th></tr>
+        <tr><td></td>${네이론.map((id) => `<th scope="col">${P.해석법(id).이름}</th>`).join("")}</tr></thead>
+        <tbody>${P.오행.map((o) => `<tr><th scope="row">${o}</th>${네이론.map((id) => (답들[id].includes(o) ? `<td><span style="background:var(--${o})">용신</span></td>` : "<td><span></span></td>")).join("")}</tr>`).join("")}</tbody></table>
+      <p class="small">태어난 여덟 글자만 놓고 이론마다 꼽은 거야. 격국은 성과를, 조후는 마음을 본다고 책에 나오는데 옛 사례로 시험했을 땐 확인되지 않아서, 점수에는 둘 다 조금만 넣어. 그래서 아래 '요즘 네게 반가운 기운'과 다를 수 있어.</p>
+      <p style="margin-top:10px">올해 ${올해날.length}일 가운데 성과 점수와 마음 점수가 ${벌어짐}점 이상 벌어지는 날은 <b>${벌어진}일</b>이야. ${견준말} 달력에서 '성과'와 '마음'을 눌러 보면 언제인지 보여.</p></section>
     <section class="sec"><h2 class="title">요즘 네게 반가운 기운</h2>
       <p>용신은 평생 하나로 정해진 게 아니야. 대운과 올해, 이달이 바뀌면 판도 바뀌어. 지금 판에서 반가운 차례야.</p>
-      <ul class="tilt">${반.map((x) => `<li><span class="o" style="background:var(--${x.이름})">${x.이름}</span>${땀줄(Math.min(10, Math.round(Math.abs(x.v) * 10)), 10, x.v >= .05 ? "var(--길)" : x.v <= -.05 ? "var(--흉)" : "var(--먹2)")}<span class="v"><b class="${x.v >= .05 ? "good" : x.v <= -.05 ? "bad" : ""}">${x.v >= .35 ? "반가워" : x.v >= .05 ? "조금 반가워" : x.v > -.05 ? "그냥" : x.v > -.35 ? "조금 부담" : "부담"}</b></span></li>`).join("")}</ul>
-      <p style="margin-top:10px">${은는(반[0].이름)} 전통으로 ${배속[반[0].이름]}에 짝지어 왔어.</p></section>
+      <ul class="tilt two">${반.map((x) => `<li><span class="o" style="background:var(--${x.이름})">${x.이름}</span><div>${축이름.map((k) => `<p><span>${k}</span>${갈래막대(x[k], 길흉색(x[k], .05))}<b class="${x[k] >= .05 ? "good" : x[k] <= -.05 ? "bad" : ""}">${반말(x[k])}</b></p>`).join("")}</div></li>`).join("")}</ul>
+      <p style="margin-top:10px">${엇말} 제일 반가운 ${은는(반[0].이름)} 전통으로 ${배속[반[0].이름]}에 짝지어 왔어.</p></section>
     <section class="sec"><h2 class="title">이론마다 용신이 다른 까닭</h2>
       <p>묻는 것이 달라서야. 이 앱은 하나를 고르지 않고, 순환과 억부를 기둥으로 삼아 모두 합쳐서 봐.</p>
-      <ul class="gods">${표.줄.map((x) => `<li><div class="q">${P.해석법(x.id).이름}<small>${x.물음}</small></div><div class="a">${답(x.답)}</div><p>${x.까닭}${/[.?]$/.test(x.까닭) ? "" : "."}</p></li>`).join("")}</ul></section>
+      <h3 class="sub">성과를 보는 이론</h3>${용신줄(P.쪽이론.성과)}
+      <h3 class="sub">마음을 보는 이론</h3>${용신줄(P.쪽이론.마음)}
+      <h3 class="sub">그 밖의 방식</h3>${용신줄(표.줄.map((x) => x.id).filter((id) => !네이론.includes(id)))}</section>
     <section class="sec"><h2 class="title">대운</h2>
       <p>열 해마다 바뀌는 큰 바탕이야. ${지금 ? `만 ${만나이}살인 지금은 ${지금.이름} 대운이고 ${지금.시작.y}년 ${지금.시작.m}월에 들어왔어.` : `만 ${만나이}살, 아직 첫 대운이 들기 전이야.`} ${이번}이야.</p>
-      <ol class="decades" tabindex="0" aria-label="대운 열 개">${대운들.map((x) => `<li class="${지금 && x.나이 === 지금.나이 ? "now" : ""} ${x.말 === "좋음" ? "g3" : x.말 === "고단함" ? "g1" : "g2"}"><b>${x.나이}세</b><br>${x.시작.y}년부터${딱지로(간지(x.이름))}${x.십성.천간}<br>${x.십성.지지}<br><b style="color:var(--도글)">${x.말}</b></li>`).join("")}</ol></section>`;
+      <ol class="decades" tabindex="0" aria-label="대운 열 개">${대운들.map((x) => `<li class="${지금 && x.나이 === 지금.나이 ? "now" : ""} ${x.말 === "좋음" ? "g3" : x.말 === "고단함" ? "g1" : "g2"}"><b>${x.나이}세</b><br>${x.시작.y}년부터${딱지로(간지(x.이름))}${x.십성.천간}<br>${x.십성.지지}<br><b style="color:var(--도글)">${x.말}</b>${x.성과 !== x.마음 ? `<small>성과 ${x.성과}<br>마음 ${x.마음}</small>` : ""}</li>`).join("")}</ol>
+      ${대운들.some((x) => x.성과 !== x.마음) ? `<p class="small">성과와 마음이 다르게 온 대운에는 둘을 따로 적었어.</p>` : ""}</section>`;
   const 줄 = document.querySelector(".decades"), 현 = 줄.querySelector(".now");
   if (현) 줄.scrollLeft = 현.offsetLeft - 줄.offsetLeft - 줄.clientWidth / 2 + 현.offsetWidth / 2;
 }
@@ -860,7 +1026,7 @@ function 나바뀜() {
   폼.키 = null;
   폼열기(오늘.키);
   다시그리기();
-  App.자리옮기기?.();
+  App.동기화UI?.();   // 잠금 칸이 첫 화면에서 설정으로 옮겨 간다
 }
 
 // ── 붙이기 ────────────────────────────────────────────────
@@ -877,16 +1043,20 @@ document.addEventListener("click", (e) => {
   const 눌린 = (고르개) => e.target.closest(고르개);
   let b;
   if ((b = 눌린(".pick button"))) {
-    // 순간의 느낌은 안 골라도 되므로 같은 칸을 다시 누르면 풀린다.
-    const 이미 = b.getAttribute("aria-checked") === "true", 풀림 = 이미 && 눌린(".m-feel");
+    // 순간의 느낌과 성과, 마음은 안 골라도 되므로 같은 칸을 다시 누르면 풀린다.
+    const 이미 = b.getAttribute("aria-checked") === "true", 풀림 = 이미 && 눌린(".m-feel, [data-axis]"), 축칸 = 눌린("[data-axis]");
     모두("button", b.parentElement).forEach((x) => x.setAttribute("aria-checked", String(x === b && !풀림)));
-    if (눌린("#moments")) { 폼.고침 = true; 쓰던것두기(); }
+    if (축칸) 폼.답[축칸.dataset.axis] = 풀림 ? null : +b.dataset.v;
+    if (축칸 || 눌린("#moments")) { 폼.고침 = true; 쓰던것두기(); }
     else if (눌린("#wFields, #meFields")) 되읽기(눌린("#wFields") ? "w" : "me");
   } else if ((b = 눌린("[data-tab]")) && b.tagName === "BUTTON") 탭으로(b.dataset.tab);
   else if ((b = 눌린("[data-write]"))) 적으러(b.dataset.write);
   else if ((b = 눌린("#quickSeals button"))) 적으러(오늘.키, b.dataset.g * 20 + 10);
   else if ((b = 눌린(".hour"))) 시간고르기(b, b.classList.contains("지금") ? "지금" : "");
   else if ((b = 눌린("[data-unfold]"))) { const k = b.dataset.unfold; 펼친날.has(k) ? 펼친날.delete(k) : 펼친날.add(k); 목록그리기(); document.querySelector(`[data-unfold="${k}"]`)?.focus(); }
+  else if (눌린("#goAxes")) { $("axes").scrollIntoView({ block: "center" }); $("axBox").querySelector("button").focus({ preventScroll: true }); }
+  else if (눌린("[data-lock]")) App.잠금권하기?.();
+  else if (눌린("[data-unlock]")) App.잠금풀러?.();
   else if (눌린("#logMore")) { 보일수 += 30; 목록그리기(); }
   else if (눌린("#loadOld")) { 쓰던것.delete(폼.키); 폼.고침 = false; 폼열기(폼.키, true); }
   else if ((b = 눌린("#monthPage .day"))) { 볼.고른 = b.dataset.day; 모두("#monthPage .day").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); 자세히그리기(); }
@@ -970,7 +1140,7 @@ $("wStart").addEventListener("click", () => {
   나바뀜();
   App.나정해짐?.();
   window.scrollTo(0, 0);
-  if (App.권할까?.()) { document.body.classList.add("step2"); $("welcomeSync").hidden = false; } else App.잠금권하기?.();
+  if (App.권할까?.()) { document.body.classList.add("step2"); $("welcomeSync").hidden = false; }
 });
 $("wsLater").addEventListener("click", () => { document.body.classList.remove("step2"); $("welcomeSync").hidden = true; window.scrollTo(0, 0); });
 
@@ -988,9 +1158,11 @@ window.addEventListener("resize", () => { if (window.innerWidth === 폭) return;
 const App = window.App = {
   기록, KEY_기록, KEY_나, 기본나, 읽기, 쓰기, 알림, 나있음, 오늘키: 오늘.키, 시각말, 키로,
   get 나() { return 나; }, set 나(v) { 나 = v; },
-  나바뀜, 다시그리기,
+  나바뀜, 다시그리기, 답떼기, 답얹기,
+  // 잠가야 할 글이 있는지. 없으면 비밀번호를 정하라고 재촉하지 않는다.
+  잠글글: () => Object.values(기록).some((r) => r.글 || r.순간?.length),
   // 서버에서 기록이 내려왔다. 쓰던 글이 있으면 건드리지 않고, 비어 있으면 새로 온 것으로 채운다.
-  기록바뀜() { if (폼.키 && !폼.고침) 폼열기(폼.키, 폼.다른날); 다시그리기(); setTimeout(배움알리기, 400); },
+  기록바뀜() { if (폼.키 && !폼.고침) 폼열기(폼.키, 폼.다른날); 글잠김쪽지(); 다시그리기(); setTimeout(배움알리기, 400); },
   // 설정의 어느 칸을 펴서 데려간다
   열기(id) { 탭으로("me"); $(id).open = true; $(id).scrollIntoView({ block: "start" }); },
 };
