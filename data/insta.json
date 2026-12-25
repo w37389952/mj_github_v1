@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:08:00+09:00",
+  "generatedAt": "2026-12-26T05:21:07+09:00",
   "lastRun": {
     "at": "2026-12-19T15:44:59+09:00",
     "queries": 7,
@@ -13,6 +13,42 @@
     "to": "2026-12-19"
   },
   "posts": [
+    {
+      "title": "맥파이앤타이거 명동 12/26 소프트 오픈",
+      "description": "차 브랜드의 두 번째 티스토어. 명동 사보이호텔 본관 1층, 매일 10시부터 22시까지. 12월 26일과 27일은 12시부터 19시까지만.",
+      "link": "https://www.instagram.com/magpie.and.tiger/",
+      "blogger": "@magpie.and.tiger",
+      "date": "2026-12-26",
+      "area": "중구 명동",
+      "radar": "",
+      "queries": [
+        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
+      ]
+    },
+    {
+      "title": "산토 12/23 소프트 오픈",
+      "description": "해방촌에서 효창공원 근처로 옮긴 논알코올 음료 바. 건물 3층, 화~토 13시부터 19시 30분까지. 소프트 오픈은 1월 16일까지.",
+      "link": "https://www.instagram.com/weresanto/",
+      "blogger": "@weresanto",
+      "date": "2026-12-23",
+      "area": "용산 효창",
+      "radar": "산토",
+      "queries": [
+        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
+      ]
+    },
+    {
+      "title": "파티나 12/26 소프트 오픈",
+      "description": "충정로2가 우진빌딩 지층에 여는 카페. 소프트 오픈 날은 10시부터 18시까지.",
+      "link": "https://www.instagram.com/patina.dr/",
+      "blogger": "@patina.dr",
+      "date": "2026-12-22",
+      "area": "서대문 충정로",
+      "radar": "파티나",
+      "queries": [
+        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
+      ]
+    },
     {
       "title": "구조커피 12/22 오픈",
       "description": "작업실을 옮기며 서교동 아파트 상가 1층에 연 카페. 오전 9시부터 저녁 6시까지 연다.",
@@ -569,6 +605,7 @@
     "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
     "가오픈 베이커리·디저트·빵집",
     "\"신상카페\" OR \"신상 카페\" 오픈",
-    "\"열었습니다\" OR \"오픈했습니다\""
+    "\"열었습니다\" OR \"오픈했습니다\"",
+    "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
   ]
 }
