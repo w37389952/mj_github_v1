@@ -1,48 +1,48 @@
 {
- "generatedAt": "2026-12-24T01:26:04+00:00",
- "postsSeen": 8768,
- "postsRead": 6615,
- "photosRead": 26209,
+ "generatedAt": "2026-12-25T01:06:27+00:00",
+ "postsSeen": 9412,
+ "postsRead": 7275,
+ "photosRead": 28817,
  "keywords": 458,
  "keywordsInPool": 458,
- "nights": 13,
+ "nights": 14,
  "firstDay": "2026-12-09",
  "compared": {
-  "in": 2570,
+  "in": 2579,
   "out": 3206,
-  "smallIn": 1241,
-  "smallOut": 2414
+  "smallIn": 1232,
+  "smallOut": 2426
  },
  "features": [
   {
    "key": "visitors",
    "label": "블로그 하루 방문자",
    "kind": "num",
-   "in": 528,
+   "in": 524,
    "out": 274,
-   "nIn": 1934,
-   "nOut": 2618,
-   "smallIn": 282,
-   "smallOut": 252,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": 37.1,
-   "smallGap": 4.8
+   "nIn": 1927,
+   "nOut": 2620,
+   "smallIn": 277,
+   "smallOut": 256,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": 36.5,
+   "smallGap": 3.3
   },
   {
    "key": "chars",
    "label": "글자 수",
    "kind": "num",
-   "in": 1524,
-   "out": 1590,
-   "nIn": 2570,
+   "in": 1532,
+   "out": 1578,
+   "nIn": 2579,
    "nOut": 3206,
-   "smallIn": 1480,
-   "smallOut": 1601,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": -1.7,
-   "smallGap": -3.3
+   "smallIn": 1498,
+   "smallOut": 1590,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": -1.2,
+   "smallGap": -2.5
   },
   {
    "key": "photos",
@@ -50,43 +50,43 @@
    "kind": "num",
    "in": 20,
    "out": 21,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 20,
-   "smallOut": 22,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "smallOut": 21,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": -2.0,
-   "smallGap": -4.0
+   "smallGap": -2.0
   },
   {
    "key": "videos",
    "label": "영상이 있다",
    "kind": "pct",
    "in": 22,
-   "out": 22,
-   "nIn": 2570,
+   "out": 21,
+   "nIn": 2579,
    "nOut": 3206,
-   "smallIn": 24,
+   "smallIn": 23,
    "smallOut": 23,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": 0,
-   "smallGap": 1
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": 1,
+   "smallGap": 0
   },
   {
    "key": "map",
    "label": "지도를 붙였다",
    "kind": "pct",
    "in": 88,
-   "out": 90,
-   "nIn": 2570,
+   "out": 91,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 91,
    "smallOut": 93,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": -2,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": -3,
    "smallGap": -2
   },
   {
@@ -95,12 +95,12 @@
    "kind": "num",
    "in": 0,
    "out": 0,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 4,
    "smallOut": 0,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": 0,
    "smallGap": 60
   },
@@ -110,12 +110,12 @@
    "kind": "num",
    "in": 2,
    "out": 4,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 2,
    "smallOut": 4,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": -40.0,
    "smallGap": -40.0
   },
@@ -125,12 +125,12 @@
    "kind": "num",
    "in": 6,
    "out": 4,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 3,
    "smallOut": 4,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": 20.0,
    "smallGap": -13.3
   },
@@ -140,44 +140,44 @@
    "kind": "num",
    "in": 39,
    "out": 39,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
-   "smallIn": 41,
+   "smallIn": 40,
    "smallOut": 39,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": 0.0,
-   "smallGap": 2.1
+   "smallGap": 1.0
   },
   {
    "key": "titleKw",
    "label": "제목에 검색어 말이 다 있다",
    "kind": "pct",
-   "in": 67,
+   "in": 66,
    "out": 82,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
-   "smallIn": 63,
+   "smallIn": 62,
    "smallOut": 82,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": -15,
-   "smallGap": -19
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": -16,
+   "smallGap": -20
   },
   {
    "key": "titleFront",
    "label": "제목 앞쪽에 검색어",
    "kind": "pct",
-   "in": 66,
+   "in": 65,
    "out": 70,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
-   "smallIn": 62,
+   "smallIn": 61,
    "smallOut": 69,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": -4,
-   "smallGap": -7
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": -5,
+   "smallGap": -8
   },
   {
    "key": "bodyExact",
@@ -185,12 +185,12 @@
    "kind": "avg",
    "in": 1.2,
    "out": 1.4,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 1.1,
    "smallOut": 1.5,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": -6.7,
    "smallGap": -14.5
   },
@@ -198,45 +198,45 @@
    "key": "bodyCore",
    "label": "본문에 검색어 첫 말을 쓴 횟수",
    "kind": "avg",
-   "in": 11.3,
-   "out": 10.7,
-   "nIn": 2570,
+   "in": 11.2,
+   "out": 10.9,
+   "nIn": 2579,
    "nOut": 3206,
-   "smallIn": 10.5,
-   "smallOut": 10.8,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": 2.2,
-   "smallGap": -1.1
+   "smallIn": 10.6,
+   "smallOut": 11.0,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": 1.1,
+   "smallGap": -1.5
   },
   {
    "key": "bigText",
    "label": "큰 글씨 소제목",
    "kind": "pct",
    "in": 42,
-   "out": 46,
-   "nIn": 2570,
+   "out": 45,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 41,
-   "smallOut": 48,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": -4,
-   "smallGap": -7
+   "smallOut": 47,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": -3,
+   "smallGap": -6
   },
   {
    "key": "quotes",
    "label": "인용구 꾸밈",
    "kind": "pct",
-   "in": 59,
+   "in": 58,
    "out": 64,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 61,
    "smallOut": 67,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
-   "gap": -5,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
+   "gap": -6,
    "smallGap": -6
   },
   {
@@ -245,14 +245,14 @@
    "kind": "pct",
    "in": 98,
    "out": 99,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 99,
-   "smallOut": 100,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "smallOut": 99,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -1,
-   "smallGap": -1
+   "smallGap": 0
   },
   {
    "key": "i_영업시간",
@@ -260,12 +260,12 @@
    "kind": "pct",
    "in": 78,
    "out": 83,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 79,
    "smallOut": 85,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -5,
    "smallGap": -6
   },
@@ -274,28 +274,28 @@
    "label": "휴무일을 적었다",
    "kind": "pct",
    "in": 25,
-   "out": 28,
-   "nIn": 2237,
-   "nOut": 2707,
-   "smallIn": 23,
+   "out": 27,
+   "nIn": 2339,
+   "nOut": 2838,
+   "smallIn": 24,
    "smallOut": 28,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
-   "gap": -3,
-   "smallGap": -5
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
+   "gap": -2,
+   "smallGap": -4
   },
   {
    "key": "i_주차",
    "label": "주차를 적었다",
    "kind": "pct",
-   "in": 25,
-   "out": 26,
-   "nIn": 2237,
-   "nOut": 2707,
-   "smallIn": 28,
-   "smallOut": 27,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "in": 24,
+   "out": 25,
+   "nIn": 2339,
+   "nOut": 2838,
+   "smallIn": 27,
+   "smallOut": 26,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -1,
    "smallGap": 1
   },
@@ -303,15 +303,15 @@
    "key": "i_웨이팅",
    "label": "웨이팅을 적었다",
    "kind": "pct",
-   "in": 26,
+   "in": 27,
    "out": 32,
-   "nIn": 2237,
-   "nOut": 2707,
-   "smallIn": 24,
-   "smallOut": 31,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
-   "gap": -6,
+   "nIn": 2339,
+   "nOut": 2838,
+   "smallIn": 25,
+   "smallOut": 32,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
+   "gap": -5,
    "smallGap": -7
   },
   {
@@ -320,14 +320,14 @@
    "kind": "pct",
    "in": 18,
    "out": 22,
-   "nIn": 2237,
-   "nOut": 2707,
-   "smallIn": 17,
-   "smallOut": 24,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nIn": 2339,
+   "nOut": 2838,
+   "smallIn": 18,
+   "smallOut": 22,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -4,
-   "smallGap": -7
+   "smallGap": -4
   },
   {
    "key": "i_가는길",
@@ -335,29 +335,29 @@
    "kind": "pct",
    "in": 95,
    "out": 95,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 95,
-   "smallOut": 95,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "smallOut": 96,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": 0,
-   "smallGap": 0
+   "smallGap": -1
   },
   {
    "key": "i_메뉴구성",
    "label": "메뉴를 여럿 소개했다",
    "kind": "pct",
-   "in": 97,
+   "in": 96,
    "out": 98,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 98,
-   "smallOut": 99,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
-   "gap": -1,
-   "smallGap": -1
+   "smallOut": 98,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
+   "gap": -2,
+   "smallGap": 0
   },
   {
    "key": "infoCount",
@@ -365,12 +365,12 @@
    "kind": "avg",
    "in": 4.6,
    "out": 4.8,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 4.6,
    "smallOut": 4.9,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -1.7,
    "smallGap": -2.6
   },
@@ -378,29 +378,29 @@
    "key": "tasteRich",
    "label": "맛을 자세히 묘사",
    "kind": "pct",
-   "in": 75,
-   "out": 84,
-   "nIn": 2237,
-   "nOut": 2707,
+   "in": 74,
+   "out": 83,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 78,
-   "smallOut": 86,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "smallOut": 85,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -9,
-   "smallGap": -8
+   "smallGap": -7
   },
   {
    "key": "story",
    "label": "그날 겪은 일을 썼다",
    "kind": "pct",
-   "in": 94,
-   "out": 98,
-   "nIn": 2237,
-   "nOut": 2707,
+   "in": 93,
+   "out": 97,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 97,
    "smallOut": 98,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -4,
    "smallGap": -1
   },
@@ -409,29 +409,29 @@
    "label": "아쉬운 점도 썼다",
    "kind": "pct",
    "in": 16,
-   "out": 18,
-   "nIn": 2237,
-   "nOut": 2707,
+   "out": 19,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 18,
-   "smallOut": 18,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
-   "gap": -2,
-   "smallGap": 0
+   "smallOut": 19,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
+   "gap": -3,
+   "smallGap": -1
   },
   {
    "key": "ownMoney",
    "label": "내돈내산 표시",
    "kind": "pct",
    "in": 96,
-   "out": 98,
-   "nIn": 2237,
-   "nOut": 2707,
+   "out": 97,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 98,
    "smallOut": 98,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
-   "gap": -2,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
+   "gap": -1,
    "smallGap": 0
   },
   {
@@ -440,12 +440,12 @@
    "kind": "pct",
    "in": 2,
    "out": 2,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 2,
    "smallOut": 2,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": 0,
    "smallGap": 0
   },
@@ -455,12 +455,12 @@
    "kind": "pct",
    "in": 96,
    "out": 98,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 98,
    "smallOut": 98,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -2,
    "smallGap": 0
   },
@@ -469,15 +469,15 @@
    "label": "인사·잡담으로 시작",
    "kind": "pct",
    "in": 38,
-   "out": 45,
-   "nIn": 2237,
-   "nOut": 2707,
-   "smallIn": 43,
-   "smallOut": 47,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
-   "gap": -7,
-   "smallGap": -4
+   "out": 44,
+   "nIn": 2339,
+   "nOut": 2838,
+   "smallIn": 44,
+   "smallOut": 46,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
+   "gap": -6,
+   "smallGap": -2
   },
   {
    "key": "sections",
@@ -485,14 +485,14 @@
    "kind": "pct",
    "in": 84,
    "out": 85,
-   "nIn": 2237,
-   "nOut": 2707,
-   "smallIn": 83,
+   "nIn": 2339,
+   "nOut": 2838,
+   "smallIn": 84,
    "smallOut": 85,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -1,
-   "smallGap": -2
+   "smallGap": -1
   },
   {
    "key": "verdict",
@@ -500,12 +500,12 @@
    "kind": "pct",
    "in": 99,
    "out": 100,
-   "nIn": 2237,
-   "nOut": 2707,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 100,
    "smallOut": 100,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -1,
    "smallGap": 0
   },
@@ -514,15 +514,15 @@
    "label": "첫 사진이 먹을 것",
    "kind": "pct",
    "in": 73,
-   "out": 76,
-   "nIn": 2237,
-   "nOut": 2705,
+   "out": 75,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 74,
-   "smallOut": 79,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
-   "gap": -3,
-   "smallGap": -5
+   "smallOut": 77,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
+   "gap": -2,
+   "smallGap": -3
   },
   {
    "key": "firstOutside",
@@ -530,12 +530,12 @@
    "kind": "pct",
    "in": 12,
    "out": 11,
-   "nIn": 2237,
-   "nOut": 2705,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 12,
    "smallOut": 10,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
    "gap": 1,
    "smallGap": 2
   },
@@ -543,76 +543,76 @@
    "key": "firstText",
    "label": "첫 사진에 글자를 얹었다",
    "kind": "pct",
-   "in": 50,
+   "in": 51,
    "out": 50,
-   "nIn": 2237,
-   "nOut": 2705,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 51,
-   "smallOut": 51,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
-   "gap": 0,
-   "smallGap": 0
+   "smallOut": 50,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
+   "gap": 1,
+   "smallGap": 1
   },
   {
    "key": "firstCollage",
    "label": "첫 사진이 여러 장 모음",
    "kind": "pct",
-   "in": 24,
-   "out": 25,
-   "nIn": 2237,
-   "nOut": 2705,
+   "in": 23,
+   "out": 24,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 24,
-   "smallOut": 25,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
+   "smallOut": 24,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
    "gap": -1,
-   "smallGap": -1
+   "smallGap": 0
   },
   {
    "key": "firstClose",
    "label": "첫 사진을 가까이 찍었다",
    "kind": "pct",
    "in": 93,
-   "out": 94,
-   "nIn": 2237,
-   "nOut": 2705,
+   "out": 93,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 93,
-   "smallOut": 95,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
-   "gap": -1,
-   "smallGap": -2
+   "smallOut": 94,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
+   "gap": 0,
+   "smallGap": -1
   },
   {
    "key": "food4",
    "label": "앞 4장 중 먹을 것 사진",
    "kind": "avg",
    "in": 1.4,
-   "out": 1.4,
-   "nIn": 2237,
-   "nOut": 2705,
+   "out": 1.3,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 1.3,
-   "smallOut": 1.4,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
-   "gap": 0.0,
-   "smallGap": -3.1
+   "smallOut": 1.3,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
+   "gap": 3.1,
+   "smallGap": 0.0
   },
   {
    "key": "person4",
    "label": "앞 4장에 사람이 나온다",
    "kind": "pct",
-   "in": 59,
+   "in": 58,
    "out": 60,
-   "nIn": 2237,
-   "nOut": 2705,
+   "nIn": 2339,
+   "nOut": 2836,
    "smallIn": 57,
-   "smallOut": 60,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
-   "gap": -1,
-   "smallGap": -3
+   "smallOut": 61,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
+   "gap": -2,
+   "smallGap": -4
   },
   {
    "key": "bright4",
@@ -620,14 +620,14 @@
    "kind": "pct",
    "in": 46,
    "out": 41,
-   "nIn": 2237,
-   "nOut": 2705,
-   "smallIn": 43,
+   "nIn": 2339,
+   "nOut": 2836,
+   "smallIn": 42,
    "smallOut": 40,
-   "nSmallIn": 1060,
-   "nSmallOut": 2039,
+   "nSmallIn": 1095,
+   "nSmallOut": 2143,
    "gap": 5,
-   "smallGap": 3
+   "smallGap": 2
   }
  ],
  "highlights": [
@@ -637,12 +637,12 @@
    "kind": "num",
    "in": 2,
    "out": 4,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 2,
    "smallOut": 4,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": -40.0,
    "smallGap": -40.0
   },
@@ -652,12 +652,12 @@
    "kind": "num",
    "in": 6,
    "out": 4,
-   "nIn": 2570,
+   "nIn": 2579,
    "nOut": 3206,
    "smallIn": 3,
    "smallOut": 4,
-   "nSmallIn": 1241,
-   "nSmallOut": 2414,
+   "nSmallIn": 1232,
+   "nSmallOut": 2426,
    "gap": 20.0,
    "smallGap": -13.3
   },
@@ -665,21 +665,21 @@
    "key": "tasteRich",
    "label": "맛을 자세히 묘사",
    "kind": "pct",
-   "in": 75,
-   "out": 84,
-   "nIn": 2237,
-   "nOut": 2707,
+   "in": 74,
+   "out": 83,
+   "nIn": 2339,
+   "nOut": 2838,
    "smallIn": 78,
-   "smallOut": 86,
-   "nSmallIn": 1060,
-   "nSmallOut": 2041,
+   "smallOut": 85,
+   "nSmallIn": 1095,
+   "nSmallOut": 2145,
    "gap": -9,
-   "smallGap": -8
+   "smallGap": -7
   }
  ],
  "byType": {
   "메뉴": {
-   "nIn": 756,
+   "nIn": 746,
    "nOut": 910,
    "top": [
     {
@@ -688,7 +688,7 @@
      "kind": "num",
      "in": 2,
      "out": 5,
-     "nIn": 756,
+     "nIn": 746,
      "nOut": 910,
      "gap": -60
     },
@@ -696,11 +696,21 @@
      "key": "visitors",
      "label": "블로그 하루 방문자",
      "kind": "num",
-     "in": 511,
-     "out": 314,
-     "nIn": 589,
-     "nOut": 756,
-     "gap": 25.1
+     "in": 509,
+     "out": 333,
+     "nIn": 580,
+     "nOut": 763,
+     "gap": 21.1
+    },
+    {
+     "key": "titleKw",
+     "label": "제목에 검색어 말이 다 있다",
+     "kind": "pct",
+     "in": 80,
+     "out": 90,
+     "nIn": 746,
+     "nOut": 910,
+     "gap": -10
     },
     {
      "key": "bigText",
@@ -708,24 +718,34 @@
      "kind": "pct",
      "in": 39,
      "out": 49,
-     "nIn": 756,
+     "nIn": 746,
      "nOut": 910,
      "gap": -10
     },
     {
-     "key": "titleKw",
-     "label": "제목에 검색어 말이 다 있다",
+     "key": "quotes",
+     "label": "인용구 꾸밈",
      "kind": "pct",
-     "in": 80,
-     "out": 89,
-     "nIn": 756,
+     "in": 59,
+     "out": 68,
+     "nIn": 746,
      "nOut": 910,
      "gap": -9
+    },
+    {
+     "key": "bodyExact",
+     "label": "본문에 검색어를 그대로 쓴 횟수",
+     "kind": "avg",
+     "in": 1.4,
+     "out": 1.7,
+     "nIn": 746,
+     "nOut": 910,
+     "gap": -8.6
     }
    ]
   },
   "동네 빵·디저트": {
-   "nIn": 433,
+   "nIn": 439,
    "nOut": 609,
    "top": [
     {
@@ -734,19 +754,9 @@
      "kind": "num",
      "in": 0,
      "out": 1,
-     "nIn": 433,
+     "nIn": 439,
      "nOut": 609,
      "gap": -60
-    },
-    {
-     "key": "visitors",
-     "label": "블로그 하루 방문자",
-     "kind": "num",
-     "in": 536,
-     "out": 264,
-     "nIn": 321,
-     "nOut": 502,
-     "gap": 41.2
     },
     {
      "key": "comments",
@@ -754,29 +764,39 @@
      "kind": "num",
      "in": 2,
      "out": 4,
-     "nIn": 433,
+     "nIn": 439,
      "nOut": 609,
      "gap": -40.0
+    },
+    {
+     "key": "visitors",
+     "label": "블로그 하루 방문자",
+     "kind": "num",
+     "in": 510,
+     "out": 267,
+     "nIn": 328,
+     "nOut": 505,
+     "gap": 36.4
     },
     {
      "key": "titleKw",
      "label": "제목에 검색어 말이 다 있다",
      "kind": "pct",
-     "in": 52,
+     "in": 51,
      "out": 72,
-     "nIn": 433,
+     "nIn": 439,
      "nOut": 609,
-     "gap": -20
+     "gap": -21
     },
     {
      "key": "tasteRich",
      "label": "맛을 자세히 묘사",
      "kind": "pct",
-     "in": 68,
+     "in": 69,
      "out": 81,
-     "nIn": 407,
-     "nOut": 556,
-     "gap": -13
+     "nIn": 416,
+     "nOut": 564,
+     "gap": -12
     },
     {
      "key": "bodyExact",
@@ -784,212 +804,212 @@
      "kind": "avg",
      "in": 0.7,
      "out": 0.9,
-     "nIn": 433,
+     "nIn": 439,
      "nOut": 609,
      "gap": -11.4
     }
    ]
   },
-  "신상": {
-   "nIn": 187,
-   "nOut": 210,
-   "top": [
-    {
-     "key": "hashtags",
-     "label": "해시태그 수",
-     "kind": "num",
-     "in": 0,
-     "out": 5,
-     "nIn": 187,
-     "nOut": 210,
-     "gap": -60
-    },
-    {
-     "key": "ageDays",
-     "label": "글 나이(일)",
-     "kind": "num",
-     "in": 10,
-     "out": 36,
-     "nIn": 187,
-     "nOut": 210,
-     "gap": -60
-    },
-    {
-     "key": "visitors",
-     "label": "블로그 하루 방문자",
-     "kind": "num",
-     "in": 382,
-     "out": 208,
-     "nIn": 146,
-     "nOut": 164,
-     "gap": 33.5
-    },
-    {
-     "key": "titleKw",
-     "label": "제목에 검색어 말이 다 있다",
-     "kind": "pct",
-     "in": 30,
-     "out": 59,
-     "nIn": 187,
-     "nOut": 210,
-     "gap": -29
-    },
-    {
-     "key": "firstFood",
-     "label": "첫 사진이 먹을 것",
-     "kind": "pct",
-     "in": 40,
-     "out": 57,
-     "nIn": 134,
-     "nOut": 152,
-     "gap": -17
-    },
-    {
-     "key": "i_휴무",
-     "label": "휴무일을 적었다",
-     "kind": "pct",
-     "in": 19,
-     "out": 34,
-     "nIn": 134,
-     "nOut": 152,
-     "gap": -15
-    }
-   ]
-  },
-  "그 밖": {
-   "nIn": 95,
-   "nOut": 105,
-   "top": [
-    {
-     "key": "visitors",
-     "label": "블로그 하루 방문자",
-     "kind": "num",
-     "in": 1080,
-     "out": 365,
-     "nIn": 78,
-     "nOut": 89,
-     "gap": 60
-    },
-    {
-     "key": "hashtags",
-     "label": "해시태그 수",
-     "kind": "num",
-     "in": 1,
-     "out": 0,
-     "nIn": 95,
-     "nOut": 105,
-     "gap": 60
-    },
-    {
-     "key": "ageDays",
-     "label": "글 나이(일)",
-     "kind": "num",
-     "in": 7,
-     "out": 3,
-     "nIn": 95,
-     "nOut": 105,
-     "gap": 53.3
-    },
-    {
-     "key": "comments",
-     "label": "댓글 수",
-     "kind": "num",
-     "in": 3,
-     "out": 5,
-     "nIn": 95,
-     "nOut": 105,
-     "gap": -26.7
-    },
-    {
-     "key": "tasteRich",
-     "label": "맛을 자세히 묘사",
-     "kind": "pct",
-     "in": 53,
-     "out": 72,
-     "nIn": 64,
-     "nOut": 57,
-     "gap": -19
-    },
-    {
-     "key": "startGreet",
-     "label": "인사·잡담으로 시작",
-     "kind": "pct",
-     "in": 23,
-     "out": 39,
-     "nIn": 64,
-     "nOut": 57,
-     "gap": -16
-    }
-   ]
-  },
   "동네 맛집": {
-   "nIn": 219,
+   "nIn": 224,
    "nOut": 350,
    "top": [
     {
      "key": "visitors",
      "label": "블로그 하루 방문자",
      "kind": "num",
-     "in": 1432,
-     "out": 260,
-     "nIn": 165,
-     "nOut": 293,
+     "in": 1408,
+     "out": 261,
+     "nIn": 168,
+     "nOut": 291,
      "gap": 60
+    },
+    {
+     "key": "hashtags",
+     "label": "해시태그 수",
+     "kind": "num",
+     "in": 0,
+     "out": 1,
+     "nIn": 224,
+     "nOut": 350,
+     "gap": -60
     },
     {
      "key": "ageDays",
      "label": "글 나이(일)",
      "kind": "num",
-     "in": 9,
+     "in": 7,
      "out": 2,
-     "nIn": 219,
+     "nIn": 224,
      "nOut": 350,
      "gap": 60
     },
     {
-     "key": "i_예약",
-     "label": "예약을 적었다",
+     "key": "startGreet",
+     "label": "인사·잡담으로 시작",
      "kind": "pct",
-     "in": 28,
-     "out": 41,
-     "nIn": 195,
-     "nOut": 291,
-     "gap": -13
+     "in": 33,
+     "out": 47,
+     "nIn": 206,
+     "nOut": 304,
+     "gap": -14
     },
     {
      "key": "titleKw",
      "label": "제목에 검색어 말이 다 있다",
      "kind": "pct",
-     "in": 82,
+     "in": 81,
      "out": 94,
-     "nIn": 219,
+     "nIn": 224,
      "nOut": 350,
-     "gap": -12
+     "gap": -13
     },
     {
-     "key": "i_웨이팅",
-     "label": "웨이팅을 적었다",
+     "key": "i_예약",
+     "label": "예약을 적었다",
      "kind": "pct",
-     "in": 30,
-     "out": 42,
-     "nIn": 195,
-     "nOut": 291,
-     "gap": -12
+     "in": 27,
+     "out": 40,
+     "nIn": 206,
+     "nOut": 304,
+     "gap": -13
+    }
+   ]
+  },
+  "동네 술집": {
+   "nIn": 281,
+   "nOut": 343,
+   "top": [
+    {
+     "key": "hashtags",
+     "label": "해시태그 수",
+     "kind": "num",
+     "in": 3,
+     "out": 6,
+     "nIn": 281,
+     "nOut": 343,
+     "gap": -40.0
     },
     {
-     "key": "titleFront",
-     "label": "제목 앞쪽에 검색어",
+     "key": "visitors",
+     "label": "블로그 하루 방문자",
+     "kind": "num",
+     "in": 432,
+     "out": 227,
+     "nIn": 208,
+     "nOut": 282,
+     "gap": 36.1
+    },
+    {
+     "key": "bodyExact",
+     "label": "본문에 검색어를 그대로 쓴 횟수",
+     "kind": "avg",
+     "in": 1.0,
+     "out": 1.6,
+     "nIn": 281,
+     "nOut": 343,
+     "gap": -24.0
+    },
+    {
+     "key": "titleKw",
+     "label": "제목에 검색어 말이 다 있다",
      "kind": "pct",
-     "in": 76,
-     "out": 87,
-     "nIn": 219,
+     "in": 53,
+     "out": 76,
+     "nIn": 281,
+     "nOut": 343,
+     "gap": -23
+    },
+    {
+     "key": "comments",
+     "label": "댓글 수",
+     "kind": "num",
+     "in": 2,
+     "out": 3,
+     "nIn": 281,
+     "nOut": 343,
+     "gap": -20.0
+    },
+    {
+     "key": "ageDays",
+     "label": "글 나이(일)",
+     "kind": "num",
+     "in": 6,
+     "out": 5,
+     "nIn": 281,
+     "nOut": 343,
+     "gap": 8.0
+    }
+   ]
+  },
+  "동네 카페": {
+   "nIn": 309,
+   "nOut": 350,
+   "top": [
+    {
+     "key": "hashtags",
+     "label": "해시태그 수",
+     "kind": "num",
+     "in": 0,
+     "out": 2,
+     "nIn": 309,
      "nOut": 350,
+     "gap": -60
+    },
+    {
+     "key": "visitors",
+     "label": "블로그 하루 방문자",
+     "kind": "num",
+     "in": 660,
+     "out": 289,
+     "nIn": 217,
+     "nOut": 285,
+     "gap": 51.3
+    },
+    {
+     "key": "comments",
+     "label": "댓글 수",
+     "kind": "num",
+     "in": 2,
+     "out": 4,
+     "nIn": 309,
+     "nOut": 350,
+     "gap": -40.0
+    },
+    {
+     "key": "ageDays",
+     "label": "글 나이(일)",
+     "kind": "num",
+     "in": 6,
+     "out": 3,
+     "nIn": 309,
+     "nOut": 350,
+     "gap": 40.0
+    },
+    {
+     "key": "quotes",
+     "label": "인용구 꾸밈",
+     "kind": "pct",
+     "in": 57,
+     "out": 68,
+     "nIn": 309,
+     "nOut": 350,
+     "gap": -11
+    },
+    {
+     "key": "startGreet",
+     "label": "인사·잡담으로 시작",
+     "kind": "pct",
+     "in": 36,
+     "out": 47,
+     "nIn": 274,
+     "nOut": 300,
      "gap": -11
     }
    ]
   },
   "동네 브런치": {
-   "nIn": 294,
+   "nIn": 295,
    "nOut": 329,
    "top": [
     {
@@ -998,170 +1018,28 @@
      "kind": "num",
      "in": 5,
      "out": 2,
-     "nIn": 294,
+     "nIn": 295,
      "nOut": 329,
      "gap": 60
     },
     {
+     "key": "visitors",
+     "label": "블로그 하루 방문자",
+     "kind": "num",
+     "in": 397,
+     "out": 235,
+     "nIn": 207,
+     "nOut": 243,
+     "gap": 27.6
+    },
+    {
      "key": "ageDays",
      "label": "글 나이(일)",
      "kind": "num",
-     "in": 4,
+     "in": 5,
      "out": 8,
-     "nIn": 294,
+     "nIn": 295,
      "nOut": 329,
-     "gap": -40.0
-    },
-    {
-     "key": "bodyExact",
-     "label": "본문에 검색어를 그대로 쓴 횟수",
-     "kind": "avg",
-     "in": 0.8,
-     "out": 1.3,
-     "nIn": 294,
-     "nOut": 329,
-     "gap": -25.0
-    },
-    {
-     "key": "visitors",
-     "label": "블로그 하루 방문자",
-     "kind": "num",
-     "in": 393,
-     "out": 245,
-     "nIn": 208,
-     "nOut": 247,
-     "gap": 24.2
-    },
-    {
-     "key": "comments",
-     "label": "댓글 수",
-     "kind": "num",
-     "in": 2,
-     "out": 3,
-     "nIn": 294,
-     "nOut": 329,
-     "gap": -20.0
-    },
-    {
-     "key": "titleKw",
-     "label": "제목에 검색어 말이 다 있다",
-     "kind": "pct",
-     "in": 58,
-     "out": 71,
-     "nIn": 294,
-     "nOut": 329,
-     "gap": -13
-    }
-   ]
-  },
-  "동네 카페": {
-   "nIn": 307,
-   "nOut": 350,
-   "top": [
-    {
-     "key": "visitors",
-     "label": "블로그 하루 방문자",
-     "kind": "num",
-     "in": 645,
-     "out": 289,
-     "nIn": 218,
-     "nOut": 283,
-     "gap": 49.3
-    },
-    {
-     "key": "comments",
-     "label": "댓글 수",
-     "kind": "num",
-     "in": 2,
-     "out": 4,
-     "nIn": 307,
-     "nOut": 350,
-     "gap": -40.0
-    },
-    {
-     "key": "ageDays",
-     "label": "글 나이(일)",
-     "kind": "num",
-     "in": 6,
-     "out": 3,
-     "nIn": 307,
-     "nOut": 350,
-     "gap": 40.0
-    },
-    {
-     "key": "startGreet",
-     "label": "인사·잡담으로 시작",
-     "kind": "pct",
-     "in": 35,
-     "out": 48,
-     "nIn": 268,
-     "nOut": 297,
-     "gap": -13
-    },
-    {
-     "key": "quotes",
-     "label": "인용구 꾸밈",
-     "kind": "pct",
-     "in": 57,
-     "out": 69,
-     "nIn": 307,
-     "nOut": 350,
-     "gap": -12
-    },
-    {
-     "key": "tasteRich",
-     "label": "맛을 자세히 묘사",
-     "kind": "pct",
-     "in": 59,
-     "out": 70,
-     "nIn": 268,
-     "nOut": 297,
-     "gap": -11
-    }
-   ]
-  },
-  "동네 술집": {
-   "nIn": 279,
-   "nOut": 343,
-   "top": [
-    {
-     "key": "hashtags",
-     "label": "해시태그 수",
-     "kind": "num",
-     "in": 3,
-     "out": 7,
-     "nIn": 279,
-     "nOut": 343,
-     "gap": -53.3
-    },
-    {
-     "key": "visitors",
-     "label": "블로그 하루 방문자",
-     "kind": "num",
-     "in": 406,
-     "out": 238,
-     "nIn": 209,
-     "nOut": 284,
-     "gap": 28.2
-    },
-    {
-     "key": "titleKw",
-     "label": "제목에 검색어 말이 다 있다",
-     "kind": "pct",
-     "in": 53,
-     "out": 77,
-     "nIn": 279,
-     "nOut": 343,
-     "gap": -24
-    },
-    {
-     "key": "bodyExact",
-     "label": "본문에 검색어를 그대로 쓴 횟수",
-     "kind": "avg",
-     "in": 1.0,
-     "out": 1.6,
-     "nIn": 279,
-     "nOut": 343,
      "gap": -24.0
     },
     {
@@ -1170,19 +1048,161 @@
      "kind": "num",
      "in": 2,
      "out": 3,
-     "nIn": 279,
-     "nOut": 343,
+     "nIn": 295,
+     "nOut": 329,
      "gap": -20.0
+    },
+    {
+     "key": "bodyExact",
+     "label": "본문에 검색어를 그대로 쓴 횟수",
+     "kind": "avg",
+     "in": 0.8,
+     "out": 1.2,
+     "nIn": 295,
+     "nOut": 329,
+     "gap": -20.0
+    },
+    {
+     "key": "titleKw",
+     "label": "제목에 검색어 말이 다 있다",
+     "kind": "pct",
+     "in": 59,
+     "out": 72,
+     "nIn": 295,
+     "nOut": 329,
+     "gap": -13
+    }
+   ]
+  },
+  "신상": {
+   "nIn": 188,
+   "nOut": 210,
+   "top": [
+    {
+     "key": "hashtags",
+     "label": "해시태그 수",
+     "kind": "num",
+     "in": 0,
+     "out": 3,
+     "nIn": 188,
+     "nOut": 210,
+     "gap": -60
+    },
+    {
+     "key": "ageDays",
+     "label": "글 나이(일)",
+     "kind": "num",
+     "in": 11,
+     "out": 36,
+     "nIn": 188,
+     "nOut": 210,
+     "gap": -60
+    },
+    {
+     "key": "visitors",
+     "label": "블로그 하루 방문자",
+     "kind": "num",
+     "in": 448,
+     "out": 193,
+     "nIn": 146,
+     "nOut": 165,
+     "gap": 52.8
+    },
+    {
+     "key": "titleKw",
+     "label": "제목에 검색어 말이 다 있다",
+     "kind": "pct",
+     "in": 29,
+     "out": 60,
+     "nIn": 188,
+     "nOut": 210,
+     "gap": -31
+    },
+    {
+     "key": "comments",
+     "label": "댓글 수",
+     "kind": "num",
+     "in": 2,
+     "out": 3,
+     "nIn": 188,
+     "nOut": 210,
+     "gap": -20.0
+    },
+    {
+     "key": "i_휴무",
+     "label": "휴무일을 적었다",
+     "kind": "pct",
+     "in": 17,
+     "out": 33,
+     "nIn": 175,
+     "nOut": 198,
+     "gap": -16
+    }
+   ]
+  },
+  "그 밖": {
+   "nIn": 97,
+   "nOut": 105,
+   "top": [
+    {
+     "key": "visitors",
+     "label": "블로그 하루 방문자",
+     "kind": "num",
+     "in": 1190,
+     "out": 332,
+     "nIn": 73,
+     "nOut": 86,
+     "gap": 60
+    },
+    {
+     "key": "hashtags",
+     "label": "해시태그 수",
+     "kind": "num",
+     "in": 1,
+     "out": 0,
+     "nIn": 97,
+     "nOut": 105,
+     "gap": 60
     },
     {
      "key": "ageDays",
      "label": "글 나이(일)",
      "kind": "num",
      "in": 6,
-     "out": 5,
-     "nIn": 279,
-     "nOut": 343,
-     "gap": 8.0
+     "out": 3,
+     "nIn": 97,
+     "nOut": 105,
+     "gap": 40.0
+    },
+    {
+     "key": "titleKw",
+     "label": "제목에 검색어 말이 다 있다",
+     "kind": "pct",
+     "in": 81,
+     "out": 93,
+     "nIn": 97,
+     "nOut": 105,
+     "gap": -12
+    },
+    {
+     "key": "tasteRich",
+     "label": "맛을 자세히 묘사",
+     "kind": "pct",
+     "in": 48,
+     "out": 59,
+     "nIn": 97,
+     "nOut": 105,
+     "gap": -11
+    },
+    {
+     "key": "startGreet",
+     "label": "인사·잡담으로 시작",
+     "kind": "pct",
+     "in": 35,
+     "out": 45,
+     "nIn": 97,
+     "nOut": 105,
+     "gap": -10
     }
    ]
   }
@@ -1190,8 +1210,8 @@
  "firstPhoto": [
   {
    "kind": "음식",
-   "in": 38,
-   "out": 39
+   "in": 37,
+   "out": 38
   },
   {
    "kind": "디저트·빵",
@@ -1206,7 +1226,7 @@
   {
    "kind": "내부전경",
    "in": 11,
-   "out": 9
+   "out": 10
   },
   {
    "kind": "음료",
@@ -1214,12 +1234,17 @@
    "out": 5
   },
   {
-   "kind": "글자카드",
-   "in": 0,
+   "kind": "풍경·거리",
+   "in": 1,
    "out": 1
   },
   {
    "kind": "메뉴판·가격",
+   "in": 1,
+   "out": 1
+  },
+  {
+   "kind": "글자카드",
    "in": 1,
    "out": 1
   },
@@ -1229,19 +1254,14 @@
    "out": 1
   },
   {
-   "kind": "풍경·거리",
-   "in": 1,
-   "out": 0
-  },
-  {
    "kind": "여러장모음",
    "in": 0,
-   "out": 0
+   "out": 1
   }
  ],
  "tonight": {
   "keywords": 80,
-  "newPosts": 738,
-  "won": 9541
+  "newPosts": 731,
+  "won": 9291
  }
 }
