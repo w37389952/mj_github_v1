@@ -406,5 +406,28 @@
     },
     "posts": 837,
     "cards": 348
+  },
+  {
+    "at": "2026-12-26T21:25:59+00:00",
+    "model": "HCX-005",
+    "calls": 91,
+    "promptTokens": 171948,
+    "completionTokens": 19032,
+    "wonGuess": 310.1,
+    "budgetWon": 12000,
+    "errors": 0,
+    "rateLimited": 0,
+    "stopped": null,
+    "minutes": 4,
+    "limits": {
+      "x-ratelimit-limit-requests": "60",
+      "x-ratelimit-remaining-requests": "58",
+      "x-ratelimit-reset-requests": "60s",
+      "x-ratelimit-limit-tokens": "60000",
+      "x-ratelimit-remaining-tokens": "56738",
+      "x-ratelimit-reset-tokens": "60s"
+    },
+    "posts": 267,
+    "cards": 82
   }
 ]
