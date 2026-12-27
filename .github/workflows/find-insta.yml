@@ -29,7 +29,7 @@ jobs:
       - name: 찾기
         env:
           INSTA_MAX: "2500"
-          INSTA_MINUTES: "45"
+          INSTA_MINUTES: ${{ github.event_name == 'push' && '25' || '45' }}
           # 작업 브랜치에서는 커밋 제목에 '다시 대조'라고 적으면 된다
           INSTA_REDO: ${{ inputs.redo || (contains(github.event.head_commit.message, '다시 대조') && '1') || '' }}
         run: python -u scripts/find_insta.py
