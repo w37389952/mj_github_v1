@@ -181,6 +181,44 @@ def alike(a, b):
     return True if True in got else False if False in got else None
 
 
+def _core(s):
+    """이름의 알맹이. 괄호, 지점 이름, '혼술바'나 '커피' 같은 말은 떼고, 한글이 있으면 한글만 남긴다."""
+    s = re.sub(r"[(（].*?(?:[)）]|$)", " ", str(s or "").lower())
+    words = [w for w in map(_flat, s.split()) if w and w not in GENERIC and not (w.endswith("점") and len(s.split()) > 1)]
+    s = "".join(words).replace("혼술바", "")
+    s = re.sub("[^가-힣]", "", s) or s
+    return re.sub("(커피|카페)$", "", s) if len(s) > 3 else s
+
+
+def _step(a, b):
+    """한 글자만 다르거나 빠졌는가(퍼앤펍과 퍼엔펍, 루칵투스와 르칵투스)."""
+    if len(a) > len(b):
+        a, b = b, a
+    i = next((i for i, c in enumerate(a) if c != b[i]), len(a))
+    return a[i + 1:] == b[i + 1:] if len(a) == len(b) else len(b) - len(a) == 1 and a[i:] == b[i + 1:]
+
+
+FOOD = re.compile("떡볶이|밥|국수|면관|면옥|탕|치킨|통닭|피자|버거|포차|호프|펍|주점|식당|키친|빵|제과|초밥|족발|보쌈|곱창|갈비|고기|구이|반찬|분식")
+NOT_FOOD = re.compile("건설|약국|의원|병원|부동산|학원|미용|네일|세탁|법무|세무|모텔|호텔")
+
+
+def close(a, b):
+    """도로명 주소까지 같은 두 이름이 한 가게인가. 이때는 말의 순서나 한두 글자 차이를 봐준다.
+    '고도혼술바'와 '혼술바 고도', '푸가커피'와 '푸가'를 다른 가게로 보고 맞는 계정 열한 개를 지운 적이 있다(2026-12-27)."""
+    got = alike(a, b)
+    if got is not False:
+        return got
+    x, y = sorted((_core(a), _core(b)), key=len)
+    if not x or bool(re.search("[가-힣]", x)) != bool(re.search("[가-힣]", y)):
+        return False
+    if bool(NOT_FOOD.search(x)) != bool(NOT_FOOD.search(y)):
+        return False                         # 보림과 보림한약국
+    letters = iter(y)
+    return bool(x == y or y.startswith(x) and (len(x) >= 3 or len(x) == 2 and FOOD.search(y[2:]))      # 감탄과 감탄떡볶이
+                or len(x) >= 4 and all(c in letters for c in x)          # 엉터리(김치달인)큰손보쌈
+                or len(x) >= 3 and _step(x, y) and (len(x) >= 4 or x[0] == y[0]))
+
+
 def by_name(query, address="", name=""):
     """주소를 알면 도로명 주소가 같고 이름도 닮은 곳만, 모르면 이름이 똑같은 곳이 하나일 때만 믿는다."""
     html = fetch("https://search.naver.com/search.naver?query=" + urllib.parse.quote(query))
@@ -190,13 +228,13 @@ def by_name(query, address="", name=""):
         gu = re.search(r"[가-힣]+구\b", address)
         if at is None and gu and gu[0] not in got["address"]:
             return None                      # 도로명을 못 견주면 구라도 같아야 한다. 다른 동네의 같은 이름일 수 있다
-        ok = alike(name, got["name"]) if name else True
+        ok = (close if at else alike)(name, got["name"]) if name else True
         return got if at is not False and (ok or at and ok is None) else None
     rows = list(_listed(html))
     if address:
         hit = [r for r in rows if same_spot(r[2], address)]
         if name:
-            hit = [r for r in hit if alike(name, r[1])] or [r for r in hit if alike(name, r[1]) is None]
+            hit = [r for r in hit if alike(name, r[1])] or [r for r in hit if close(name, r[1])] or [r for r in hit if alike(name, r[1]) is None]
             hit = [r for r in hit if _flat(r[1]) == _flat(name)] or hit
     else:
         hit = [r for r in rows if _flat(r[1]) == _flat(name)] if name else []

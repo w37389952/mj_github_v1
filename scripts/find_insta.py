@@ -88,7 +88,7 @@ def shops():
                 LINKED[spot(p["name"], p.get("address"))] = placeinfo.account(info["link"])
                 continue
             sign = info.get("naverName") or ""
-            if placeinfo.alike(p["name"], sign) is False:                # 같은 건물의 다른 가게일 수 있다. 원래 이름으로 찾는다
+            if placeinfo.close(p["name"], sign) is False:                # 같은 건물의 다른 가게일 수 있다. 원래 이름으로 찾는다
                 sign = ""
             out.append(((p.get(when) or p.get("licenseDate") or "")[:10], str(p["id"]), sign or p["name"], p.get("address") or "", ""))
     out.sort(key=lambda r: r[0], reverse=True)

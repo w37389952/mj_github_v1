@@ -184,7 +184,7 @@ def find_place(name, address):
     if not want:
         return None
 
-    other = None                             # 주소는 같은데 이름이 다른 곳. 더 닮은 곳이 없을 때만 쓴다
+    near = other = None                      # 표기만 조금 다른 곳, 주소는 같은데 이름이 다른 곳. 더 닮은 곳이 없을 때만 차례로 쓴다
     for query in (f"{name} {address.split()[1] if len(address.split()) > 1 else ''}".strip(), name):
         for item in search("local", query, display=5):
             got = road_key(item.get("roadAddress") or item.get("address"))
@@ -199,9 +199,14 @@ def find_place(name, address):
                 spot = map_point(item)
                 if spot:
                     out["lat"], out["lon"] = spot
-                if placeinfo.alike(name, out["naverName"]) is not False:
+                if placeinfo.alike(name, out["naverName"]):
                     return out
-                other = other or out
+                if placeinfo.close(name, out["naverName"]) is not False:
+                    near = near or out
+                else:
+                    other = other or out
+        if near:
+            return near
         time.sleep(0.1)
     return other
 
