@@ -187,6 +187,9 @@ def by_name(query, address="", name=""):
     got = parse(html)
     if got:
         at = same_spot(got["address"], address) if address else None
+        gu = re.search(r"[가-힣]+구\b", address)
+        if at is None and gu and gu[0] not in got["address"]:
+            return None                      # 도로명을 못 견주면 구라도 같아야 한다. 다른 동네의 같은 이름일 수 있다
         ok = alike(name, got["name"]) if name else True
         return got if at is not False and (ok or at and ok is None) else None
     rows = list(_listed(html))
