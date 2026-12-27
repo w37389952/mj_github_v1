@@ -156,20 +156,45 @@ def _flat(s):
     return re.sub(r"[^0-9a-z가-힣]", "", str(s or "").lower())
 
 
+GENERIC = {"카페", "커피", "식당", "주점", "포차", "호프", "베이커리", "이자카야", "스시", "초밥", "치킨", "피자", "김밥", "분식", "국수", "반찬", "서울", "더", "the"}
+
+
+def _alike(a, b):
+    x, y = _flat(a), _flat(b)
+    if not x or not y or bool(re.search("[가-힣]", x)) != bool(re.search("[가-힣]", y)):
+        return None                          # 한글과 영어는 글자로 견줄 수 없다
+    if x == y or min(len(x), len(y)) >= 3 and (x in y or y in x):
+        return True
+    words = lambda s: [w for w in map(_flat, s.split()) if w and w not in GENERIC and not (w.endswith("점") and len(s.split()) > 1)]
+    u, v = words(a), words(b)
+    one, two = "".join(u), "".join(v)
+    return bool(one and two) and (one == two or len(one) >= 2 and one in v or len(two) >= 2 and two in u)
+
+
+def alike(a, b):
+    """같은 가게의 이름으로 볼 수 있는가. 지점 이름과 '카페' 같은 말은 빼고 견준다. 글자가 달라 못 견주면 None.
+    한 건물에 이름이 비슷한 다른 가게가 있다: 광화문 D타워의 빵집 폴에 폴 바셋의 계정이 달려 있었다(2026-12-27)."""
+    def forms(s):                            # '몬(MOHN)'은 몬으로도 MOHN으로도 본다
+        s = str(s or "").lower().replace("까페", "카페").replace("cafe", "카페 ").replace("coffee", "커피")
+        return [f for f in [re.sub(r"[(（].*?(?:[)）]|$)", " ", s), *re.findall(r"[(（](.*?)(?:[)）]|$)", s)] if _flat(f)]
+    got = [_alike(x, y) for x in forms(a) for y in forms(b)]
+    return True if True in got else False if False in got else None
+
+
 def by_name(query, address="", name=""):
-    """주소를 알면 도로명 주소가 같은 곳만, 모르면 이름이 똑같은 곳이 하나일 때만 믿는다."""
+    """주소를 알면 도로명 주소가 같고 이름도 닮은 곳만, 모르면 이름이 똑같은 곳이 하나일 때만 믿는다."""
     html = fetch("https://search.naver.com/search.naver?query=" + urllib.parse.quote(query))
     got = parse(html)
     if got:
-        if address and same_spot(got["address"], address) is not None:
-            return got if same_spot(got["address"], address) else None
-        a, b = _flat(name), _flat(got["name"])
-        return got if not a or a in b or b in a else None        # 엉뚱한 가게가 뜬 것
+        at = same_spot(got["address"], address) if address else None
+        ok = alike(name, got["name"]) if name else True
+        return got if at is not False and (ok or at and ok is None) else None
     rows = list(_listed(html))
     if address:
         hit = [r for r in rows if same_spot(r[2], address)]
-        if name and len(hit) > 1:            # 한 건물에 여럿이면 이름까지 본다
-            hit = [r for r in hit if _flat(name)[:4] in _flat(r[1])]
+        if name:
+            hit = [r for r in hit if alike(name, r[1])] or [r for r in hit if alike(name, r[1]) is None]
+            hit = [r for r in hit if _flat(r[1]) == _flat(name)] or hit
     else:
         hit = [r for r in rows if _flat(r[1]) == _flat(name)] if name else []
     return by_id(hit[0][0]) if len(hit) == 1 else None

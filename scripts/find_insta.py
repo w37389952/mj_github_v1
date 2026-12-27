@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "insta-accounts.json"
 MAX = int((os.environ.get("INSTA_MAX") or "").strip() or 240)
 MINUTES = float((os.environ.get("INSTA_MINUTES") or "").strip() or 6)
+REDO = bool((os.environ.get("INSTA_REDO") or "").strip())     # 이름으로 찾아 둔 계정을 처음부터 다시 대조한다
 AGAIN, LATER = 10, 30                    # 못 찾은 곳을 다시 볼 때까지(일). 오래된 곳은 LATER
 KST = timezone(timedelta(hours=9))
 DONG = re.compile(r"\(([가-힣]+[0-9]*[동가로])\b")
@@ -79,9 +80,11 @@ def shops():
             if placeinfo.account(info.get("link")):
                 LINKED[spot(p["name"], p.get("address"))] = placeinfo.account(info["link"])
                 continue
-            # 네이버에서 이름이 확인된 곳을 먼저 본다. 아직 지도에 없는 곳은 열어 봐도 거의 안 나온다.
-            seen = (p.get("firstSeen") or p.get("licenseDate") or "")[:10]
-            out.append((seen if info.get("naverName") else "", str(p["id"]), info.get("naverName") or p["name"], p.get("address") or "", ""))
+            # 네이버에서 이름이 확인된 곳만 본다. 아직 지도에 없는 곳은 열어 봐도 거의 안 나온다.
+            seen, sign = (p.get("firstSeen") or p.get("licenseDate") or "")[:10], info.get("naverName")
+            if sign and placeinfo.alike(p["name"], sign) is False:       # 같은 건물의 다른 가게일 수 있다. 원래 이름으로 찾는다
+                sign = p["name"]
+            out.append((seen if sign else "", str(p["id"]), sign or p["name"], p.get("address") or "", ""))
     out.sort(key=lambda r: r[0], reverse=True)
     known = chains.brands()                  # 체인점은 화면에 안 나오니 찾지 않는다
     return [r for r in out if not chains.is_chain(r[2], known) and not collect.is_excluded(r[2])]
@@ -95,14 +98,16 @@ def main():
     alive = {r[1] for r in rows}
     found = {k: v for k, v in found.items() if k in alive}
     none = {k: v for k, v in none.items() if k in alive}
-    known = {**LINKED, **{spot(r[2], r[3]): found[r[1]] for r in rows if r[1] in found}}
+    redo = {k for k in found if not k.startswith("n")} if REDO else set()
+    known = {**LINKED, **{spot(r[2], r[3]): found[r[1]] for r in rows if r[1] in found and r[1] not in redo}}
     known.pop(None, None)
-    same = {r[1]: known[spot(r[2], r[3])] for r in rows if r[1] not in found and spot(r[2], r[3]) in known}
+    same = {r[1]: known[spot(r[2], r[3])] for r in rows if (r[1] not in found or r[1] in redo) and spot(r[2], r[3]) in known}
+    redo -= set(same)
     found.update(same)                       # 다른 탭에서 이미 찾은 같은 가게
     none = {k: v for k, v in none.items() if k not in same}
     day = lambda n: (today - timedelta(days=n)).isoformat()
-    due = lambda r: r[0] and r[1] not in found and none.get(r[1], "") < day(AGAIN if r[0] >= day(45) else LATER)
-    todo = [r for r in rows if due(r)][:MAX]
+    due = lambda r: r[1] in redo or r[0] and r[1] not in found and none.get(r[1], "") < day(AGAIN if r[0] >= day(45) else LATER)
+    todo = sorted((r for r in rows if due(r)), key=lambda r: r[1] not in redo)[:MAX]
 
     stop = []
     until = time.time() + MINUTES * 60
@@ -142,7 +147,9 @@ def main():
                 found[key] = account
                 none.pop(key, None)
             else:
+                found.pop(key, None)
                 none[key] = today.isoformat()
+            redo.discard(key)
             if n % 200 == 0:
                 print(f"  {n}곳, 계정 {hit}개", flush=True)
                 save()
