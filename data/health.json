@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-26",
-  "checkedThrough": "2026-12-21",
+  "checkedAt": "2026-12-27",
+  "checkedThrough": "2026-12-22",
   "status": "warn",
   "problems": [
     {
@@ -24,8 +24,8 @@
       "to": "2026-11-23",
       "days": 12,
       "expected": 456,
-      "got": 26,
-      "message": "서울시 자료 일반음식점: 11/6~11/23 인허가가 26곳만 들어왔어요(평소라면 약 456곳). 다른 출처로 메웠어요."
+      "got": 27,
+      "message": "서울시 자료 일반음식점: 11/6~11/23 인허가가 27곳만 들어왔어요(평소라면 약 456곳). 다른 출처로 메웠어요."
     },
     {
       "level": "fixed",
@@ -60,7 +60,7 @@
         "calls": 32,
         "rows": 1861,
         "failedCodes": [],
-        "latestUpdate": "20261225224801",
+        "latestUpdate": "20261226224801",
         "updateHours": {
           "22": 1861
         }
@@ -69,7 +69,7 @@
         "calls": 47,
         "rows": 3483,
         "failedCodes": [],
-        "latestUpdate": "20261225224752",
+        "latestUpdate": "20261226224751",
         "updateHours": {
           "22": 3483
         }
@@ -78,7 +78,7 @@
         "calls": 26,
         "rows": 398,
         "failedCodes": [],
-        "latestUpdate": "20261225221808",
+        "latestUpdate": "20261226224611",
         "updateHours": {
           "22": 397,
           "18": 1
@@ -88,41 +88,41 @@
         "calls": 34,
         "rows": 2261,
         "failedCodes": [],
-        "latestUpdate": "20261225224621",
+        "latestUpdate": "20261226224621",
         "updateHours": {
           "22": 2261
         }
       }
     },
-    "matchedById": 3404,
+    "matchedById": 3336,
     "matchedByName": 6,
-    "added": 639,
+    "added": 635,
     "errors": [],
     "changed": {
       "services": {
         "휴게음식점": {
           "calls": 51,
-          "rows": 3558,
+          "rows": 3556,
           "failedCodes": [],
-          "latestUpdate": "20261225224801",
+          "latestUpdate": "20261226224801",
           "updateHours": {
-            "22": 3558
+            "22": 3556
           }
         },
         "일반음식점": {
-          "calls": 117,
-          "rows": 10395,
+          "calls": 116,
+          "rows": 10381,
           "failedCodes": [],
-          "latestUpdate": "20261225224752",
+          "latestUpdate": "20261226224751",
           "updateHours": {
-            "22": 10395
+            "22": 10381
           }
         },
         "제과점영업": {
           "calls": 26,
           "rows": 883,
           "failedCodes": [],
-          "latestUpdate": "20261225221808",
+          "latestUpdate": "20261226224611",
           "updateHours": {
             "22": 604,
             "18": 279
@@ -130,16 +130,16 @@
         },
         "즉석판매제조가공업": {
           "calls": 46,
-          "rows": 3424,
+          "rows": 3414,
           "failedCodes": [],
-          "latestUpdate": "20261225224621",
+          "latestUpdate": "20261226224621",
           "updateHours": {
-            "22": 3424
+            "22": 3414
           }
         }
       },
-      "matched": 2909,
-      "added": 1004,
+      "matched": 2899,
+      "added": 1002,
       "errors": []
     }
   },
@@ -168,39 +168,12 @@
     "2026-12-05": 175
   },
   "dropped": {
-    "영업 아님": 689830,
+    "영업 아님": 689897,
     "인허가일 없음": 0,
     "인허가일 깨짐": 0,
     "다른 지역": 0,
-    "면적 없음": 602
+    "면적 없음": 551
   },
-  "excluded": 647,
-  "late": {
-    "date": "2026-12-25",
-    "label": "12/25(금)",
-    "union": 0,
-    "seoul": 0,
-    "national": 0,
-    "firstSeenAt": "2026-12-27T06:24+09:00",
-    "checks": [
-      {
-        "at": "2026-12-27T09:00+09:00",
-        "national": null
-      },
-      {
-        "at": "2026-12-27T10:15+09:00",
-        "national": null
-      },
-      {
-        "at": "2026-12-27T11:31+09:00",
-        "national": null
-      },
-      {
-        "at": "2026-12-27T12:47+09:00",
-        "national": null
-      }
-    ],
-    "found": false,
-    "message": "12/25(금) 인허가가 서울시·전국 원본 모두에 아직 없어요. 원본이 늦는 날이에요(공휴일이면 원래 없어요). 오늘 몇 번 더 확인하고, 들어오면 바로 받아요."
-  }
+  "excluded": 663,
+  "late": null
 }
