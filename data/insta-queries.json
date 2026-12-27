@@ -13,10 +13,10 @@
       "core": true,
       "added": "2026-12-14",
       "from": "처음 목록",
-      "runs": 4,
+      "runs": 5,
       "newFinds": 5,
-      "lastRun": "2026-12-19",
-      "dryRuns": 0
+      "lastRun": "2026-12-27",
+      "dryRuns": 1
     },
     {
       "label": "\"가오픈\"",
@@ -24,10 +24,10 @@
       "core": true,
       "added": "2026-12-14",
       "from": "처음 목록",
-      "runs": 4,
+      "runs": 5,
       "newFinds": 4,
-      "lastRun": "2026-12-19",
-      "dryRuns": 1
+      "lastRun": "2026-12-27",
+      "dryRuns": 2
     },
     {
       "label": "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\"",
@@ -35,10 +35,10 @@
       "core": true,
       "added": "2026-12-14",
       "from": "처음 목록",
-      "runs": 4,
+      "runs": 5,
       "newFinds": 2,
-      "lastRun": "2026-12-19",
-      "dryRuns": 0
+      "lastRun": "2026-12-27",
+      "dryRuns": 1
     },
     {
       "label": "\"오픈까지\" OR \"오픈 D\" OR 디데이",
@@ -46,10 +46,10 @@
       "core": true,
       "added": "2026-12-14",
       "from": "처음 목록",
-      "runs": 4,
+      "runs": 5,
       "newFinds": 1,
-      "lastRun": "2026-12-19",
-      "dryRuns": 3
+      "lastRun": "2026-12-27",
+      "dryRuns": 4
     },
     {
       "label": "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\"",
@@ -57,9 +57,9 @@
       "core": true,
       "from": "12/26 산토(@weresanto)가 안 잡혀 더함. 영어로만 알리는 가게의 말",
       "added": "2026-12-26",
-      "runs": 1,
-      "newFinds": 1,
-      "lastRun": "2026-12-26",
+      "runs": 2,
+      "newFinds": 2,
+      "lastRun": "2026-12-27",
       "dryRuns": 0
     },
     {
@@ -145,10 +145,10 @@
       "core": true,
       "from": "12/24 구조커피가 안 잡혀 더함(신상 카페 소개 계정의 말)",
       "added": "2026-12-24",
-      "runs": 0,
+      "runs": 1,
       "newFinds": 0,
-      "lastRun": "",
-      "dryRuns": 0
+      "lastRun": "2026-12-27",
+      "dryRuns": 1
     },
     {
       "label": "\"열었습니다\" OR \"오픈했습니다\"",
@@ -156,10 +156,10 @@
       "core": false,
       "from": "12/24 구조커피 글의 말",
       "added": "2026-12-24",
-      "runs": 0,
+      "runs": 1,
       "newFinds": 0,
-      "lastRun": "",
-      "dryRuns": 0
+      "lastRun": "2026-12-27",
+      "dryRuns": 1
     }
   ]
 }
