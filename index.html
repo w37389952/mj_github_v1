@@ -1638,7 +1638,18 @@ function instaAccountOf(place) {
   const post = (TABS.insta.places || []).find(x => x.radar && x.radar === place.name
     && (x.area || "").split(" ").some(w => w && `${place.address} ${place.district || ""}`.includes(w)));
   const id = post && /instagram\.com\/([A-Za-z0-9._]+)/.exec(post.link);
-  return id ? accountLink(post.link, `@${id[1]}`, "인스타 탭에서 찾은 계정이에요") : null;
+  // 글쓴이와 링크가 다르면 링크가 가게 계정이다. 같으면 가게가 직접 쓴 것인지, 소개하는 사람인지 이름으로 가린다.
+  return id && (post.blogger !== `@${id[1]}` || looksOwn(place, id[1])) ? accountLink(post.link, `@${id[1]}`, "인스타 탭에서 찾은 계정이에요") : null;
+}
+/** 계정이 그 가게의 것처럼 보이는가. 이름과 계정의 자음만 견준다(산토 s·n·t와 weresanto). 애매하면 아니라고 본다. */
+const bones = s => s.toLowerCase().replace(/[^a-z]/g, "").replace(/ph/g, "p").replace(/ch|sh|c(?=[eiy])/g, "s").replace(/[aeiouhwy]/g, "")
+  .replace(/[bvf]/g, "p").replace(/d/g, "t").replace(/[gcq]/g, "k").replace(/[jzx]/g, "s").replace(/r/g, "l").replace(/(.)\1+/g, "$1");
+function looksOwn(place, account) {
+  const whole = bones(account);
+  return instagramHandles(place).some(({ handle, note }) => {
+    const name = note ? "" : bones(handle).slice(0, 4);
+    return name.length > 2 ? whole.includes(name) : name.length === 2 && whole.startsWith(name);
+  });
 }
 /** 카드를 그린 뒤에 늦게 온 계정을 붙인다. 두 자료가 따로 오므로 못 붙인 카드는 남겨 둔다. */
 function attachInsta() {
@@ -3036,9 +3047,12 @@ function loadPlaces(key) {
       if (!res.ok) throw new Error(res.status);
       const body = await res.json();
       t.updatedAt = body.generatedAt || "";
-      // 블로그 파일은 posts로 오고, 가게 목록은 places로 온다.
+      // 블로그 파일은 posts로 오고, 가게 목록은 places로 온다. 여러 가게를 소개하는 인스타 계정은 주소가 같은 카드가
+      // 여럿이다. 본 표시가 한꺼번에 붙지 않게 그때만 제목까지 넣어 가린다.
+      const shops = {};
+      (body.posts || []).forEach(p => (shops[p.link] = shops[p.link] || new Set()).add(p.radar || p.title));
       t.places = withoutChains(key, t.kind === "blog"
-        ? (body.posts || []).map(p => ({ ...p, id: p.link, firstSeen: p.date }))
+        ? (body.posts || []).map(p => ({ ...p, id: shops[p.link].size > 1 ? `${p.link}#${p.title}` : p.link, firstSeen: p.date }))
         : dedupeById(body.places || []));
       if (t.kind !== "blog") annotateMapped(t.places);
     } catch (e) {

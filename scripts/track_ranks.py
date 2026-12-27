@@ -425,11 +425,27 @@ def drop_blind_days(posts):
     return posts
 
 
+def korean_day(store):
+    """2026-12-27까지는 잰 날을 러너의 시계(UTC)로 적어 한국 날짜보다 하루 일렀다. 그 파일이면 마지막 날을 한 번 고친다."""
+    at = store.get("generatedAt") or ""
+    if not at.endswith("+00:00"):
+        return
+    at = datetime.fromisoformat(at)
+    was, day = at.date().isoformat(), at.astimezone(KST).date().isoformat()
+    if was == day or was < "2026-12-27":
+        return
+    for v in store["queries"].values():
+        days = v.get("days") or {}
+        if was in days and day not in days:
+            days[day] = days.pop(was)
+
+
 def main():
     # 러너의 시계는 9시간 늦다. 그대로 쓰면 한국의 아침 수집이 '어제'로 적혀, 어제 잰 것이 있으면 통째로 건너뛴다.
     now = datetime.now(KST)
     today = now.date().isoformat()
     store = load_store()
+    korean_day(store)
     bring_old(store)
 
     fresh = recent_posts()
