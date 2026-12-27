@@ -7,6 +7,7 @@ MJ: "탐앤탐스, 텐퍼센트, 공차 등등 브랜드 체인점은 모든 탭
 (90일이 지나 목록에서 빠져도 다음 지점이 다시 새지 않게).
 
   - 브랜드 이름 = 상호에서 마지막 'OO점'을 뗀 것. 자리가 다른 지점이 세 곳 이상이면 브랜드로 본다.
+    '왓어브레드 갤럭시 로봇파크점'처럼 가운데 말이 낀 지점도 센다. 이때는 '왓어브레드 성수점' 꼴이 두 곳은 있어야 한다.
   - 지점이 둘뿐인 곳은 작은 가게의 2호점일 때가 많아 남긴다.
 
 결과: data/chains.json {"brands": {납작한 이름: {"name": 보이는 이름, "n": 지점 수, "since": 처음 확인한 날}}}
@@ -36,6 +37,8 @@ def flat(s):
 def split(name):
     """'프레퍼스 다이어트 푸드 문래점(본사)' → (['프레퍼스', '다이어트', '푸드'], '문래점'). 지점 이름이 없으면 None."""
     words = re.sub(r"\s*[(（\[].*?[)）\]]", " ", str(name or "")).split()
+    while len(words) > 2 and not re.search("[가-힣]", words[-1]):      # '노모어피자 영등포역점 NO MORE PIZZA'
+        words.pop()
     if len(words) < 2 or not re.search(r"[가-힣A-Za-z0-9]점$", words[-1]):
         return None
     return words[:-1], words[-1]
@@ -73,7 +76,7 @@ def main():
         old = json.loads(OUT.read_text(encoding="utf-8"))["brands"]
     except Exception:
         pass
-    places, show = defaultdict(set), {}
+    places, loose, show = defaultdict(set), defaultdict(set), {}
     for f in ("latest", "changed", "naver-new", "kakao-new"):
         try:
             rows = json.loads((ROOT / "data" / f"{f}.json").read_text(encoding="utf-8")).get("places") or []
@@ -83,10 +86,14 @@ def main():
             got = split(p.get("name"))
             if not got:
                 continue
-            key = flat("".join(got[0]))
-            if len(key) >= 2 and key not in NOT_BRAND:
-                places[key].add(spot(got[1]))
-                show[key] = " ".join(got[0])
+            for i in range(1, len(got[0]) + 1):
+                key = flat("".join(got[0][:i]))
+                if len(key) >= 2 and key not in NOT_BRAND:
+                    (places if i == len(got[0]) else loose)[key].add(spot(got[1]))
+                    show[key] = " ".join(got[0][:i])
+    for k, v in loose.items():
+        if len(k) >= 3 and len(places.get(k, ())) >= 2:
+            places[k] |= v
     today = datetime.now(KST).date().isoformat()
     now = {k: {"name": show[k], "n": len(v), "since": today} for k, v in places.items() if len(v) >= MIN}
     out = dict(old)
