@@ -1,18 +1,126 @@
 {
-  "generatedAt": "2026-12-26T05:21:07+09:00",
+  "generatedAt": "2026-12-27T21:53:23+09:00",
   "lastRun": {
-    "at": "2026-12-19T15:44:59+09:00",
+    "at": "2026-12-27T21:53:23+09:00",
     "queries": 7,
     "blocked": false,
-    "range": "1주일",
-    "added": 7,
+    "range": "1달",
+    "added": 9,
     "by": "예약 검색"
   },
   "period": {
-    "from": "2026-11-19",
-    "to": "2026-12-19"
+    "from": "2026-11-27",
+    "to": "2026-12-27"
   },
   "posts": [
+    {
+      "title": "EAN 소프트 오프닝",
+      "description": "음식과 와인을 내는 새 공간. 토요일에 음악과 함께 여는 소프트 오프닝을 알렸다. 위치 확인 필요.",
+      "link": "https://www.instagram.com/ean.seoul/",
+      "blogger": "@ean.seoul",
+      "date": "2026-12-27",
+      "area": "",
+      "radar": "",
+      "queries": [
+        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
+      ]
+    },
+    {
+      "title": "호코리 가오픈",
+      "description": "가오픈을 시작해 일주일 동안 이어간다고 알렸다. 동작구 사당동.",
+      "link": "https://www.instagram.com/hokori_seoul/",
+      "blogger": "@hokori_seoul",
+      "date": "2026-12-27",
+      "area": "동작 사당",
+      "radar": "호코리",
+      "queries": [
+        "\"가오픈을 시작\" OR \"가오픈합니다\" OR \"가오픈 시작\""
+      ]
+    },
+    {
+      "title": "사워아워 12/5 소프트 오픈",
+      "description": "응암역 3번 출구 근처. 12월 5일과 6일 낮 12시부터 재료가 떨어질 때까지 소프트 오픈했다.",
+      "link": "https://www.instagram.com/sourhour_seoul/",
+      "blogger": "@sourhour_seoul",
+      "date": "2026-12-05",
+      "area": "은평 역촌",
+      "radar": "사워아워",
+      "queries": [
+        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
+      ]
+    },
+    {
+      "title": "잔향 신상 카페",
+      "description": "장안동 답십리로66길에 새로 생긴 카페. 평일 9시부터 18시, 토요일은 19시까지.",
+      "link": "https://www.instagram.com/janhyang.coffeehaus/",
+      "blogger": "@eun___garam",
+      "date": "2026-12-20",
+      "area": "동대문 장안",
+      "radar": "잔향(Janhyang)",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "공공장소 신상 카페",
+      "description": "이대역 근처 대흥동에 새로 문을 연 차분한 분위기의 카페.",
+      "link": "https://www.instagram.com/public3pace/",
+      "blogger": "@jljjah",
+      "date": "2026-12-27",
+      "area": "마포 대흥",
+      "radar": "공공장소",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "프덴프데 신상 카페",
+      "description": "구의역 근처 자양동 시장 골목에 새로 문을 연 카페.",
+      "link": "https://www.instagram.com/freudenfreude.seoul/",
+      "blogger": "@jljjah",
+      "date": "2026-12-27",
+      "area": "광진 자양",
+      "radar": "프덴프데",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "푸토 서교동 신상 카페",
+      "description": "서교동에서 11월 27일까지 가오픈한 카페. 월·화 휴무로 소개됐다.",
+      "link": "https://www.instagram.com/for_nan2/",
+      "blogger": "@for_nan2",
+      "date": "2026-11-29",
+      "area": "마포 서교",
+      "radar": "푸토",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "키그 연희동 신상 카페",
+      "description": "연희로에 새로 생긴 카페. 서대문·마포 신상 카페 모음에 소개됐다.",
+      "link": "https://www.instagram.com/for_nan2/",
+      "blogger": "@for_nan2",
+      "date": "2026-11-29",
+      "area": "서대문 연희",
+      "radar": "키그(kig)",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
+    {
+      "title": "노브아 11월 오픈",
+      "description": "연남동에 11월 문을 연 디저트 카페. 평일 월~목 13시부터 20시까지.",
+      "link": "https://www.instagram.com/for_nan2/",
+      "blogger": "@for_nan2",
+      "date": "2026-12-06",
+      "area": "마포 연남",
+      "radar": "노브아",
+      "queries": [
+        "\"신상카페\" OR \"신상 카페\" 오픈"
+      ]
+    },
     {
       "title": "맥파이앤타이거 명동 12/26 소프트 오픈",
       "description": "차 브랜드의 두 번째 티스토어. 명동 사보이호텔 본관 1층, 매일 10시부터 22시까지. 12월 26일과 27일은 12시부터 19시까지만.",
@@ -46,7 +154,8 @@
       "area": "서대문 충정로",
       "radar": "파티나",
       "queries": [
-        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\""
+        "\"soft open\" OR \"soft opening\" OR \"소프트 오픈\" OR \"소프트오픈\"",
+        "\"가오픈\""
       ]
     },
     {
@@ -230,7 +339,8 @@
       "queries": [
         "\"가오픈\" 서울",
         "가오픈 베이커리·디저트·빵집",
-        "\"정식 오픈\" OR \"정식오픈\" D-"
+        "\"정식 오픈\" OR \"정식오픈\" D-",
+        "\"가오픈\""
       ]
     },
     {
@@ -254,7 +364,8 @@
       "area": "중구 신당",
       "radar": "",
       "queries": [
-        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\""
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\"",
+        "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈"
       ]
     },
     {
@@ -324,7 +435,8 @@
         "\"새로운 공간\" OR \"2호점\" OR \"본점 옆\" 오픈",
         "\"가오픈\"",
         "\"두 번째 매장\" OR \"두 번째 공간\" 오픈",
-        "\"정식 오픈\" OR \"정식오픈\" D-"
+        "\"정식 오픈\" OR \"정식오픈\" D-",
+        "\"신상카페\" OR \"신상 카페\" 오픈"
       ]
     },
     {
@@ -385,7 +497,9 @@
       "area": "중구 신당",
       "radar": "프롤라 신당점",
       "queries": [
-        "\"가오픈\" 서울"
+        "\"가오픈\" 서울",
+        "\"가오픈\"",
+        "\"신상카페\" OR \"신상 카페\" 오픈"
       ]
     },
     {
@@ -470,7 +584,8 @@
       "area": "",
       "radar": "",
       "queries": [
-        "\"가오픈\""
+        "\"가오픈\"",
+        "\"오픈까지\" OR \"오픈 D\" OR 디데이"
       ]
     },
     {
@@ -581,7 +696,8 @@
       "area": "강남 신사",
       "radar": "빠네(Pane)",
       "queries": [
-        "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바"
+        "가오픈 베이커리 OR 디저트 OR 빵집 OR 와인바",
+        "\"신상카페\" OR \"신상 카페\" 오픈"
       ]
     },
     {
