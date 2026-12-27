@@ -28,7 +28,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -43,6 +43,8 @@ OLD_STORE = DATA / "ranks.json"        # 12월 25일까지의 기록. 더 쓰지
 BLOG_ID = "haranalice"
 KEEP_POSTS = 24          # 최근 글 몇 편까지 좇을지
 KEEP_DAYS = 90           # 기록을 며칠치 남길지
+PAST_DAYS = 120          # 24편 밖으로 밀려난 글의 제목과 날짜를 남기는 날수
+KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
@@ -424,9 +426,27 @@ def drop_blind_days(posts):
     return posts
 
 
+def korean_day(store):
+    """2026-12-27까지는 잰 날을 러너의 시계(UTC)로 적어 한국 날짜보다 하루 일렀다. 그 파일이면 마지막 날을 한 번 고친다."""
+    at = store.get("generatedAt") or ""
+    if not at.endswith("+00:00"):
+        return
+    at = datetime.fromisoformat(at)
+    was, day = at.date().isoformat(), at.astimezone(KST).date().isoformat()
+    if was == day or was < "2026-12-27":
+        return
+    for v in store["queries"].values():
+        days = v.get("days") or {}
+        if was in days and day not in days:
+            days[day] = days.pop(was)
+
+
 def main():
-    today = date.today().isoformat()
+    # 러너의 시계는 9시간 늦다. 그대로 쓰면 한국의 아침 수집이 '어제'로 적혀, 어제 잰 것이 있으면 통째로 건너뛴다.
+    now = datetime.now(KST)
+    today = now.date().isoformat()
     store = load_store()
+    korean_day(store)
     bring_old(store)
 
     fresh = recent_posts()
@@ -465,13 +485,22 @@ def main():
                 queries[q]["monthly"] = v["monthly"]
 
     # 오래된 기록과 더 안 재는 검색어는 버린다. 파일이 계속 부풀면 화면이 무거워진다.
-    cutoff = date.fromordinal(date.today().toordinal() - KEEP_DAYS).isoformat()
+    cutoff = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
     for q in list(queries):
         for key in ("days", "old"):
             if key in queries[q]:
                 queries[q][key] = {d: v for d, v in sorted(queries[q][key].items()) if d >= cutoff}
         if q not in wanted:
             del queries[q]
+    # 24편 밖으로 밀려난 글도 제목과 날짜, 검색어를 남긴다. 분석·글쓰기 탭과 갈 곳 고르기가 '이미 쓴 가게'를 여기서 안다.
+    try:
+        old = json.loads(OLD_STORE.read_text(encoding="utf-8")).get("posts") or {}
+    except (OSError, ValueError):
+        old = {}
+    edge = (now.date() - timedelta(days=PAST_DAYS)).isoformat()
+    past = {n: {k: p.get(k) for k in ("title", "date", "keywords")}
+            for n, p in {**old, **store["posts"], **(store.get("past") or {})}.items()
+            if n not in posts and (p.get("date") or "") >= edge}
     # 지금은 24편 밖이지만 아직 떠 있는 옛 글의 제목은 남겨 둔다
     alive = {n for v in queries.values() for day in v.get("days", {}).values()
              for k in ("all", "tab") for _, n in day.get(k, [])}
@@ -481,9 +510,9 @@ def main():
 
     DATA.mkdir(exist_ok=True)
     STORE.write_text(json.dumps({
-        "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
+        "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "blogId": BLOG_ID, "oldUntil": store.get("oldUntil", ""),
-        "posts": posts, "queries": queries,
+        "posts": posts, "past": past, "queries": queries,
     }, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     print(f"검색어 {len(wanted) - blind}개, 글 {len(posts)}편을 기록했습니다.")
 

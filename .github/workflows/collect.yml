@@ -183,6 +183,17 @@ jobs:
         continue-on-error: true
         run: python scripts/collect_naver_new.py || echo "네이버 새로 오픈 수집을 건너뜁니다."
 
+      - name: 체인 브랜드 모으기
+        # 신규 오픈, 간판 교체, 지도 자료를 합쳐 지점이 세 곳 이상인 이름을 모은다. 모든 탭이 이 목록으로 체인점을 뺀다.
+        continue-on-error: true
+        run: python scripts/chains.py || echo "체인 브랜드 모으기를 건너뜁니다."
+
+      - name: 인스타 계정 찾기
+        # 네이버에 등록된 가게 정보에 가게가 적어 둔 계정을 가져온다(키 없음, 무료). 새 가게부터 900곳, 12분까지.
+        timeout-minutes: 20
+        continue-on-error: true
+        run: python scripts/find_insta.py || echo "인스타 계정 찾기를 건너뜁니다."
+
       - name: 문제 알림
         # 건강 점검(data/health.json)을 보고 이슈에 기록하고, 막힌 문제가 사흘째면
         # data/notice.json(장기 문제)을 켠다. 실패해도 계속한다.

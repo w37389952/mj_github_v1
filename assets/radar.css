@@ -6,16 +6,16 @@
   color-scheme: light dark;
   --green: #29644d; --green-2: #1e4c3a;
   --paper: #f7f0dc; --paper-2: #fffdf5; --rule: #dcd1b0;
-  --ink: #122b23; --ink-2: #33493f; --ink-3: #4f6158; --seen: #5f6f67;   /* --seen: 전에 본 곳의 글씨 */
+  --ink: #122b23; --ink-2: #33493f; --ink-3: #4f6158;
   --sky: #7bb1ec; --sky-hot: #a6cdf6; --sky-2: #d2e3f2; --on-sky: #17402f;
   --white: #f6efd9; --black: #12251d; --lobe: #5f9ada;
   --new: #f3bd3c; --on-new: #3a2a00;
   --blue: #1f5a99; --red: #b93a22;
-  /* 신고 구분: 일반음식점, 휴게음식점, 제과점영업. 즉석판매는 테두리만 두른다. */
-  --lic-a: #3d47a0; --lic-b: #1f7a50; --lic-c: #d97b3c; --on-lic: #ffffff; --on-lic-c: #2b1705;
-  --lic-a-2: #dcdcea; --lic-b-2: #cfe3d2; --lic-c-2: #f3d9bd;                /* 전에 본 곳의 구분: 같은 색을 옅게 */
+  /* 신고 구분: 일반음식점은 하늘, 휴게음식점은 풀빛, 제과점영업은 빵 색. 즉석판매는 테두리만 두른다.
+     바탕의 초록·하늘·크림을 옅게 푼 색이고, 색약이어도 갈리게 밝기를 서로 다르게 두었다. */
+  --lic-a: #b9d3ee; --lic-b: #8cb79f; --lic-c: #f1d5ae;
   --display: "Diphylleia", "Song Myung", "Nanum Myeongjo", "Batang", serif;
-  --text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --text: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --cut: 13px 17px 12px 16px / 15px 12px 16px 13px;      /* 가위로 오린 스티커 모서리 */
 
   /* 예전 이름. 스크립트와 문서 속 style이 아직 부르는 말이라 새 색에 이어 둔다. */
@@ -28,9 +28,8 @@
   :root {
     --green: #1f4f3c; --green-2: #2a6650;
     --paper: #101c17; --paper-2: #182820; --rule: #2c4036;
-    --ink: #eff3e6; --ink-2: #c3d0c5; --ink-3: #9db0a5; --seen: #8b9d93;
-    --lic-a: #8088e8; --lic-b: #3aa574; --lic-c: #dd9658; --on-lic: #0c1411; --on-lic-c: #0c1411;
-    --lic-a-2: #2b3357; --lic-b-2: #1c4030; --lic-c-2: #4b3420;
+    --ink: #eff3e6; --ink-2: #c3d0c5; --ink-3: #9db0a5;
+    --lic-a: #35526f; --lic-b: #43775d; --lic-c: #74572f;
     --sky-2: #1d3b53; --blue: #9ac7f4; --red: #ff9b84;
     --ok: #8fd3ad; --ok-bg: #1d3b2d; --up: #8fd3ad; --up-bg: #1d3b2d; --down-bg: #442a22; --warn: #e8b85a;
   }
@@ -45,7 +44,8 @@ body {
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-a { color: var(--blue); text-underline-offset: 3px; }
+a { color: var(--blue); text-decoration: none; text-underline-offset: 3px; }
+a:hover, p a, .so a, .md a { text-decoration: underline; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
 ::selection { background: var(--sky); color: var(--on-sky); }
 
