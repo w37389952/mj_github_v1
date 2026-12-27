@@ -10,8 +10,8 @@ MJ: "***santo처럼 앞에 어떤 글자가 올지 예상하지 못하는 저런
   2. 카카오맵·신규 오픈·간판 교체: '동네 + 이름'으로 검색해, 도로명 주소와 이름이 다 맞을 때만 믿는다.
      (2026-12-27에 넓혔다. 지도 신상 앞쪽은 열에 여덟이 카카오맵에서만 온 곳이고, 간판 교체에는 계정이 하나도 없었다.)
 
-새것부터 차례로 열고, 계정이 없던 곳은 열흘 뒤에 다시 본다(문 열고 나서 계정을 적는 곳이 있다).
-목록에 든 지 45일이 넘은 곳은 한 달에 한 번만 본다. 같은 가게가 여러 탭에 있으면 한 번만 찾아 같이 쓴다.
+새것부터 차례로 열고, 계정이 없던 곳은 나중에 다시 본다(문 열고 나서 계정을 적는 곳이 있다).
+목록에 든 지 3주까지는 이레마다, 45일까지는 열흘마다, 그 뒤로는 한 달에 한 번 본다. 같은 가게가 여러 탭에 있으면 한 번만 찾아 같이 쓴다.
 결과: data/insta-accounts.json {"found": {가게 id: 아이디}}   화면이 읽는다
       data/insta-looked.json   {"none": {가게 id: 본 날}}      계정이 없던 곳. 화면은 안 읽는다
 """
@@ -36,7 +36,7 @@ OUT, LOOKED = ROOT / "data" / "insta-accounts.json", ROOT / "data" / "insta-look
 MAX = int((os.environ.get("INSTA_MAX") or "").strip() or 900)
 MINUTES = float((os.environ.get("INSTA_MINUTES") or "").strip() or 12)
 REDO = bool((os.environ.get("INSTA_REDO") or "").strip())     # 이름으로 찾아 둔 계정을 처음부터 다시 대조한다
-AGAIN, LATER = 10, 30                    # 못 찾은 곳을 다시 볼 때까지(일). 오래된 곳은 LATER
+AGAIN = [(21, 7), (45, 10), (999, 30)]   # (목록에 든 지 며칠까지, 며칠 뒤에 다시 볼지)
 KST = timezone(timedelta(hours=9))
 DONG = re.compile(r"\(([가-힣]+[0-9]*[동가로])\b")
 
@@ -112,7 +112,7 @@ def main():
     found.update(same)                       # 다른 탭에서 이미 찾은 같은 가게
     none = {k: v for k, v in none.items() if k not in same}
     day = lambda n: (today - timedelta(days=n)).isoformat()
-    due = lambda r: r[1] in redo or r[0] and r[1] not in found and none.get(r[1], "") < day(AGAIN if r[0] >= day(45) else LATER)
+    due = lambda r: r[1] in redo or r[0] and r[1] not in found and none.get(r[1], "") < day(next((n for age, n in AGAIN if r[0] >= day(age)), 30))
     twins = defaultdict(list)                # 여러 탭에 있는 같은 가게는 한 번만 묻고 함께 적는다
     for r in rows:
         if due(r):
