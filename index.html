@@ -2947,17 +2947,17 @@ const chainsReady = fetch("data/chains.json").then(r => (r.ok ? r.json() : null)
 });
 const flatName = s => (s || "").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
 
-/** 알려진 브랜드의 지점인가('시먼당 강남역점', 붙여 쓴 '파이널나인창동점'). chains.py의 is_chain과 같은 셈이다. */
+/** 알려진 브랜드의 지점인가('시먼당 강남역점', 붙여 쓴 '파이널나인창동점'). chains.py의 is_chain과 같은 셈이다.
+    '점'으로 안 끝나면('파이널나인 압구정', '아담만두') 브랜드 이름이 네 글자 이상일 때만 믿는다. */
 function isChainBranch(name) {
   const words = (name || "").replace(/\s*[(（\[].*?[)）\]]/g, " ").trim().split(/\s+/);
-  const whole = flatName(words.join(""));
-  if (!whole.endsWith("점")) return false;
+  const whole = flatName(words.join("")), branch = whole.endsWith("점");
   let head = "";
-  for (const w of words.slice(0, -1)) {
+  for (const w of branch ? words.slice(0, -1) : words) {
     head += flatName(w);
-    if (CHAINS.has(head)) return true;
+    if (CHAINS.has(head) && (branch || head.length >= 4)) return true;
   }
-  return [...CHAINS].some(b => b.length >= 4 && whole.startsWith(b) && whole.length > b.length + 1);
+  return branch && words.length === 1 && [...CHAINS].some(b => b.length >= 4 && whole.startsWith(b) && whole.length > b.length + 1);
 }
 
 function chainHead(name) {

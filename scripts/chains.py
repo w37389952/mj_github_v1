@@ -54,16 +54,17 @@ def brands():
 
 
 def is_chain(name, known):
-    """known(brands()가 준 이름들)에 든 브랜드의 지점인가. 'OO점'으로 끝나는 이름만 본다."""
-    got = split(name)
-    if got:
-        head = ""
-        for w in got[0]:
-            head += flat(w)
-            if head in known:
-                return True
-    whole = flat(re.sub(r"\s*[(（\[].*?[)）\]]", " ", str(name or "")))      # 붙여 쓴 '이지화이트브레드이수점'
-    return whole.endswith("점") and any(len(b) >= 4 and whole.startswith(b) and len(whole) > len(b) + 1 for b in known)
+    """known(brands()가 준 이름들)에 든 브랜드의 지점인가. index.html isChainBranch와 같은 셈이다.
+    '점'으로 안 끝나면('파이널나인 압구정', '아담만두') 브랜드 이름이 네 글자 이상일 때만 믿는다."""
+    words = re.sub(r"\s*[(（\[].*?[)）\]]", " ", str(name or "")).split()
+    whole = flat("".join(words))
+    branch, head = whole.endswith("점"), ""
+    for w in words[:-1] if branch else words:
+        head += flat(w)
+        if head in known and (branch or len(head) >= 4):
+            return True
+    # 붙여 쓴 '이지화이트브레드이수점'
+    return branch and len(words) == 1 and any(len(b) >= 4 and whole.startswith(b) and len(whole) > len(b) + 1 for b in known)
 
 
 def main():
