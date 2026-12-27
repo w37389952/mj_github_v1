@@ -2114,10 +2114,10 @@ function pickShop(name, area, type, at = []) {
 
 const siteJson = path => fetch(path).then(r => (r.ok ? r.json() : null)).catch(() => null);
 Promise.all([loadAnalysis("analysis/plan/latest.json"), loadAnalysis("analysis/plan/menu.json"), loadAnalysis("analysis/plan/month.json"),
-             loadAnalysis("analysis/plan/spots.json"), siteJson("data/ranks-by-query.json"), siteJson("data/ranks.json")]).then(([plan, menu, month, spots, by, ranks]) => {
+             loadAnalysis("analysis/plan/spots.json"), siteJson("data/ranks-by-query.json")]).then(([plan, menu, month, spots, by]) => {
   if (plan && plan.queries) { PLAN = new Map(plan.queries.map(r => [r.q, r])); PLAN.when = plan.generatedAt; }
   if (menu && menu.menus) { MENUS = new Map(menu.menus.map(m => [menuKey(m.menu), m])); MENUS.when = menu.generatedAt; }
-  if (by && by.queries && ranks && ranks.posts) SEATS = { by: by.queries, posts: ranks.posts };
+  if (by && by.queries) SEATS = { by: by.queries, posts: { ...by.posts, ...by.past } };          // past는 순위를 그만 재는 지난 글
   renderGo(month, spots);
   renderMenuIdeas();
   renderChances();

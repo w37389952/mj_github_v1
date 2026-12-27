@@ -688,7 +688,7 @@ const kindOfShop = s => Radar.kindIn(s.name) || Radar.kindIn(s.category || "") |
 
 /** 이미 글을 쓴 가게인가. 제목에 가게 이름이 있으면 쓴 것으로 본다. */
 function written(ranks) {
-  const titles = Object.values((ranks && ranks.posts) || {}).map(p => flat(p.title));
+  const titles = Object.values(ranks ? { ...ranks.posts, ...ranks.past } : {}).map(p => flat(p.title));   // past는 순위를 그만 재는 지난 글
   return name => flat(name).length > 1 && titles.some(t => t.includes(flat(name)));
 }
 /** 가게 한 줄. what은 소개, cells는 가운데 칸들 */
@@ -868,7 +868,7 @@ function renderTravel(t) {
   const USED = [["글 해부", "anatomy"], ["신상 가게 읽기", "shops"], ["해외여행 글", "travel"], ["주제 지도", "topics"], ["사진", "thumbs"], ["이번 주 할 일", "weekly"], ["메이트 글", "mate"], ["신상 글 말", "trend"]];
   const [serp, blogs, notes, plan, month, spots, menu, travel, ranks, ...used] = await Promise.all([
     load("analysis/report/serp.json"), load("analysis/report/blogs.json"), load("analysis/notes.md", "text"), load("analysis/plan/latest.json"),
-    load("analysis/plan/month.json"), load("analysis/plan/spots.json"), load("analysis/plan/menu.json"), load("analysis/travel/report.json"), load("data/ranks.json"),
+    load("analysis/plan/month.json"), load("analysis/plan/spots.json"), load("analysis/plan/menu.json"), load("analysis/travel/report.json"), load("data/ranks-by-query.json"),
     ...USED.map(([, d]) => load(`analysis/${d}/usage.json`)),
   ]);
   const volume = Object.fromEntries(((plan && plan.queries) || []).map(r => [r.q, r.monthly]));

@@ -43,6 +43,7 @@ OLD_STORE = DATA / "ranks.json"        # 12월 25일까지의 기록. 더 쓰지
 BLOG_ID = "haranalice"
 KEEP_POSTS = 24          # 최근 글 몇 편까지 좇을지
 KEEP_DAYS = 90           # 기록을 며칠치 남길지
+PAST_DAYS = 120          # 24편 밖으로 밀려난 글의 제목과 날짜를 남기는 날수
 KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -491,6 +492,15 @@ def main():
                 queries[q][key] = {d: v for d, v in sorted(queries[q][key].items()) if d >= cutoff}
         if q not in wanted:
             del queries[q]
+    # 24편 밖으로 밀려난 글도 제목과 날짜, 검색어를 남긴다. 분석·글쓰기 탭과 갈 곳 고르기가 '이미 쓴 가게'를 여기서 안다.
+    try:
+        old = json.loads(OLD_STORE.read_text(encoding="utf-8")).get("posts") or {}
+    except (OSError, ValueError):
+        old = {}
+    edge = (now.date() - timedelta(days=PAST_DAYS)).isoformat()
+    past = {n: {k: p.get(k) for k in ("title", "date", "keywords")}
+            for n, p in {**old, **store["posts"], **(store.get("past") or {})}.items()
+            if n not in posts and (p.get("date") or "") >= edge}
     # 지금은 24편 밖이지만 아직 떠 있는 옛 글의 제목은 남겨 둔다
     alive = {n for v in queries.values() for day in v.get("days", {}).values()
              for k in ("all", "tab") for _, n in day.get(k, [])}
@@ -502,7 +512,7 @@ def main():
     STORE.write_text(json.dumps({
         "generatedAt": datetime.now(KST).isoformat(timespec="seconds"),
         "blogId": BLOG_ID, "oldUntil": store.get("oldUntil", ""),
-        "posts": posts, "queries": queries,
+        "posts": posts, "past": past, "queries": queries,
     }, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
     print(f"검색어 {len(wanted) - blind}개, 글 {len(posts)}편을 기록했습니다.")
 

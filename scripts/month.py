@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from spots import km, load  # noqa: E402
+from spots import km, load, my_posts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
@@ -81,7 +81,7 @@ def main():
 
     # 이 검색어에 떠 있는(또는 곧 쓸) 내 글이 내려가는 날
     until = {}
-    for p in (load("data/ranks.json", {}).get("posts") or {}).values():
+    for p in my_posts():
         for q in p.get("keywords") or []:
             until[q] = max(until.get(q, date.min), date.fromisoformat(p["date"]) + timedelta(days=LIVES))
     for w in keep:

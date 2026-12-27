@@ -172,10 +172,19 @@ def pool(today):
     return [s for g in shops.values() for s in g if branches[s["name"].split()[0]] < 3]
 
 
+def my_posts():
+    """내가 쓴 글: 지금 순위를 재는 24편과 그 전에 쓴 글(past). 이미 쓴 가게와 아직 떠 있는 검색어를 여기서 안다."""
+    out = {}
+    for f in ("ranks", "ranks-by-query"):            # 앞의 것은 12월 25일에 멈춘 예전 파일
+        d = load(f"data/{f}.json", {})
+        out.update({**(d.get("posts") or {}), **(d.get("past") or {})})
+    return list(out.values())
+
+
 def main():
     now = datetime.now(KST)
     today = now.date()
-    mine = [flat(p.get("title")) for p in (load("data/ranks.json", {}).get("posts") or {}).values()]
+    mine = [flat(p.get("title")) for p in my_posts()]
     towns = {re.sub(r"(동|역)$", "", n) for n in load("data/places.json", {}).get("areas") or {}} | set(NEAR) | {"서울"}
 
     def written(name):
