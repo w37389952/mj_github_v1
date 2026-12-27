@@ -1,11 +1,991 @@
 {
-  "generatedAt": "2026-12-25T21:02:40+00:00",
+  "generatedAt": "2026-12-26T21:24:37+00:00",
   "period": {
-    "from": "2026-09-26",
-    "to": "2026-12-25"
+    "from": "2026-09-27",
+    "to": "2026-12-26"
   },
   "source": "seoul-opendata",
   "places": [
+    {
+      "id": "3080000-101-2026-00394",
+      "name": "할로마켓 미아점",
+      "address": "서울특별시 강북구 도봉로 39, 숭인치안센터 1,2층 (미아동)",
+      "district": "강북구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "176.00",
+      "lat": 37.612529,
+      "lon": 127.029916,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3040000-101-2026-00429",
+      "name": "한사발김치찜",
+      "address": "서울특별시 광진구 능동로17길 18, 2층 (화양동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "31.63",
+      "lat": 37.546556,
+      "lon": 127.072551,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3020000-101-2026-00550",
+      "name": "피제리아폰드",
+      "address": "서울특별시 용산구 이태원로54길 11, 더한남빌딩 1층 (한남동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "외국음식전문점(인도,태국등)",
+      "phone": "",
+      "area": "85.36",
+      "lat": 37.537896,
+      "lon": 127.00216,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3080000-101-2026-00393",
+      "name": "포미",
+      "address": "서울특별시 강북구 수유로 56, 1층 (수유동)",
+      "district": "강북구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "52.14",
+      "lat": 37.635541,
+      "lon": 127.019976,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3000000-104-2026-00176",
+      "name": "탱글프룻,관영식품",
+      "address": "서울특별시 종로구 종로1길 45, 의정부지 (세종로)",
+      "district": "종로구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.574786,
+      "lon": 126.977967,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3200000-101-2026-00561",
+      "name": "크랙피자",
+      "address": "서울특별시 관악구 신림로 309, 1층 (신림동)",
+      "district": "관악구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "30.00",
+      "lat": 37.481982,
+      "lon": 126.929634,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3020000-107-2026-00204",
+      "name": "콩밭커피로스터",
+      "address": "서울특별시 용산구 후암로28길 48, 지층 (후암동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "22.90",
+      "lat": 37.549159,
+      "lon": 126.979944,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3240000-104-2026-00299",
+      "name": "커피가",
+      "address": "서울특별시 강동구 양재대로134길 26, 명일그린스톤 103호 (명일동)",
+      "district": "강동구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "16.00",
+      "lat": 37.547557,
+      "lon": 127.145011,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3120000-104-2026-00222",
+      "name": "카페인 주의보",
+      "address": "서울특별시 서대문구 연세로5나길 41, 1층 (창천동)",
+      "district": "서대문구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "29.50",
+      "lat": 37.557151,
+      "lon": 126.933821,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3040000-101-2026-00430",
+      "name": "춘산집",
+      "address": "서울특별시 광진구 아차산로29길 33, 1층 (화양동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "36.84",
+      "lat": 37.542345,
+      "lon": 127.068672,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3220000-101-2026-01370",
+      "name": "청춘레코드",
+      "address": "서울특별시 강남구 광평로 280, 로즈데일오피스텔 지하2층 135호 (수서동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "라이브카페",
+      "phone": "",
+      "area": "97.18",
+      "lat": 37.487311,
+      "lon": 127.103138,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3010000-101-2026-00874",
+      "name": "청류",
+      "address": "서울특별시 중구 을지로 29, 더존을지타워 지하1층 (을지로1가)",
+      "district": "중구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "333.38",
+      "lat": 37.566449,
+      "lon": 126.981049,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3230000-104-2026-00579",
+      "name": "주식회사 뺑스톡",
+      "address": "서울특별시 송파구 올림픽로 300, 롯데월드타워앤드롯데월드몰 지하1층 (신천동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.513085,
+      "lon": 127.103431,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3140000-101-2026-00437",
+      "name": "유메",
+      "address": "서울특별시 양천구 중앙로36길 15, 상가2동 101호 (신정동, 목동힐스테이트)",
+      "district": "양천구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "일식",
+      "phone": "",
+      "area": "53.46",
+      "lat": 37.520287,
+      "lon": 126.856458,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3210000-101-2026-00589",
+      "name": "우면동소바",
+      "address": "서울특별시 서초구 바우뫼로2길 68, 1층 (우면동)",
+      "district": "서초구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "121.80",
+      "lat": 37.468474,
+      "lon": 127.027682,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3230000-107-2026-00565",
+      "name": "오쿠쿠베이커리",
+      "address": "서울특별시 송파구 올림픽로 300, 롯데월드타워앤드롯데월드몰 지하1층 (신천동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "10.00",
+      "lat": 37.513085,
+      "lon": 127.103431,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3150000-101-2026-00672",
+      "name": "오봉도시락",
+      "address": "서울특별시 강서구 공항대로 124, 판매시설동 1층 1101-106호 (마곡동, 마곡엠밸리11단지)",
+      "district": "강서구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "40.95",
+      "lat": 37.559329,
+      "lon": 126.821103,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3040000-101-2026-00431",
+      "name": "영웅본색",
+      "address": "서울특별시 광진구 능동로 92, 롯데백화점 건대점 지하1층내 (자양동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "12.72",
+      "lat": 37.538772,
+      "lon": 127.071135,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3180000-101-2026-00937",
+      "name": "영등포능이오리백숙삼계탕전문점",
+      "address": "서울특별시 영등포구 영신로32길 32, 2층 (영등포동4가)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "175.74",
+      "lat": 37.518838,
+      "lon": 126.904492,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3150000-101-2026-00671",
+      "name": "엉터리김치달인큰손보쌈",
+      "address": "서울특별시 강서구 강서로16길 14, 1층 110호 (화곡동)",
+      "district": "강서구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "39.00",
+      "lat": 37.532626,
+      "lon": 126.846982,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3220000-101-2026-01368",
+      "name": "야키토리 히키야마(YAKITORI HIKIYAMA)",
+      "address": "서울특별시 강남구 강남대로156길 33, 지상1층 101호 (신사동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "일식",
+      "phone": "",
+      "area": "83.93",
+      "lat": 37.518876,
+      "lon": 127.021762,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3150000-101-2026-00673",
+      "name": "안성 깍두기",
+      "address": "서울특별시 강서구 공항대로 206, 나인스퀘어 1층 106~107호 (마곡동)",
+      "district": "강서구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "93.25",
+      "lat": 37.558869,
+      "lon": 126.830292,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3040000-104-2026-00197",
+      "name": "아이스크림조아",
+      "address": "서울특별시 광진구 영화사로 5-8, 1층 102호 (중곡동, 진원하우스)",
+      "district": "광진구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "아이스크림",
+      "phone": "",
+      "area": "25.83",
+      "lat": 37.558551,
+      "lon": 127.088857,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3170000-101-2026-00269",
+      "name": "씨엠티(CMT)",
+      "address": "서울특별시 금천구 시흥대로62길 56, 1층 일부호 (시흥동)",
+      "district": "금천구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "16.70",
+      "lat": 37.456751,
+      "lon": 126.902638,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3170000-107-2026-00135",
+      "name": "씨엠티(CMT)",
+      "address": "서울특별시 금천구 시흥대로62길 56, 1층 일부호 (시흥동)",
+      "district": "금천구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.456751,
+      "lon": 126.902638,
+      "src": "sn",
+      "firstSeen": "2026-12-26",
+      "updatedSeen": "2026-12-26",
+      "naver": {}
+    },
+    {
+      "id": "3190000-104-2026-00119",
+      "name": "스마일 꽈배기",
+      "address": "서울특별시 동작구 사당로14길 10, 101호 (사당동)",
+      "district": "동작구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "23.10",
+      "lat": 37.483641,
+      "lon": 126.971852,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3180000-104-2026-00634",
+      "name": "술술방앗간",
+      "address": "서울특별시 영등포구 여의대로 108, 더현대서울 지하1층 (여의도동)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "백화점",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.526032,
+      "lon": 126.928295,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3010000-101-2026-00873",
+      "name": "서울호떡",
+      "address": "서울특별시 중구 남대문로 81, 롯데백화점 본점 (소공동)",
+      "district": "중구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.564792,
+      "lon": 126.981089,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3010000-101-2026-00872",
+      "name": "서울호떡",
+      "address": "서울특별시 중구 남대문로 81, 롯데백화점 본점 (소공동)",
+      "district": "중구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.564792,
+      "lon": 126.981089,
+      "src": "sn",
+      "firstSeen": "2026-12-26",
+      "updatedSeen": "2026-12-26",
+      "naver": {}
+    },
+    {
+      "id": "3070000-104-2026-00249",
+      "name": "서울키친(어랑사랑)",
+      "address": "서울특별시 성북구 동소문로 315, 현대백화점미아점 지1층 (길음동)",
+      "district": "성북구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.608357,
+      "lon": 127.028725,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3070000-101-2026-00476",
+      "name": "삼성식당",
+      "address": "서울특별시 성북구 오패산로1가길 60, 옥만빌딩 1층 (하월곡동)",
+      "district": "성북구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "02-912-1080",
+      "area": "32.00",
+      "lat": 37.6033,
+      "lon": 127.03379,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25",
+      "naver": {
+        "link": "",
+        "category": "한식>백반,가정식",
+        "naverName": "삼성가정식백반",
+        "lat": 37.603298,
+        "lon": 127.033733
+      }
+    },
+    {
+      "id": "3010000-101-2026-00875",
+      "name": "빌보드코리아 하우스",
+      "address": "서울특별시 중구 을지로 281 (을지로7가)",
+      "district": "중구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.566883,
+      "lon": 127.009913,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3090000-104-2026-00090",
+      "name": "브리요",
+      "address": "서울특별시 도봉구 덕릉로57길 19, 지상1층 (창동)",
+      "district": "도봉구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "37.05",
+      "lat": 37.639461,
+      "lon": 127.037274,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3090000-107-2026-00263",
+      "name": "브리요",
+      "address": "서울특별시 도봉구 덕릉로57길 19, 1층 (창동)",
+      "district": "도봉구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "2.70",
+      "lat": 37.639461,
+      "lon": 127.037274,
+      "src": "sn",
+      "firstSeen": "2026-12-26",
+      "updatedSeen": "2026-12-26",
+      "naver": {}
+    },
+    {
+      "id": "3200000-104-2026-00191",
+      "name": "붕어싸롱",
+      "address": "서울특별시 관악구 인헌길 12, 1층 (봉천동)",
+      "district": "관악구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "13.20",
+      "lat": 37.475119,
+      "lon": 126.966789,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25",
+      "naver": {
+        "link": "",
+        "category": "음식점>카페,디저트",
+        "naverName": "붕어싸롱",
+        "lat": 37.475131,
+        "lon": 126.966814
+      }
+    },
+    {
+      "id": "3050000-101-2026-00428",
+      "name": "부산곰장어",
+      "address": "서울특별시 동대문구 장안동 19-6 장안1수변공원",
+      "district": "동대문구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "360.00",
+      "lat": 37.569261,
+      "lon": 127.076824,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3180000-104-2026-00633",
+      "name": "복당",
+      "address": "서울특별시 영등포구 여의대로 108, 더현대서울 식품관 행사장 지하층 1호 (여의도동)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "백화점",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.526032,
+      "lon": 126.928295,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3240000-101-2026-00435",
+      "name": "백야식당",
+      "address": "서울특별시 강동구 천호대로162길 34, 1층 105호 (성내동, 이안강동)",
+      "district": "강동구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "39.30",
+      "lat": 37.535521,
+      "lon": 127.127943,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3050000-101-2026-00429",
+      "name": "만나커피&토스트",
+      "address": "서울특별시 동대문구 왕산로35길 8, 1층 (청량리동)",
+      "district": "동대문구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "분식",
+      "phone": "",
+      "area": "23.14",
+      "lat": 37.580127,
+      "lon": 127.043445,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3120000-101-2026-00432",
+      "name": "마라붐 이대점",
+      "address": "서울특별시 서대문구 이화여대5길 2, 1층 (대현동)",
+      "district": "서대문구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "중국식",
+      "phone": "",
+      "area": "74.83",
+      "lat": 37.558441,
+      "lon": 126.945529,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3150000-104-2026-00296",
+      "name": "마곡텃밭",
+      "address": "서울특별시 강서구 공항대로 140, 판매시설2동 1201동 1층 107호 (마곡동, 마곡엠밸리12단지)",
+      "district": "강서구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "일반조리판매",
+      "phone": "",
+      "area": "11.55",
+      "lat": 37.559171,
+      "lon": 126.822932,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25",
+      "naver": {
+        "link": "",
+        "category": "쇼핑,유통>과일",
+        "naverName": "마곡텃밭",
+        "lat": 37.558636,
+        "lon": 126.823404
+      }
+    },
+    {
+      "id": "3020000-101-2026-00551",
+      "name": "리코(RICCO)",
+      "address": "서울특별시 용산구 독서당로 97, 1층 (한남동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "경양식",
+      "phone": "",
+      "area": "280.83",
+      "lat": 37.535249,
+      "lon": 127.010858,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3180000-101-2026-00936",
+      "name": "로코스 비비큐(LOCOS BBQ)",
+      "address": "서울특별시 영등포구 여의대로 108, 더현대서울 (여의도동)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.526032,
+      "lon": 126.928295,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3180000-121-2026-00065",
+      "name": "라미",
+      "address": "서울특별시 영등포구 여의대로 108, 더현대서울 지하1층 (여의도동)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "제과점영업",
+      "bizType": "제과점영업",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.526032,
+      "lon": 126.928295,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3230000-101-2026-00849",
+      "name": "떡볶이스테이션 잠실역 2호점",
+      "address": "서울특별시 송파구 올림픽로 305, 잠실역8호선 110호 (신천동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "분식",
+      "phone": "",
+      "area": "48.00",
+      "lat": 37.514895,
+      "lon": 127.104078,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3180000-101-2026-00938",
+      "name": "드렁큰도우",
+      "address": "서울특별시 영등포구 영중로 15, 타임스퀘어 패션관 지하1층 (영등포동4가)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.517057,
+      "lon": 126.90334,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3000000-101-2026-00400",
+      "name": "동숭감자탕",
+      "address": "서울특별시 종로구 동숭2길 3-8, 1층 (동숭동)",
+      "district": "종로구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "02-763-3136",
+      "area": "30.07",
+      "lat": 37.581041,
+      "lon": 127.004505,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25",
+      "naver": {
+        "link": "",
+        "category": "한식>감자탕",
+        "naverName": "동숭감자탕",
+        "lat": 37.581057,
+        "lon": 127.004498
+      }
+    },
+    {
+      "id": "3020000-104-2026-00280",
+      "name": "동각",
+      "address": "서울특별시 용산구 회나무로28길 1, 홍익미술 2층 (이태원동)",
+      "district": "용산구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "커피숍",
+      "phone": "",
+      "area": "56.32",
+      "lat": 37.539532,
+      "lon": 126.991881,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25",
+      "naver": {
+        "link": "https://www.instagram.com/donggak_",
+        "category": "쇼핑,유통>차,커피",
+        "naverName": "동각",
+        "lat": 37.539543,
+        "lon": 126.991894
+      }
+    },
+    {
+      "id": "3170000-101-2026-00268",
+      "name": "독산우동집",
+      "address": "서울특별시 금천구 남부순환로 1364, 보성빌딩 1층 107호 (독산동)",
+      "district": "금천구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "43.99",
+      "lat": 37.47928,
+      "lon": 126.902462,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25",
+      "naver": {
+        "link": "",
+        "category": "한식>국수",
+        "naverName": "독산우동집",
+        "lat": 37.479361,
+        "lon": 126.90231
+      }
+    },
+    {
+      "id": "3150000-101-2026-00676",
+      "name": "농민오리주물럭,수육 강서화곡본점",
+      "address": "서울특별시 강서구 화곡로 220-1, 1~2층 (화곡동)",
+      "district": "강서구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "02-2601-5777",
+      "area": "161.92",
+      "lat": 37.544811,
+      "lon": 126.84449,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3220000-101-2026-01369",
+      "name": "꼬라지",
+      "address": "서울특별시 강남구 도산대로37길 28, 지상1층 (신사동)",
+      "district": "강남구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "한식",
+      "phone": "",
+      "area": "101.25",
+      "lat": 37.52284,
+      "lon": 127.031531,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3040000-107-2026-00274",
+      "name": "(주)성보수산",
+      "address": "서울특별시 광진구 능동로 314, 홈플러스익스프레스 중곡점 1층 일부호 (중곡동)",
+      "district": "광진구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.55761,
+      "lon": 127.080031,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3010000-107-2026-00632",
+      "name": "(주)성보수산",
+      "address": "서울특별시 중구 다산로 222, 1층 (신당동)",
+      "district": "중구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "즉석판매제조가공업",
+      "bizType": "즉석판매제조가공업",
+      "phone": "",
+      "area": "3.00",
+      "lat": 37.562831,
+      "lon": 127.015598,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3230000-104-2026-00583",
+      "name": "(주)백년화편",
+      "address": "서울특별시 송파구 올림픽로 240, 롯데백화점 잠실점 지하1층 (잠실동)",
+      "district": "송파구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "7.26",
+      "lat": 37.51127,
+      "lon": 127.097937,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
+    {
+      "id": "3010000-104-2026-00439",
+      "name": "(주)롤인롤임실치즈롤",
+      "address": "서울특별시 중구 소공로 63, 신세계백화점건물 지하1층 (충무로1가)",
+      "district": "중구",
+      "licenseDate": "2026-12-24",
+      "modifiedDate": "2026-12-24",
+      "category": "휴게음식점",
+      "bizType": "기타 휴게음식점",
+      "phone": "",
+      "area": "6.00",
+      "lat": 37.560905,
+      "lon": 126.981139,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
+    },
     {
       "id": "3220000-101-2026-01364",
       "name": "호앙비엣 역삼언주로점",
@@ -538,6 +1518,23 @@
       "src": "sn",
       "firstSeen": "2026-12-24",
       "updatedSeen": "2026-12-24"
+    },
+    {
+      "id": "3180000-101-2026-00935",
+      "name": "마담파이",
+      "address": "서울특별시 영등포구 영중로 15, 타임스퀘어 (영등포동4가)",
+      "district": "영등포구",
+      "licenseDate": "2026-12-23",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "기타",
+      "phone": "",
+      "area": "3.30",
+      "lat": 37.517057,
+      "lon": 126.90334,
+      "src": "sn",
+      "firstSeen": "2026-12-25",
+      "updatedSeen": "2026-12-25"
     },
     {
       "id": "3190000-104-2026-00118",
@@ -1370,7 +2367,7 @@
       "address": "서울특별시 강북구 숭인로 61, 1층 (미아동)",
       "district": "강북구",
       "licenseDate": "2026-12-22",
-      "modifiedDate": "2026-12-22",
+      "modifiedDate": "2026-12-24",
       "category": "제과점영업",
       "bizType": "제과점영업",
       "phone": "",
@@ -1379,7 +2376,7 @@
       "lon": 127.028399,
       "src": "sn",
       "firstSeen": "2026-12-24",
-      "updatedSeen": "2026-12-24",
+      "updatedSeen": "2026-12-26",
       "naver": {}
     },
     {
@@ -1388,7 +2385,7 @@
       "address": "서울특별시 강북구 인수봉로 151, 1층 우측호 (수유동)",
       "district": "강북구",
       "licenseDate": "2026-12-22",
-      "modifiedDate": "2026-12-22",
+      "modifiedDate": "2026-12-24",
       "category": "즉석판매제조가공업",
       "bizType": "즉석판매제조가공업",
       "phone": "",
@@ -1397,7 +2394,7 @@
       "lon": 127.013383,
       "src": "sn",
       "firstSeen": "2026-12-24",
-      "updatedSeen": "2026-12-24",
+      "updatedSeen": "2026-12-26",
       "naver": {
         "link": "https://www.instagram.com/acte.seoul/",
         "category": "카페,디저트>베이커리",
@@ -1813,10 +2810,10 @@
     {
       "id": "3010000-101-2026-00866",
       "name": "코끼리떡볶이",
-      "address": "서울특별시 중구 남대문로 81, 롯데백화점 본점 (소공동)",
+      "address": "서울특별시 중구 남대문로 81, 롯데백화점 본점 지상1층 (소공동)",
       "district": "중구",
       "licenseDate": "2026-12-21",
-      "modifiedDate": "2026-12-21",
+      "modifiedDate": "2026-12-24",
       "category": "일반음식점",
       "bizType": "기타",
       "phone": "",
@@ -1825,7 +2822,15 @@
       "lon": 126.981089,
       "src": "sn",
       "firstSeen": "2026-12-23",
-      "updatedSeen": "2026-12-23"
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 중구 남대문로 81, 롯데백화점 본점 (소공동)",
+          "on": "2026-12-26"
+        }
+      ],
+      "updatedSeen": "2026-12-26"
     },
     {
       "id": "3220000-101-2026-01349",
@@ -2044,7 +3049,7 @@
       "address": "서울특별시 구로구 경인로43길 49 (고척동, 고척아이파크)",
       "district": "구로구",
       "licenseDate": "2026-12-21",
-      "modifiedDate": "2026-12-21",
+      "modifiedDate": "2026-12-24",
       "category": "일반음식점",
       "bizType": "일식",
       "phone": "",
@@ -2053,7 +3058,7 @@
       "lon": 126.858559,
       "src": "sn",
       "firstSeen": "2026-12-23",
-      "updatedSeen": "2026-12-23"
+      "updatedSeen": "2026-12-26"
     },
     {
       "id": "3010000-107-2026-00626",
@@ -3324,13 +4329,6 @@
       "lon": 126.888385,
       "src": "sn",
       "firstSeen": "2026-12-19",
-      "changes": [
-        {
-          "field": "name",
-          "label": "상호",
-          "before": "모인 moin"
-        }
-      ],
       "updatedSeen": "2026-12-25"
     },
     {
@@ -3501,6 +4499,14 @@
       "lon": 126.90294,
       "src": "sn",
       "firstSeen": "2026-12-19",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "화화",
+          "on": "2026-12-24"
+        }
+      ],
       "updatedSeen": "2026-12-24"
     },
     {
@@ -3588,11 +4594,11 @@
     },
     {
       "id": "3070000-101-2026-00473",
-      "name": "피커스 피자 동대문점",
+      "name": "피커스피자 동대문점",
       "address": "서울특별시 성북구 보문사길 111, 제상가동 제지하7층 제1호 (보문동6가, 보문파크뷰자이)",
       "district": "성북구",
       "licenseDate": "2026-12-17",
-      "modifiedDate": "2026-12-17",
+      "modifiedDate": "2026-12-24",
       "category": "일반음식점",
       "bizType": "기타",
       "phone": "",
@@ -3601,7 +4607,7 @@
       "lon": 127.018478,
       "src": "sn",
       "firstSeen": "2026-12-18",
-      "updatedSeen": "2026-12-18",
+      "updatedSeen": "2026-12-26",
       "naver": {}
     },
     {
@@ -3674,7 +4680,13 @@
       "src": "sn",
       "firstSeen": "2026-12-18",
       "updatedSeen": "2026-12-18",
-      "naver": {}
+      "naver": {
+        "link": "",
+        "category": "카페,디저트>베이커리",
+        "naverName": "프랑스루브르바게트 신세계백화점 강남점",
+        "lat": 37.50442,
+        "lon": 127.004013
+      }
     },
     {
       "id": "3130000-107-2026-00353",
@@ -3988,6 +5000,14 @@
       "lon": 126.921373,
       "src": "sn",
       "firstSeen": "2026-12-18",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "이자와",
+          "on": "2026-12-24"
+        }
+      ],
       "updatedSeen": "2026-12-24",
       "naver": {
         "link": "https://www.instagram.com/izawa_official",
@@ -4424,13 +5444,6 @@
       "lon": 126.912195,
       "src": "sn",
       "firstSeen": "2026-12-18",
-      "changes": [
-        {
-          "field": "name",
-          "label": "상호",
-          "before": "미인계"
-        }
-      ],
       "updatedSeen": "2026-12-25",
       "naver": {}
     },
@@ -6508,6 +7521,14 @@
       "lon": 127.121522,
       "src": "sn",
       "firstSeen": "2026-12-16",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "빠바기 꼬마김밥&유부초밥",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19",
       "naver": {}
     },
@@ -6688,6 +7709,14 @@
       "lon": 126.921917,
       "src": "sn",
       "firstSeen": "2026-12-16",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "매일매일붕어빵",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19",
       "naver": {
         "link": "https://www.instagram.com/everydayice",
@@ -8956,6 +9985,14 @@
       "lon": 127.028146,
       "src": "sn",
       "firstSeen": "2026-12-13",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "곁 혼술바",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19",
       "naver": {
         "link": "https://www.instagram.com/gyut_gangnam",
@@ -9602,6 +10639,14 @@
       "lon": 126.978204,
       "src": "sn",
       "firstSeen": "2026-12-12",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "희망도시락 행복한반찬가게",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17"
     },
     {
@@ -10184,6 +11229,14 @@
       "lon": 126.938048,
       "src": "sn",
       "firstSeen": "2026-12-11",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "석푸드",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17",
       "naver": {}
     },
@@ -10364,6 +11417,14 @@
       "lon": 126.900531,
       "src": "sn",
       "firstSeen": "2026-12-11",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "커피 바 디 COFFEE BAR D",
+          "on": "2026-12-24"
+        }
+      ],
       "updatedSeen": "2026-12-24",
       "naver": {}
     },
@@ -10538,6 +11599,14 @@
       "lon": 126.938048,
       "src": "sn",
       "firstSeen": "2026-12-11",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "금푸드",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17",
       "naver": {}
     },
@@ -10634,6 +11703,14 @@
       "lon": 126.938048,
       "src": "sn",
       "firstSeen": "2026-12-11",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "우푸드",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17",
       "naver": {}
     },
@@ -11194,6 +12271,14 @@
       "lon": 127.014897,
       "src": "sn",
       "firstSeen": "2026-12-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "형제떡집떡볶이",
+          "on": "2026-12-21"
+        }
+      ],
       "updatedSeen": "2026-12-20",
       "naver": {
         "link": "",
@@ -11368,13 +12453,6 @@
       "lon": 127.141954,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "changes": [
-        {
-          "field": "name",
-          "label": "상호",
-          "before": "코이파이(Coeify)"
-        }
-      ],
       "updatedSeen": "2026-12-25"
     },
     {
@@ -11570,6 +12648,20 @@
       "lon": 126.980866,
       "src": "sn",
       "firstSeen": "2026-12-11",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 종로구 삼청로 65, 1, 2층 (팔판동)",
+          "on": "2026-12-19"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "21.60",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19",
       "naver": {
         "link": "",
@@ -11966,6 +13058,14 @@
       "lon": 126.96397,
       "src": "sn",
       "firstSeen": "2026-12-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "링거",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12",
       "naver": {
         "link": "https://smartstore.naver.com/bitbaraen",
@@ -12205,6 +13305,14 @@
       "lon": 127.020409,
       "src": "sn",
       "firstSeen": "2026-12-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "금호족구이 금호점",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19"
     },
     {
@@ -12557,7 +13665,8 @@
       "lon": 127.038378,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3080000-104-2026-00138",
@@ -12574,7 +13683,8 @@
       "lon": 127.027262,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3130000-104-2026-00302",
@@ -12591,7 +13701,8 @@
       "lon": 126.919176,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3180000-101-2026-00897",
@@ -12674,7 +13785,8 @@
       "lon": 127.029772,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01317",
@@ -12727,7 +13839,8 @@
       "lon": 127.005876,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3070000-107-2026-00271",
@@ -12744,7 +13857,8 @@
       "lon": 127.015057,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00535",
@@ -12761,7 +13875,8 @@
       "lon": 127.103431,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00815",
@@ -12820,7 +13935,8 @@
       "lon": 126.92964,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09"
+      "updatedSeen": "2026-12-09",
+      "naver": {}
     },
     {
       "id": "3090000-101-2026-00176",
@@ -12837,7 +13953,8 @@
       "lon": 127.038617,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09"
+      "updatedSeen": "2026-12-09",
+      "naver": {}
     },
     {
       "id": "3080000-104-2026-00136",
@@ -12878,7 +13995,8 @@
       "lon": 127.020035,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-107-2026-00533",
@@ -12943,7 +14061,8 @@
       "lon": 126.928589,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3200000-104-2026-00177",
@@ -12960,7 +14079,8 @@
       "lon": 126.928021,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00817",
@@ -13001,7 +14121,8 @@
       "lon": 127.055857,
       "src": "sn",
       "firstSeen": "2026-12-10",
-      "updatedSeen": "2026-12-10"
+      "updatedSeen": "2026-12-10",
+      "naver": {}
     },
     {
       "id": "3220000-101-2026-01314",
@@ -13042,7 +14163,8 @@
       "lon": 127.025275,
       "src": "sn",
       "firstSeen": "2026-12-09",
-      "updatedSeen": "2026-12-09"
+      "updatedSeen": "2026-12-09",
+      "naver": {}
     },
     {
       "id": "3230000-101-2026-00816",
@@ -13546,6 +14668,14 @@
       "lon": 127.018111,
       "src": "sn",
       "firstSeen": "2026-12-06",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "불불이족발 신사역점",
+          "on": "2026-12-13"
+        }
+      ],
       "updatedSeen": "2026-12-13"
     },
     {
@@ -13654,8 +14784,7 @@
       "area": "249.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3210000-101-2026-00566",
@@ -13692,8 +14821,7 @@
       "area": "42.55",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3150000-101-2026-00641",
@@ -13708,8 +14836,7 @@
       "area": "30.60",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-101-2026-00813",
@@ -13724,8 +14851,7 @@
       "area": "88.81",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-107-2026-00681",
@@ -13740,8 +14866,7 @@
       "area": "11.16",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3030000-107-2026-00320",
@@ -13756,8 +14881,7 @@
       "area": "9.90",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-104-2026-00875",
@@ -13772,8 +14896,7 @@
       "area": "18.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01313",
@@ -13810,8 +14933,7 @@
       "area": "2.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3020000-107-2026-00192",
@@ -13826,8 +14948,7 @@
       "area": "32.14",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01309",
@@ -13842,8 +14963,7 @@
       "area": "25.80",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3230000-104-2026-00550",
@@ -13858,8 +14978,7 @@
       "area": "18.00",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3180000-101-2026-00893",
@@ -13876,8 +14995,15 @@
       "lon": 126.925433,
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-19",
-      "naver": {}
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 영등포구 국제금융로2길 25, 근린생활시설 2층 211호 (여의도동)",
+          "on": "2026-12-20"
+        }
+      ],
+      "updatedSeen": "2026-12-19"
     },
     {
       "id": "3010000-101-2026-00827",
@@ -13892,8 +15018,7 @@
       "area": "111.62",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3030000-107-2026-00323",
@@ -13908,8 +15033,7 @@
       "area": "11.20",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3220000-101-2026-01310",
@@ -13924,8 +15048,7 @@
       "area": "101.00",
       "src": "n",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3240000-121-2026-00049",
@@ -13940,8 +15063,7 @@
       "area": "110.82",
       "src": "sn",
       "firstSeen": "2026-12-06",
-      "updatedSeen": "2026-12-06",
-      "naver": {}
+      "updatedSeen": "2026-12-06"
     },
     {
       "id": "3150000-121-2026-00041",
@@ -15706,23 +16828,6 @@
       "updatedSeen": "2026-12-05"
     },
     {
-      "id": "3010000-104-2026-00404",
-      "name": "왓어브레드",
-      "address": "서울특별시 중구 한강대로 405, 경부고속철도서울민자역사 (봉래동2가)",
-      "district": "중구",
-      "licenseDate": "2026-12-02",
-      "modifiedDate": "2026-12-02",
-      "category": "휴게음식점",
-      "bizType": "기타 휴게음식점",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.556013,
-      "lon": 126.969436,
-      "src": "sn",
-      "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
-    },
-    {
       "id": "3180000-121-2026-00061",
       "name": "온당",
       "address": "서울특별시 영등포구 경인로 846, 롯데백화점 영등포점 지하1층 (영등포동)",
@@ -16147,23 +17252,6 @@
       "area": "91.39",
       "lat": 37.528907,
       "lon": 126.897261,
-      "src": "sn",
-      "firstSeen": "2026-12-04",
-      "updatedSeen": "2026-12-04"
-    },
-    {
-      "id": "3200000-104-2026-00172",
-      "name": "명류당티에프",
-      "address": "서울특별시 관악구 봉천로 209, 롯데백화점 B2층 (봉천동)",
-      "district": "관악구",
-      "licenseDate": "2026-12-02",
-      "modifiedDate": "2026-12-02",
-      "category": "휴게음식점",
-      "bizType": "백화점",
-      "phone": "",
-      "area": "4.23",
-      "lat": 37.490521,
-      "lon": 126.925049,
       "src": "sn",
       "firstSeen": "2026-12-04",
       "updatedSeen": "2026-12-04"
@@ -16967,6 +18055,14 @@
       "lon": 126.985807,
       "src": "sn",
       "firstSeen": "2026-12-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "뚱보생막창",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19"
     },
     {
@@ -17059,6 +18155,14 @@
       "lon": 126.851901,
       "src": "sn",
       "firstSeen": "2026-12-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "러너홀덤펍 강서구청점",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17",
       "naver": {
         "link": "",
@@ -19005,6 +20109,14 @@
       "lon": 126.834199,
       "src": "n",
       "firstSeen": "2026-12-04",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "서미옥",
+          "on": "2026-12-06"
+        }
+      ],
       "updatedSeen": "2026-12-05"
     },
     {
@@ -19649,6 +20761,14 @@
       "lon": 127.013869,
       "src": "sn",
       "firstSeen": "2026-11-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "훌랄라(솔밭공원점)",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17"
     },
     {
@@ -19717,6 +20837,14 @@
       "lon": 127.061218,
       "src": "sn",
       "firstSeen": "2026-11-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "동남집 노원점",
+          "on": "2026-12-24"
+        }
+      ],
       "updatedSeen": "2026-12-24"
     },
     {
@@ -19965,6 +21093,14 @@
       "lon": 127.039691,
       "src": "sn",
       "firstSeen": "2026-11-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "제철한상 제철안주",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12",
       "naver": {
         "link": "",
@@ -20204,6 +21340,14 @@
       "lon": 127.03171,
       "src": "sn",
       "firstSeen": "2026-11-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "수제탕수육 명가 홍탕",
+          "on": "2026-12-02"
+        }
+      ],
       "updatedSeen": "2026-12-02"
     },
     {
@@ -21196,6 +22340,14 @@
       "lon": 127.023504,
       "src": "sn",
       "firstSeen": "2026-11-27",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "미열 논현점",
+          "on": "2026-12-02"
+        }
+      ],
       "updatedSeen": "2026-12-02",
       "naver": {
         "link": "",
@@ -21800,6 +22952,14 @@
       "lon": 127.114375,
       "src": "sn",
       "firstSeen": "2026-11-26",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "오!반미&커피(oh!BanhMi&coffee)",
+          "on": "2026-12-16"
+        }
+      ],
       "updatedSeen": "2026-12-16"
     },
     {
@@ -21858,6 +23018,14 @@
       "lon": 127.024679,
       "src": "sn",
       "firstSeen": "2026-11-26",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "양평해장국",
+          "on": "2026-12-02"
+        }
+      ],
       "updatedSeen": "2026-12-02"
     },
     {
@@ -22066,6 +23234,14 @@
       "lon": 126.913218,
       "src": "sn",
       "firstSeen": "2026-11-26",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "신일통큰보쌈",
+          "on": "2026-12-02"
+        }
+      ],
       "updatedSeen": "2026-12-02"
     },
     {
@@ -22350,30 +23526,6 @@
       "src": "sn",
       "firstSeen": "2026-11-26",
       "updatedSeen": "2026-11-26"
-    },
-    {
-      "id": "3050000-101-2026-00400",
-      "name": "바삭한 하루 경희대점",
-      "address": "서울특별시 동대문구 회기로23길 3, 1층 (회기동)",
-      "district": "동대문구",
-      "licenseDate": "2026-11-24",
-      "modifiedDate": "2026-11-24",
-      "category": "일반음식점",
-      "bizType": "호프/통닭",
-      "phone": "",
-      "area": "23.04",
-      "lat": 37.591081,
-      "lon": 127.053832,
-      "src": "sn",
-      "firstSeen": "2026-11-26",
-      "updatedSeen": "2026-11-26",
-      "naver": {
-        "link": "",
-        "category": "음식점>치킨,닭강정",
-        "naverName": "바삭한하루 경희대점",
-        "lat": 37.591126,
-        "lon": 127.053848
-      }
     },
     {
       "id": "3040000-101-2026-00405",
@@ -22810,6 +23962,14 @@
       "lon": 127.052384,
       "src": "sn",
       "firstSeen": "2026-11-25",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "클라리멘토",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-19"
     },
     {
@@ -22936,23 +24096,6 @@
         "why": "national"
       },
       "updatedSeen": "2026-11-23"
-    },
-    {
-      "id": "3010000-107-2026-00560",
-      "name": "주식회사  본가푸드",
-      "address": "서울특별시 중구 청계천로 400, 지하2층 (황학동, 롯데캐슬베네치아)",
-      "district": "중구",
-      "licenseDate": "2026-11-23",
-      "modifiedDate": "2026-11-23",
-      "category": "즉석판매제조가공업",
-      "bizType": "즉석판매제조가공업",
-      "phone": "",
-      "area": "3.00",
-      "lat": 37.570961,
-      "lon": 127.021434,
-      "src": "sn",
-      "firstSeen": "2026-11-25",
-      "updatedSeen": "2026-11-25"
     },
     {
       "id": "3110000-107-2026-00204",
@@ -23803,6 +24946,14 @@
       "lon": 126.914281,
       "src": "sn",
       "firstSeen": "2026-11-22",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "오타쿠 라이드 피트(Autaku ride pit)",
+          "on": "2026-11-26"
+        }
+      ],
       "updatedSeen": "2026-11-25"
     },
     {
@@ -23849,20 +25000,28 @@
       "address": "서울특별시 서대문구 연희로 8, 1층 (창천동)",
       "district": "서대문구",
       "licenseDate": "2026-11-20",
-      "modifiedDate": "2026-11-20",
+      "modifiedDate": "2026-12-24",
       "category": "일반음식점",
       "bizType": "기타",
       "phone": "",
-      "area": "101.00",
+      "area": "95.00",
       "lat": 37.559516,
       "lon": 126.926874,
-      "src": "n",
+      "src": "sn",
       "firstSeen": "2026-11-20",
       "recovered": {
         "on": "2026-12-04",
         "why": "national"
       },
-      "updatedSeen": "2026-11-20"
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "101.00",
+          "on": "2026-12-25"
+        }
+      ],
+      "updatedSeen": "2026-12-25"
     },
     {
       "id": "3220000-104-2026-00834",
@@ -23958,27 +25117,6 @@
       "updatedSeen": "2026-11-22"
     },
     {
-      "id": "3130000-101-2026-00865",
-      "name": "이리에라멘 2호점",
-      "address": "서울특별시 마포구 토정로 8-7, 지1층 (합정동)",
-      "district": "마포구",
-      "licenseDate": "2026-11-20",
-      "modifiedDate": "2026-12-15",
-      "category": "일반음식점",
-      "bizType": "일식",
-      "phone": "",
-      "area": "93.45",
-      "lat": 37.545363,
-      "lon": 126.911803,
-      "src": "sn",
-      "firstSeen": "2026-11-20",
-      "recovered": {
-        "on": "2026-12-04",
-        "why": "national"
-      },
-      "updatedSeen": "2026-12-16"
-    },
-    {
       "id": "3230000-101-2026-00778",
       "name": "월가갈비 잠실방이점",
       "address": "서울특별시 송파구 백제고분로 502, 1,2층 (방이동)",
@@ -24018,6 +25156,35 @@
       "src": "sn",
       "firstSeen": "2026-11-22",
       "updatedSeen": "2026-11-22"
+    },
+    {
+      "id": "3130000-101-2026-00865",
+      "name": "온산(ONSAN)",
+      "address": "서울특별시 마포구 토정로 8-7, 지1층 (합정동)",
+      "district": "마포구",
+      "licenseDate": "2026-11-20",
+      "modifiedDate": "2026-12-24",
+      "category": "일반음식점",
+      "bizType": "일식",
+      "phone": "",
+      "area": "93.45",
+      "lat": 37.545363,
+      "lon": 126.911803,
+      "src": "sn",
+      "firstSeen": "2026-11-20",
+      "recovered": {
+        "on": "2026-12-04",
+        "why": "national"
+      },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "이리에라멘 2호점",
+          "on": "2026-12-26"
+        }
+      ],
+      "updatedSeen": "2026-12-26"
     },
     {
       "id": "3000000-101-2026-00365",
@@ -24265,6 +25432,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "치킨플러스 신촌역점",
+          "on": "2026-12-16"
+        }
+      ],
       "updatedSeen": "2026-12-16"
     },
     {
@@ -24698,6 +25873,14 @@
       "lon": 127.140057,
       "src": "sn",
       "firstSeen": "2026-11-22",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-11-26",
       "naver": {
         "link": "https://www.instagram.com/cafebtime",
@@ -25022,6 +26205,14 @@
       "lon": 127.083418,
       "src": "sn",
       "firstSeen": "2026-11-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "간단히카페",
+          "on": "2026-12-06"
+        }
+      ],
       "updatedSeen": "2026-12-05"
     },
     {
@@ -25715,6 +26906,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "잇츠 홀덤펍",
+          "on": "2026-12-09"
+        }
+      ],
       "updatedSeen": "2026-12-09"
     },
     {
@@ -26104,6 +27303,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "대한 이춘동 수육전문점",
+          "on": "2026-12-18"
+        }
+      ],
       "updatedSeen": "2026-12-18"
     },
     {
@@ -26743,6 +27950,14 @@
       "lon": 127.140658,
       "src": "sn",
       "firstSeen": "2026-11-20",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": ".00",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-12-12"
     },
     {
@@ -26861,6 +28076,14 @@
       "lon": 127.040707,
       "src": "sn",
       "firstSeen": "2026-11-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "애호",
+          "on": "2026-11-29"
+        }
+      ],
       "updatedSeen": "2026-11-28",
       "naver": {
         "link": "",
@@ -27059,6 +28282,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "퍼부어 쌀국수",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12"
     },
     {
@@ -27097,13 +28328,6 @@
       "lon": 127.042506,
       "src": "sn",
       "firstSeen": "2026-11-19",
-      "changes": [
-        {
-          "field": "name",
-          "label": "상호",
-          "before": "티하우스일지"
-        }
-      ],
       "updatedSeen": "2026-12-25",
       "naver": {
         "link": "https://pf.kakao.com/_pxitJn",
@@ -28581,6 +29805,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "서촌고기 한그릇",
+          "on": "2026-12-09"
+        }
+      ],
       "updatedSeen": "2026-12-09"
     },
     {
@@ -30024,6 +31256,20 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 압구정로10길 35-2, 지하1, 1층 (신사동)",
+          "on": "2026-12-19"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "201.02",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-18"
     },
     {
@@ -30045,6 +31291,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "신강무연왕꼬치",
+          "on": "2026-12-13"
+        }
+      ],
       "updatedSeen": "2026-12-13"
     },
     {
@@ -31290,6 +32544,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "루에르 유한회사",
+          "on": "2026-12-19"
+        }
+      ],
       "updatedSeen": "2026-12-18"
     },
     {
@@ -33448,6 +34710,14 @@
       "lon": 126.923767,
       "src": "sn",
       "firstSeen": "2026-11-13",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "잠식 커피",
+          "on": "2026-12-24"
+        }
+      ],
       "updatedSeen": "2026-12-24"
     },
     {
@@ -33552,6 +34822,14 @@
       "lon": 126.977609,
       "src": "sn",
       "firstSeen": "2026-11-13",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "김동훈 구슬커피",
+          "on": "2026-11-29"
+        }
+      ],
       "updatedSeen": "2026-11-28",
       "naver": {
         "link": "https://www.instagram.com/guseul.coffee/",
@@ -34266,6 +35544,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "야키토리 히비",
+          "on": "2026-12-13"
+        }
+      ],
       "updatedSeen": "2026-12-13"
     },
     {
@@ -34302,6 +35588,14 @@
         "on": "2026-12-04",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "호호당",
+          "on": "2026-12-16"
+        }
+      ],
       "updatedSeen": "2026-12-16"
     },
     {
@@ -34482,6 +35776,14 @@
       "lon": 126.990818,
       "src": "sn",
       "firstSeen": "2026-11-13",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "성진 보리굴비",
+          "on": "2026-12-10"
+        }
+      ],
       "updatedSeen": "2026-12-10",
       "naver": {
         "link": "",
@@ -34574,6 +35876,14 @@
       "lon": 127.057159,
       "src": "sn",
       "firstSeen": "2026-12-02",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 삼성로100길 23-22, 지상 1층 (삼성동)",
+          "on": "2026-12-21"
+        }
+      ],
       "updatedSeen": "2026-12-20"
     },
     {
@@ -35525,6 +36835,14 @@
         "on": "2026-12-05",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "사가정 다:오리포차",
+          "on": "2026-12-25"
+        }
+      ],
       "updatedSeen": "2026-12-24"
     },
     {
@@ -36253,6 +37571,14 @@
       "lon": 127.076303,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "지미존스 샌드위치 어린이대공원역점",
+          "on": "2026-11-14"
+        }
+      ],
       "updatedSeen": "2026-11-14"
     },
     {
@@ -36270,6 +37596,14 @@
       "lon": 127.016971,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "주식회사 제이에이치홀딩스 신당지점",
+          "on": "2026-11-14"
+        }
+      ],
       "updatedSeen": "2026-11-13"
     },
     {
@@ -36546,6 +37880,14 @@
       "lon": 126.918596,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "조타코",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-11-26"
     },
     {
@@ -36597,6 +37939,14 @@
       "lon": 127.027873,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "키미케이크",
+          "on": "2026-11-23"
+        }
+      ],
       "updatedSeen": "2026-11-22"
     },
     {
@@ -36679,6 +38029,14 @@
       "lon": 127.052559,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "힘이나는커피생활",
+          "on": "2026-11-26"
+        }
+      ],
       "updatedSeen": "2026-11-25"
     },
     {
@@ -37180,6 +38538,14 @@
       "lon": 127.041738,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "온정족발보쌈",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-11-27"
     },
     {
@@ -37313,6 +38679,14 @@
       "lon": 127.058869,
       "src": "sn",
       "firstSeen": "2026-11-07",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 선릉로 27, 획길3동 지하1층 B101호 (개포동)",
+          "on": "2026-12-21"
+        }
+      ],
       "updatedSeen": "2026-12-20"
     },
     {
@@ -38450,6 +39824,14 @@
         "on": "2026-12-05",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "오카츠",
+          "on": "2026-12-06"
+        }
+      ],
       "updatedSeen": "2026-12-05"
     },
     {
@@ -38616,6 +39998,14 @@
       "lon": 127.022667,
       "src": "sn",
       "firstSeen": "2026-11-06",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "(주)지비알",
+          "on": "2026-11-20"
+        }
+      ],
       "updatedSeen": "2026-11-19"
     },
     {
@@ -38633,6 +40023,14 @@
       "lon": 127.039216,
       "src": "sn",
       "firstSeen": "2026-11-05",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "복떡방",
+          "on": "2026-11-14"
+        }
+      ],
       "updatedSeen": "2026-11-13"
     },
     {
@@ -38990,6 +40388,20 @@
         "on": "2026-12-05",
         "why": "national"
       },
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "놀잇터",
+          "on": "2026-12-23"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "73.50",
+          "on": "2026-12-23"
+        }
+      ],
       "updatedSeen": "2026-12-23"
     },
     {
@@ -39467,6 +40879,20 @@
       "lon": 127.097937,
       "src": "sn",
       "firstSeen": "2026-11-04",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 송파구 올림픽로 240, B1F층 17호 (잠실동)",
+          "on": "2026-12-12"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "35.10",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12"
     },
     {
@@ -39626,6 +41052,20 @@
       "lon": 127.097937,
       "src": "sn",
       "firstSeen": "2026-11-04",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 송파구 올림픽로 240, B1층 23호 (잠실동)",
+          "on": "2026-12-12"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "57.90",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12"
     },
     {
@@ -40146,6 +41586,20 @@
       "lon": 127.113157,
       "src": "sn",
       "firstSeen": "2026-11-04",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 송파구 올림픽로35길 10, 파크리오 상가B동 지하1층 121호 (신천동)",
+          "on": "2026-11-07"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "6.21",
+          "on": "2026-11-07"
+        }
+      ],
       "updatedSeen": "2026-11-07"
     },
     {
@@ -42549,6 +44003,14 @@
       "lon": 127.045224,
       "src": "sn",
       "firstSeen": "2026-10-31",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "석호네솥뚜껑닭도리탕&부대찌개",
+          "on": "2026-12-21"
+        }
+      ],
       "updatedSeen": "2026-12-20"
     },
     {
@@ -43581,6 +45043,14 @@
       "lon": 126.893012,
       "src": "sn",
       "firstSeen": "2026-10-30",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "브라사(BRASA)",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17"
     },
     {
@@ -43772,6 +45242,20 @@
       "lon": 127.041895,
       "src": "sn",
       "firstSeen": "2026-10-30",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 동대문구 고산자로32길 67, 1층 (용두동)",
+          "on": "2026-12-06"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "46.56",
+          "on": "2026-12-06"
+        }
+      ],
       "updatedSeen": "2026-12-05"
     },
     {
@@ -43954,6 +45438,14 @@
       "area": "37.84",
       "src": "sn",
       "firstSeen": "2026-10-30",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "행사도감",
+          "on": "2026-12-07"
+        }
+      ],
       "updatedSeen": "2026-12-06"
     },
     {
@@ -44990,6 +46482,14 @@
       "lon": 126.98691,
       "src": "sn",
       "firstSeen": "2026-10-29",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "60.69",
+          "on": "2026-11-05"
+        }
+      ],
       "updatedSeen": "2026-11-04"
     },
     {
@@ -46033,6 +47533,14 @@
       "lon": 127.037197,
       "src": "sn",
       "firstSeen": "2026-10-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "얌얌닭발(YamYam)",
+          "on": "2026-12-21"
+        }
+      ],
       "updatedSeen": "2026-12-20"
     },
     {
@@ -46418,6 +47926,14 @@
       "lon": 126.983062,
       "src": "sn",
       "firstSeen": "2026-10-28",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "맛사랑",
+          "on": "2026-12-24"
+        }
+      ],
       "updatedSeen": "2026-12-24"
     },
     {
@@ -46815,6 +48331,14 @@
       "lon": 126.825431,
       "src": "sn",
       "firstSeen": "2026-10-25",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "57.12",
+          "on": "2026-11-06"
+        }
+      ],
       "updatedSeen": "2026-11-05"
     },
     {
@@ -46929,6 +48453,14 @@
       "lon": 127.022048,
       "src": "sn",
       "firstSeen": "2026-10-25",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "예삐 신당점",
+          "on": "2026-11-17"
+        }
+      ],
       "updatedSeen": "2026-11-16"
     },
     {
@@ -47627,6 +49159,14 @@
       "lon": 126.923695,
       "src": "sn",
       "firstSeen": "2026-10-24",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "미식제작소",
+          "on": "2026-11-03"
+        }
+      ],
       "updatedSeen": "2026-11-02"
     },
     {
@@ -50367,6 +51907,14 @@
       "lon": 127.059309,
       "src": "sn",
       "firstSeen": "2026-10-23",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "엄마손 돼지불백 노원구청점(불백에 반한 고등어)",
+          "on": "2026-12-10"
+        }
+      ],
       "updatedSeen": "2026-12-10"
     },
     {
@@ -50401,6 +51949,14 @@
       "lon": 127.020167,
       "src": "sn",
       "firstSeen": "2026-10-23",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 강남대로162길 30, 지상 2층 (신사동)",
+          "on": "2026-10-29"
+        }
+      ],
       "updatedSeen": "2026-10-29"
     },
     {
@@ -50874,6 +52430,14 @@
       "lon": 127.023221,
       "src": "sn",
       "firstSeen": "2026-10-23",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "길씨네가래떡볶이 가로수길 점",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-11-26"
     },
     {
@@ -51555,6 +53119,14 @@
       "lon": 127.146135,
       "src": "sn",
       "firstSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "183.79",
+          "on": "2026-11-15"
+        }
+      ],
       "updatedSeen": "2026-11-15",
       "naver": {
         "link": "https://www.instagram.com/what.a.bread",
@@ -51596,6 +53168,14 @@
       "lon": 127.067623,
       "src": "sn",
       "firstSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "온도(ON DOUGH)",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12",
       "naver": {
         "link": "https://www.instagram.com/on_dough_",
@@ -51620,6 +53200,14 @@
       "lon": 127.067623,
       "src": "sn",
       "firstSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "온도(ON DOUGH)",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12",
       "naver": {
         "link": "https://www.instagram.com/on_dough_",
@@ -51644,6 +53232,14 @@
       "lon": 127.025933,
       "src": "sn",
       "firstSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "타코리치",
+          "on": "2026-10-24"
+        }
+      ],
       "updatedSeen": "2026-10-24"
     },
     {
@@ -52252,6 +53848,14 @@
       "lon": 127.138749,
       "src": "sn",
       "firstSeen": "2026-10-21",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "한국인의 술상",
+          "on": "2026-12-18"
+        }
+      ],
       "updatedSeen": "2026-12-18",
       "naver": {
         "link": "",
@@ -52797,6 +54401,14 @@
       "lon": 127.059255,
       "src": "sn",
       "firstSeen": "2026-10-18",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "올리오앤비노 익스프레스",
+          "on": "2026-10-23"
+        }
+      ],
       "updatedSeen": "2026-10-23"
     },
     {
@@ -52930,6 +54542,14 @@
       "lon": 127.029767,
       "src": "sn",
       "firstSeen": "2026-10-18",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "옥된장 강남역지점",
+          "on": "2026-10-29"
+        }
+      ],
       "updatedSeen": "2026-10-28"
     },
     {
@@ -53179,6 +54799,14 @@
       "lon": 126.940413,
       "src": "sn",
       "firstSeen": "2026-10-18",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "81.00",
+          "on": "2026-10-24"
+        }
+      ],
       "updatedSeen": "2026-10-24"
     },
     {
@@ -53349,6 +54977,14 @@
       "lon": 127.142812,
       "src": "sn",
       "firstSeen": "2026-10-18",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "또또꼬마김밥 위례점",
+          "on": "2026-11-07"
+        }
+      ],
       "updatedSeen": "2026-11-06"
     },
     {
@@ -53718,6 +55354,14 @@
       "lon": 127.038158,
       "src": "sn",
       "firstSeen": "2026-10-17",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 역삼로20길 22, 지상1층 106호 (역삼동)",
+          "on": "2026-10-23"
+        }
+      ],
       "updatedSeen": "2026-10-23"
     },
     {
@@ -53978,6 +55622,14 @@
       "lon": 126.906752,
       "src": "sn",
       "firstSeen": "2026-10-17",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "제로상회",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17"
     },
     {
@@ -54240,6 +55892,14 @@
       "lon": 127.108694,
       "src": "sn",
       "firstSeen": "2026-10-17",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "사사노하2",
+          "on": "2026-10-23"
+        }
+      ],
       "updatedSeen": "2026-10-23"
     },
     {
@@ -54482,6 +56142,14 @@
       "lon": 127.038158,
       "src": "sn",
       "firstSeen": "2026-10-17",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 역삼로20길 22, 지상1층 106호 (역삼동)",
+          "on": "2026-10-23"
+        }
+      ],
       "updatedSeen": "2026-10-23"
     },
     {
@@ -54894,6 +56562,14 @@
       "lon": 127.057324,
       "src": "sn",
       "firstSeen": "2026-10-16",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "코코호두",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12"
     },
     {
@@ -55443,6 +57119,14 @@
       "lon": 126.982527,
       "src": "sn",
       "firstSeen": "2026-10-16",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "",
+          "on": "2026-10-21"
+        }
+      ],
       "updatedSeen": "2026-10-21"
     },
     {
@@ -55790,6 +57474,14 @@
       "lon": 126.824789,
       "src": "sn",
       "firstSeen": "2026-10-16",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "KPM원그로브점",
+          "on": "2026-11-26"
+        }
+      ],
       "updatedSeen": "2026-11-25"
     },
     {
@@ -55950,6 +57642,14 @@
       "lon": 126.928111,
       "src": "sn",
       "firstSeen": "2026-10-15",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "큐",
+          "on": "2026-10-23"
+        }
+      ],
       "updatedSeen": "2026-10-23"
     },
     {
@@ -56488,6 +58188,14 @@
       "lon": 127.08238,
       "src": "sn",
       "firstSeen": "2026-10-14",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "러너펍",
+          "on": "2026-10-24"
+        }
+      ],
       "updatedSeen": "2026-10-24"
     },
     {
@@ -56856,6 +58564,14 @@
       "lon": 127.134002,
       "src": "sn",
       "firstSeen": "2026-10-15",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "건아 옛날통닭",
+          "on": "2026-10-31"
+        }
+      ],
       "updatedSeen": "2026-10-31"
     },
     {
@@ -57081,6 +58797,14 @@
       "lon": 126.917675,
       "src": "sn",
       "firstSeen": "2026-10-14",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "타이거볼 타코야키",
+          "on": "2026-10-17"
+        }
+      ],
       "updatedSeen": "2026-10-17"
     },
     {
@@ -57217,6 +58941,14 @@
       "lon": 126.914806,
       "src": "sn",
       "firstSeen": "2026-10-16",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "오늘 하루도, 감동있게(오감)",
+          "on": "2026-11-07"
+        }
+      ],
       "updatedSeen": "2026-11-07"
     },
     {
@@ -57433,6 +59165,14 @@
       "lon": 127.027805,
       "src": "sn",
       "firstSeen": "2026-10-14",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "음매카페(UMME)",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-11-26"
     },
     {
@@ -57719,6 +59459,14 @@
       "lon": 127.003055,
       "src": "sn",
       "firstSeen": "2026-10-14",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "블루스퀘어카페",
+          "on": "2026-11-22"
+        }
+      ],
       "updatedSeen": "2026-11-21"
     },
     {
@@ -58592,6 +60340,14 @@
       "lon": 126.967362,
       "src": "sn",
       "firstSeen": "2026-10-10",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 용산구 백범로 341, 1층 1125호 (원효로1가, 리첸시아용산A)",
+          "on": "2026-10-17"
+        }
+      ],
       "updatedSeen": "2026-10-17"
     },
     {
@@ -58650,6 +60406,14 @@
       "lon": 126.932137,
       "src": "sn",
       "firstSeen": "2026-10-10",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 마포구 서강로9길 17, 지층 b01호 주방07호 (창전동, 신촌금호아파트)",
+          "on": "2026-10-15"
+        }
+      ],
       "updatedSeen": "2026-10-15"
     },
     {
@@ -58735,6 +60499,14 @@
       "lon": 127.045224,
       "src": "sn",
       "firstSeen": "2026-10-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "신사동인동",
+          "on": "2026-10-15"
+        }
+      ],
       "updatedSeen": "2026-10-15"
     },
     {
@@ -58786,6 +60558,14 @@
       "lon": 126.855182,
       "src": "sn",
       "firstSeen": "2026-10-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "오늘의 분식",
+          "on": "2026-12-10"
+        }
+      ],
       "updatedSeen": "2026-12-10"
     },
     {
@@ -59957,6 +61737,14 @@
       "lon": 127.058167,
       "src": "sn",
       "firstSeen": "2026-10-10",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "회초리 신선한 초밥",
+          "on": "2026-12-02"
+        }
+      ],
       "updatedSeen": "2026-12-02"
     },
     {
@@ -60022,6 +61810,14 @@
       "lon": 127.121751,
       "src": "sn",
       "firstSeen": "2026-10-09",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "밥원-저당솥밥&베이커리 잠실본점",
+          "on": "2026-10-18"
+        }
+      ],
       "updatedSeen": "2026-10-18"
     },
     {
@@ -60107,6 +61903,14 @@
       "lon": 127.121751,
       "src": "sn",
       "firstSeen": "2026-10-09",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "맛단-맛있는 다이어트식단 잠실본점",
+          "on": "2026-10-18"
+        }
+      ],
       "updatedSeen": "2026-10-18"
     },
     {
@@ -61186,6 +62990,14 @@
       "lon": 127.133056,
       "src": "sn",
       "firstSeen": "2026-10-08",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "",
+          "on": "2026-10-29"
+        }
+      ],
       "updatedSeen": "2026-10-28"
     },
     {
@@ -61375,6 +63187,20 @@
       "lon": 127.007281,
       "src": "sn",
       "firstSeen": "2026-10-08",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 중구 장충단로 247, 굿모닝시티쇼핑몰 지하1층 56~61호.63호~66호,68호~69호 (을지로6가)",
+          "on": "2026-11-29"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "92.20",
+          "on": "2026-11-29"
+        }
+      ],
       "updatedSeen": "2026-11-28",
       "naver": {
         "link": "",
@@ -61736,6 +63562,20 @@
       "lon": 127.007281,
       "src": "sn",
       "firstSeen": "2026-10-08",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 중구 장충단로 247, 굿모닝시티쇼핑몰 지하1층 82호~87호 (을지로6가)",
+          "on": "2026-12-12"
+        },
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "46.03",
+          "on": "2026-12-12"
+        }
+      ],
       "updatedSeen": "2026-12-12"
     },
     {
@@ -61928,6 +63768,20 @@
       "area": "115.98",
       "src": "sn",
       "firstSeen": "2026-10-04",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "신신반점",
+          "on": "2026-10-29"
+        },
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 송파구 법원로9길 26, 에이치비즈니스파크 1층 131,132,133호 (문정동)",
+          "on": "2026-10-29"
+        }
+      ],
       "updatedSeen": "2026-10-29"
     },
     {
@@ -62132,6 +63986,14 @@
       "lon": 127.027014,
       "src": "s",
       "firstSeen": "2026-10-04",
+      "changes": [
+        {
+          "field": "address",
+          "label": "주소",
+          "before": "서울특별시 강남구 압구정로 442, 지현빌딩 1층 (청담동)",
+          "on": "2026-10-16"
+        }
+      ],
       "updatedSeen": "2026-10-16"
     },
     {
@@ -62371,6 +64233,14 @@
       "lon": 126.961953,
       "src": "sn",
       "firstSeen": "2026-10-04",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "산수 이매망량",
+          "on": "2026-10-11"
+        }
+      ],
       "updatedSeen": "2026-10-08",
       "naver": {
         "link": "https://www.instagram.com/sansu_yongsan",
@@ -62898,6 +64768,14 @@
       "lon": 126.922154,
       "src": "sn",
       "firstSeen": "2026-10-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "매화",
+          "on": "2026-10-11"
+        }
+      ],
       "updatedSeen": "2026-10-09"
     },
     {
@@ -63533,6 +65411,14 @@
       "lon": 127.110575,
       "src": "sn",
       "firstSeen": "2026-10-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "오이오이오이 잠실점",
+          "on": "2026-11-29"
+        }
+      ],
       "updatedSeen": "2026-11-28"
     },
     {
@@ -63618,6 +65504,14 @@
       "lon": 127.033642,
       "src": "sn",
       "firstSeen": "2026-10-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "나혼자카츠나베, 제육의 습격 강남점",
+          "on": "2026-10-14"
+        }
+      ],
       "updatedSeen": "2026-10-14"
     },
     {
@@ -63676,6 +65570,14 @@
       "lon": 127.033642,
       "src": "sn",
       "firstSeen": "2026-10-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "뽁당볶음밥, 뽁떡떡볶이, 혼감탕 혼자먹는감자탕, 짜글이주의보",
+          "on": "2026-10-14"
+        }
+      ],
       "updatedSeen": "2026-10-14"
     },
     {
@@ -64146,6 +66048,14 @@
       "lon": 126.905738,
       "src": "sn",
       "firstSeen": "2026-10-03",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "갱상도파절이삽겹 야채고기찜",
+          "on": "2026-10-18"
+        }
+      ],
       "updatedSeen": "2026-10-18"
     },
     {
@@ -64691,6 +66601,14 @@
       "lon": 126.914918,
       "src": "sn",
       "firstSeen": "2026-10-02",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "연안깨방 큰 꼬마김밥",
+          "on": "2026-10-16"
+        }
+      ],
       "updatedSeen": "2026-10-16"
     },
     {
@@ -65054,6 +66972,14 @@
       "lon": 127.036651,
       "src": "sn",
       "firstSeen": "2026-10-02",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "메제",
+          "on": "2026-12-17"
+        }
+      ],
       "updatedSeen": "2026-12-17"
     },
     {
@@ -65647,6 +67573,14 @@
       "lon": 127.060579,
       "src": "sn",
       "firstSeen": "2026-10-01",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "장터즉석치킨",
+          "on": "2026-10-04"
+        }
+      ],
       "updatedSeen": "2026-10-04"
     },
     {
@@ -65899,6 +67833,14 @@
       "lon": 127.000332,
       "src": "sn",
       "firstSeen": "2026-10-01",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "스침",
+          "on": "2026-10-15"
+        }
+      ],
       "updatedSeen": "2026-10-15",
       "naver": {
         "link": "https://www.instagram.com/schim.bar_hyehwa",
@@ -66117,6 +68059,14 @@
       "lon": 126.827764,
       "src": "sn",
       "firstSeen": "2026-10-01",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "HAE(해)",
+          "on": "2026-10-21"
+        }
+      ],
       "updatedSeen": "2026-10-21",
       "naver": {
         "link": "https://www.instagram.com/hae.coffee_?stkn=MWJ6aGk3MjI4bHE3bQ%3D%3D&utm_source=qr",
@@ -66141,6 +68091,14 @@
       "lon": 127.125253,
       "src": "sn",
       "firstSeen": "2026-09-29",
+      "changes": [
+        {
+          "field": "area",
+          "label": "면적",
+          "before": "",
+          "on": "2026-11-27"
+        }
+      ],
       "updatedSeen": "2026-11-26"
     },
     {
@@ -66983,6 +68941,14 @@
       "lon": 126.973315,
       "src": "sn",
       "firstSeen": "2026-09-30",
+      "changes": [
+        {
+          "field": "name",
+          "label": "상호",
+          "before": "용 찜",
+          "on": "2026-10-11"
+        }
+      ],
       "updatedSeen": "2026-10-08"
     },
     {
@@ -67578,22 +69544,23 @@
       "updatedSeen": "2026-09-30"
     }
   ],
-  "changedCount": 3897,
+  "changedCount": 3927,
   "changedFirstSeen": {
-    "2026-12-24": 186,
-    "2026-12-25": 8,
-    "2026-12-23": 53,
+    "2026-12-25": 57,
+    "2026-12-26": 9,
+    "2026-12-24": 185,
+    "2026-12-23": 52,
     "2026-12-22": 3,
     "2026-12-20": 2,
     "2026-12-19": 39,
-    "2026-12-18": 125,
-    "2026-12-16": 134,
+    "2026-12-18": 124,
+    "2026-12-16": 133,
     "2026-12-17": 6,
     "2026-12-15": 3,
     "2026-12-13": 47,
     "2026-12-14": 5,
     "2026-12-12": 52,
-    "2026-12-11": 254,
+    "2026-12-11": 251,
     "2026-12-09": 1,
     "2026-12-10": 83,
     "2026-12-07": 1,
@@ -67601,7 +69568,7 @@
     "2026-12-04": 4,
     "2026-12-06": 11,
     "2026-12-05": 12,
-    "2026-12-03": 23,
+    "2026-12-03": 22,
     "2026-12-02": 29,
     "2026-11-30": 35,
     "2026-11-27": 83,
@@ -67623,7 +69590,7 @@
     "2026-11-14": 6,
     "2026-11-13": 75,
     "2026-11-15": 8,
-    "2026-11-12": 34,
+    "2026-11-12": 33,
     "2026-11-11": 43,
     "2026-11-10": 33,
     "2026-11-09": 58,
@@ -67640,7 +69607,7 @@
     "2026-10-28": 46,
     "2026-10-27": 2,
     "2026-10-26": 8,
-    "2026-10-25": 50,
+    "2026-10-25": 48,
     "2026-10-23": 125,
     "2026-10-24": 44,
     "2026-10-22": 4,
@@ -67650,8 +69617,8 @@
     "2026-10-16": 130,
     "2026-10-18": 50,
     "2026-10-17": 56,
-    "2026-10-15": 92,
-    "2026-10-14": 91,
+    "2026-10-15": 91,
+    "2026-10-14": 90,
     "2026-10-13": 8,
     "2026-10-12": 6,
     "2026-10-10": 63,
@@ -67661,12 +69628,11 @@
     "2026-10-06": 9,
     "2026-10-04": 51,
     "2026-10-05": 1,
-    "2026-10-02": 81,
+    "2026-10-02": 80,
     "2026-10-03": 39,
     "2026-10-01": 57,
     "2026-09-30": 74,
     "2026-09-29": 7,
-    "2026-09-28": 22,
-    "2026-09-26": 1
+    "2026-09-28": 9
   }
 }
