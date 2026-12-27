@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chains  # noqa: E402
 import collect  # noqa: E402
 import placeinfo  # noqa: E402
 
@@ -118,11 +119,11 @@ def short(name):
 def pool(today):
     """최근 새로 든 카페·빵집. 이름이 같고 가까우면 한 곳으로 모은다."""
     since = (today - timedelta(days=DAYS)).isoformat()
-    shops = {}
+    shops, known = {}, chains.brands()
 
     def put(name, src, when, lat, lon, address="", kind="", pid="", feature="", posts=0):
         name = bare(name)
-        if not name or not lat or collect.is_excluded(name) or NOT_CAFE.search(name + " " + kind) or BIG.search(name):
+        if not name or not lat or collect.is_excluded(name) or chains.is_chain(name, known) or NOT_CAFE.search(name + " " + kind) or BIG.search(name):
             return
         key = short(name)
         for s in shops.get(key, []):

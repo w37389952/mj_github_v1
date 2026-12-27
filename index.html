@@ -2901,9 +2901,11 @@ async function loadMapPlaces(files) {
 
 /* 모든 탭에서 브랜드 체인점을 뺀다(2026-12-14 사용자 요청: "탐앤탐스, 텐퍼센트, 공차 등등",
    "지도탭뿐 아니라 모든 공용으로"). 밤 수집(collect.py DEFAULT_EXCLUDE)도 같은 이름을 빼지만,
-   그 전에 모인 자료와 지도·블로그·인스타 자료를 위해 화면에서도 거른다. 두 가지로 가린다.
+   그 전에 모인 자료와 지도·블로그·인스타 자료를 위해 화면에서도 거른다. 세 가지로 가린다.
    1) 잘 알려진 프랜차이즈 이름으로 시작하는 곳.
-   2) 지도 자료 안에서 'OO 강남점'처럼 같은 첫 낱말로 지점이 세 곳 넘게 잡힌 곳(우지커피·바나프레소 등).
+   2) data/chains.json에 든 브랜드의 지점. 밤마다 scripts/chains.py가 신규 오픈·간판 교체·지도 자료를 합쳐
+      지점이 세 곳 이상인 이름을 모은다. 탭마다 따로 세면 지도에서 빠진 시먼당이 신규 오픈에는 남았다(2026-12-27).
+   3) 같은 탭 안에서 'OO 강남점'처럼 같은 첫 낱말로 지점이 세 곳 넘게 잡힌 곳(그날 막 들어와 2)에 아직 없는 이름).
       지점이 둘뿐인 곳(위클리베이글 망원·역촌)은 작은 가게의 2호점일 때가 많아 남긴다. */
 const CHAIN_BRANDS = [
   "스타벅스", "투썸플레이스", "이디야", "메가MGC", "메가커피", "컴포즈커피", "빽다방", "더벤티", "커피빈",
@@ -2919,12 +2921,33 @@ const CHAIN_BRANDS = [
   "동대문엽기떡볶이", "엽기떡볶이", "신전떡볶이", "국대떡볶이", "청년다방", "두끼떡볶이", "홍콩반점",
   "역전할머니맥주", "투다리", "원할머니", "땅스부대찌개", "박가부대", "일품양평해장국", "신의주찹쌀순대",
   "탕화쿵푸", "라화쿵부", "명랑핫도그", "앤티앤스",
-  "테라로사", "비에이치씨", "비비큐", "팀홀튼", "백미당", "두찜", "등촌샤브칼국수", "육회바른연어", "빨라쪼",
+  "테라로사", "비에이치씨", "비비큐", "팀홀튼", "백미당", "두찜", "등촌샤브칼국수", "육회바른연어", "빨라쪼", "카공족",
 ];
 // 첫 낱말이 이런 말이면 브랜드가 아니다('혼술바 모호 홍대점', '이자카야 고코 선릉점').
 const CHAIN_NOT_BRAND = new Set(["혼술바", "이자카야", "카페", "커피", "서울", "더", "the", "The",
                                   "주식회사", "유한회사", "농업회사법인", "사단법인", "재단법인"]);
 const CHAIN_MIN_BRANCHES = 3;
+
+let CHAINS = new Set(), CHAIN_NAMES = [], CHAIN_POST = null;
+const chainsReady = fetch("data/chains.json").then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => {
+  const brands = (d && d.brands) || {};
+  CHAINS = new Set(Object.keys(brands));
+  CHAIN_NAMES = Object.values(brands).map(b => b.name);
+});
+const flatName = s => (s || "").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
+
+/** 알려진 브랜드의 지점인가('시먼당 강남역점', 붙여 쓴 '파이널나인창동점'). chains.py의 is_chain과 같은 셈이다. */
+function isChainBranch(name) {
+  const words = (name || "").replace(/\s*[(（\[].*?[)）\]]/g, " ").trim().split(/\s+/);
+  const whole = flatName(words.join(""));
+  if (!whole.endsWith("점")) return false;
+  let head = "";
+  for (const w of words.slice(0, -1)) {
+    head += flatName(w);
+    if (CHAINS.has(head)) return true;
+  }
+  return [...CHAINS].some(b => b.length >= 4 && whole.startsWith(b) && whole.length > b.length + 1);
+}
 
 function chainHead(name) {
   return (name || "").trim().split(/\s+/)[0].replace(/[(（].*$/, "");
@@ -2942,8 +2965,11 @@ function withoutChains(key, list) {
    글 속에서 '스타벅스보다 낫다'처럼 견주는 말은 건드리지 않는다. */
 function isChainPost(post) {
   const title = (post.title || "").replace(/^[\s\[\(【#]+/, "");
-  return CHAIN_BRANDS.some(b => title.startsWith(b)
-    || new RegExp(`(^|[\\s\\[(#])${b}\\s?[가-힣A-Za-z0-9]*점(\\s|$|[^가-힣])`).test(title));
+  if (!CHAIN_POST) {
+    const names = [...CHAIN_BRANDS, ...CHAIN_NAMES].map(b => b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    CHAIN_POST = new RegExp(`(^|[\\s\\[(#])(${names})\\s?(?!\\S*(전문|음식|백화)점)[가-힣A-Za-z0-9]*점(\\s|$|[^가-힣])`);
+  }
+  return CHAIN_BRANDS.some(b => title.startsWith(b)) || CHAIN_POST.test(title);
 }
 
 function dropChainStores(places) {
@@ -2958,7 +2984,7 @@ function dropChainStores(places) {
   const auto = new Set(Object.keys(branches).filter(h => branches[h].size >= CHAIN_MIN_BRANCHES));
   return places.filter(p => {
     const name = (p.name || "").trim();
-    if (CHAIN_BRANDS.some(b => name.startsWith(b))) return false;
+    if (CHAIN_BRANDS.some(b => name.startsWith(b)) || isChainBranch(name)) return false;
     if (/\s/.test(name) && auto.has(chainHead(name))) return false;
     return true;
   });
@@ -3003,6 +3029,7 @@ function loadPlaces(key) {
   const t = TABS[key];
   if (t.places) return Promise.resolve(t.places);
   return loading[key] = loading[key] || (async () => {
+    await chainsReady;
     if (t.kind === "map") return (t.places = await loadMapPlaces(t.files));
     try {
       const res = await fetch(t.file);
@@ -3616,7 +3643,7 @@ syncStart()
   .then(n => { NOTICE = n; return fetch("data/health.json").then(r => (r.ok ? r.json() : null)).catch(() => null); })
   .then(h => { HEALTH = h; return fetch("data/latest.json"); })
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(init)
+  .then(data => chainsReady.then(() => init(data)))
   .catch(() => {
     setHint("데이터를 불러오지 못했어요. (data/latest.json 확인 필요)");
   });

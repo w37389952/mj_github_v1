@@ -7,9 +7,11 @@ MJ: "***santo처럼 앞에 어떤 글자가 올지 예상하지 못하는 저런
 네이버에 아직 등록하지 않은 가게는 이 방법으로 못 찾는다. 그런 곳은 인스타 탭의 검색(soft open 등)이 맡는다.
 
   1. 지도 신상(네이버): 가게 번호를 알아서 바로 연다. 막히면 2번처럼 찾는다.
-  2. 인허가·간판 교체: '동네 + 이름'으로 검색해, 도로명 주소가 같을 때만 믿는다.
+  2. 카카오맵·인허가·간판 교체: '동네 + 이름'으로 검색해, 도로명 주소가 같을 때만 믿는다.
+     (지도 신상 앞쪽 카드는 열에 여덟이 카카오맵에서만 온 곳이다. 2026-12-27에 더했다.)
 
 새것부터 차례로 열고, 계정이 없던 곳은 열흘 뒤에 다시 본다(문 열고 나서 계정을 적는 곳이 있다).
+목록에 든 지 45일이 넘은 곳은 한 달에 한 번만 본다. 같은 가게가 여러 탭에 있으면 한 번만 찾아 같이 쓴다.
 결과: data/insta-accounts.json {"found": {가게 id: 아이디}, "none": {가게 id: 본 날}}
 """
 
@@ -18,18 +20,21 @@ import os
 import re
 import sys
 import time
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chains  # noqa: E402
+import collect  # noqa: E402
 import placeinfo  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "insta-accounts.json"
-MAX = int((os.environ.get("INSTA_MAX") or "").strip() or 160)
+MAX = int((os.environ.get("INSTA_MAX") or "").strip() or 240)
 MINUTES = float((os.environ.get("INSTA_MINUTES") or "").strip() or 6)
-AGAIN = 10                               # 못 찾은 곳을 다시 볼 때까지(일)
+AGAIN, LATER = 10, 30                    # 못 찾은 곳을 다시 볼 때까지(일). 오래된 곳은 LATER
 KST = timezone(timedelta(hours=9))
 DONG = re.compile(r"\(([가-힣]+[0-9]*[동가로])\b")
 
@@ -45,21 +50,41 @@ def flat(s):
     return re.sub(r"[^0-9a-z가-힣]", "", str(s or "").lower())
 
 
+def spot(name, address):
+    """같은 가게인지 가리는 열쇠(이름, 도로 이름, 번호). 도로명 주소가 없으면 None."""
+    road = placeinfo.ROAD.search(address or "")
+    return (flat(re.sub(r"[(（].*", "", name or "")), *road.groups()) if road else None
+
+
+LINKED = {}                                  # 네이버 소개 링크로 이미 계정을 아는 곳
+
+
 def shops():
     """[(날짜, id, 이름, 주소, 네이버 번호)] 새것부터. 이미 계정을 아는 곳은 뺀다."""
-    out = []
+    out, both = [], defaultdict(list)
+    plain = lambda s: re.sub(r"\s+", "", s or "").lower()
     for p in load(ROOT / "data" / "naver-new.json", {}).get("places") or []:
         out.append((p.get("firstSeen") or "", f'n{p["id"]}', p["name"], p.get("area") or "", str(p["id"])))
+        both[plain(p["name"])].append((p["lat"], p["lng"]))
+    for p in load(ROOT / "data" / "kakao-new.json", {}).get("places") or []:
+        y, x = float(p["y"]), float(p["x"])
+        if any(abs(y - a) < .0018 and abs(x - b) < .0023 for a, b in both[plain(p["name"])]):
+            continue                         # 네이버에도 있으면 화면이 한 장으로 합친다(index.html mergeMapPlaces)
+        dong = re.search(r"([가-힣]+[0-9]*[동가로])\s+\d", p.get("address") or "")
+        out.append((p.get("firstSeen") or "", f'k{p["id"]}', p["name"],
+                    (p.get("road") or p.get("address") or "") + (f" ({dong.group(1)})" if dong else ""), ""))
     for f in ("latest", "changed"):
         for p in load(ROOT / "data" / f"{f}.json", {}).get("places") or []:
             info = p.get("naver") or {}
             if placeinfo.account(info.get("link")):
+                LINKED[spot(p["name"], p.get("address"))] = placeinfo.account(info["link"])
                 continue
             # 네이버에서 이름이 확인된 곳을 먼저 본다. 아직 지도에 없는 곳은 열어 봐도 거의 안 나온다.
             seen = (p.get("firstSeen") or p.get("licenseDate") or "")[:10]
             out.append((seen if info.get("naverName") else "", str(p["id"]), info.get("naverName") or p["name"], p.get("address") or "", ""))
     out.sort(key=lambda r: r[0], reverse=True)
-    return out
+    known = chains.brands()                  # 체인점은 화면에 안 나오니 찾지 않는다
+    return [r for r in out if not chains.is_chain(r[2], known) and not collect.is_excluded(r[2])]
 
 
 def main():
@@ -70,8 +95,14 @@ def main():
     alive = {r[1] for r in rows}
     found = {k: v for k, v in found.items() if k in alive}
     none = {k: v for k, v in none.items() if k in alive}
-    wait = (today - timedelta(days=AGAIN)).isoformat()
-    todo = [r for r in rows if r[1] not in found and none.get(r[1], "") < wait and r[0]][:MAX]
+    known = {**LINKED, **{spot(r[2], r[3]): found[r[1]] for r in rows if r[1] in found}}
+    known.pop(None, None)
+    same = {r[1]: known[spot(r[2], r[3])] for r in rows if r[1] not in found and spot(r[2], r[3]) in known}
+    found.update(same)                       # 다른 탭에서 이미 찾은 같은 가게
+    none = {k: v for k, v in none.items() if k not in same}
+    day = lambda n: (today - timedelta(days=n)).isoformat()
+    due = lambda r: r[0] and r[1] not in found and none.get(r[1], "") < day(AGAIN if r[0] >= day(45) else LATER)
+    todo = [r for r in rows if due(r)][:MAX]
 
     stop = []
     until = time.time() + MINUTES * 60
@@ -115,10 +146,10 @@ def main():
             if n % 200 == 0:
                 print(f"  {n}곳, 계정 {hit}개", flush=True)
                 save()
-    if n:
+    if n or same:
         save()
-    left = sum(1 for r in rows if r[0] and r[1] not in found and none.get(r[1], "") < wait)
-    print(f"{len(rows)}곳 중 {n}곳을 열어 계정 {hit}개를 찾음 · 모두 {len(found)}개 · 아직 안 본 곳 {left}곳"
+    left = sum(1 for r in rows if due(r))
+    print(f"{len(rows)}곳 중 {n}곳을 열어 계정 {hit}개를 찾음 · 다른 탭에서 옮김 {len(same)}개 · 모두 {len(found)}개 · 아직 안 본 곳 {left}곳"
           + (f" · 네이버가 막아 멈춤({stop[0]})" if stop else ""))
 
 if __name__ == "__main__":
