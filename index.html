@@ -2933,6 +2933,7 @@ const CHAIN_BRANDS = [
   "역전할머니맥주", "투다리", "원할머니", "땅스부대찌개", "박가부대", "일품양평해장국", "신의주찹쌀순대",
   "탕화쿵푸", "라화쿵부", "명랑핫도그", "앤티앤스",
   "테라로사", "비에이치씨", "비비큐", "팀홀튼", "백미당", "두찜", "등촌샤브칼국수", "육회바른연어", "빨라쪼", "카공족", "와플대학", "족발야시장",
+  "파리바게트", "훌랄라", "땅땅치킨", "또래오래", "맥시칸치킨", "맥시칸 치킨", "누구나홀딱반한닭", "신룽푸",
 ];
 // 첫 낱말이 이런 말이면 브랜드가 아니다('혼술바 모호 홍대점', '이자카야 고코 선릉점').
 const CHAIN_NOT_BRAND = new Set(["혼술바", "이자카야", "카페", "커피", "서울", "더", "the", "The",
@@ -2950,7 +2951,7 @@ const flatName = s => (s || "").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
 /** 알려진 브랜드의 지점인가('시먼당 강남역점', 붙여 쓴 '파이널나인창동점'). chains.py의 is_chain과 같은 셈이다.
     '점'으로 안 끝나면('파이널나인 압구정', '아담만두') 브랜드 이름이 네 글자 이상일 때만 믿는다. */
 function isChainBranch(name) {
-  const words = (name || "").replace(/\s*[(（\[].*?[)）\]]/g, " ").trim().split(/\s+/);
+  const words = (name || "").replace(/[(（\[]([^)）\]]*점)\s*[)）\]]/g, " $1 ").replace(/\s*[(（\[].*?[)）\]]/g, " ").trim().split(/\s+/);
   const whole = flatName(words.join("")), branch = whole.endsWith("점");
   let head = "";
   for (const w of branch ? words.slice(0, -1) : words) {

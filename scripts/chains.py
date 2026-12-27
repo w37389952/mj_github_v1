@@ -34,9 +34,15 @@ def flat(s):
     return re.sub(r"[^0-9a-z가-힣]", "", str(s or "").lower())
 
 
+def words_of(name):
+    """괄호 안은 뗀다. 다만 '땅땅치킨(봉천점)'처럼 지점 이름이 들어 있으면 이어 붙인다."""
+    s = re.sub(r"[(（\[]([^)）\]]*점)\s*[)）\]]", r" \1 ", str(name or ""))
+    return re.sub(r"\s*[(（\[].*?[)）\]]", " ", s).split()
+
+
 def split(name):
     """'프레퍼스 다이어트 푸드 문래점(본사)' → (['프레퍼스', '다이어트', '푸드'], '문래점'). 지점 이름이 없으면 None."""
-    words = re.sub(r"\s*[(（\[].*?[)）\]]", " ", str(name or "")).split()
+    words = words_of(name)
     while len(words) > 2 and not re.search("[가-힣]", words[-1]):      # '노모어피자 영등포역점 NO MORE PIZZA'
         words.pop()
     if len(words) < 2 or not re.search(r"[가-힣A-Za-z0-9]점$", words[-1]):
@@ -59,7 +65,7 @@ def brands():
 def is_chain(name, known):
     """known(brands()가 준 이름들)에 든 브랜드의 지점인가. index.html isChainBranch와 같은 셈이다.
     '점'으로 안 끝나면('파이널나인 압구정', '아담만두') 브랜드 이름이 네 글자 이상일 때만 믿는다."""
-    words = re.sub(r"\s*[(（\[].*?[)）\]]", " ", str(name or "")).split()
+    words = words_of(name)
     whole = flat("".join(words))
     branch, head = whole.endswith("점"), ""
     for w in words[:-1] if branch else words:
