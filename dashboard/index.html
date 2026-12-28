@@ -331,9 +331,10 @@ svg text { font-synthesis: none; }
 .goal::after { content: ""; position: absolute; right: -10px; top: -3px; width: 13px; height: 12px; border-radius: 48% 52% 52% 48%; background: var(--text-3); }
 .goal .fl { position: absolute; right: -13px; bottom: -4px; width: 20px; height: 29px; z-index: 1; }
 .bang { position: absolute; top: -11px; right: -9px; z-index: 3; min-width: 27px; height: 27px; padding: 0 5px; border-radius: 14px; background: var(--hot); color: var(--hot-ink); border: 2px solid var(--panel); box-shadow: 0 1px 3px rgba(29, 30, 26, .35); font-family: var(--f-slab); font-size: 13px; line-height: 23px; text-align: center; }
-/* 자동화 방 딱지: 반창고 모양 스티커. 종이 색이라 밝은·어두운 화면에서 같은 색을 쓴다 */
-.bandaid { position: absolute; left: -10px; top: -11px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 94px; height: 25px; border-radius: 13px; transform: rotate(-9deg); background: radial-gradient(circle, var(--ink) .8px, transparent 1.2px) 0 0 / 7px 7px, var(--mus); border: 1px solid var(--ink); box-shadow: 0 1px 3px rgba(29, 30, 26, .22); }
-.bandaid i { align-self: stretch; display: grid; place-items: center; padding: 0 8px; background: var(--cream); border-inline: 1px solid var(--ink); color: var(--ink); font-style: normal; font-family: var(--f-body); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+/* 자동화 방 딱지: 오피스 인쇄물처럼 먹선에 겨자색이 살짝 어긋난 반창고. 종이 색이라 밝은·어두운 화면에서 같은 색을 쓴다 */
+.bandaid { position: absolute; left: -12px; top: -15px; z-index: 2; width: 104px; height: 34px; transform: rotate(-7deg); filter: drop-shadow(0 1px 1px rgba(29, 30, 26, .3)); }
+.bandaid svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bandaid text { font-family: var(--f-sign); font-size: 15px; fill: var(--ink); text-anchor: middle; }
 .room.stopped { opacity: .6; filter: grayscale(.85); }
 .room.stopped:hover { opacity: .9; }
 /* 비상: 성냥갑에 불이 붙는다 */
@@ -997,7 +998,9 @@ svg text { font-synthesis: none; }
   const onFloor = (p, f) => p.group === f.g && (!f.f || floorOf(p) === f.f);
   const floorName = p => { const f = FLOORS.find(x => onFloor(p, x)); return f ? f.label : p.group; };
   const roomTier = p => isStopped(p) ? 4 : p.last ? 3 : p.auto ? 0 : p.status === "기획" ? 2 : 1;
-  const bandHtml = p => p.auto ? `<span class="bandaid" title="정해진 시간에 알아서 돌아가는 방"><i>자동화</i></span>` : "";
+  const BAND_DOTS = [12, 18, 24, 80, 86, 92].map((x, i) => [i % 3 === 1 ? [17] : [12.5, 21.5]].flat().map(y => `<circle cx="${x}" cy="${y}" r="1.5"/>`).join("")).join("");
+  const BAND = `<svg viewBox="0 0 104 34" aria-hidden="true"><rect x="2" y="4" width="100" height="26" rx="12" fill="var(--cream)"/><rect x="4.5" y="6" width="98" height="25" rx="11.5" fill="var(--mus)"/><rect x="2" y="4" width="100" height="26" rx="12" fill="none" stroke="var(--ink)" stroke-width="2"/><g fill="var(--ink)">${BAND_DOTS}</g><rect x="29" y="4" width="46" height="26" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/><path d="M33 8h38M33 26h38" stroke="var(--green)" stroke-width="1.5"/><text x="52" y="22.3">자동화</text></svg>`;
+  const bandHtml = p => p.auto ? `<span class="bandaid" title="정해진 시간에 알아서 돌아가는 방">${BAND}</span>` : "";
   function floorsOf(projects, rankOf) {
     const floors = FLOORS.map(f => ({ ...f, list: projects.filter(p => onFloor(p, f)) }));
     floors.push({ g: "", label: "기타", sign: "기타", list: projects.filter(p => !FLOORS.some(f => onFloor(p, f))) });
@@ -1040,7 +1043,7 @@ svg text { font-synthesis: none; }
   // 참고자료(data.json의 refs)는 칸을 따로 만들지 않고 그 층 아래에 작은 링크로만 둔다(MJ 요청). floor가 없으면 영상 층.
   function refChips(f) {
     const list = (data.refs || []).filter(r => okRef(r) && (r.floor || "영상") === (f.f || f.g));
-    return list.length ? `<div class="floor-refs">${list.map(r => `<a class="refchip" href="${esc(r.url)}" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">${esc(r.emoji || "📚")} ${esc(r.title || "참고자료")}</a>`).join("")}</div>` : "";
+    return list.length ? `<div class="floor-refs">${list.map(r => `<a class="refchip" href="${esc(r.url)}" target="_blank" rel="noopener" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">${esc(r.emoji || "📚")} ${esc(r.title || "참고자료")}</a>`).join("")}</div>` : "";
   }
 
   // links에 sns·id가 있으면 운영 계정이다. 방 카드에 아이디를 적는다. 아이디가 같은 계정은 한 줄로 묶는다.
@@ -1333,7 +1336,7 @@ svg text { font-synthesis: none; }
 
   const RECENT_DAYS = 3;
   const foldHtml = (label, inner) => `<details class="panel fold"><summary>${label}</summary>${inner}</details>`;
-  const refBtns = (list, primary) => refLinks(list).map((r, i) => `<a class="go${primary && i === 0 ? " primary" : ""}" href="${esc(r.url)}"${/^https/.test(r.url) ? ` target="_blank" rel="noopener"` : ""}>${esc(r.label || "자료")}</a>`).join("");
+  const refBtns = (list, primary) => refLinks(list).map((r, i) => `<a class="go${primary && i === 0 ? " primary" : ""}" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label || "자료")}</a>`).join("");
   // photo: true인 미션은 카드에서 바로 사진을 고른다. 고른 사진은 아래 요청 칸에 담기고, 보내면 비공개 저장소로 간다.
   function missionHtml(t) {
     const on = isDone(t), k = esc(taskKey(t));
@@ -1370,7 +1373,7 @@ svg text { font-synthesis: none; }
       ${rest.length ? foldHtml(`지난 기록 ${rest.length}건 보기`, `<div class="log">${logDays(rest)}</div>`) : ""}
 
       ${refs.length ? `<div class="section-title"><h2>자료</h2><span class="hint">이 방에서 만든 문서와 분석${refs.some(isPrivateRef) ? " · 🔒는 대표님만 열려요" : ""}</span></div>
-      <div class="panel mats">${refs.map(r => `<a class="mat" href="${esc(r.url)}"${/^https/.test(r.url) ? ` target="_blank" rel="noopener"` : ""}><span class="k">${esc(r.kind || "문서")}</span><span class="b"><b>${esc(r.title || "자료")}${isPrivateRef(r) ? ` <i title="대표님 계정으로 로그인해야 열려요">🔒</i>` : ""}</b>${r.note ? `<small>${esc(r.note)}</small>` : ""}</span></a>`).join("")}</div>` : ""}
+      <div class="panel mats">${refs.map(r => `<a class="mat" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="k">${esc(r.kind || "문서")}</span><span class="b"><b>${esc(r.title || "자료")}${isPrivateRef(r) ? ` <i title="대표님 계정으로 로그인해야 열려요">🔒</i>` : ""}</b>${r.note ? `<small>${esc(r.note)}</small>` : ""}</span></a>`).join("")}</div>` : ""}
 
       ${claude.length ? foldHtml(`🤖 Claude가 맡은 일 ${claude.length}건 보기`, ul(claude)) : ""}
       ${later.length ? foldHtml(`🗓️ 나중에 할 일 ${later.length}건 보기`, ul(later)) : ""}
