@@ -276,6 +276,24 @@
             "time": "07:30",
             "posted": true,
             "url": "https://yuyongtip.tistory.com/90"
+          },
+          {
+            "title": "온열의자·한파쉼터",
+            "date": "2026-12-30",
+            "time": "07:30",
+            "reserved": true
+          },
+          {
+            "title": "떡국 떡 보관",
+            "date": "2027-01-01",
+            "time": "07:30",
+            "reserved": true
+          },
+          {
+            "title": "연차 수당",
+            "date": "2027-01-03",
+            "time": "07:30",
+            "reserved": true
           }
         ]
       },
@@ -1888,6 +1906,12 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-28",
+      "project": "tistory",
+      "short": "이번 주 글 3편 예약",
+      "text": "12/30 온열의자·한파쉼터, 1/1 떡국 떡 보관, 1/3 연차 수당 글을 07:30으로 예약했다. 12/31 목요일은 이슈 글 칸."
+    },
     {
       "date": "2026-12-28",
       "project": "shorts",
