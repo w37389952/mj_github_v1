@@ -376,13 +376,6 @@ svg text { font-synthesis: none; }
 .counts { display: flex; gap: 8px; flex-wrap: wrap; }
 .counts span { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 3px; background: var(--muted-soft); color: var(--text-2); }
 .counts span.hot { background: var(--hot); color: var(--hot-ink); }
-.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
-.learn a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 11px 16px 11px 11px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); color: var(--text); box-shadow: var(--shadow); text-decoration: none; }
-.learn a:hover { border-color: var(--key); background: var(--accent-soft); }
-.learn .mk { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 4px; background: var(--key); color: var(--key-ink); font-family: var(--f-sign); font-size: 29px; line-height: 1; }
-.learn .nm { font-family: var(--f-sign); font-size: 22px; line-height: 1.15; }
-.learn small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--text-2); }
-.learn .ar { font-weight: 700; font-size: 15px; }
 
 /* 미션 카드와 접는 칸 */
 .mission-tip { margin: 0 0 10px; color: var(--on-bg-2); font-size: 13px; }
@@ -903,15 +896,6 @@ svg text { font-synthesis: none; }
   }
   const linkOf = it => { const u = safeUrl(it.url); return u ? `href="${esc(u)}" target="_blank" rel="noopener"` : ""; };
 
-  // ── 배우는 계정 (projects[].learn) ── MJ가 스킬이나 정보를 얻는 남의 계정. 그 방 페이지에만 두고 첫 화면에는 두지 않는다(MJ 요청).
-  // 우리가 운영하는 계정(links의 sns·id)과 섞지 않는다.
-  function learnHtml(p) {
-    const list = (Array.isArray(p.learn) ? p.learn : []).filter(x => x && x.name && safeUrl(x.url));
-    return list.length ? `<div class="section-title"><h2>배우는 계정</h2><span class="hint">스킬과 정보를 얻는 인스타 · 누르면 바로 열려요</span></div>
-      <div class="learn">${list.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">
-          <span class="mk">${esc([...x.name][0])}</span><span><span class="nm">${esc(x.name)}</span><small>${esc(x.id || "")}</small><small>${esc([x.note, x.got].filter(Boolean).join(" · "))}</small></span><span class="ar">↗</span></a>`).join("")}</div>` : "";
-  }
-
   function sideHtml() {
     const s = subs || {}, tools = (data.homeLinks || []).filter(l => safeUrl(l.url));
     const box = (title, inner) => inner ? `<section class="panel box"><h2>${title}</h2>${inner}</section>` : "";
@@ -1055,8 +1039,8 @@ svg text { font-synthesis: none; }
 
   // 참고자료(data.json의 refs)는 칸을 따로 만들지 않고 그 층 아래에 작은 링크로만 둔다(MJ 요청). floor가 없으면 영상 층.
   function refChips(f) {
-    const list = (data.refs || []).filter(r => okRef(r) && (r.floor || "영상") === f.f);
-    return list.length ? `<div class="floor-refs">${list.map(r => `<a class="refchip" href="${esc(r.url)}" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">📚 ${esc(r.title || "참고자료")}</a>`).join("")}</div>` : "";
+    const list = (data.refs || []).filter(r => okRef(r) && (r.floor || "영상") === (f.f || f.g));
+    return list.length ? `<div class="floor-refs">${list.map(r => `<a class="refchip" href="${esc(r.url)}" title="${esc([r.tag, r.note].filter(Boolean).join(" · "))}">${esc(r.emoji || "📚")} ${esc(r.title || "참고자료")}</a>`).join("")}</div>` : "";
   }
 
   // links에 sns·id가 있으면 운영 계정이다. 방 카드에 아이디를 적는다. 아이디가 같은 계정은 한 줄로 묶는다.
@@ -1438,8 +1422,6 @@ svg text { font-synthesis: none; }
           ${links.length ? `<div class="links">${links.map((l, i) => `<a class="go${i === 0 ? " primary" : ""}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || "열기")} ↗</a>`).join("")}</div>` : ""}
         </div>
       </div>
-
-      ${learnHtml(p)}
 
       ${scheduleHtml(p)}
 

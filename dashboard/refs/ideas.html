@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>아이디어 뱅크</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="office.css">
+<style>
+.t { display: block; font-family: var(--f-sign); font-size: 19px; line-height: 1.25; margin-bottom: 3px; }
+.w-t { width: 25%; } .links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.check { margin-top: 5px; }
+@media (max-width: 720px) {
+  table, tbody, tr, td { display: block; } thead { display: none; }
+  tr + tr { border-top: 2px solid var(--edge); } tr { padding: 10px 0; }
+  td, .w-t { width: auto; } td { border: 0; padding: 5px 14px; } .links { flex-flow: row wrap; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 오피스로</a>
+  <header class="mast"><div class="en">IDEA BANK</div><h1>아이디어 뱅크</h1><p>모아 둔 영상 아이디어와 프롬프트. 원본과 자료를 한 줄에서 바로 열어요</p></header>
+  <div class="btns"><a class="go" href="accounts.html">배우는 계정</a><a class="go" href="higgsfield-prompts.html">영상 프롬프트 규칙</a></div>
+  <section>
+    <table>
+      <thead><tr><th class="w-t">아이디어</th><th>설명</th><th>바로가기</th><th>해 봤나</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4">불러오는 중</td></tr></tbody>
+    </table>
+  </section>
+</div>
+<script>
+// 내용은 ../ideas.json의 ideas에 있다. 새로 담은 것이 위로 온다.
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const go = (url, label, main) => /^https:\/\//.test(url || "") ? `<a class="go${main ? " primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>` : "";
+const md = d => (d || "").slice(5).split("-").map(Number).join("/");
+const cls = { "안 해 봄": "todo", "해 보는 중": "mid", "해 봄": "on" };
+fetch("../ideas.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+  const list = [...(d.ideas || [])].sort((a, b) => (b.added || "").localeCompare(a.added || ""));
+  document.getElementById("rows").innerHTML = list.map(i => `<tr>
+    <td class="w-t"><span class="t">${esc(i.title)}</span><span class="dim">${esc([i.kind, i.from, i.added && md(i.added) + " 담음"].filter(Boolean).join(" · "))}</span></td>
+    <td>${esc(i.desc)}${i.check ? `<div class="check"><span class="pill todo">내용 확인 전</span></div>` : ""}</td>
+    <td><div class="links">${go(i.video, "원본 영상")}${go(i.doc, "프롬프트 노션", true)}</div></td>
+    <td><span class="pill ${cls[i.status] || "todo"}">${esc(i.status || "안 해 봄")}</span></td></tr>`).join("") || `<tr><td colspan="4">아직 담은 아이디어가 없어요</td></tr>`;
+}).catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="4">목록을 불러오지 못했어요. 새로고침해 주세요</td></tr>`; });
+</script>
+</body>
+</html>

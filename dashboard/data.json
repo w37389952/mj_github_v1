@@ -7,6 +7,20 @@
       "note": "공모전 상위 3편 방식 · 프롬프트 틀 · 룩 문장",
       "url": "refs/higgsfield-prompts.html",
       "floor": "영상"
+    },
+    {
+      "title": "아이디어 뱅크",
+      "emoji": "💡",
+      "note": "모아 둔 영상 아이디어 · 원본 영상과 프롬프트 바로가기",
+      "url": "refs/ideas.html",
+      "floor": "영상"
+    },
+    {
+      "title": "배우는 계정",
+      "emoji": "👀",
+      "note": "스킬과 정보를 얻는 인스타",
+      "url": "refs/accounts.html",
+      "floor": "코드"
     }
   ],
   "homeLinks": [
@@ -625,22 +639,6 @@
       "status": "운영 중",
       "summary": "영상·소리·웹 작업에 쓰는 무료 Claude 도구 모음.",
       "progress": 100,
-      "learn": [
-        {
-          "name": "미오루프",
-          "id": "@mioloop.official",
-          "url": "https://www.instagram.com/mioloop.official/",
-          "note": "AI 자동화 · 꿀팁",
-          "got": "영상 분석 도구 5개를 여기서 받음 (예전 이름 클로드 집사)"
-        },
-        {
-          "name": "안하루",
-          "id": "@ai_anharu",
-          "url": "https://www.instagram.com/ai_anharu/",
-          "note": "AI 영상 · 바이브코딩",
-          "got": "스킬 TOP 5를 여기서 받음"
-        }
-      ],
       "refs": [
         {
           "kind": "가이드",

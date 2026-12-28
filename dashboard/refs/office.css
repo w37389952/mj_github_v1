@@ -1,0 +1,53 @@
+/* 오피스 자료 페이지(refs/) 공통 모양. 색과 글꼴은 오피스(index.html)와 같은 다섯 색만 쓴다(README '색 규칙').
+   주홍은 '대표님이 지금 볼 것' 전용이라 여기서는 쓰지 않는다. */
+@font-face { font-family: "MJ Sign"; src: url("../fonts/do-hyeon-ko.woff2") format("woff2"); font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: "MJ Sign"; src: url("../fonts/do-hyeon-latin.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "MJ Slab"; src: url("../fonts/alfa-slab-one-latin.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF; }
+:root {
+  --f-body: "IBM Plex Sans KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --f-sign: "MJ Sign", var(--f-body); --f-slab: "MJ Slab", "MJ Sign", serif;
+  --ink: #1d1e1a; --cream: #ece1c8; --green: #1f5c4d; --mus: #e2ac4c;
+  --bg: var(--cream); --panel: #fbf6ea; --panel-2: #f5eedd; --edge: #a39c8a; --line: #d8cfba;
+  --text: var(--ink); --text-2: #4b4a42; --text-3: #656257; --accent: var(--green); --hover: var(--cream);
+  --grain: url("../grain.webp");
+  --shadow: 0 1px 1px rgba(29, 30, 26, .12), 0 3px 9px rgba(29, 30, 26, .08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--ink); --panel: #292a25; --panel-2: #33342e; --edge: #66645a; --line: #45453d;
+    --text: var(--cream); --text-2: #cdc4ae; --text-3: #a8a190; --accent: var(--mus); --hover: #3a3b34; --grain: none;
+    --shadow: 0 1px 1px rgba(0, 0, 0, .4), 0 4px 12px rgba(0, 0, 0, .25);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg) var(--grain) 0 0 / 240px; color: var(--text); font: 14.5px/1.6 var(--f-body); word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px 20px 64px; }
+.back { display: inline-block; margin-bottom: 12px; font-weight: 700; font-size: 13.5px; color: var(--text); text-decoration: none; }
+h1, h2, h3 { font-family: var(--f-sign); font-weight: 400; font-synthesis: none; line-height: 1.25; }
+h2 { font-size: 23px; margin: 0 0 12px; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.dim { color: var(--text-3); font-size: 13px; }
+/* 머리: 오피스 간판과 같은 초록 판에 겨자 테 */
+.mast { padding: 22px 26px 20px; text-align: center; color: var(--cream); background: var(--green) url("../grain.webp") 0 0 / 240px; border-radius: 8px; box-shadow: inset 0 0 0 5px var(--green), inset 0 0 0 6px var(--mus), var(--shadow); }
+.mast .en { font-family: var(--f-slab); font-size: 15px; letter-spacing: .08em; line-height: 1.2; color: var(--mus); }
+.mast .en::before, .mast .en::after { content: "✦"; margin: 0 9px; font-size: 11px; vertical-align: 2px; }
+.mast h1 { margin: 4px 0 2px; font-size: clamp(28px, 5vw, 38px); line-height: 1.15; }
+.mast p { margin: 0; font-size: 13.5px; }
+.btns { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 0; }
+.go { display: inline-flex; align-items: center; gap: 4px; padding: 5px 12px; border-radius: 4px; border: 1px solid var(--edge); background: var(--panel); color: var(--text); font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.go:hover { background: var(--hover); }
+.go.primary { background: var(--green); border-color: var(--green); color: var(--cream); }
+.go.primary:hover { filter: brightness(1.12); }
+section { margin-top: 32px; scroll-margin-top: 12px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); }
+th, td { text-align: left; padding: 10px 14px; vertical-align: top; }
+td { border-top: 1px solid var(--line); }
+th { background: var(--green); color: var(--cream); font-family: var(--f-sign); font-weight: 400; font-synthesis: none; font-size: 16px; line-height: 1.2; white-space: nowrap; }
+tbody tr:first-child td { border-top: 0; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 3px; border: 1px solid var(--edge); font-size: 11.5px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.pill.on { background: var(--green); border-color: var(--green); color: var(--cream); }
+.pill.mid { background: var(--mus); border-color: var(--mus); color: var(--ink); }
+.pill.todo { border-style: dashed; }
