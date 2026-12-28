@@ -3,19 +3,19 @@
    index.html이 쓰는 것: MJ_LABELS.label(방, 이모지) 라벨, .face(방) 직원 얼굴, .flame 불꽃, .defs 무늬.
    새 방을 만들면 그림이 없어도 이모지 성냥 라벨과 기본 얼굴이 나온다. 그림을 그려 주려면 ART·ROOM·LOOK에 더한다. */
 (() => {
-  // ── 잉크 ── 채도를 낮춘 한국 전통색 여섯 갈래(먹·소색·벽돌·황토·청자·쪽빛)로만 그린다. 여기 없는 색은 쓰지 않는다.
-  // 눈에 띄어야 하는 것은 미션·상태·비상이라서, 그림은 일부러 그보다 약하게 둔다(MJ 요청).
-  // 바탕색은 층마다 한 갈래로 모은다: SNS = 황토·벽돌, 영상 = 쪽빛·먹, 코드 = 청자.
+  // ── 잉크 ── 쪽빛 한 색을 짙고 옅게만 나눠 쓴다. 한 가지 잉크로 찍은 판화처럼 보이게 한다. 다른 색은 넣지 않는다(MJ 요청).
+  // 이름(red, mus …)은 예전에 쓰던 색 이름이다. 지금은 그 자리의 짙기를 뜻한다.
+  // 눈에 띄어야 하는 것은 미션·마감·비상이라서, 그림은 일부러 그보다 채도를 낮게 둔다.
   const C = {
-    ink: "#2b2926", night: "#27324a",
-    cream: "#f3ecdd", white: "#faf6ec", sand: "#e2d5b6", skin: "#f0dfc9",
-    red: "#a4604c", redD: "#85493a", org: "#c08d6d", clay: "#cfa385", clayL: "#dcbda3", pink: "#dfc3b4", brn: "#7d5e4b", brnL: "#96745c",
-    mus: "#c8aa70", yel: "#dfcc9f",
-    grn: "#3b5750", leaf: "#75907d", teal: "#557878", sage: "#b3bfae", lime: "#c5ccab", aqua: "#a9bfbf",
-    cob: "#455f7e", navy: "#2f3c4f", mist: "#93a7b8"
+    ink: "#1c2738", night: "#22395f",
+    cream: "#f1f5fb", white: "#fbfcfe", sand: "#dbe4ef", skin: "#eaf0f8",
+    red: "#4a6fa8", redD: "#34558a", org: "#8fa6c8", clay: "#b3c4db", clayL: "#c8d5e6", pink: "#cedaea", brn: "#4a5f82", brnL: "#6b81a5",
+    mus: "#a6bad6", yel: "#ccd9ea",
+    grn: "#33496e", leaf: "#7c93b6", teal: "#5b769e", sage: "#b9c8dd", lime: "#d2dded", aqua: "#bdcce1",
+    cob: "#48689a", navy: "#263c62", mist: "#98acca"
   };
-  // 불꽃만 센 색을 쓴다: 비상, 곧 결제
-  const FIRE = { out: "#cb3f21", mid: "#eeb04a", in: "#fbeecb" };
+  // 불꽃만 쨍한 쪽빛이다: 비상, 곧 결제
+  const FIRE = { out: "#1560e6", mid: "#84b0f7", in: "#eef4fe" };
   const n1 = v => Math.round(v * 10) / 10;
 
   // ── 그리기 도구 ──
