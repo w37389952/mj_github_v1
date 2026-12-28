@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>배우는 계정</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="office.css">
+<style>
+.learn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.learn a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 11px 16px 11px 11px; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel); color: var(--text); box-shadow: var(--shadow); text-decoration: none; }
+.learn a:hover { background: var(--hover); }
+.mk { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 4px; background: var(--green); color: var(--cream); font-family: var(--f-sign); font-size: 29px; line-height: 1; }
+.nm { font-family: var(--f-sign); font-size: 22px; line-height: 1.15; }
+.learn small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 오피스로</a>
+  <header class="mast"><div class="en">LEARN FROM</div><h1>배우는 계정</h1><p>스킬과 정보를 얻는 인스타. 누르면 바로 열려요</p></header>
+  <div class="btns"><a class="go" href="ideas.html">아이디어 뱅크</a></div>
+  <section class="learn" id="list"></section>
+</div>
+<script>
+// 내용은 ../ideas.json의 accounts에 있다. 우리가 운영하는 계정은 넣지 않는다.
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+fetch("../ideas.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+  document.getElementById("list").innerHTML = (d.accounts || []).filter(x => x.name && /^https:\/\//.test(x.url || "")).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">
+    <span class="mk">${esc([...x.name][0])}</span><span><span class="nm">${esc(x.name)}</span><small>${esc(x.id)}</small><small>${esc(x.note)}</small>${x.got ? `<small>받은 것: ${esc(x.got)}</small>` : ""}</span><b>↗</b></a>`).join("");
+}).catch(() => { document.getElementById("list").textContent = "목록을 불러오지 못했어요. 새로고침해 주세요"; });
+</script>
+</body>
+</html>

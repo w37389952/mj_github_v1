@@ -1,0 +1,31 @@
+{
+  "ideas": [
+    {
+      "title": "2000s 감성 영상 편집",
+      "desc": "제목만 보고 적음: 2000년대 느낌으로 영상을 편집하는 방법 모음. 자세한 내용은 확인하고 채울 것",
+      "check": true,
+      "kind": "편집",
+      "from": "",
+      "video": "https://www.instagram.com/p/DgxAsyhGNAb/",
+      "doc": "https://app.notion.com/p/2000s-431ba3e2a44e81ae8d53c708b6bad0d2",
+      "added": "2026-12-28",
+      "status": "안 해 봄"
+    }
+  ],
+  "accounts": [
+    {
+      "name": "미오루프",
+      "id": "@mioloop.official",
+      "url": "https://www.instagram.com/mioloop.official/",
+      "note": "AI 자동화 · 꿀팁",
+      "got": "영상 분석 도구 5개 (예전 이름 클로드 집사)"
+    },
+    {
+      "name": "안하루",
+      "id": "@ai_anharu",
+      "url": "https://www.instagram.com/ai_anharu/",
+      "note": "AI 영상 · 바이브코딩",
+      "got": "스킬 TOP 5"
+    }
+  ]
+}
