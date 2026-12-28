@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#e2dbca" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191d23" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ece1c8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1e1a" media="(prefers-color-scheme: dark)">
 <title>MJ 오피스</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232f3f55'/%3E%3Crect x='14' y='13' width='4' height='17' fill='%23f4e9d2'/%3E%3Cpath d='M16 2c3 4 7 6 6 11-1 4-3 5-6 5s-5-1-6-5c-.4-3 2-4 2.6-7 1 1 1.400 2 1.600 3C15 6.500 15.500 4.500 16 2z' fill='%23f0c95c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231f5c4d'/%3E%3Crect x='14' y='13' width='4' height='17' fill='%23ece1c8'/%3E%3Cpath d='M16 2c3 4 7 6 6 11-1 4-3 5-6 5s-5-1-6-5c-.4-3 2-4 2.6-7 1 1 1.400 2 1.600 3C15 6.500 15.500 4.500 16 2z' fill='%23c9431f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -24,57 +24,57 @@
   --f-body: "IBM Plex Sans KR", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   --f-sign: "MJ Sign", var(--f-body);
   --f-slab: "MJ Slab", "MJ Sign", serif;
-  /* 색은 맡은 일이 정해져 있다(README '색 규칙'). 센 색은 아래 세 묶음뿐이고, 나머지는 소색과 먹색이다.
-     key  쪽빛: 큰 묶음(머리, 칸 제목, 층 간판)
-     hot  주홍: 대표님이 지금 볼 것(비상, 미션, 마감, 곧 결제). 꾸밈에는 쓰지 않는다
-     상태 run 돌아감 · doing 만드는 중 · wait 기다림 · plan 기획(빈칸) */
-  --key: #2f3f55; --key-ink: #f3ecdd;
-  --hot: #cb3f21; --hot-ink: #fff5e8; --hot-soft: #f7e2d6;
-  --run: #2f7458; --run-ink: #fbfaf2;
-  --doing: #e3aa42; --doing-ink: #2c2107;
-  --wait: #9db8d2; --wait-ink: #17293c;
-  --ink: #2b2926; --cream: #f3ecdd;
-  --bg: #e2dbca;
-  --panel: #faf6ec;
-  --panel-2: #f1eadb;
-  --edge: #a99c82;
-  --line: #dacfb8;
-  --text: #2b2926;
-  --text-2: #595243;
-  --text-3: #6f6653;
-  --on-bg: #2b2926;
-  --on-bg-2: #5d5545;
-  --accent: #35506f;
-  --accent-soft: #e6e3d8;
-  --good: #24614a;   --good-soft: #dbe7db;
-  --warn: #7a5410;   --warn-soft: #f6e6c2;
-  --bad: #b5341a;    --bad-soft: #f7e2d6;
-  --muted-soft: #ebe3d1;
+  /* 색은 다섯 가지뿐이다: 먹, 크림, 초록, 주홍, 겨자. MJ가 준 빈티지 성냥갑 그림에서 골랐다(README '색 규칙').
+     새 색을 넣지 않는다. 카드 바탕은 크림을, 작은 글씨와 줄은 먹을 옅게 한 것이다. */
+  --ink: #1d1e1a; --cream: #ece1c8; --green: #1f5c4d; --red: #c9431f; --mus: #e2ac4c;
+  /* 쓰는 곳
+     key 초록: 대항목(머리, 칸 제목, 층 간판)
+     hot 주홍: 대표님이 지금 볼 것(비상, 미션, 마감, 곧 결제). 꾸밈에는 쓰지 않는다
+     상태 run 초록 = 돌아감, doing 겨자 = 만드는 중, wait 크림 = 기다림, plan 점선 빈칸 = 기획 */
+  --key: var(--green); --key-ink: var(--cream);
+  --hot: var(--red); --hot-ink: #fdf9ee; --hot-soft: var(--panel);
+  --run: var(--green); --run-ink: var(--cream);
+  --doing: var(--mus); --doing-ink: var(--ink);
+  --wait: var(--cream); --wait-ink: var(--ink);
+  --bg: var(--cream);
+  --panel: #fbf6ea;
+  --panel-2: #f5eedd;
+  --edge: #a39c8a;
+  --line: #d8cfba;
+  --text: var(--ink);
+  --text-2: #4b4a42;
+  --text-3: #656257;
+  --on-bg: var(--ink);
+  --on-bg-2: #4b4a42;
+  --accent: var(--green);
+  --accent-soft: var(--cream);
+  --good: var(--green);  --good-soft: var(--cream);
+  --warn: var(--ink);    --warn-soft: var(--mus);
+  --bad: var(--red);
+  --muted-soft: var(--cream);
   --grain: url("grain.webp");
   --radius: 6px;
-  --shadow: 0 1px 1px rgba(43, 41, 38, .12), 0 3px 9px rgba(43, 41, 38, .08);
+  --shadow: 0 1px 1px rgba(29, 30, 26, .12), 0 3px 9px rgba(29, 30, 26, .08);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --key: #3b506d; --key-ink: #f3ecdd;
-    --hot: #cf4526; --hot-ink: #ffffff; --hot-soft: #47291f;
-    --run: #2f7d5f; --doing: #d9a23e; --wait: #8fabc6;
-    --bg: #191d23;
-    --panel: #232931;
-    --panel-2: #2b323c;
-    --edge: #465061;
-    --line: #3a4350;
-    --text: #efe8d9;
-    --text-2: #c8c0af;
-    --text-3: #a19a8b;
-    --on-bg: #efe8d9;
-    --on-bg-2: #b1ab9e;
-    --accent: #a9c0dc;
-    --accent-soft: #323b47;
-    --good: #93cdb0;   --good-soft: #21392f;
-    --warn: #ecc873;   --warn-soft: #40351d;
-    --bad: #ff9f86;    --bad-soft: #47291f;
-    --muted-soft: #343c47;
+    --bg: var(--ink);
+    --panel: #292a25;
+    --panel-2: #33342e;
+    --edge: #66645a;
+    --line: #45453d;
+    --hot-soft: var(--panel);
+    --text: var(--cream);
+    --text-2: #cdc4ae;
+    --text-3: #a8a190;
+    --on-bg: var(--cream);
+    --on-bg-2: #b9b19d;
+    --accent: var(--mus);
+    --accent-soft: #3a3b34;
+    --good: var(--cream);  --good-soft: var(--green);
+    --warn: var(--ink);    --warn-soft: var(--mus);
+    --bad: #f08a63;
+    --muted-soft: #3a3b34;
     --grain: none;
     --shadow: 0 1px 1px rgba(0, 0, 0, .4), 0 4px 12px rgba(0, 0, 0, .25);
   }
@@ -88,6 +88,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
 svg text { font-synthesis: none; }
+/* 이모지도 다섯 색 안의 색으로 눌러 둔다(labels.js의 lb-emo). monoEmoji()가 글 속 이모지를 .emo로 감싼다 */
+.emo { display: inline-block; filter: url(#lb-emo); }
 .wrap { max-width: 1400px; margin: 0 auto; padding: 12px 20px 60px; }
 .sign { font-family: var(--f-sign); font-weight: 400; font-synthesis: none; letter-spacing: 0; }
 
@@ -109,7 +111,7 @@ svg text { font-synthesis: none; }
 .need { --sb: var(--hot); --sc: var(--hot-ink); } .stat.need i { background: currentColor; border-radius: 2px; }
 .badge.good { background: var(--good-soft); color: var(--good); }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
-.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.bad { background: var(--hot); color: var(--hot-ink); }
 .badge.muted { background: var(--muted-soft); color: var(--text-2); }
 .due { font-variant-numeric: tabular-nums; }
 .due.soon, .due.late { color: var(--bad); font-weight: 700; }
@@ -123,7 +125,7 @@ svg text { font-synthesis: none; }
 .util { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 9px; font-size: 12.5px; color: var(--on-bg-2); }
 .sync { border: 1px solid var(--edge); background: var(--panel); border-radius: 4px; padding: 3px 10px; font-size: 12px; font-weight: 700; color: var(--text-2); }
 .sync.on { color: var(--good); }
-.mast { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px 26px; padding: 17px 28px 15px; color: var(--key-ink); background: var(--key) url("grain.webp") 0 0 / 240px; border-radius: 8px; box-shadow: inset 0 0 0 5px var(--key), inset 0 0 0 6px rgba(243, 236, 221, .5), var(--shadow); }
+.mast { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px 26px; padding: 17px 28px 15px; color: var(--key-ink); background: var(--key) url("grain.webp") 0 0 / 240px; border-radius: 8px; box-shadow: inset 0 0 0 5px var(--key), inset 0 0 0 6px var(--mus), var(--shadow); }
 .mast-c { text-align: center; }
 .mast-day { font-family: var(--f-sign); font-size: 15px; line-height: 1.2; }
 .mast-day::before, .mast-day::after { content: "✦"; margin: 0 9px; font-size: 11px; vertical-align: 1px; }
@@ -132,19 +134,19 @@ svg text { font-synthesis: none; }
 .mast h1 { margin: 2px 0 0; font-family: var(--f-sign); font-weight: 400; font-synthesis: none; font-size: 18px; line-height: 1.25; }
 /* 미션 하나 = 성냥 한 개비. 머리는 모두 주홍 */
 .mbox { width: 100%; max-width: 270px; }
-.mbox .tray { display: flex; align-items: flex-end; justify-content: space-evenly; gap: 4px; height: 48px; margin: 0 9px; padding: 0 8px; background: #1f2937; border-radius: 5px 5px 0 0; }
-.mbox .m { position: relative; flex: 0 1 9px; min-width: 5px; height: 36px; background: linear-gradient(90deg, #ecdfc3 55%, #cfbd98); border-radius: 1px 1px 0 0; }
-.mbox .m::before { content: ""; position: absolute; left: 50%; top: -6px; width: 13px; height: 17px; margin-left: -6.5px; border-radius: 50% 50% 46% 46%; background: var(--hot); box-shadow: inset 2px 2px 0 rgba(255, 255, 255, .22); }
+.mbox .tray { display: flex; align-items: flex-end; justify-content: space-evenly; gap: 4px; height: 48px; margin: 0 9px; padding: 0 8px; background: var(--ink); border-radius: 5px 5px 0 0; }
+.mbox .m { position: relative; flex: 0 1 9px; min-width: 5px; height: 36px; background: var(--cream); border-radius: 1px 1px 0 0; }
+.mbox .m::before { content: ""; position: absolute; left: 50%; top: -6px; width: 13px; height: 17px; margin-left: -6.5px; border-radius: 50% 50% 46% 46%; background: var(--hot); }
 .mbox .m:nth-child(3n) { height: 31px; } .mbox .m:nth-child(4n + 1) { height: 40px; }
-.mbox .m.out { background: linear-gradient(#2b2622, #6d5a41 70%); height: 26px; } .mbox .m.out::before { background: #4b443d; width: 9px; height: 11px; margin-left: -4.5px; top: -3px; }
+.mbox .m.out { background: #656257; height: 26px; } .mbox .m.out::before { background: #656257; width: 9px; height: 11px; margin-left: -4.5px; top: -3px; }
 .mbox .m:hover { transform: translateY(-5px); }
 .mbox .front { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px; background: var(--cream) url("grain.webp") 0 0 / 240px; color: var(--ink); border-radius: 3px; font-family: var(--f-sign); font-size: 18px; line-height: 1.1; }
-.mbox .front b { font-family: var(--f-slab); font-weight: 400; font-size: 27px; line-height: 1; color: #cb3f21; }
+.mbox .front b { font-family: var(--f-slab); font-weight: 400; font-size: 27px; line-height: 1; color: var(--red); }
 /* 방 상태 표: 카드 상태 띠의 색 풀이도 된다 */
 .tick { justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0; }
-.tick div { display: flex; flex-direction: column; min-width: 78px; background: var(--cream); color: var(--ink); border-radius: 4px; overflow: hidden; text-align: center; }
+.tick div { display: flex; flex-direction: column; min-width: 78px; background: var(--cream); color: var(--ink); border: 1px solid var(--cream); border-radius: 4px; overflow: hidden; text-align: center; }
 .tick .stat { justify-content: center; gap: 6px; padding: 5px 9px 4px; font-size: 15px; } .tick .stat i { width: 9px; height: 9px; }
-.tick .stat.plan { color: #595243; background: #e4dac4; }
+.tick .stat.plan { color: var(--ink); background: #fbf6ea; }
 .tick dd { margin: 0; padding: 2px 0 3px; font-family: var(--f-slab); font-size: 25px; line-height: 1.15; }
 .mast.mini { grid-template-columns: 1fr auto; padding: 14px 24px 12px; margin-bottom: 16px; }
 .mast.mini .mast-c { display: contents; }
@@ -241,7 +243,7 @@ svg text { font-synthesis: none; }
 .burn { position: relative; display: block; height: 14px; margin: 5px 9px 4px 0; }
 .sub.soon .burn { height: 27px; margin-top: 0; }
 .burn::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; border-bottom: 2px dotted var(--text-3); opacity: .55; }
-.burn i { position: absolute; left: 0; bottom: 2px; width: calc(var(--p) * 1%); height: 7px; border: 1px solid var(--edge); border-radius: 1px; background: linear-gradient(90deg, #e9dcc0 0 calc(100% - 12px), #8d7a5f); }
+.burn i { position: absolute; left: 0; bottom: 2px; width: calc(var(--p) * 1%); height: 7px; border: 1px solid var(--edge); border-radius: 1px; background: linear-gradient(90deg, var(--cream) 0 calc(100% - 12px), var(--red) 0); }
 .burn .fl { position: absolute; left: calc(var(--p) * 1%); bottom: 1px; width: 17px; height: 25px; margin-left: -7px; transform-origin: 50% 90%; animation: flick 1.6s ease-in-out infinite; }
 @keyframes flick { 30% { transform: scale(1, 1.07) rotate(-2deg); } 60% { transform: scale(.96, .96) rotate(2.5deg); } }
 .subs-off { margin: 7px 2px 0; font-size: 12px; color: var(--text-3); }
@@ -251,7 +253,7 @@ svg text { font-synthesis: none; }
 .box { padding: 10px 11px 11px; min-width: 0; }
 .ico { width: 20px; height: 20px; border-radius: 4px; flex: none; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 11px; font-weight: 800; overflow: hidden; }
 .ico img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
-.box .ico, .sub:not(.soon) .ico { filter: saturate(.5); transition: filter .15s; } .box a:hover .ico, .box a:focus-visible .ico, .sub:hover .ico { filter: none; }
+.box .ico, .sub:not(.soon) .ico { filter: url(#lb-mono); transition: filter .15s; } .box a:hover .ico, .box a:focus-visible .ico, .sub:hover .ico { filter: none; }
 .tools { display: grid; gap: 1px; }
 .tools a, .mini-list a { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; color: var(--text); font-size: 13px; text-decoration: none; }
 .tools a { font-weight: 700; }
@@ -270,7 +272,7 @@ svg text { font-synthesis: none; }
 .on-touch { display: none; }
 @media (hover: none) { .on-hover { display: none; } .on-touch { display: inline; } }
 .hovertip { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; max-width: 270px; padding: 8px 11px; border-radius: 4px; background: var(--ink); color: var(--cream); box-shadow: 0 0 0 1.5px var(--cream), var(--shadow); font-size: 12px; line-height: 1.5; }
-.hovertip b { display: block; margin-bottom: 2px; color: #ecd9a8; }
+.hovertip b { display: block; margin-bottom: 2px; color: var(--mus); }
 .hovertip small { opacity: .75; }
 
 /* ── 방: 층마다 성냥갑이 줄지어 선다 ── */
@@ -283,10 +285,10 @@ svg text { font-synthesis: none; }
 .filters button.on { background: var(--key); color: var(--key-ink); }
 .floor { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; margin-top: 14px; }
 .floor + .floor { margin-top: 26px; }
-.floor-sign { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px 0 12px; background: var(--c, var(--key)) url("grain.webp") 0 0 / 240px; color: var(--key-ink); border-radius: 5px; box-shadow: inset 0 0 0 3px var(--c, var(--key)), inset 0 0 0 4px rgba(243, 236, 221, .45), var(--shadow); }
+.floor-sign { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 14px 0 12px; background: var(--key) url("grain.webp") 0 0 / 240px; color: var(--key-ink); border-radius: 5px; box-shadow: inset 0 0 0 3px var(--key), inset 0 0 0 4px var(--mus), var(--shadow); }
 .floor-sign::before, .floor-sign::after { content: "✦"; font-size: 13px; line-height: 1; }
 .floor-sign h3 { margin: 0; font-family: var(--f-sign); font-weight: 400; font-synthesis: none; font-size: 24px; line-height: 1; writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .16em; margin-bottom: -.16em; }
-.floor-sign .cnt { min-width: 24px; padding: 4px 0 3px; border-radius: 3px; background: var(--cream); color: var(--c, #2f3f55); font-family: var(--f-slab); font-size: 14px; line-height: 1; text-align: center; }
+.floor-sign .cnt { min-width: 24px; padding: 4px 0 3px; border-radius: 3px; background: var(--cream); color: var(--green); font-family: var(--f-slab); font-size: 14px; line-height: 1; text-align: center; }
 .floor-refs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .refchip { padding: 3px 10px; border-radius: 3px; background: var(--panel); border: 1px solid var(--edge); color: var(--text); font-size: 12px; font-weight: 700; text-decoration: none; }
 .refchip:hover { background: var(--accent-soft); text-decoration: none; }
@@ -295,7 +297,7 @@ svg text { font-synthesis: none; }
 .room { position: relative; display: block; min-width: 0; container-type: inline-size; color: var(--text); background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; box-shadow: var(--shadow); text-decoration: none; transition: transform .14s; }
 .room:hover { transform: translateY(-4px) rotate(-.4deg); text-decoration: none; z-index: 1; }
 .rin { display: flex; flex-direction: column; height: 100%; }
-.lb { position: relative; flex: none; aspect-ratio: 4 / 5; background: #efe7d6; border-radius: 5px 5px 0 0; }
+.lb { position: relative; flex: none; aspect-ratio: 4 / 5; background: var(--cream); border-radius: 5px 5px 0 0; }
 .lb-art { display: block; width: 100%; height: 100%; }
 .lb::after { content: ""; position: absolute; inset: 0; background: url("grain.webp") 0 0 / 200px; pointer-events: none; }
 .lb-none { display: grid; place-items: center; align-content: center; gap: 8px; height: 100%; padding: 12px; color: var(--ink); font-family: var(--f-sign); font-size: 20px; text-align: center; }
@@ -316,7 +318,7 @@ svg text { font-synthesis: none; }
 .who { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .who .face { width: 42px; height: 42px; }
 .who .nm { min-width: 0; line-height: 1.25; }
-.who b { display: block; font-family: var(--f-sign); font-weight: 400; font-size: 16px; }
+.who b { display: block; font-family: var(--f-sign); font-weight: 400; font-size: 16px; word-break: keep-all; }
 .who small { display: block; font-size: 11px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rm { list-style: none; margin: 0; padding: 0; font-size: 12px; line-height: 1.42; color: var(--text-2); }
 .rm li { padding: 3px 0; border-top: 1px dashed var(--line); overflow-wrap: anywhere; }
@@ -328,14 +330,14 @@ svg text { font-synthesis: none; }
 .goal i { display: block; width: calc(var(--p) * 1%); height: 100%; border-radius: 1px; background: var(--text-3); }
 .goal::after { content: ""; position: absolute; right: -10px; top: -3px; width: 13px; height: 12px; border-radius: 48% 52% 52% 48%; background: var(--text-3); }
 .goal .fl { position: absolute; right: -13px; bottom: -4px; width: 20px; height: 29px; z-index: 1; }
-.bang { position: absolute; top: -11px; right: -9px; z-index: 3; min-width: 27px; height: 27px; padding: 0 5px; border-radius: 14px; background: var(--hot); color: var(--hot-ink); border: 2px solid var(--panel); box-shadow: 0 1px 3px rgba(43, 41, 38, .35); font-family: var(--f-slab); font-size: 13px; line-height: 23px; text-align: center; }
+.bang { position: absolute; top: -11px; right: -9px; z-index: 3; min-width: 27px; height: 27px; padding: 0 5px; border-radius: 14px; background: var(--hot); color: var(--hot-ink); border: 2px solid var(--panel); box-shadow: 0 1px 3px rgba(29, 30, 26, .35); font-family: var(--f-slab); font-size: 13px; line-height: 23px; text-align: center; }
 /* 자동화 방 딱지: 반창고 모양 스티커. 종이 색이라 밝은·어두운 화면에서 같은 색을 쓴다 */
-.bandaid { position: absolute; left: -10px; top: -11px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 94px; height: 25px; border-radius: 13px; transform: rotate(-9deg); background: radial-gradient(circle, #bf9a7c 1.1px, transparent 1.5px) 0 0 / 7px 7px, #e8ccb1; border: 1px solid #94755b; box-shadow: 0 1px 3px rgba(70, 45, 20, .25); }
-.bandaid i { align-self: stretch; display: grid; place-items: center; padding: 0 8px; background: #faf3e6; border-inline: 1px solid #b59a80; color: #6a5038; font-style: normal; font-family: var(--f-body); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
+.bandaid { position: absolute; left: -10px; top: -11px; z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 94px; height: 25px; border-radius: 13px; transform: rotate(-9deg); background: radial-gradient(circle, var(--ink) .8px, transparent 1.2px) 0 0 / 7px 7px, var(--mus); border: 1px solid var(--ink); box-shadow: 0 1px 3px rgba(29, 30, 26, .22); }
+.bandaid i { align-self: stretch; display: grid; place-items: center; padding: 0 8px; background: var(--cream); border-inline: 1px solid var(--ink); color: var(--ink); font-style: normal; font-family: var(--f-body); font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; }
 .room.stopped { opacity: .6; filter: grayscale(.85); }
 .room.stopped:hover { opacity: .9; }
 /* 비상: 성냥갑에 불이 붙는다 */
-.room.urgent { border-color: var(--hot); box-shadow: 0 0 0 2px var(--hot), 0 0 18px 2px rgba(203, 63, 33, .4); }
+.room.urgent { border-color: var(--hot); box-shadow: 0 0 0 2px var(--hot), 0 0 18px 2px rgba(201, 67, 31, .35); }
 .fire { position: absolute; left: 4px; right: 4px; bottom: calc(100% - 9px); display: flex; align-items: flex-end; justify-content: space-around; height: 40px; pointer-events: none; z-index: 1; }
 .fire .fl { width: 22px; height: 32px; transform-origin: 50% 90%; animation: flick .9s ease-in-out infinite; }
 .fire .fl:nth-child(2n) { width: 28px; height: 41px; animation-delay: -.35s; } .fire .fl:nth-child(3n) { width: 17px; height: 25px; animation-delay: -.6s; }
@@ -446,7 +448,7 @@ svg text { font-synthesis: none; }
 .sc-list .g { color: var(--text-3); font-size: 12px; white-space: nowrap; }
 .sc-list .s { text-align: center; font-size: 11.5px; font-weight: 700; padding: 2px 4px; border-radius: 3px; background: var(--muted-soft); color: var(--text-2); }
 .sc-list .s.on { background: var(--good-soft); color: var(--good); }
-.sc-list .s.late { background: var(--bad-soft); color: var(--bad); }
+.sc-list .s.late { background: var(--hot); color: var(--hot-ink); }
 .sc-more > summary { cursor: pointer; padding: 8px 2px; font-size: 12.5px; color: var(--text-2); font-weight: 700; }
 
 /* 요청 칸 · 작업물 */
@@ -530,13 +532,14 @@ svg text { font-synthesis: none; }
   .rooms-head { margin-top: 8px; }
   .quick { display: flex; margin: 14px -12px 0; padding: 4px 10px 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   .quick::-webkit-scrollbar { display: none; }
-  .quick a { position: relative; flex: 1 0 60px; color: var(--on-bg); font-size: 11px; font-weight: 700; line-height: 1.3; text-align: center; white-space: nowrap; text-decoration: none; }
+  .quick a { position: relative; flex: 1 0 68px; color: var(--on-bg); font-size: 11px; font-weight: 700; line-height: 1.3; text-align: center; word-break: keep-all; text-decoration: none; }
   .quick .face { width: 50px; height: 50px; margin: 0 auto 3px; border: 3px solid var(--sb, var(--edge)); } .quick .plan .face { border: 2px dashed var(--edge); }
   .quick em { position: absolute; left: calc(50% + 10px); top: -4px; min-width: 20px; padding: 2px 5px 1px; border: 1.5px solid var(--bg); border-radius: 11px; background: var(--hot); color: var(--hot-ink); font-family: var(--f-slab); font-style: normal; font-weight: 400; line-height: 1.35; }
   .quick i { position: absolute; left: calc(50% - 26px); top: -4px; line-height: 0; } .quick .fl { width: 17px; height: 25px; }
 }
 @media (min-width: 1080.1px) { .side-a, .side-b { display: grid; gap: 12px; } }
-@media (min-width: 641px) and (max-width: 1080px) { .quick a { flex-basis: 54px; min-width: 0; } }
+@media (min-width: 641px) and (max-width: 1080px) { .quick { flex-wrap: wrap; justify-content: center; row-gap: 10px; } .quick a { flex: 0 0 84px; } }
+.quick span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 @media (max-width: 860px) {
   .desk { grid-template-columns: minmax(0, 1fr); }
   .mast { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 20px 22px 18px; }
@@ -609,7 +612,7 @@ svg text { font-synthesis: none; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="labels.js?v=1225b"></script>
+<script src="labels.js?v=1228"></script>
 <script>
 (() => {
   // 방 상태와 할 일 상태의 색. 방 상태(stat)는 칠한 정도로 단계를 보인다: 채움 = 돌아감·만드는 중·기다림, 점선 빈칸 = 기획.
@@ -690,22 +693,27 @@ svg text { font-synthesis: none; }
   const isMission = t => isMine(t) && !isDone(t) && !isStale(t);
   const emojiOf = p => p.emoji || EMOJI[p.id] || (p.group === "수익화" ? "💰" : "🛠️");
 
-  // ── 직원 ── 방마다 한 명. data.json의 staff { name, role }로 이름을 바꿀 수 있다. 얼굴은 labels.js.
-  const STAFF = {
-    tistory: { name: "팁이", role: "블로그 담당" },
-    enter: { name: "스타", role: "엔터 담당" },
-    influencer: { name: "라멜", role: "인플루언서 담당" },
-    shorts: { name: "오싹", role: "공포 쇼츠 담당" },
-    suno: { name: "노을", role: "음악 담당" },
-    radar: { name: "레이", role: "맛집 레이더 담당" },
-    iljin: { name: "달이", role: "일진일기 담당" },
-    talk: { name: "톡이", role: "단톡 정리 담당" },
-    video: { name: "필름", role: "영상 담당" },
-    band: { name: "리듬", role: "애니 밴드 담당" },
-    romance: { name: "단비", role: "로맨스 담당" },
-    contest: { name: "상이", role: "공모전 담당" }
-  };
-  const staffOf = p => ({ name: String(p.name || p.id).slice(0, 2), role: "담당", ...(STAFF[p.id] || {}), ...(p.staff || {}) });
+  // ── 직원 ── 방마다 한 명. 이름은 방 이름을 그대로 쓴다. MJ가 직접 정해 준 이름만 data.json의 staff { name, role }에 적는다. 얼굴은 labels.js.
+  const staffOf = p => p.staff && p.staff.name ? { name: p.staff.name, role: p.staff.role || "" } : { name: p.name || p.id, role: "" };
+  // 글 속 이모지를 .emo로 감싸서 화면에 다섯 색만 보이게 한다. 데이터의 글은 그대로 둔다.
+  const EMO = /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)(?:\u200D(?:\p{Emoji_Presentation}|\p{Extended_Pictographic})\uFE0F?|\p{Emoji_Modifier})*/gu;
+  function monoEmoji(root) {
+    if (root.nodeType === 3) root = root.parentNode;
+    if (!root || root.nodeType !== 1) return;
+    const skip = "textarea, option, script, style, svg, .emo", found = [];
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) { const t = walk.currentNode; if (t.data.search(EMO) >= 0 && !t.parentNode.closest(skip)) found.push(t); }
+    found.forEach(t => {
+      const box = document.createDocumentFragment(); let at = 0;
+      for (const m of t.data.matchAll(EMO)) {
+        const e = document.createElement("span"); e.className = "emo"; e.textContent = m[0];
+        box.append(t.data.slice(at, m.index), e); at = m.index + m[0].length;
+      }
+      box.append(t.data.slice(at)); t.replaceWith(box);
+    });
+  }
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(monoEmoji))).observe(document.body, { childList: true, subtree: true });
+  monoEmoji(document.body);
   // 그림은 labels.js에서 온다. 그 파일을 못 읽으면 이모지로 대신해서 화면은 그대로 쓸 수 있다.
   const ART = window.MJ_LABELS || null;
   const FLAME = ART ? ART.flame : `<span class="fl">🔥</span>`;
@@ -996,11 +1004,10 @@ svg text { font-synthesis: none; }
   // 오피스는 층으로 나눈다: SNS 키우기 → 수익화(영상) → 코드.
   // 수익화 프로젝트는 data.json의 "floor"로 층을 고른다("영상"). 없으면 SNS 키우기 층.
   // 층 안 순서: 비상 → 자동화("auto": true, data.json에 적힌 순서) → 돌아가는 방 → 기획 → 뒤로 미룬 방("last": true) → 중단. 같은 칸끼리는 최근 작업 순.
-  // c는 간판 색. 방 그림의 바탕색 갈래(labels.js)와 짝을 맞춘 짙은 색이다: SNS 황토·벽돌, 영상 쪽빛, 코드 청자.
   const FLOORS = [
-    { g: "수익화", f: "SNS", label: "SNS 키우기", sign: "SNS", c: "#70463a" },
-    { g: "수익화", f: "영상", label: "수익화 · 영상", sign: "영상", c: "#2f3f55" },
-    { g: "코드", label: "코드 층", sign: "코드", c: "#3a564d" }
+    { g: "수익화", f: "SNS", label: "SNS 키우기", sign: "SNS" },
+    { g: "수익화", f: "영상", label: "수익화 · 영상", sign: "영상" },
+    { g: "코드", label: "코드 층", sign: "코드" }
   ];
   const floorOf = p => p.group === "수익화" ? (p.floor || "SNS") : "";
   const onFloor = (p, f) => p.group === f.g && (!f.f || floorOf(p) === f.f);
@@ -1009,22 +1016,21 @@ svg text { font-synthesis: none; }
   const bandHtml = p => p.auto ? `<span class="bandaid" title="정해진 시간에 알아서 돌아가는 방"><i>자동화</i></span>` : "";
   function floorsOf(projects, rankOf) {
     const floors = FLOORS.map(f => ({ ...f, list: projects.filter(p => onFloor(p, f)) }));
-    floors.push({ g: "", label: "기타", sign: "기타", c: "#4c4a45", list: projects.filter(p => !FLOORS.some(f => onFloor(p, f))) });
+    floors.push({ g: "", label: "기타", sign: "기타", list: projects.filter(p => !FLOORS.some(f => onFloor(p, f))) });
     floors.forEach(f => f.list.sort((a, b) => (!urgentOf(a) - !urgentOf(b)) || (roomTier(a) - roomTier(b)) || (a.auto && b.auto ? projects.indexOf(a) - projects.indexOf(b) : 0) || rankOf(a.id) - rankOf(b.id)));
     return floors.filter(f => f.list.length);
   }
   // 폰·태블릿에서는 방 목록이 한참 아래라서, 맨 위에 얼굴 줄을 둔다. 누르면 바로 그 방이다. PC에서는 숨긴다.
   function quickHtml(projects, rankOf) {
-    const short = p => staffOf(p).role.replace(/\s*담당$/, "") || staffOf(p).name;
     return `<nav class="quick" aria-label="방 바로 가기">${floorsOf(projects, rankOf).flatMap(f => f.list).map(p => {
       const n = missionsOf(p.id).length;
-      return `<a class="${statOf(p.status)}" href="?room=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)} 방 열기 (${esc(p.status)})">${faceHtml(p)}${urgentOf(p) ? `<i>${FLAME}</i>` : ""}${n ? `<em>${n}</em>` : ""}<span>${esc(short(p))}</span></a>`;
+      return `<a class="${statOf(p.status)}" href="?room=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)} 방 열기 (${esc(p.status)})">${faceHtml(p)}${urgentOf(p) ? `<i>${FLAME}</i>` : ""}${n ? `<em>${n}</em>` : ""}<span>${esc(staffOf(p).name)}</span></a>`;
     }).join("")}</nav>`;
   }
   function officeHtml(projects, rankOf) {
     if (!projects.length) return `<div class="panel empty">방이 없어요.</div>`;
     return floorsOf(projects, rankOf).map(f => `<div class="floor${f.list.some(urgentOf) ? " burning" : ""}">
-      <div class="floor-sign" style="--c:${f.c}" title="${esc(f.label)}"><h3>${esc(f.sign)}</h3><span class="cnt">${f.list.length}</span></div>
+      <div class="floor-sign" title="${esc(f.label)}"><h3>${esc(f.sign)}</h3><span class="cnt">${f.list.length}</span></div>
       <div class="floor-in"><div class="rooms">${f.list.map(room).join("")}</div>${refChips(f)}</div>
     </div>`).join("");
   }
@@ -1098,7 +1104,7 @@ svg text { font-synthesis: none; }
         <div class="rb">
           ${statHtml(p.status)}
           ${sayHtml(rs)}
-          <div class="who">${faceHtml(p)}<span class="nm"><b>${esc(st.name)}</b><small>${esc(st.role)}</small></span></div>
+          <div class="who">${faceHtml(p)}<span class="nm"><b>${esc(st.name)}</b>${st.role ? `<small>${esc(st.role)}</small>` : ""}</span></div>
           <ul class="rm">${rows.join("")}${works.map(l => `<li>${isNew(l) ? `<i class="newtag">NEW</i>` : ""}✓ ${esc(shortOf(l))} <small>${agoText(l.date)}</small></li>`).join("")}</ul>
           ${pr.pct > 0 && pr.pct < 100 ? `<div class="prog" title="${esc(pr.title)}">${goalHtml(pr.pct)}<span>${esc(pr.label)}</span></div>` : ""}
         </div>
@@ -1424,7 +1430,7 @@ svg text { font-synthesis: none; }
         <div class="hero-body">
           <div class="rhead">${esc(floorName(p))}${statHtml(p.status, "span")}</div>
           <h2>${esc(p.name)}</h2>
-          <div class="hero-staff">${faceHtml(p)}<div><div class="who-line"><b>${esc(st.name)}</b> ${esc(st.role)}</div>${sayHtml(rs)}</div></div>
+          <div class="hero-staff">${faceHtml(p)}<div>${st.name !== p.name ? `<div class="who-line"><b>${esc(st.name)}</b> ${esc(st.role)}</div>` : ""}${sayHtml(rs)}</div></div>
           <p class="ssum">${esc(p.summary)}</p>
           <div class="prog" title="${esc(pr.title)}">${goalHtml(pr.pct)}<span>${esc(pr.label)}</span></div>
           ${p.goal ? `<div class="hint-line">${esc(p.goal.label)}</div>` : ""}
