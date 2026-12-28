@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>공포 쇼츠 만드는 도구</title>
+<style>
+:root {
+  --bg: #f3f1f9; --panel: #fff; --panel-2: #f6f4fb; --line: #e2dfee; --line-soft: #ebe9f2;
+  --text: #25222f; --text-2: #5f5a73; --text-3: #8b879c;
+  --accent: #5b4fc4; --accent-soft: #ebe8fa;
+  --mustard: #f1c24b; --mustard-ink: #3a2c05; --mustard-soft: #fdf3d6;
+  --good: #0f7b5f; --good-soft: #e6f5ef; --bad: #b3261e; --bad-soft: #fbe4ea;
+  --code-bg: #1c1a24; --code-text: #ece9f5; --code-dim: #8e89a3; --code-key: #f1c24b;
+  --shadow: 0 1px 2px rgba(40,30,80,.04), 0 6px 18px rgba(40,30,80,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17151f; --panel: #211e2b; --panel-2: #282433; --line: #353044; --line-soft: #2c2838;
+    --text: #ece9f5; --text-2: #b0aac2; --text-3: #847e97;
+    --accent: #a99cf5; --accent-soft: #2d2848;
+    --mustard: #e9bb45; --mustard-ink: #2a2004; --mustard-soft: #3a3018;
+    --good: #5cc9a3; --good-soft: #17302a; --bad: #f08a80; --bad-soft: #3d2229;
+    --code-bg: #0f0e14; --code-text: #ece9f5; --code-dim: #7d778f; --code-key: #e9bb45;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.22);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+a { color: var(--accent); }
+.back { display: inline-flex; gap: 6px; font-size: 13px; font-weight: 700; text-decoration: none; margin-bottom: 14px; }
+h1 { font-size: 26px; letter-spacing: -.03em; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; letter-spacing: -.02em; margin: 0 0 12px; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--mustard-soft); color: var(--mustard-ink); border: 1.5px solid var(--mustard); vertical-align: middle; }
+.dim { color: var(--text-3); font-size: 13px; }
+.lead { color: var(--text-2); margin: 0 0 18px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.card .ic { font-size: 22px; }
+.card b { display: block; margin: 4px 0 2px; }
+.card span { color: var(--text-2); font-size: 13.5px; }
+.src { display: inline-block; padding: 8px 16px; border-radius: 10px; background: var(--mustard); color: var(--mustard-ink); font-weight: 800; font-size: 14px; text-decoration: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.chips a { padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; }
+section { margin-top: 38px; scroll-margin-top: 12px; }
+.step { display: inline-block; padding: 3px 10px; margin-bottom: 8px; border-radius: 8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+body[data-theme] .step { color: #fff; }
+.rank { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.rank .lab { font-size: 12px; font-weight: 800; color: var(--mustard-ink); background: var(--mustard); padding: 2px 10px; border-radius: 999px; }
+.rank h3 { margin: 8px 0 2px; font-size: 18px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+.stat { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 12px; padding: 10px 8px; text-align: center; }
+.stat b { display: block; font-size: 19px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--text-3); }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.steps li { counter-increment: s; display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line-soft); font-size: 14px; }
+ol.steps li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); }
+.key { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--mustard-soft); color: var(--mustard-ink); font-size: 14px; }
+body[data-theme] .key, .key b { color: inherit; }
+.num3 { display: grid; gap: 10px; counter-reset: n; padding: 0; margin: 0; list-style: none; }
+.num3 li { counter-increment: n; display: flex; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.num3 li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.badge { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; margin-right: 8px; vertical-align: middle; }
+.code { position: relative; margin: 10px 0 14px; border-radius: 12px; background: var(--code-bg); color: var(--code-text); overflow: hidden; }
+.code .bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: 12px; color: var(--code-dim); border-bottom: 1px solid rgba(255,255,255,.08); }
+.code button { font: inherit; font-weight: 700; color: var(--mustard-ink); background: var(--mustard); border: 0; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+.code .k { color: var(--code-key); font-weight: 700; }
+.code .g { color: var(--code-dim); }
+.fig { margin: 12px 0; }
+.fig svg { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.fig .cap { font-size: 13px; color: var(--text-3); margin-top: 6px; font-style: italic; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--line-soft); vertical-align: top; }
+th { background: var(--panel-2); font-size: 12.5px; color: var(--text-2); border-top: 0; }
+.note { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.note ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; }
+.warn-box { border-color: var(--mustard); background: var(--mustard-soft); color: var(--mustard-ink); }
+.warn-box ul { color: inherit; }
+@media (max-width: 520px) { h1 { font-size: 22px; } .stat b { font-size: 16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../?room=shorts">← 공포 쇼츠 방으로</a>
+  <h1>공포 쇼츠 만드는 도구</h1>
+  <p class="lead">목소리, 영상, 자막, 효과음을 무엇으로 만드는지 한곳에 모았어요. 지금 쓰는 도구에는 편마다 드는 돈이나 크레딧이 없어요.</p>
+
+  <table>
+    <thead><tr><th>무엇</th><th>도구</th><th>어디서</th></tr></thead>
+    <tbody>
+      <tr><td><b>대본·컷</b></td><td>Claude가 쓰고 MJ가 고침</td><td>프로젝트 대화</td></tr>
+      <tr><td><b>목소리</b></td><td>Qwen3-TTS (무료 음성 AI)</td><td>MJ의 PC</td></tr>
+      <tr><td><b>그림·움직임</b></td><td>Claude가 쓴 코드 (WebGL)</td><td>Claude 작업 공간</td></tr>
+      <tr><td><b>자막</b></td><td>코드로 얹음. 글꼴은 마루 부리 굵게</td><td>Claude 작업 공간</td></tr>
+      <tr><td><b>효과음 글씨</b></td><td>글꼴 없이 획을 코드로 그음</td><td>Claude 작업 공간</td></tr>
+      <tr><td><b>효과음·배경음</b></td><td>녹음 파일 없이 코드로 만든 소리</td><td>Claude 작업 공간</td></tr>
+      <tr><td><b>합치기</b></td><td>ffmpeg (무료 영상 프로그램)</td><td>Claude 작업 공간, PC</td></tr>
+    </tbody>
+  </table>
+
+  <section>
+    <h2>목소리</h2>
+    <div class="cards">
+      <div class="card"><b>1편 · C2</b><span>아주 낮게 속삭이는 목소리</span></div>
+      <div class="card"><b>2편 · N1</b><span>메마르고 담담한 남자. 뒷부분만 약하게 숨차고 다급한 말투</span></div>
+    </div>
+    <div class="note"><ul>
+      <li>글로 설명해서 새로 만든 목소리예요. 실제 사람을 따라 한 것이 아니에요.</li>
+      <li>Qwen3-TTS는 상업적으로 써도 되는 라이선스(Apache 2.0)예요.</li>
+      <li>편마다 이야기에 맞는 목소리를 골라요. 안 쓴 후보는 PC 보관함에 모아 뒀어요.</li>
+      <li>대사는 한 줄씩 뽑아 시간표대로 놓아요. 또렷한 효과음이 나기 전에 말이 끝나게 맞춰요.</li>
+      <li>발음이 이상한 말은 소리 나는 대로 적어 읽혀요. 자막은 맞춤법대로 둬요.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>영상</h2>
+    <div class="note"><ul>
+      <li>AI 그림이나 AI 영상을 뽑지 않고, 배경과 인물과 빛을 전부 코드로 그려요. 힉스필드 크레딧이 들지 않아요.</li>
+      <li>세로 1080×1920, 1초에 24장이에요.</li>
+      <li>그림체 엔진은 1편 것을 이어 쓰고, 배경과 인물은 편마다 새로 만들어요.</li>
+      <li>자막 있는 것과 없는 것(편집용)을 같이 만들어 둬요.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>자막과 효과음</h2>
+    <div class="note"><ul>
+      <li>자막은 말이 나오는 시간에 맞춰요.</li>
+      <li>효과음 글씨는 손톱으로 긁은 듯 마르고 뾰족하게 그어요.</li>
+      <li>발소리, 숨소리, 벨 소리, 낮게 깔리는 소리까지 코드로 만들어서 남의 음원을 쓰지 않아요.</li>
+      <li>말하는 동안에는 배경 소리를 조금 낮춰요.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>한 편을 만드는 순서</h2>
+    <ol class="steps">
+      <li><span>대본과 컷을 짜고 MJ가 확인</span></li>
+      <li><span>배경, 움직임, 소리 순서로 영상 만들기</span></li>
+      <li><span>MJ가 보고 고칠 곳 말하기</span></li>
+      <li><span>목소리 후보를 듣고 고르기</span></li>
+      <li><span>대사를 뽑아 영상에 얹고, 겹치는 소리와 자막 시간 맞추기</span></li>
+      <li><span>MJ가 마지막으로 보고 확정, 업로드</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>아직 정하는 중</h2>
+    <div class="note"><ul>
+      <li>MJ 목소리 녹음은 테스트로 해 보고 쓸지 정해요. 1편과 2편 목소리는 그대로예요.</li>
+      <li>일레븐랩스는 연결만 되어 있고 쇼츠에는 아직 쓰지 않았어요.</li>
+    </ul></div>
+    <p class="dim" style="margin-top:14px">정리: 2026-12-28 · 규칙과 이유는 노션 '공포 쇼츠 지침서'에 있어요.</p>
+  </section>
+</div>
+</body>
+</html>
