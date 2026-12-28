@@ -13973,3 +13973,981 @@
 {"d":"2026-12-27","kw":"휘낭시에 맛집","type":"메뉴","side":"out","rank":5,"key":"okriong/224530166679","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":20}
 {"d":"2026-12-27","kw":"휘낭시에 맛집","type":"메뉴","side":"out","rank":6,"key":"hn____09/224525976243","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":13}
 {"d":"2026-12-27","kw":"휘낭시에 맛집","type":"메뉴","side":"out","rank":7,"key":"01s23/224528385728","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":20}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"in","rank":1,"key":"young_creator/224500379071","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"in","rank":2,"key":"poem_yang/224527519457","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"in","rank":3,"key":"beautifulandnormal/224525690574","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"in","rank":4,"key":"dkel0825/224527911240","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":15}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"in","rank":5,"key":"nuri1982/224530236894","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"in","rank":6,"key":"baiksh73/224528263657","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":1,"key":"dewsilk/224526863289","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":2,"key":"hjun515/224518351865","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":4,"key":"coconutty_space/224526693910","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":15}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":5,"key":"siljidang/224529316286","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":6,"key":"lldlgpflall/224525671630","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":7,"key":"kgr060200/224523762714","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":14}
+{"d":"2026-12-28","kw":"가로수길 디저트","type":"동네 빵·디저트","side":"out","rank":8,"key":"shall_be_loved/224529493233","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"in","rank":1,"key":"bokja2766/224512503854","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"in","rank":2,"key":"hdwinehouse/224512642710","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":7}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"in","rank":3,"key":"blog_supporter/224501500327","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":19}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"in","rank":4,"key":"young9178/224510655282","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":10}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":1,"key":"vovok95/224526093692","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":2,"key":"wnswns610/224528731212","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":3,"key":"gkdbtjs4/224520720143","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":4,"key":"sarangmom11/224525675540","titleKw":true,"titleFront":true,"bodyExact":11,"bodyCore":12}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":5,"key":"gwak20259/224531226274","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":6,"key":"mizuiro_yeon/224519517826","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 맛집","type":"동네 맛집","side":"out","rank":7,"key":"dbsdmsz/224524295355","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":1,"key":"sielle83/224494729210","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":2,"key":"spwls12/224528318844","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":3,"key":"winevling/224513743037","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":4,"key":"sara3297/224514590607","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":5,"key":"qwqw9043/224504046062","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":6,"key":"beautifulandnormal/224525702478","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"in","rank":7,"key":"zzamidiary/224523358389","titleKw":false,"titleFront":true,"bodyExact":2,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":3,"key":"sosuke_ebg/224515353331","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":4,"key":"jaany_/224521873814","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":7,"key":"ohvely1213/224524158132","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":9}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":8,"key":"kktolove/224515481157","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":15}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":9,"key":"interior_eo/224530169825","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":10,"key":"khjung__/224506036596","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"가로수길 술집","type":"동네 술집","side":"out","rank":11,"key":"yummy_sora/224463253367","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":5}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"every_monu/224530368381","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"dodamee_/224530319132","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"in","rank":3,"key":"jennyjelly42/224530230791","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"in","rank":4,"key":"flavorpage/224528689048","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"in","rank":5,"key":"yoonsaem_/224529773241","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"imuz222/224524567899","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":2,"key":"toyeein22/224526007035","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":34}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"sohee_log_/224528512918","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":23}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"o3o_4284/224524717402","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"chaeryn/224528198318","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"youso-5/224526052689","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":35}
+{"d":"2026-12-28","kw":"강남 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"potato_ongsimi/224522220783","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"in","rank":1,"key":"yunt80/224524476154","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":25}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"in","rank":2,"key":"tkdrlf8993/224501320058","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":29}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"in","rank":3,"key":"foiri/224497172675","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":35}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"in","rank":4,"key":"meejolee/224511417077","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"in","rank":5,"key":"nav_sh/224508180345","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":20}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"in","rank":6,"key":"jongchul2180/224504486328","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":1,"key":"daysparkle/224528410947","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":26}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":2,"key":"jyi0105/224528297507","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":3,"key":"jhi8573/224521175988","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":42}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":5,"key":"agape0909/224526575660","titleKw":true,"titleFront":true,"bodyExact":18,"bodyCore":52}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":6,"key":"yiwooju/224526535737","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":21}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":7,"key":"bitpass_gaeul/224528407849","titleKw":true,"titleFront":false,"bodyExact":5,"bodyCore":23}
+{"d":"2026-12-28","kw":"곰탕 맛집","type":"메뉴","side":"out","rank":8,"key":"gourmet_tiger/224522928981","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":38}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"in","rank":1,"key":"leeleeleeleeee/224526435486","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"in","rank":2,"key":"hairsplitter/224532412484","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"in","rank":3,"key":"p_yoojin/224527965605","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":19}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"in","rank":4,"key":"m890226/224527981375","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"in","rank":5,"key":"jaljal_day/224528874589","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":1,"key":"thenewjins/224528395251","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":2,"key":"multiplehometowns/224528342399","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":4,"key":"ekdldjxm6727/224525566095","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":5,"key":"ys4405/224528846314","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":28}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":6,"key":"dalsoop_co/224523686374","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":21}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":7,"key":"stopluna/224524827442","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"공덕 카페","type":"동네 카페","side":"out","rank":8,"key":"whtmdwo13/224518669966","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":15}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":1,"key":"romanticgt/224513758276","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":2,"key":"white_nine/224500215256","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":38}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":3,"key":"seouldatepop/224529868523","titleKw":true,"titleFront":false,"bodyExact":7,"bodyCore":28}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":4,"key":"bosscasa/224529249426","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":15}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":5,"key":"goodfoodie_/224529262559","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":46}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":6,"key":"wangbari_/224520304519","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"in","rank":7,"key":"corgi_319/224529784371","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":1,"key":"zzanjuoo/224515832491","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":2,"key":"chxeyeon/224521543026","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":3,"key":"aldud2427/224529077507","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":19}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":4,"key":"yu_illy/224530324179","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":5,"key":"pioneer_0494/224521663883","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":12}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":6,"key":"thal8709/224531142243","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"굴보쌈 맛집","type":"메뉴","side":"out","rank":7,"key":"eunj1993/224523570285","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":16}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"in","rank":1,"key":"kiha16/224503830534","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"in","rank":2,"key":"sielle83/224531446574","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"in","rank":3,"key":"cabbagegarden1999/224508056862","titleKw":false,"titleFront":true,"bodyExact":2,"bodyCore":14}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":1,"key":"lunevialog/224525407802","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":15}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":2,"key":"kyj_98/224522180360","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":3,"key":"danbe093/224520535234","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":4,"key":"me_doreee/224529211204","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":5,"key":"yoco37/224521955574","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":6,"key":"skdmlclsrn98/224519418921","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"남영동 술집","type":"동네 술집","side":"out","rank":7,"key":"dailyiso_o/224530024524","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":26}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"sielle83/224499762009","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"phjsunflower/224507763872","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"sielle83/224515553077","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"mike8283/224526547530","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":15}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"in","rank":5,"key":"skybridges/224517576268","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":4}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"nike-adidas/224530253858","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"zoazoacocoa/224529954931","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"dhdvmf/224526741499","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"kazzy111/224528896392","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"wldms283/224524021462","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"minigun86/224530910455","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":13}
+{"d":"2026-12-28","kw":"논현동 맛집","type":"동네 맛집","side":"out","rank":8,"key":"creator_travely/224517414530","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":4}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"sielle83/224512433038","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"puragiology/224524360553","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":1,"key":"someseah/224527654750","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":2,"key":"hyxkyung/224529168286","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"yoonjay_/224514934356","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"zini_kim/224526626369","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"dailyiso_o/224522897264","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"gotsla29/224527169007","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"논현동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"nunnun_e/224519919817","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"in","rank":1,"key":"dms3343/224496227222","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"in","rank":2,"key":"dldbfl1107/224528257804","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":11}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"in","rank":3,"key":"jinna_lee/224526484857","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"in","rank":4,"key":"mekkang/224529915142","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"in","rank":5,"key":"platonicloveu/224526330385","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":7}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"in","rank":6,"key":"noodlelovelove/224527494800","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":14}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":3,"key":"happy_lstarl/224525108204","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":35}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":5,"key":"ki_has/224528806055","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":6,"key":"mekkang/224528623200","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":7,"key":"do0ob9681/224525254270","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":3}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":8,"key":"jiyu1103/224522144162","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":4}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":9,"key":"limsyriacus/224528954703","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"논현동 술집","type":"동네 술집","side":"out","rank":10,"key":"dalki4716/224516127474","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":1,"key":"eunjee9999/224501088003","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":2,"key":"sayravel/224517843329","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":6}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":3,"key":"bosoolog/224530548154","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":8}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":4,"key":"phh443/224527563683","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":5,"key":"tnqls5733/224532640093","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":6,"key":"sowon1160/224529616549","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"in","rank":7,"key":"nextdoor_duck/224524388865","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":1,"key":"ysy0950/224521536698","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":6}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":2,"key":"it_hyang/224515150141","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":4,"key":"someseah/224527654750","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":6,"key":"guswn1192/224520526319","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":7,"key":"traveljjiya/224522569016","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":8,"key":"minzdayyy/224526379513","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"논현동 카페","type":"동네 카페","side":"out","rank":9,"key":"jc2136/224501647041","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":1,"key":"dlsk1012/224504393221","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":27}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":2,"key":"blu2sky7/224510074088","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":23}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":3,"key":"raphia-/224507913074","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":32}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":4,"key":"boa756/224519768398","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":43}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":5,"key":"ganaju/224532445081","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":20}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":6,"key":"hse0106/224532854462","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":44}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"in","rank":7,"key":"dldbwls362/224533085241","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":61}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":1,"key":"mukjachaeyummy/224519792870","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":19}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":2,"key":"ksk8452/224530367297","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":47}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":3,"key":"dbrud8829/224530271904","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":36}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":4,"key":"ckdtn910731/224524941311","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":26}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":5,"key":"gustjsdl8/224528585897","titleKw":true,"titleFront":true,"bodyExact":9,"bodyCore":17}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":6,"key":"se00243/224519761384","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":47}
+{"d":"2026-12-28","kw":"막창 맛집","type":"메뉴","side":"out","rank":7,"key":"221223_/224527583774","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"chaelin_mm/224519044721","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"rhdmswjd9/224510994476","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"in","rank":3,"key":"h_k1024/224515928829","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"in","rank":4,"key":"sinsh7244/224525009349","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"in","rank":5,"key":"hodaengs/224526638627","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"in","rank":6,"key":"seoha0125-/224530068612","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"dearyoumong/224519467506","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"yogurtyo0/224526025501","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":19}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"chopchat/224529842991","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"zzang_k_/224519886072","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"with__mong/224521052486","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"hudaadaak/224520479689","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"명동 베이커리","type":"동네 빵·디저트","side":"out","rank":8,"key":"study777_/224516284473","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":16}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"hunilaundry/224527162154","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"bookedi/224530221033","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"sinabrolog/224528018140","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"reumi_0916/224532676748","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"soya_log/224524693011","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"ygyang_/224524204027","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":2,"key":"shyou0323/224523892371","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"goldkkang/224515963254","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"kkablog/224525787785","titleKw":true,"titleFront":true,"bodyExact":9,"bodyCore":15}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"pieceofcash/224515145367","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"dd_kkk_/224525638849","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":9,"key":"zzero_nyam/224478262995","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":14}
+{"d":"2026-12-28","kw":"문래동 브런치","type":"동네 브런치","side":"out","rank":10,"key":"hjun515/224513399888","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"sgm04257/224511152335","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"hapicker/224508195368","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":15}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"jamsil_inside/224528128090","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"ododok_park/224528280782","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"hyunji8965/224506140081","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"dasowa/224526212111","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"in","rank":7,"key":"jmin2no1/224502252256","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":2,"key":"wheneverflower/224526089292","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"momscheatkey/224522025165","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"embrace_joy/224522246335","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"leuz/224521153950","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"ibom7374/224515989908","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"jhyeji0207/224514610014","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"방이동 브런치","type":"동네 브런치","side":"out","rank":9,"key":"alsghyaho/224517231723","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":1,"key":"yase90/224495027124","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":4}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":2,"key":"sgm04257/224503252193","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":3,"key":"cocoabook/224524168368","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":9}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":4,"key":"hapicker/224508195368","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":15}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":5,"key":"migong-/224521868655","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":6,"key":"co8co8/224530352887","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":7}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"in","rank":7,"key":"choichoi_life/224527261740","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":3,"key":"aprl14/224524221538","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":6}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":4,"key":"momscheatkey/224522086900","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":5,"key":"hyunji8965/224506140081","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":6,"key":"working-j/224521219570","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":7,"key":"nice_guja/224526248732","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":12}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":8,"key":"cat_veling/224522197821","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"방이동 카페","type":"동네 카페","side":"out","rank":9,"key":"jihyang-joychoi/224516240001","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":8}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":1,"key":"eom_jji/224527961667","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":2,"key":"luckyincky/224526503658","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":3,"key":"dongggram/224524074310","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":4,"key":"miaowing-/224526114017","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":5,"key":"13miracle/224526081478","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":6,"key":"eha0306/224525839851","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"북촌 맛집","type":"동네 맛집","side":"out","rank":7,"key":"jinsil8249/224526875272","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":1,"key":"joy_ordinaryday/224504225807","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":2,"key":"rkdud6363/224528032105","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":3,"key":"yumyumring/224526641451","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":4,"key":"tastelog_official/224527457102","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":5,"key":"joyto17/224518323935","titleKw":false,"titleFront":false,"bodyExact":2,"bodyCore":3}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":6,"key":"db1301/224504467301","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"in","rank":7,"key":"yoshi-93-/224526802553","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":1,"key":"kkkic000/224521851252","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":3,"key":"sunnyten0925/224507263543","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":4,"key":"lovely_atelier/224518821068","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":5,"key":"ooidid/224506362122","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":6,"key":"zero_mii/224506494245","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":16}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":7,"key":"js2276/224513286507","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"북촌 브런치","type":"동네 브런치","side":"out","rank":8,"key":"kimspam_/224517536221","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"in","rank":1,"key":"ejaqh98/224435982517","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":1,"key":"youyise/224510398356","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":2,"key":"coldcarrot_yummy/224525222757","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":3,"key":"yeonayeong-/224516312343","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":4,"key":"geunwoos2/224526082169","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":5,"key":"champion01086/224323824640","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":6,"key":"hitchuwithat/224506258374","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"북촌 술집","type":"동네 술집","side":"out","rank":7,"key":"yamu_umyamu/224522099792","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"in","rank":1,"key":"na0179/224526913411","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":1,"key":"oyuwol_/224524307871","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":2,"key":"wook150/224511009155","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":3,"key":"0ddu_/224514272941","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":4,"key":"soo-zzang/224483102759","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":5,"key":"jujurhdwn_7/224457156783","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":6,"key":"no1yoongoo/224527970685","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"불광동 디저트","type":"동네 빵·디저트","side":"out","rank":7,"key":"nann1na/224520479609","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"house5213/224527748442","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":14}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"miffy6686/224527691238","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":4}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"jmskyt/224509670835","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":15}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"hwa8300192/224504138952","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"in","rank":5,"key":"hj332018/224516249886","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"pkr102/224532128464","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"gnnouoemh/224527415123","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"psj9105/224522428604","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":14}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"hoo_hoo25/224526371809","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"jamie_00/224525548527","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"soharu11/224524245332","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":12}
+{"d":"2026-12-28","kw":"삼청동 맛집","type":"동네 맛집","side":"out","rank":8,"key":"mukggu_/224526424129","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"ussu84/224513175051","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"vovo7575/224526912523","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":14}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"mintro_coffee/224531704875","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"mintro_coffee/224530659697","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"moocookie/224528807504","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"vividpink86/224523690322","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"in","rank":7,"key":"pieceofcash/224521425935","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"kmarinek/224514583743","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"jwjyny/224517828905","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"jangjoo_98/224520476634","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"suyeonp_/224483430177","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":9,"key":"suyeonp_/224502652057","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":10,"key":"m1nkyun94/224503053822","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"삼청동 브런치","type":"동네 브런치","side":"out","rank":11,"key":"ak_abcd/224480185829","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"in","rank":1,"key":"toricoya/224524038163","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"in","rank":2,"key":"musiccat_01/224530386253","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":5}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"in","rank":3,"key":"delphinium25/224525546070","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"in","rank":4,"key":"simpleisbest_j/224530118172","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"in","rank":5,"key":"nowk_slowly/224530370736","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"in","rank":6,"key":"yurimoya/224527283246","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":2,"key":"unimoon930/224526972815","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":3,"key":"4814239/224530006386","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":2}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":4,"key":"qkrdbsgp02/224529126582","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":5,"key":"christin_je/224518000450","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":6,"key":"ske703/224524403231","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":7,"key":"vksek1503/224524588088","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"서교동 카페","type":"동네 카페","side":"out","rank":8,"key":"simpleisbest_j/224517025669","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":1,"key":"92optimist/224529684686","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":2,"key":"ori1982/224527186369","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":3,"key":"chez_baso/224527611843","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":4,"key":"sseooo_/224503838406","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":5,"key":"mong_ggo/224500463509","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":6,"key":"baroque-/224502960853","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"in","rank":7,"key":"thfk1123/224501233364","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":1,"key":"kimkilju/224525008741","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":2,"key":"ydk9915/224514802076","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":12}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":3,"key":"mingsells/224526322836","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":6}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":4,"key":"tathataom/224515721123","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":14}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":5,"key":"chipu0545/224439409885","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":6,"key":"hxxsori/224458458565","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"서울숲 술집","type":"동네 술집","side":"out","rank":7,"key":"wlrjsgmldbs/224506154569","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":17}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"mukjachaeyummy/224528864713","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":5}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"dnr6578/224499473124","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"happysaip/224522162710","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"sjh920519/224495999158","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":11}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"csw52501/224515920224","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":13}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"sunhl6309/224531361157","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"jstylebrow/224527941331","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"rostw92/224518591649","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"s_kkiii7/224531223416","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":12}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"k_d2ary/224532678072","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":10}
+{"d":"2026-12-28","kw":"성북동 맛집","type":"동네 맛집","side":"out","rank":8,"key":"sujeutong/224524124426","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"wlthddl789/224527683843","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"frangdas/224524934107","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"eunarings/224528297172","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"jye_hahaha/224528309338","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"hhyioe/224524715429","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"hawon6562/224514601684","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"pkr102/224480000752","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"byadele/224522057811","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"twtwryuryu/224530464745","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"gimie_kim/224479154449","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":9,"key":"87wls/224525036584","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"성북동 브런치","type":"동네 브런치","side":"out","rank":10,"key":"sinae0985/224486997704","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":1,"key":"50-2ndchance/224500221068","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":2,"key":"jwl1229/224512020826","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":4}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":3,"key":"amicainparis/224507845596","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":11}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":4,"key":"ryuheunglog/224516409567","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":5,"key":"tamlumi/224529673102","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":15}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":6,"key":"frangdas/224524934107","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"in","rank":7,"key":"jye_hahaha/224528309338","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":1,"key":"twtwryuryu/224523795111","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":2,"key":"tjdms420/224524343359","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":3,"key":"jsisters6/224527990241","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":4,"key":"cozy_nest_/224524509525","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":3}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":6,"key":"jsisters6/224528293941","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":7,"key":"sieun-2/224516446111","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"성북동 카페","type":"동네 카페","side":"out","rank":8,"key":"csw52501/224517456397","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"in","rank":1,"key":"ori1982/224527186369","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"in","rank":2,"key":"ori1982/224519436173","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"in","rank":3,"key":"jaq520/224507338567","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":21}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"in","rank":4,"key":"muknoni/224500132927","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":1,"key":"lcl9731/224527929614","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":10}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":2,"key":"byyeeuni/224529246058","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":10}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":3,"key":"hailey77_/224522694670","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":13}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":4,"key":"adamlambertbest/224528846797","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":10}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":5,"key":"yoocozo/224527046257","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":6,"key":"okj2825/224525564545","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":12}
+{"d":"2026-12-28","kw":"성수동 술집","type":"동네 술집","side":"out","rank":9,"key":"seoseonote/224520545891","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":11}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"in","rank":1,"key":"ldh8274/224526021555","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":14}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":1,"key":"hogalog/224530414563","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":2,"key":"followjesus_17/224525531058","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":3,"key":"mini_box_/224530446888","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":19}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":4,"key":"with2seo/224530360418","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":5,"key":"yjm3974/224526729861","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":6,"key":"lucyjkwon/224529187829","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":16}
+{"d":"2026-12-28","kw":"송파 맛집","type":"동네 맛집","side":"out","rank":7,"key":"ooogodjuooo/224530307848","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":17}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":1,"key":"syw4262/224523803344","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":2,"key":"cocoabook/224519338798","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":3,"key":"yoojha92/224506594955","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":4,"key":"yulmu_chacha/224530298056","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":5,"key":"lhs1026/224507481524","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":6,"key":"lezzj0271/224529718437","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"in","rank":7,"key":"janvier2468/224527055131","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":1,"key":"korea_best_place/224528094467","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":2,"key":"tnr6343/224528617420","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":3,"key":"dws1218/224522262954","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":4,"key":"jkhg415/224519490891","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":5,"key":"jjan__hi/224523376322","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":6,"key":"hani-home/224527652298","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"송파 카페","type":"동네 카페","side":"out","rank":7,"key":"snamo123/224530157885","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"in","rank":1,"key":"mukjachaeyummy/224529050438","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"in","rank":2,"key":"wngp_2000/224500951292","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"in","rank":3,"key":"jmbrt/224529708411","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"in","rank":4,"key":"shyni_love/224533009732","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":43}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"in","rank":5,"key":"shr3581/224533258614","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":31}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"in","rank":6,"key":"yumyum-yammy/224532684172","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":58}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":1,"key":"dayday63/224524864453","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":19}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":2,"key":"dpwls8332/224516906999","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":15}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":3,"key":"n_nbun/224456342798","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":31}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":4,"key":"or_dahye/224525246872","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":5,"key":"yomi_o99/224526850829","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":9}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":6,"key":"whdrnr95/224508454742","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":29}
+{"d":"2026-12-28","kw":"솥밥 맛집","type":"메뉴","side":"out","rank":7,"key":"davle9073/224529853391","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":37}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"in","rank":1,"key":"4julove/224529729702","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"in","rank":2,"key":"abirdcage/224527563452","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"in","rank":3,"key":"zephyr122059/224518594857","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":6}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"in","rank":4,"key":"mamon08/224514712315","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":43}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"in","rank":5,"key":"mcleejy/224503267371","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":1,"key":"chaeryn/224526030453","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":21}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":2,"key":"mindy122/224517574428","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":3,"key":"e151012/224524208179","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":4,"key":"subin8728667/224524501340","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":15}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":5,"key":"ari-log/224526061765","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":52}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":6,"key":"spring_rhea/224519524065","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"슈톨렌 맛집","type":"메뉴","side":"out","rank":7,"key":"10yejin21/224523941449","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":31}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"in","rank":1,"key":"ielf/224505614860","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":12}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"in","rank":2,"key":"sysbre/224523328740","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"in","rank":3,"key":"laputaa/224514363848","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":42}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"in","rank":4,"key":"bellese58/224513107741","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":24}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"in","rank":5,"key":"cotton2023/224524341210","titleKw":true,"titleFront":true,"bodyExact":11,"bodyCore":23}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":1,"key":"h_on_-/224525970526","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":2,"key":"ehdwo1131/224528506643","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":18}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":3,"key":"page03bb/224527898628","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":4,"key":"9488/224526697592","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":5,"key":"mugenms4/224527012512","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":17}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":6,"key":"dlgksk4419/224530119829","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"스시 맛집","type":"메뉴","side":"out","rank":7,"key":"mina860527/224526677390","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"jshim84/224504170847","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":2}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"meejolee/224515899920","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"eat_nabbang_official/224507882742","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"tlsdpwl0804/224530459828","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"okmsy1021/224527920857","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"so_yumm2/224527792916","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"matzip_log/224527187897","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"dbsk1207/224530257855","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"hxddnb/224528192204","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신당동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"sim0014/224526224884","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"lanil_k/224513030075","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"dssa1020/224511382064","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"kyoonsun7/224523562952","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"dudtns1112/224528565505","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"dssa1020/224504215140","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"dodo_unnie/224502945639","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"in","rank":7,"key":"dodo_unnie/224077716140","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":1,"key":"grae_goods/224527117642","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":15}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":2,"key":"hk0741/224525536836","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"lifeishuevo/224530235630","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":6}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"bonita9988/224530195564","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"ppjh4321/224526762993","titleKw":false,"titleFront":false,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"mjygvbnm/224529518314","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"신당동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"rara_fam/224518818474","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"in","rank":1,"key":"djdy1616/224498926996","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"in","rank":2,"key":"jshim84/224504170847","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"in","rank":3,"key":"sojutrip/224526774611","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"in","rank":4,"key":"sojutrip/224529135063","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":6}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":1,"key":"honeypunch_road/224526517906","titleKw":true,"titleFront":true,"bodyExact":17,"bodyCore":18}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":2,"key":"eternal_dive/224528847821","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":8}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":3,"key":"history_caelum/224518527077","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":4,"key":"dailybap_zip/224528931213","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":5,"key":"nayeong95/224495817445","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":6,"key":"hanzanhae-/224529252363","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 술집","type":"동네 술집","side":"out","rank":7,"key":"ockbune/224517212024","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":1,"key":"lanil_k/224513030075","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":2,"key":"lv5photo/224507402782","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":3,"key":"dssa1020/224511382064","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":4,"key":"kyoonsun7/224523562952","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":13}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":5,"key":"dudtns1112/224528565505","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":7}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":6,"key":"dssa1020/224504215140","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"in","rank":7,"key":"hyo_vly/224511660240","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":1,"key":"creativemari/224529451667","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":3,"key":"sabaiiiii/224528605524","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":4,"key":"quinc2/224528838110","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":5,"key":"smym2121/224521754511","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":8}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":6,"key":"jjoso-/224520658189","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":7,"key":"z_zju/224526718826","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신당동 카페","type":"동네 카페","side":"out","rank":8,"key":"jbangd/224527436220","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"sielle83/224494729210","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"young9178/224510655282","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":8}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"phuu1122/224530413648","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"mjda20/224502148054","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":12}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"in","rank":5,"key":"meejolee/224508034084","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"in","rank":6,"key":"50-2ndchance/224507499707","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"kelly024/224529396608","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"chodaejang_official/224532278022","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"heeulreeeul/224531919986","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"wherewego365/224525642984","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"uzzzii_/224526467782","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"hey_miu__/224532546436","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"신사동 맛집","type":"동네 맛집","side":"out","rank":8,"key":"ckhommewoo/224529048677","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"yj5891_/224498673116","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"angela8846/224525078621","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"susie9501/224498137583","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"andro3467/224491986003","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":1,"key":"kissx36/224517047017","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":2,"key":"tallgilra/224527351438","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"tallgilra/224257274499","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"tallgilra/224249296449","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":12}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"tallgilra/224457304352","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"o_oliview/224516257096","titleKw":false,"titleFront":false,"bodyExact":2,"bodyCore":14}
+{"d":"2026-12-28","kw":"신사동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"ariesxx_/224518920278","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"in","rank":1,"key":"sielle83/224494729210","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"in","rank":2,"key":"hotplemap/224528121167","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"in","rank":3,"key":"winevling/224508286163","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"in","rank":4,"key":"winevling/224513743037","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"in","rank":5,"key":"dbfkanny/224505524999","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"in","rank":6,"key":"sara3297/224514590607","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":1,"key":"interior_eo/224530169825","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":2,"key":"0129jungmin/224526965361","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":3,"key":"mmmwater/224528916725","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":4,"key":"daily_yun_683/224514355550","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":5,"key":"oursophie/224524972652","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":6,"key":"alldayyoungzzu/224490144526","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"신사동 술집","type":"동네 술집","side":"out","rank":7,"key":"88abo/224528908294","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":1,"key":"fascinoya/224508047724","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":2,"key":"djdy1616/224506827697","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":3,"key":"dudtns1112/224528630299","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":2}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":4,"key":"yunssoya/224526630501","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":5,"key":"diary_minzi/224529193077","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":6,"key":"daily_mileage/224528574198","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"in","rank":7,"key":"property_uncle/224526194491","titleKw":false,"titleFront":false,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":1,"key":"aromede/224531502565","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":2,"key":"m2816i/224530007426","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":3,"key":"hoperecipe/224529731795","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":4,"key":"sun99h-/224524846261","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":5,"key":"simpleisbest_j/224519901676","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":4}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":6,"key":"j2055/224533138376","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"신사동 카페","type":"동네 카페","side":"out","rank":7,"key":"sariss0612/224525402057","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":9}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"wldmssnla1/224441225225","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"sonagi010/224508898003","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"violet0080/224528619493","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":2,"key":"chocochurros_/224515885626","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"kj_zang06/224521991550","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":18}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"gomdol22_/224521999997","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":25}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"yglactea/224522146471","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"beautiful_daisy/224516610453","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"신촌 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"maryj0911/224520569783","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"in","rank":1,"key":"zeropop0/224525006031","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"in","rank":2,"key":"moomin5596/224528367495","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":16}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"in","rank":3,"key":"qkrdms5god/224522833249","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":35}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"in","rank":4,"key":"hjdo2000/224504378375","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"in","rank":5,"key":"dalcomqueen/224501909881","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":1,"key":"mandongking/224523324295","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":14}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":2,"key":"todaycarrot/224524126096","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":3,"key":"hoon2_land/224510796687","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":5,"key":"pabrizio/224515118945","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":6,"key":"asclucky/224520485919","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":42}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":7,"key":"a_place_of_memorise/224519989591","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"쌍화차 맛집","type":"메뉴","side":"out","rank":8,"key":"dkgk6644/224529460255","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"asw9109/224516024615","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":16}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"hjy800911/224501957445","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"in","rank":3,"key":"youliyan/224516866375","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":24}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"in","rank":4,"key":"asclepina/224503567680","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"in","rank":5,"key":"accentv/224512701323","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":12}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"lady29/224530448370","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":16}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":2,"key":"jaykees/224527150245","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"njdiana/224524234827","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"parkruru_/224517576393","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"hachiware030/224521388762","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"hootooteee/224522867396","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":31}
+{"d":"2026-12-28","kw":"여의도 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"food_drink/224525534884","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":25}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"sielle83/224494633509","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"symin67/224525846646","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"mike8283/224514456778","titleKw":true,"titleFront":false,"bodyExact":8,"bodyCore":14}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"winevling/224508243555","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"in","rank":5,"key":"dlckdgml1212/224499838639","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":4}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"in","rank":6,"key":"tepeo/224533266468","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":2}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"life_is_0gg/224527450856","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"restaurant_guide1/224521417390","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"glowwriter/224530172585","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"noih__saf/224532434057","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"bobaeboae/224527678637","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"2chaewonny/224532063488","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"역삼동 맛집","type":"동네 맛집","side":"out","rank":9,"key":"yochichi_o/224533169465","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"valer666/224519403799","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":3}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"noeyh20/224417997074","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"ss_mj1114/224446049497","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"sara3297/224465974649","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"o_morning_o/224521886134","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"dori_pick/224514355247","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"in","rank":7,"key":"im__rachel/224524372407","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"recordingdiary/224522401108","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"twosun_95/224487587461","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"sysjluv/224462918010","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"qhruddlwlsduddl/224504745382","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":11,"key":"ouoou11/224454598383","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":12,"key":"pieceofcash/224512219419","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"역삼동 브런치","type":"동네 브런치","side":"out","rank":13,"key":"rlfh6604/224517406276","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":1,"key":"wwwseulcom/224508537526","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":2,"key":"hjcho429/224503341310","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":3,"key":"wls101012/224506730586","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":4,"key":"saucinsosin/224497363180","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":5,"key":"luck_hyxxn/224524788506","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":6,"key":"uzoolog/224522957893","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"in","rank":7,"key":"im__rachel/224524372407","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":1,"key":"qkrthfk8373/224528291858","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":3,"key":"rlatlfkqkqh/224523535975","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":4,"key":"sdw0612/224524509062","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":5}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":6,"key":"bright_kwon/224526204881","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":7,"key":"recordingdiary/224522401108","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":10}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":8,"key":"leeleene/224522970345","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"역삼동 카페","type":"동네 카페","side":"out","rank":9,"key":"sunone018/224519434500","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":8}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"wldmssnla1/224498292556","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"deamsgod/224514955579","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":3,"key":"alsghyaho/224507723495","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":4,"key":"yooahni_/224531612850","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":5,"key":"mayphf/224526284022","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":6,"key":"isunsang/224532059067","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":14}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"in","rank":7,"key":"alwjd1120/224509556825","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"peridot810/224515508446","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":2,"key":"ini0830/224517641775","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"eroomsdiary/224525604847","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"like9083/224524728271","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"asdfdf09/224489845279","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"smg0315/224532258793","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":13}
+{"d":"2026-12-28","kw":"연남동 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"island2449/224279422715","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"enjoy_90/224506328197","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"jinjinjin515/224525429674","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"in","rank":3,"key":"touby1/224529597946","titleKw":false,"titleFront":true,"bodyExact":2,"bodyCore":14}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"in","rank":4,"key":"frescura-/224530602576","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"in","rank":5,"key":"soosoojjang/224529091931","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":14}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"v2minv22/224520620380","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":2,"key":"musehiya/224524781788","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"bok_002/224518579563","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"animalsmatter/224529819527","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"merrymay78/224459808190","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"by_gyeol365/224477408325","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"연희동 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"windshard/224497480393","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":19}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"in","rank":1,"key":"ok3171/224526546944","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":1,"key":"kje20000/224523906781","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":2,"key":"sielle83/224526296073","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":3,"key":"wonddomuk/224516393217","titleKw":true,"titleFront":true,"bodyExact":20,"bodyCore":25}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":4,"key":"raymings/224523252293","titleKw":false,"titleFront":true,"bodyExact":3,"bodyCore":13}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":5,"key":"likeuoooou/224523938036","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":6,"key":"newyearings/224525003206","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"연희동 술집","type":"동네 술집","side":"out","rank":7,"key":"ddongeuniiii/224506056533","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":3}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":1,"key":"tmzktl07/224500752417","titleKw":true,"titleFront":true,"bodyExact":9,"bodyCore":26}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":2,"key":"aje-aje/224502640823","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":3,"key":"sayravel/224513623728","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":4,"key":"gim_melting/224508565141","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":5,"key":"topnotchlady/224505068418","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":6,"key":"ssuujin/224506552616","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":14}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"in","rank":7,"key":"dladngud22/224507702606","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":1,"key":"morningapple6/224530027951","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":2,"key":"mmk620120/224526143178","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":3,"key":"wonjinhong/224527500541","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":4,"key":"do_ha79/224521654233","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":13}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":5,"key":"ksuji729/224524671426","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":13}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":6,"key":"rnjs8737/224527094607","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"오마카세 맛집","type":"메뉴","side":"out","rank":7,"key":"yeana1226/224525682576","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":17}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"in","rank":1,"key":"phjsunflower/224456395764","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":24}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"in","rank":2,"key":"andro3467/224510509568","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":32}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"in","rank":3,"key":"soyorock2002/224506537523","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":15}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"in","rank":4,"key":"0813dcba/224498793487","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":53}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":1,"key":"merrysol486/224525381244","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":41}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":2,"key":"iamthreethree/224525442531","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":13}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":3,"key":"kkobugi00819/224527676980","titleKw":true,"titleFront":false,"bodyExact":18,"bodyCore":38}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":4,"key":"you_is94/224530446135","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":34}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":5,"key":"traveler_siri/224519371142","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":6,"key":"vijsjwb642/224530476675","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":26}
+{"d":"2026-12-28","kw":"우동 맛집","type":"메뉴","side":"out","rank":7,"key":"meoru_c/224524953595","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":32}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"ifnotnow_thenwhen/224523166756","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"iicheul/224496031692","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"harisgarden/224512791363","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"nimo1110/224532640515","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":5,"key":"aa_hhy/224504320309","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":6,"key":"kyoni84/224526701691","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"in","rank":7,"key":"yuhi177/224529379293","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"kkkombi/224528853379","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"lovely-ssomy/224517260800","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":6}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"es_song/224532190922","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"tjdfud11/224528442981","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"jj8112/224528610909","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":8,"key":"wdkal4860/224516618414","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":8}
+{"d":"2026-12-28","kw":"응암동 맛집","type":"동네 맛집","side":"out","rank":9,"key":"ifreecoco/224529074366","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":6}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"in","rank":1,"key":"joy3345/224530507481","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":1,"key":"hwi170807/224519757478","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":3,"key":"mms980318/224519534657","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":4,"key":"cherrycokes2/224524061161","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":5,"key":"hapizip/224527251522","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":6,"key":"y23b45/224431204581","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":7,"key":"mtppik/224462919376","titleKw":false,"titleFront":true,"bodyExact":2,"bodyCore":20}
+{"d":"2026-12-28","kw":"이태원 디저트","type":"동네 빵·디저트","side":"out","rank":8,"key":"picduxstudio/224451811541","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"in","rank":1,"key":"bymin0418/224513115517","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"in","rank":2,"key":"hufs8637/224510374199","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":28}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"in","rank":3,"key":"qwer54041/224496230598","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"in","rank":4,"key":"springjean/224529010581","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":19}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"in","rank":5,"key":"roynmin/224533043988","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":1,"key":"dn_pair/224519534962","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":2,"key":"huipybara/224415920529","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":19}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":3,"key":"holiday2100/224526966928","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":4,"key":"cocorecipe/224520490369","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":22}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":6,"key":"mawaw0322/224514287332","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":18}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":7,"key":"ej_1020/224515493659","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":20}
+{"d":"2026-12-28","kw":"익선동 디저트","type":"동네 빵·디저트","side":"out","rank":8,"key":"absoluterhin/224525029617","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"2ski2/224507357171","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"bluekey_7/224504213826","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":23}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"prettyellen/224505346499","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":16}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"olimpia2/224504470522","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":14}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"hyeeun4479/224528709099","titleKw":false,"titleFront":true,"bodyExact":2,"bodyCore":13}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"ahn020614/224510517180","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"in","rank":7,"key":"siawase628/224524202298","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":2}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":2,"key":"qhshql33/224522268283","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":3,"key":"kimweatherr/224518338016","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":14}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":4,"key":"lsoozn/224527064175","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":16}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"human_206/224519327136","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"iamaerim/224525424303","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"binarylhj/224520752319","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":14}
+{"d":"2026-12-28","kw":"익선동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"goskfk74/224530176881","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"in","rank":1,"key":"cloudbin8387/224529884778","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":21}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"in","rank":2,"key":"travelyeong/224530617245","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"in","rank":3,"key":"nyam_tto/224528407027","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"in","rank":4,"key":"eternal_dive/224519879762","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":28}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"in","rank":5,"key":"kim6141/224526963714","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":1,"key":"ryufillter/224523640768","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":2,"key":"philihwang/224519773937","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":3,"key":"heeduqquya/224520341242","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":5,"key":"sun7ace-/224518800383","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":11}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":7,"key":"ner4028/224527305526","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":11}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":8,"key":"jinsetae/224520569053","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"익선동 술집","type":"동네 술집","side":"out","rank":9,"key":"domminiii/224531519771","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":17}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"blue85888/224517734849","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"ungeeon/224530386718","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":19}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"ygj0905_/224527954120","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"97_money/224513367208","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"tasting_voyage/224524627155","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"ekalcjswo1203/224527413898","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"ellyfly/224528054507","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"청담동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"wowsohn/224528533723","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":2}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"in","rank":1,"key":"mardukas/224506845577","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"in","rank":2,"key":"chaos_o/224525536110","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"in","rank":3,"key":"sejoongpick/224502752499","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"in","rank":4,"key":"chaechaerin01/224523967219","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"in","rank":5,"key":"qwmnmn10/224515141586","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"in","rank":6,"key":"leesuan1/224509863003","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":18}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":2,"key":"zerosikhye/224517798132","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":4,"key":"gida1/224443804490","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":5,"key":"vbakyy/224502490716","titleKw":true,"titleFront":true,"bodyExact":30,"bodyCore":43}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":6,"key":"commonwine/224476533377","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":7,"key":"keaes/224445888686","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":8,"key":"brilliantnice/224435474563","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":7}
+{"d":"2026-12-28","kw":"청담동 술집","type":"동네 술집","side":"out","rank":9,"key":"jeecool0/224469232208","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":12}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":1,"key":"daily_depth/224517495342","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":2,"key":"heythesea/224516359171","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":13}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":3,"key":"sooheeblog/224528270084","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":4,"key":"psychiatry27/224516123230","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":7}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":5,"key":"mayliliy/224525233760","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":6,"key":"suyeonp_/224478812880","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"청담동 카페","type":"동네 카페","side":"out","rank":7,"key":"trade05/224525545006","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":1,"key":"wlgp0983/224507691008","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":11}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":2,"key":"zzang_k_/224527524658","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":3,"key":"katycady/224516329994","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":4,"key":"kmk96/224523881611","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":5,"key":"sundaybowl/224525687325","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":6,"key":"oyeyeo/224515670897","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":13}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"in","rank":7,"key":"helloim997/224524158953","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":1,"key":"54650/224523245979","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":4,"key":"youyise/224520753094","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":6,"key":"bbosiragi_/224526946328","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":7,"key":"cashewnutgirl/224449400810","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":8,"key":"gabismadog/224431306392","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":9,"key":"shonegg/224528521364","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"충무로 브런치","type":"동네 브런치","side":"out","rank":10,"key":"kimloopy2022/224459307740","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":1,"key":"gute_leute/224502921194","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":2,"key":"itsmine12/224377864404","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":3,"key":"redfox0127/224390633383","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":6}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":4,"key":"haranalice/224512139387","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":5,"key":"rhdmsdo2002/224530817205","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":13}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":6,"key":"hxx_ss/224528853080","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":6}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"in","rank":7,"key":"yahao2512/224519877895","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":5,"key":"dba_in/224430153004","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":6,"key":"hxx_ss/224515126748","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":7,"key":"iminmybed/224514538326","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":9,"key":"record524/224483637936","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":10,"key":"jhbwwg1122/224365987404","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":11,"key":"3spring11/224449492224","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"충무로 신상카페","type":"신상","side":"out","rank":12,"key":"pinky427/224493422619","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":12}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":1,"key":"gyrudp/224509411136","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":5}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":2,"key":"sldgsh/224514523184","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":3,"key":"nayeong95/224495625561","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":4,"key":"pandassi_/224527846385","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":5,"key":"bogemi2/224501545854","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":7}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":6,"key":"mio0144/224526013869","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":25}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"in","rank":7,"key":"haranalice/224512139387","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":13}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":1,"key":"proveet/224528999673","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":2,"key":"kittymoments/224526873313","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":3,"key":"mdkimkim/224524740097","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":9}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":4,"key":"aa_hhy/224521514535","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":20}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":5,"key":"wpdlwpdl_/224520902527","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":13}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":6,"key":"o__o523/224524330498","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":9}
+{"d":"2026-12-28","kw":"충무로 카페","type":"동네 카페","side":"out","rank":7,"key":"purplecomet/224524320873","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":1,"key":"hansg9444/224513014185","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":2,"key":"ekdrl1004/224518843568","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":23}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":3,"key":"alldaycrepe/224528308770","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":34}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":4,"key":"dak_da1k/224530374823","titleKw":false,"titleFront":false,"bodyExact":3,"bodyCore":21}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":5,"key":"seolchae_1821/224530132858","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":30}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":6,"key":"lee_si_on/224527942823","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":25}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"in","rank":7,"key":"zzoromzzap/224527545863","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":12}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":1,"key":"haranalice/224528972772","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":38}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":3,"key":"dmsgktn0523/224522584671","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":25}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":4,"key":"dmsgktn0523/224510447794","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":5,"key":"dmsgktn0523/224482478364","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":6,"key":"b1_oo_m_/224524329024","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":52}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":7,"key":"choi---i/224524661312","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":22}
+{"d":"2026-12-28","kw":"크레페 맛집","type":"메뉴","side":"out","rank":8,"key":"jeon11_06/224517885281","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"in","rank":1,"key":"narang9126/224513363370","titleKw":true,"titleFront":false,"bodyExact":8,"bodyCore":31}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"in","rank":2,"key":"o5asd/224530239986","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":15}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"in","rank":3,"key":"rabengg/224532748763","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":15}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"in","rank":4,"key":"lkjh930319/224529772840","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"in","rank":5,"key":"aovieee/224532748638","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":60}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"in","rank":6,"key":"sinbe0329/224532659982","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":1,"key":"morakkim211/224530918532","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":16}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":2,"key":"tunghs/224529242047","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":27}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":3,"key":"esssssri/224527842868","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":13}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":4,"key":"engh1698/224526179152","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":40}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":5,"key":"kattun74/224528341209","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":30}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":6,"key":"zoneloveumez/224526476987","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":45}
+{"d":"2026-12-28","kw":"타코 맛집","type":"메뉴","side":"out","rank":7,"key":"robbiedhu/224532758980","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":54}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"in","rank":1,"key":"ekxxccmm/224529764057","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":41}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"in","rank":2,"key":"yunglog59/224533112392","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"in","rank":3,"key":"skygirl0705/224533233573","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"in","rank":4,"key":"wlstjsdl852/224533340286","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":29}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"in","rank":5,"key":"nanadangus/224533324281","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":46}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":1,"key":"qkrqhrja03/224530398144","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":3,"key":"sceneinbusan/224530674667","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":35}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":4,"key":"2nang/224532808441","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":5,"key":"verynice617/224530714301","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":6,"key":"tokkinturtle/224523685872","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":7,"key":"damiclover/224526271265","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"파스타 맛집","type":"메뉴","side":"out","rank":8,"key":"beckywin/224530504443","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"in","rank":1,"key":"joy3345/224530507481","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"in","rank":2,"key":"tjfflqmdl/224516788182","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":1,"key":"jjin_ny_log/224515190164","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":2,"key":"hyeg_seo/224514409394","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":3,"key":"jjoso-/224520759343","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":4,"key":"yugayam/224519003134","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":5,"key":"visionkw/224526388942","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":18}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":6,"key":"zinnie_99/224483728537","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"한남동 베이커리","type":"동네 빵·디저트","side":"out","rank":7,"key":"sakjh0415/224529004163","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":5}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":1,"key":"kh750/224521153342","titleKw":true,"titleFront":true,"bodyExact":9,"bodyCore":24}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":2,"key":"hallogirl1/224525984188","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":45}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":3,"key":"hallogirl1/224528789432","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":52}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":4,"key":"haranalice/224511375373","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":11}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":5,"key":"he1loou/224530473192","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":6,"key":"eunhye5847/224525059396","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"in","rank":7,"key":"kyu_november/224528387991","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":2,"key":"dori119/224523933741","titleKw":false,"titleFront":true,"bodyExact":2,"bodyCore":11}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":4,"key":"kittywjddus/224522219839","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":5,"key":"hiverlinge/224518554053","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":18}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":6,"key":"lchun62/224515744378","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":7,"key":"jny3010/224525753239","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":9,"key":"mingeehb/224530454731","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"한남동 신상카페","type":"신상","side":"out","rank":10,"key":"luna_26_/224520000683","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"in","rank":1,"key":"5937yhs/224525528579","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"in","rank":2,"key":"ridethetiger/224515511476","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":1,"key":"rrammii/224530288042","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":2,"key":"cocorecipe/224529374273","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":3,"key":"parkhj50004/224518542739","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":4,"key":"kj_zang06/224518400666","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":5,"key":"design_once/224517656734","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":6,"key":"simpleisbest_j/224530118172","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 디저트","type":"동네 빵·디저트","side":"out","rank":7,"key":"kkkg0829/224527202927","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"wj2796/224508069167","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":19}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"angela8846/224507880048","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"kizaki56/224505815671","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"fromsu_/224527785825","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":2,"key":"devill11/224528537820","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"ejejtm/224532430221","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"gain_since84/224532799466","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":7}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"qemini78/224529796994","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"bapu_u99/224519803126","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"bronze_yam/224524380208","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":1,"key":"h100489/224520699386","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":2,"key":"clala70/224497771047","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":3,"key":"cabbagegarden1999/224503477000","titleKw":false,"titleFront":false,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":4,"key":"kizaki56/224497489625","titleKw":true,"titleFront":true,"bodyExact":7,"bodyCore":7}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":5,"key":"sjh920519/224505114975","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":6,"key":"jungbokyoung/224502281216","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"in","rank":7,"key":"dlwltn1236/224532551450","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":2,"key":"jjeon169/224523737440","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":3}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":3,"key":"seula0704/224489552163","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":3}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":4,"key":"potatudou0/224523220291","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":5,"key":"better-tmrw/224527562129","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":7,"key":"arxsynbit/224513020789","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":9,"key":"happilyeverafter17_/224438439847","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"합정동 술집","type":"동네 술집","side":"out","rank":10,"key":"kastia0075/224532751377","titleKw":false,"titleFront":false,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"in","rank":1,"key":"gujunge/224524493109","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"in","rank":2,"key":"ksy11026/224527684025","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"in","rank":3,"key":"momscheatkey/224528232384","titleKw":false,"titleFront":true,"bodyExact":3,"bodyCore":10}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"in","rank":4,"key":"cosmosha_/224527652853","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"in","rank":5,"key":"eunb2echo/224528041418","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":15}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"in","rank":6,"key":"lyniy/224529916151","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":1,"key":"omatbob/224526953746","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":2,"key":"fofo9900/224520696906","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":16}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":3,"key":"by_gyeol365/224528409245","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":4,"key":"gabonnam/224523753636","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":7,"key":"rlatpal0803/224528823534","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":14}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":8,"key":"wave_into/224515579252","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"해방촌 디저트","type":"동네 빵·디저트","side":"out","rank":9,"key":"hankim_at/224514789257","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":19}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":1,"key":"hallogirl1/224494099031","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":40}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":2,"key":"lyniy/224529916151","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":3,"key":"omatbob/224526953746","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":4,"key":"cathycat16/224526949655","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":16}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":5,"key":"gwak20259/224518458860","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":6,"key":"yammujung/224521187372","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"in","rank":7,"key":"dkloggg/224500848296","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":17}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":3,"key":"mymymy_1103/224449876098","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":4,"key":"faitrever/224453931162","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":13}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":6,"key":"jenifer8/224455167930","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":7,"key":"findfinery/224473589386","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":6}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":9,"key":"gamddo_/224438366137","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":10}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":12,"key":"yizhenli/224448491181","titleKw":false,"titleFront":true,"bodyExact":3,"bodyCore":33}
+{"d":"2026-12-28","kw":"해방촌 신상카페","type":"신상","side":"out","rank":13,"key":"bonita9988/224444399174","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"in","rank":1,"key":"aaron8305/224500467122","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":22}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"in","rank":2,"key":"meejolee/224522934067","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":17}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"in","rank":3,"key":"50-2ndchance/224504301456","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":87}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"in","rank":4,"key":"syw4262/224513448511","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"in","rank":5,"key":"syw4262/222717609165","titleKw":true,"titleFront":false,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":1,"key":"gajagooo-/224526567940","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":23}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":3,"key":"joyandjenny/224521296047","titleKw":true,"titleFront":false,"bodyExact":3,"bodyCore":20}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":4,"key":"komio12345/224523354115","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":36}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":5,"key":"kshjbe/224523018649","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":33}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":6,"key":"gkdud8581/224527937441","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":28}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":7,"key":"50-2ndchance/224519629101","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":38}
+{"d":"2026-12-28","kw":"호떡 맛집","type":"메뉴","side":"out","rank":8,"key":"46tls/224526463542","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":20}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":1,"key":"spwls12/224506063021","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":2,"key":"jshim84/224501248540","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":9}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":3,"key":"lagom_zip/224530479068","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":8}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":4,"key":"eunsil5317/224514764789","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":26}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":5,"key":"candice0829/224524399900","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":6,"key":"sdsd5975/224527242208","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":11}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"in","rank":7,"key":"kjmktd2j/224528619395","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":2,"key":"mjw_0707/224530465459","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":5,"key":"b__nyang/224516097492","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":5}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":6,"key":"holiday2100/224528547078","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":7,"key":"heen-doong/224522083419","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":8,"key":"seoyj18/224514633104","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":9,"key":"teddy0719/224516650431","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"홍대 신상카페","type":"신상","side":"out","rank":10,"key":"walkscape/224531393413","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":1,"key":"sulhahaha/224510119022","titleKw":true,"titleFront":true,"bodyExact":8,"bodyCore":11}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":2,"key":"zzyongimda/224520484660","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":3,"key":"butterfly0o0/224510633429","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":4,"key":"myunmyun5/224529753557","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":5,"key":"read007x/224523979725","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":4}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":6,"key":"eung_syu/224526458992","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":4}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"in","rank":7,"key":"kjsb7050/224520446356","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":1,"key":"heekyjung/224528616981","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":6}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":3,"key":"greedyroo/224527003304","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":4,"key":"yulia028/224516033087","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":8}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":5,"key":"korealeejhk/224521694577","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":9}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":6,"key":"lunevialog/224523166640","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":14}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":7,"key":"jyhpower/224529188392","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":6}
+{"d":"2026-12-28","kw":"후암동 맛집","type":"동네 맛집","side":"out","rank":8,"key":"won_5551/224521252192","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":1,"key":"seinjkt0131/224523941432","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":2,"key":"kikis_table/224522187335","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":3,"key":"joy-melody/224523037273","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":16}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":4,"key":"naaaaaaxzz/224520570592","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":8}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":5,"key":"heehee0616-/224532409946","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":12}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":6,"key":"lunevialog/224509434081","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":17}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"in","rank":7,"key":"kko___kko/224505563155","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":5}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":5,"key":"oneulmoment/224452458864","titleKw":true,"titleFront":false,"bodyExact":1,"bodyCore":7}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":6,"key":"un4rang/224516047881","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":4}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":7,"key":"jxnnyq/224471303213","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":8,"key":"oldaalog/224480242093","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":9,"key":"ddoa5_2/224477907452","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":10,"key":"aish12/224472589416","titleKw":true,"titleFront":true,"bodyExact":6,"bodyCore":12}
+{"d":"2026-12-28","kw":"후암동 브런치","type":"동네 브런치","side":"out","rank":11,"key":"chuwerblog/224444705823","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":1,"key":"regardless_/224531969059","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":2,"key":"rmsid-135/224502781953","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":0}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":3,"key":"rmsid-135/224503300978","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":4,"key":"redfox0127/224397540295","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":7}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":5,"key":"luv__zzi/224489479756","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":6,"key":"hyo-ing-/224480984826","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"in","rank":7,"key":"jxnnyq/224471303213","titleKw":false,"titleFront":true,"bodyExact":1,"bodyCore":10}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":1,"key":"nyamdori/224395754654","titleKw":false,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":2,"key":"goskfk74/224441005342","titleKw":true,"titleFront":true,"bodyExact":5,"bodyCore":18}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":5,"key":"longjjy-y/224289237313","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":8}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":8,"key":"missbinna112/224263230594","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":9,"key":"seohee728/224152163117","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":10,"key":"han_a0927/224338811933","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"후암동 신상카페","type":"신상","side":"out","rank":12,"key":"mongri777/224374133447","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":2}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"in","rank":1,"key":"write_wendyhill/224506871007","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"in","rank":2,"key":"ddota_/224527248261","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":5}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"in","rank":3,"key":"billl2sss/224501115684","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"in","rank":4,"key":"jinbee222/224526101548","titleKw":true,"titleFront":true,"bodyExact":4,"bodyCore":4}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"in","rank":5,"key":"lahilog/224521256092","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":12}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"in","rank":6,"key":"iop910/224532728198","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":2}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":2,"key":"youyise/224507861500","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":10}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":3,"key":"layerfromthezero/224521727013","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":1}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":4,"key":"surviv1n/224517076633","titleKw":true,"titleFront":true,"bodyExact":2,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":5,"key":"iingddo/224523604088","titleKw":true,"titleFront":true,"bodyExact":1,"bodyCore":11}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":6,"key":"lunevialog/224527421468","titleKw":true,"titleFront":true,"bodyExact":3,"bodyCore":9}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":7,"key":"choiyullog/224526763583","titleKw":true,"titleFront":true,"bodyExact":0,"bodyCore":3}
+{"d":"2026-12-28","kw":"후암동 카페","type":"동네 카페","side":"out","rank":8,"key":"nephewsean/224526364922","titleKw":true,"titleFront":false,"bodyExact":2,"bodyCore":7}
