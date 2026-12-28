@@ -145,8 +145,8 @@ kind는 분석 | 기획 | 지침 | 가이드 | 프롬프트 | 도구 | 기록 | 
 
 첫 화면 층 아래 작은 단추(`data.json` 맨 위 `refs`, `floor`·`emoji`)로 연다. 영상 층의 `refs/ideas.html`, 코드 층의 `refs/accounts.html`이 `ideas.json`을 읽는다.
 
-- `ideas`: MJ가 모아 오는 영상 아이디어. `{ title, desc(어떤 아이디어인지 한두 문장), kind(편집·프롬프트 등), from(알려 준 계정), video(원본 영상), doc(프롬프트 노션), added, status: "안 해 봄"|"해 보는 중"|"해 봄", check }`.
-  MJ가 링크를 주면 어느 방이든 여기에 한 줄 더한다. 내용을 직접 못 읽었으면 지어내지 말고 `check: true`를 달아 '내용 확인 전'으로 보이게 한다.
+- `ideas`: MJ가 모아 오는 영상 아이디어. `{ title, desc(어떤 아이디어인지 한두 문장), kind(편집·프롬프트 등), from(알려 준 계정), video(원본 영상), doc(노션·핀터레스트 등 자료 주소. 단추 이름은 주소를 보고 붙는다), added, status: "안 해 봄"|"해 보는 중"|"해 봄"|"참고용", check }`.
+  MJ가 링크를 주면 어느 방이든 여기에 한 줄 더한다. 합칠 것 없이 main에 바로 커밋한다. 공유 주소의 `invite_code`·`sender` 같은 꼬리는 떼고 넣는다. 내용을 직접 못 읽었으면 지어내지 말고 `check: true`를 달아 '내용 확인 전'으로 보이게 한다.
 - `accounts`: MJ가 스킬·정보를 얻는 남의 계정. `{ name, id, url, note, got }`. 우리가 운영하는 계정(`links`의 sns·id)과 섞지 않는다.
 - 정리 페이지(`refs/*.html`)를 새로 만들 때는 `refs/office.css`를 불러와 오피스와 같은 모양으로 만든다.
 
