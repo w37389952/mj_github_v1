@@ -34,6 +34,8 @@
 // 내용은 ../ideas.json의 ideas에 있다. 새로 담은 것이 위로 온다.
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const go = (url, label, main) => /^https:\/\//.test(url || "") ? `<a class="go${main ? " primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>` : "";
+// 자료 단추 이름은 주소를 보고 정한다. 어떤 사이트든 ideas.json에 주소만 넣으면 된다.
+const docName = u => /notion\./.test(u) ? "프롬프트 노션" : /pinterest\.|pin\.it/.test(u) ? "핀터레스트" : /youtu/.test(u) ? "유튜브" : "자료 열기";
 const md = d => (d || "").slice(5).split("-").map(Number).join("/");
 const cls = { "안 해 봄": "todo", "해 보는 중": "mid", "해 봄": "on" };
 fetch("../ideas.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
@@ -41,7 +43,7 @@ fetch("../ideas.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()
   document.getElementById("rows").innerHTML = list.map(i => `<tr>
     <td class="w-t"><span class="t">${esc(i.title)}</span><span class="dim">${esc([i.kind, i.from, i.added && md(i.added) + " 담음"].filter(Boolean).join(" · "))}</span></td>
     <td>${esc(i.desc)}${i.check ? `<div class="check"><span class="pill todo">내용 확인 전</span></div>` : ""}</td>
-    <td><div class="links">${go(i.video, "원본 영상")}${go(i.doc, "프롬프트 노션", true)}</div></td>
+    <td><div class="links">${go(i.video, "원본 영상")}${go(i.doc, docName(i.doc), true)}</div></td>
     <td><span class="pill ${cls[i.status] || "todo"}">${esc(i.status || "안 해 봄")}</span></td></tr>`).join("") || `<tr><td colspan="4">아직 담은 아이디어가 없어요</td></tr>`;
 }).catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="4">목록을 불러오지 못했어요. 새로고침해 주세요</td></tr>`; });
 </script>
