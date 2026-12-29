@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-27",
-  "checkedThrough": "2026-12-22",
+  "checkedAt": "2026-12-28",
+  "checkedThrough": "2026-12-23",
   "status": "warn",
   "problems": [
     {
@@ -11,9 +11,9 @@
       "from": "2026-11-02",
       "to": "2026-11-03",
       "days": 2,
-      "expected": 76,
+      "expected": 75,
       "got": 7,
-      "message": "서울시 자료 일반음식점: 11/2~11/3 인허가가 7곳만 들어왔어요(평소라면 약 76곳). 다른 출처로 메웠어요."
+      "message": "서울시 자료 일반음식점: 11/2~11/3 인허가가 7곳만 들어왔어요(평소라면 약 75곳). 다른 출처로 메웠어요."
     },
     {
       "level": "fixed",
@@ -23,9 +23,9 @@
       "from": "2026-11-06",
       "to": "2026-11-23",
       "days": 12,
-      "expected": 456,
+      "expected": 450,
       "got": 27,
-      "message": "서울시 자료 일반음식점: 11/6~11/23 인허가가 27곳만 들어왔어요(평소라면 약 456곳). 다른 출처로 메웠어요."
+      "message": "서울시 자료 일반음식점: 11/6~11/23 인허가가 27곳만 들어왔어요(평소라면 약 450곳). 다른 출처로 메웠어요."
     },
     {
       "level": "fixed",
@@ -47,9 +47,9 @@
       "from": "2026-12-02",
       "to": "2026-12-04",
       "days": 3,
-      "expected": 114,
+      "expected": 112,
       "got": 7,
-      "message": "서울시 자료 일반음식점: 12/2~12/4 인허가가 7곳만 들어왔어요(평소라면 약 114곳). 다른 출처로 메웠어요."
+      "message": "서울시 자료 일반음식점: 12/2~12/4 인허가가 7곳만 들어왔어요(평소라면 약 112곳). 다른 출처로 메웠어요."
     }
   ],
   "nationalEnabled": true,
@@ -58,43 +58,42 @@
     "services": {
       "휴게음식점": {
         "calls": 32,
-        "rows": 1861,
+        "rows": 1815,
         "failedCodes": [],
-        "latestUpdate": "20261226224801",
+        "latestUpdate": "20261228224801",
         "updateHours": {
-          "22": 1861
+          "22": 1815
         }
       },
       "일반음식점": {
         "calls": 47,
-        "rows": 3483,
+        "rows": 3409,
         "failedCodes": [],
-        "latestUpdate": "20261226224751",
+        "latestUpdate": "20261228221754",
         "updateHours": {
-          "22": 3483
+          "22": 3409
         }
       },
       "제과점영업": {
         "calls": 26,
-        "rows": 398,
+        "rows": 395,
         "failedCodes": [],
-        "latestUpdate": "20261226224611",
+        "latestUpdate": "20261228224611",
         "updateHours": {
-          "22": 397,
-          "18": 1
+          "22": 395
         }
       },
       "즉석판매제조가공업": {
         "calls": 34,
-        "rows": 2261,
+        "rows": 2220,
         "failedCodes": [],
-        "latestUpdate": "20261226224621",
+        "latestUpdate": "20261228224621",
         "updateHours": {
-          "22": 2261
+          "22": 2220
         }
       }
     },
-    "matchedById": 3336,
+    "matchedById": 3204,
     "matchedByName": 6,
     "added": 635,
     "errors": [],
@@ -102,27 +101,27 @@
       "services": {
         "휴게음식점": {
           "calls": 51,
-          "rows": 3556,
+          "rows": 3551,
           "failedCodes": [],
-          "latestUpdate": "20261226224801",
+          "latestUpdate": "20261228224801",
           "updateHours": {
-            "22": 3556
+            "22": 3551
           }
         },
         "일반음식점": {
-          "calls": 116,
-          "rows": 10381,
+          "calls": 115,
+          "rows": 10355,
           "failedCodes": [],
-          "latestUpdate": "20261226224751",
+          "latestUpdate": "20261228221754",
           "updateHours": {
-            "22": 10381
+            "22": 10355
           }
         },
         "제과점영업": {
           "calls": 26,
           "rows": 883,
           "failedCodes": [],
-          "latestUpdate": "20261226224611",
+          "latestUpdate": "20261228224611",
           "updateHours": {
             "22": 604,
             "18": 279
@@ -130,16 +129,16 @@
         },
         "즉석판매제조가공업": {
           "calls": 46,
-          "rows": 3414,
+          "rows": 3386,
           "failedCodes": [],
-          "latestUpdate": "20261226224621",
+          "latestUpdate": "20261228224621",
           "updateHours": {
-            "22": 3414
+            "22": 3386
           }
         }
       },
-      "matched": 2899,
-      "added": 1002,
+      "matched": 2832,
+      "added": 1005,
       "errors": []
     }
   },
@@ -168,12 +167,12 @@
     "2026-12-05": 175
   },
   "dropped": {
-    "영업 아님": 689897,
+    "영업 아님": 689957,
     "인허가일 없음": 0,
     "인허가일 깨짐": 0,
     "다른 지역": 0,
-    "면적 없음": 551
+    "면적 없음": 509
   },
-  "excluded": 663,
+  "excluded": 649,
   "late": null
 }
