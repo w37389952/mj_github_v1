@@ -156,6 +156,39 @@
       "doc": "",
       "added": "2026-12-31",
       "status": "참고용"
+    },
+    {
+      "title": "인물 사진 업스케일 프롬프트",
+      "cat": "디자인",
+      "desc": "나노바나나2에서 얼굴, 자세, 옷, 배경은 그대로 두고 사진만 또렷하게 키우는 영어 프롬프트. 잡티까지 지우는 버전도 있다",
+      "kind": "나노바나나2 · 프롬프트",
+      "from": "비욘드베터브랜드",
+      "video": "https://www.instagram.com/p/DW3B6g5BriO/",
+      "doc": "https://beyondbetterbrand.com/Prompt/?bmode=view&idx=170843816&t=board",
+      "added": "2026-12-31",
+      "status": "안 해 봄"
+    },
+    {
+      "title": "프로크리에이트 드래그로 도안 만들기",
+      "cat": "디자인",
+      "desc": "아이패드에서 화면을 나눠 갤러리 사진을 프로크리에이트로 끌어다 놓는 법. 자동 누끼까지 단계별로 있다. 배경이 지저분한 사진은 안 될 수 있다",
+      "kind": "프로크리에이트 · 아이패드",
+      "from": "",
+      "video": "https://www.instagram.com/p/DXBihjmACMN/",
+      "doc": "https://app.notion.com/p/33e3b4aeb4fe80ae8edee484d708ffbb",
+      "added": "2026-12-31",
+      "status": "안 해 봄"
+    },
+    {
+      "title": "AI 영상 잘 만드는 계정 모음",
+      "cat": "영상 만들기",
+      "desc": "AI 영상을 잘 만드는 해외 인스타 계정 5곳. tumifnx, digitalbynana, why.cgi, stevenwommack, ifonly.ai",
+      "kind": "AI 영상 · 참고 계정",
+      "from": "방구석다람쥐",
+      "video": "https://www.instagram.com/p/DWRBpYNAZkd/",
+      "doc": "https://app.notion.com/p/AI-32644e705a6a80e58151fb53d223f407",
+      "added": "2026-12-31",
+      "status": "참고용"
     }
   ],
   "accounts": [
