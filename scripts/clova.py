@@ -4,9 +4,11 @@
 
 돈 지키기
   - 장부: analysis/*/usage.json을 모두 더한 값이 '지금까지 쓴 돈'이다(어림, 콘솔 단가로 계산).
-  - 전체 상한 TOTAL_CAP_WON(기본 17만 원). 장부 + 이번 회차가 이 선에 닿으면 더 부르지 않는다.
-    크레딧은 20만 원이라 3만 원쯤 여유를 둔다(어림과 실제 청구의 차이, 같은 때 도는 다른 작업).
-  - 2026-12-28(한국 날짜)이 지나면 부르지 않는다. 크레딧은 12/31에 끝나고 그 뒤는 바로 요금이다.
+  - 전체 상한 TOTAL_CAP_WON(기본 18만 3천 원). 장부 + 이번 회차가 이 선에 닿으면 더 부르지 않는다.
+    12/30에 콘솔 잔액은 약 2만 7천 원(쓴 돈 17만 3천 원), 장부는 16만 8천 원이었다. 장부가 실제보다 5천 원 적다.
+    그래서 장부로 18만 3천 원이면 실제로는 18만 8천 원쯤이고, 1만 1천 원 넘게 남는다.
+  - 2026-12-30(한국 날짜)이 지나면 부르지 않는다. 마지막 회차는 12/30 밤이다. 크레딧은 12/31에 끝나는데
+    깎이는 것이 하루 늦게 잡혀서, 31일에 부르면 진짜 요금이 될 수 있다. 이 날짜를 뒤로 미루지 말 것.
 
 속도 제한
   - 네이버는 1분에 받는 양을 넘으면 429(42901)로 거절한다. 하루 총량을 막는 게 아니다.
@@ -31,9 +33,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KST = timezone(timedelta(hours=9))
-STOP_AFTER = date(2026, 12, 28)
+STOP_AFTER = date(2026, 12, 30)
 CREDIT_WON = 200000
-CAP_WON = float((os.environ.get("TOTAL_CAP_WON") or "").strip() or 170000)
+CAP_WON = float((os.environ.get("TOTAL_CAP_WON") or "").strip() or 183000)
 KEY = os.environ.get("CLOVA_STUDIO_KEY", "").strip()
 URL = "https://clovastudio.stream.ntruss.com/v3/chat-completions/{model}"
 # 1천 토큰당 원(입력, 출력). HCX-005는 콘솔 청구로 맞춰 봤다(12/4). HCX-007은 같은 값으로 어림한다.
@@ -48,7 +50,7 @@ def today_kst():
 
 
 def nights_left():
-    """오늘 밤을 포함해 12/28까지 남은 밤 수(0이면 더 쓰지 않는다)."""
+    """오늘 밤을 포함해 12/30까지 남은 밤 수(0이면 더 쓰지 않는다)."""
     return max(0, (STOP_AFTER - today_kst()).days + 1)
 
 
