@@ -5,6 +5,8 @@
 
 up    어제까지 7일이 그 전 7일의 몇 배인가
 was   같은 것을 일주일 전에 쟀다면 몇 배였나. 날마다의 값을 받아 두 번 세므로 지난 기록이 없어도 된다.
+late  마지막 사흘이 지난주 같은 요일 사흘의 몇 배인가. 크리스마스처럼 7일 안에 끝난 일은 up이 커도
+      이미 식었다. 이 값으로 거른다.
 monthly  한 달 검색 수(검색광고 키워드 도구). 너무 적게 찾는 말은 들쭉날쭉해서 '늘어난 말'에서 뺀다.
 
 7일씩 묶으면 요일이 똑같이 들어가 주말 때문에 흔들리지 않는다. 결과: data/themes.json → 글쓰기 쪽.
@@ -33,9 +35,9 @@ def words_now(today):
     return list(dict.fromkeys(ck.THEMES + season))
 
 
-def ratio(series, last):
-    """last까지 7일의 합 ÷ 그 전 7일의 합. 빠진 날은 0(아무도 안 찾은 날)으로 친다."""
-    total = lambda end: sum(series.get((end - timedelta(days=i)).isoformat(), 0) for i in range(7))
+def ratio(series, last, n=7):
+    """last까지 n일의 합 ÷ 일주일 앞 같은 요일 n일의 합. 빠진 날은 0(아무도 안 찾은 날)으로 친다."""
+    total = lambda end: sum(series.get((end - timedelta(days=i)).isoformat(), 0) for i in range(n))
     before = total(last - timedelta(days=7))
     return round(total(last) / before, 2) if before else None
 
@@ -56,7 +58,7 @@ def main():
         return
     last = date.fromisoformat(max(d for s in days.values() for d in s))      # 어제 값이 아직 없으면 그저께까지
     monthly = searchad.stats(words, pause=0.15) if searchad.enabled() else {}
-    rows = [{"word": w, "up": ratio(s, last), "was": ratio(s, last - timedelta(days=7)),
+    rows = [{"word": w, "up": ratio(s, last), "was": ratio(s, last - timedelta(days=7)), "late": ratio(s, last, 3),
              "monthly": (monthly.get(w) or {}).get("monthly")} for w, s in days.items()]
     rows = sorted((r for r in rows if r["up"] is not None), key=lambda r: -r["up"])
     OUT.write_text(json.dumps({

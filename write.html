@@ -2293,8 +2293,9 @@ fetch("data/keywords.json")
    누르면 '특징' 칸에 담겨서 제목과 태그에 그대로 반영된다.
 
    어제까지 7일(up)과 일주일 전에 본 7일(was)을 견준다(data/themes.json, 매일 밤). 달 단위 값을 쓰던 때는
-   12월 30일에도 11월에 뛴 말이 떠 있었다(2026-12-30). 적게 찾는 말은 들쭉날쭉해서 THEME_MIN 아래면 뺀다. */
-const UP_LINE = 1.2, DOWN_LINE = .8, THEME_MIN = 1000;
+   12월 30일에도 11월에 뛴 말이 떠 있었다(2026-12-30). 마지막 사흘(late)이 지난주 같은 요일보다 줄었으면
+   7일을 더해 늘었어도 뜨는 말이 아니다(크리스마스가 그랬다). 적게 찾는 말은 들쭉날쭉해서 THEME_MIN 아래면 뺀다. */
+const UP_LINE = 1.2, DOWN_LINE = .8, THEME_MIN = 500;
 
 function themeChip(t, kind, rate) {
   const btn = document.createElement("button");
@@ -2357,20 +2358,20 @@ function renderChances() {
 function renderThemes(got) {
   const all = ((got && got.words) || []).filter(t => t.monthly >= THEME_MIN);
   if (!all.length) return;
-  const hot = all.filter(t => t.up >= UP_LINE).sort((a, b) => b.up - a.up).slice(0, 12);
-  const cool = all.filter(t => t.up <= DOWN_LINE && t.was >= UP_LINE).sort((a, b) => a.up - b.up).slice(0, 6);      // 지난번엔 뜨던 말만
-  const steady = all.filter(t => t.up > DOWN_LINE && !hot.includes(t)).sort((a, b) => b.monthly - a.monthly).slice(0, 12);
+  const hot = all.filter(t => t.up >= UP_LINE && !(t.late < 1)).sort((a, b) => b.up - a.up).slice(0, 12);
+  const cool = all.filter(t => t.late <= DOWN_LINE && Math.max(t.up, t.was) >= UP_LINE).sort((a, b) => b.monthly - a.monthly).slice(0, 6);      // 얼마 전까지 뜨던 말만
+  const steady = all.filter(t => !(t.late <= DOWN_LINE) && !hot.includes(t)).sort((a, b) => b.monthly - a.monthly).slice(0, 12);
   const put = (id, list, kind, rate) => {
     $(id).replaceChildren(...list.map(t => themeChip(t, kind, rate(t))));
     $(id).parentElement.hidden = !list.length;
   };
   put("hotChips", hot, "hot", t => `${t.up}배`);
-  put("coolChips", cool, "", t => `${t.up}배`);
+  put("coolChips", cool, "", t => `${t.late}배`);
   put("steadyChips", steady, "steady", t => `한 달 ${manCount(t.monthly)}번`);
   const from = new Date(Date.parse(got.until) - 6 * 864e5).toISOString();
   $("themeWhen").textContent = `${dayText(from)}부터 ${dayText(got.until)}까지를 그 전 7일과 견줬어요. 매일 밤 새로 재요.`;
   $("hotLabel").innerHTML = `부쩍 늘어난 말${hot.some(t => !(t.was >= UP_LINE)) ? `<span>‘새로’는 일주일 전(${dayText(got.before)})엔 없던 말</span>` : ""}`;
-  $("coolLabel").innerHTML = `이제 식은 말<span>일주일 전엔 뜨던 말</span>`;
+  $("coolLabel").innerHTML = `이제 식은 말<span>얼마 전까지 뜨다가, 요 사흘은 지난주 같은 요일보다 줄어든 말</span>`;
   $("themeBox").hidden = false;
   follow();
 }
