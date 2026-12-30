@@ -69,6 +69,8 @@ jobs:
           MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
           NIGHT_BUDGET: ${{ inputs.night_budget }}
           KEYWORDS: ${{ github.event_name == 'push' && '140' || inputs.keywords }}
+          REMEASURE_DAYS: ${{ github.event_name == 'push' && '5' || '' }}
+          TIME_LIMIT_MIN: ${{ github.event_name == 'push' && '200' || '' }}
         run: python -u scripts/anatomy.py
 
       - name: 결과 커밋
