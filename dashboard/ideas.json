@@ -8,7 +8,8 @@
       "video": "",
       "doc": "https://kr.pinterest.com/ccconjii/70-visual-style-book-i-eccl-design-studio/",
       "added": "2026-12-28",
-      "status": "참고용"
+      "status": "참고용",
+      "cat": "디자인"
     },
     {
       "title": "2000s 감성 영상 편집",
@@ -18,7 +19,143 @@
       "video": "https://www.instagram.com/p/DgxAsyhGNAb/",
       "doc": "https://app.notion.com/p/2000s-431ba3e2a44e81ae8d53c708b6bad0d2",
       "added": "2026-12-28",
+      "status": "안 해 봄",
+      "cat": "영상 만들기"
+    },
+    {
+      "title": "Claude와 Muse Video 2 연결하기",
+      "cat": "영상 만들기",
+      "desc": "Claude에 영상 AI인 Muse Video 2를 연결하는 법. 콘텐츠 꿀팁과 계정 키우기 체크리스트도 같이 들어 있다",
+      "kind": "AI 영상",
+      "from": "",
+      "video": "https://www.instagram.com/p/DhLENvWzaQK/",
+      "doc": "https://awake-walleye-1a3.notion.site/Claude-x-Muse-Video-2-43c36aa00ca38105ac12f6df4c564bc4",
+      "added": "2026-12-31",
+      "status": "안 해 봄",
+      "check": true
+    },
+    {
+      "title": "꽃 언덕 풍선 아트 영상 (CineMap × TapNow)",
+      "cat": "영상 만들기",
+      "desc": "CineMap에서 길·인물·카메라 자리를 하얀 밑그림으로 먼저 잡고, TapNow에서 색과 소재를 입혀 영상으로 바꾸는 순서. 쓴 문구가 단계마다 있다",
+      "kind": "AI 영상 · 프롬프트",
+      "from": "",
+      "video": "https://www.instagram.com/p/DfI1G3cpNMi/",
+      "doc": "https://app.notion.com/p/CineMap-TapNow-409892a8295b80f79170d63c07efe29e?v=3fe892a8295b80bdbbb3000cf12542ca",
+      "added": "2026-12-31",
       "status": "안 해 봄"
+    },
+    {
+      "title": "혼밥 브이로그 제작법",
+      "cat": "영상 만들기",
+      "desc": "얼굴 사진 한 장과 글만으로 15초 브이로그를 한 번에 뽑는 법. 7컷으로 나누고 한 컷에 사건 하나만 넣는다. 배달 편과 삼계탕 편 프롬프트가 있다",
+      "kind": "AI 영상 · Seedance",
+      "from": "프롬왓",
+      "video": "https://www.instagram.com/p/DbZq8YARrJI/",
+      "doc": "https://app.notion.com/p/3acfd99f0e5f815c99a6d87f02dfa402",
+      "added": "2026-12-31",
+      "status": "안 해 봄"
+    },
+    {
+      "title": "얼굴 노출 없이 인스타 키우기",
+      "cat": "SNS 키우기",
+      "desc": "지인 추천에 안 뜨게 계정을 만드는 법. 이메일로 가입, 아는 사람 먼저 차단, 연락처 연결 끄기에 얼굴 없이 콘텐츠 만드는 법까지 7단계",
+      "kind": "인스타 · 계정 설정",
+      "from": "예안",
+      "video": "https://www.instagram.com/p/DfMSPgcRAxE/",
+      "doc": "https://app.notion.com/p/A-to-Z-40be7d9bc79380a3a7b3d21e88fcb6a7",
+      "added": "2026-12-31",
+      "status": "안 해 봄"
+    },
+    {
+      "title": "인스타 왕초보 계정 성장·수익화 가이드",
+      "cat": "SNS 키우기",
+      "desc": "주제 정하기, 프로필, 벤치마킹, 대본 틀 5가지, 제휴마케팅 사이트까지 한 번에 정리. 30일 실행 계획표와 체크리스트가 있다",
+      "kind": "인스타 · 수익화",
+      "from": "유터",
+      "video": "",
+      "doc": "https://northern-hyacinth-8e9.notion.site/4384a749c9008082a005e2af653a8162",
+      "added": "2026-12-31",
+      "status": "안 해 봄"
+    },
+    {
+      "title": "돈이 되는 콘텐츠는 어떤 걸까?",
+      "cat": "SNS 키우기",
+      "desc": "어떤 콘텐츠가 수익으로 이어지는지 다룬 스튜디오 유니콘의 글",
+      "kind": "콘텐츠 기획",
+      "from": "스튜디오 유니콘",
+      "video": "https://www.instagram.com/p/DcyDz9gSojg/",
+      "doc": "https://scalloped-leech-473.notion.site/3cf6e8a6d38e806996c8ccef6982c86f",
+      "added": "2026-12-31",
+      "status": "안 해 봄",
+      "check": true
+    },
+    {
+      "title": "프롬프트만으로 인스타 캐러셀 만들기",
+      "cat": "디자인",
+      "desc": "프로그램을 설치하지 않고 프롬프트만으로 여러 장짜리 인스타 게시물을 만드는 법",
+      "kind": "캐러셀 · 프롬프트",
+      "from": "살구",
+      "video": "https://www.instagram.com/p/De1mLXcHZMi/",
+      "doc": "https://flat-attention-eb8.notion.site/s-40248d421ade811fb204f01f7ea43742",
+      "added": "2026-12-31",
+      "status": "안 해 봄",
+      "check": true
+    },
+    {
+      "title": "Manus AI로 상세페이지 기획안 만들기",
+      "cat": "디자인",
+      "desc": "제품 정보, 디자인, 문구 규칙, 8쪽 구성을 한 번에 적는 프롬프트. 폼클렌징 예시를 내 제품으로 바꿔 쓰면 된다",
+      "kind": "상세페이지 · 프롬프트",
+      "from": "튜이시",
+      "video": "https://www.instagram.com/p/DYMH4M8pxbi/",
+      "doc": "https://tuisy.notion.site/Manus-AI-3579e0f2e2808039a13acc42e63b5757",
+      "added": "2026-12-31",
+      "status": "안 해 봄"
+    },
+    {
+      "title": "합격 포트폴리오 50개 핵심 요약",
+      "cat": "커리어·지원금",
+      "desc": "성과는 상황, 내가 한 일, 결과 순서로 쓴다. 핵심 성과 세 줄을 맨 앞에 두고 대표 프로젝트 3개만 크게. 내기 전 체크리스트가 있다",
+      "kind": "포트폴리오",
+      "from": "",
+      "video": "https://www.threads.com/@alche.mist02/post/DUKpUQRk9Wl",
+      "doc": "https://spiky-manuscript-ce0.notion.site/50-2f9bcc2c3a2a806e968be861281c1f48",
+      "added": "2026-12-31",
+      "status": "참고용"
+    },
+    {
+      "title": "꿈수저 청년장학금 21기",
+      "cat": "커리어·지원금",
+      "desc": "나이·학력·소득 조건 없이 한 달 50만 원씩 6개월, 모두 300만 원. 20명 안팎을 뽑는다. 21기 신청은 11/15에 끝나서 다음 기수를 노릴 때 참고",
+      "kind": "지원금",
+      "from": "유터",
+      "video": "",
+      "doc": "https://northern-hyacinth-8e9.notion.site/21-40c4a749c90080968548ee774a222336",
+      "added": "2026-12-31",
+      "status": "신청 끝남"
+    },
+    {
+      "title": "아이 잼버실 (눈밑)",
+      "cat": "뷰티·시술",
+      "desc": "눈밑 지방 재배치 대신 해 볼 수 있는 시술 후기. 부천 제너리스의원 이하연 원장에게 상담받았다. 지방이 많이 심하면 재배치를 먼저 생각하라고 한다. 평소에는 리쥬란 HB와 고주파로 관리",
+      "kind": "피부 시술 후기",
+      "from": "",
+      "video": "https://www.instagram.com/p/DgCwFjyz95S/",
+      "doc": "",
+      "added": "2026-12-31",
+      "status": "참고용"
+    },
+    {
+      "title": "엠페이스 + 티타늄 리프팅",
+      "cat": "뷰티·시술",
+      "desc": "엠페이스는 얼굴 근육을 자극해 처진 선을, 티타늄은 탄력과 피부 톤을 잡는다는 후기. 삼성미소가인피부과, 올린 때 이벤트가 2회 150만 원(부가세 별도)",
+      "kind": "피부 시술 후기",
+      "from": "",
+      "video": "https://www.instagram.com/p/DcdxeYAz-Vg/",
+      "doc": "",
+      "added": "2026-12-31",
+      "status": "참고용"
     }
   ],
   "accounts": [
