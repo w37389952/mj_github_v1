@@ -295,7 +295,8 @@
             "title": "온열의자·한파쉼터",
             "date": "2026-12-30",
             "time": "07:30",
-            "reserved": true
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/92"
           },
           {
             "title": "떡국 떡 보관",
@@ -1921,6 +1922,12 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-30",
+      "project": "tistory",
+      "short": "온열의자 글 공개",
+      "text": "온열의자·한파쉼터 글이 07:30에 올라갔고, 쉼터 수와 운영 기간을 최근 기사와 다시 맞춰 보니 바뀐 게 없었다."
+    },
     {
       "date": "2026-12-29",
       "project": "shorts",
