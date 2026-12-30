@@ -773,21 +773,23 @@ function renderMenu(menu) {
   const all = ((menu && menu.menus) || []).filter(r => r.eat && r.word);
   if (!all.length) return;
   $("menu").hidden = false;
-  $("menuSub").textContent = `지난 한 달에 네이버에서 검색한 수예요(${day(menu.generatedAt)} 조사). ‘먼저 나오는 칸’은 메뉴 이름만 쳤을 때 검색 화면 맨 위에 뜨는 칸이에요.`;
+  $("menuSub").textContent = `지난 한 달에 네이버에서 검색한 수예요(${day(menu.generatedAt)} 조사${menu.was ? `, 지난 조사는 ${day(menu.was.at)}` : ""}). ‘먼저 나오는 칸’은 메뉴 이름만 쳤을 때 검색 화면 맨 위에 뜨는 칸이에요.`;
   const buy = all.filter(r => r.first === "buy").sort((a, b) => b.word - a.word).slice(0, 2).map(r => r.menu);      // 철마다 바뀌니 보기로 드는 메뉴도 자료에서 고른다
   if (buy.length) $("menuSay").textContent = `갈 곳은 ‘맛집’을 붙여 찾는 수로 고르세요. ${buy[0]}${buy[1] ? ends(buy[0], "이나 ", "나 ") + buy[1] : ""}처럼 메뉴만 치면 쇼핑이 먼저 나오는 말은, 사서 먹으려는 사람이 많아요.`;
   $("menuBody").innerHTML = `<div class="find" id="menuFind"></div><div id="menuList"></div>`;
+  const was = (menu.was && menu.was.eat) || null;
+  const diff = r => { const d = was[r.menu] ? r.eat - was[r.menu] : null; return d == null ? "새로 들었어요" : d ? `${d > 0 ? "+" : "−"}${num(Math.abs(d))}번` : "그대로"; };
   let sort = "eat", only = "";
   const FIRST = { go: "가게", buy: "쇼핑", read: "글" };
   const draw = () => {
     const rows = all.filter(r => !only || r.first === only).sort((a, b) => b[sort] - a[sort]), max = Math.max(...rows.map(r => r[sort]));
     const cell = (r, k) => (k === sort ? `<div class="bar n"><i style="width:${Math.max(1, r[k] / max * 100)}%"></i><span data-l="${k === "eat" ? "‘맛집’을 붙여" : "메뉴만"}">${num(r[k])}번</span></div>`
       : `<div class="n" data-l="${k === "eat" ? "‘맛집’을 붙여" : "메뉴만"}">${num(r[k])}번</div>`);
-    list($("menuList"), rows, 14, r => `<div class="row"><div class="q nm">${out(onNaver(`${r.menu} 맛집`), r.menu)}</div>${cell(r, "eat")}${cell(r, "word")}<div data-l="먼저 나오는 칸">${r.first === "buy" ? '<span class="pill on">쇼핑</span>' : FIRST[r.first] || ""}</div></div>`);
+    list($("menuList"), rows, 14, r => `<div class="row"><div class="q nm">${out(onNaver(`${r.menu} 맛집`), r.menu)}</div>${cell(r, "eat")}${was ? `<div class="n" data-l="지난 조사보다">${diff(r)}</div>` : ""}${cell(r, "word")}<div data-l="먼저 나오는 칸">${r.first === "buy" ? '<span class="pill on">쇼핑</span>' : FIRST[r.first] || ""}</div></div>`);
     const box = $("menuList").firstElementChild;
     box.className = "tbl rows";
-    box.style.cssText = sort === "eat" ? "--cols:120px minmax(0,1fr) 130px 118px" : "--cols:120px 130px minmax(0,1fr) 118px";
-    box.insertAdjacentHTML("afterbegin", '<div class="row cap"><span>메뉴</span><span>‘맛집’을 붙여 찾은 수</span><span>메뉴만 친 수</span><span>먼저 나오는 칸</span></div>');
+    box.style.cssText = `--cols:120px ${sort === "eat" ? "minmax(0,1fr)" : "130px"}${was ? " 104px" : ""} ${sort === "eat" ? "110px" : "minmax(0,1fr)"} 104px`;
+    box.insertAdjacentHTML("afterbegin", '<div class="row cap"><span>메뉴</span><span>‘맛집’을 붙여 찾은 수</span>' + (was ? "<span>지난 조사보다</span>" : "") + '<span>메뉴만 친 수</span><span>먼저 나오는 칸</span></div>');
   };
   const one = [["eat", "먹으러 갈 곳을 찾는 순"], ["word", "메뉴만 친 순"]], two = [["", "모두"], ["go", "가게가 먼저 나오는 메뉴"], ["buy", "쇼핑이 먼저 나오는 메뉴"]];
   one.set = "sort"; two.set = "only";
