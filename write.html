@@ -2200,7 +2200,7 @@ function renderMenuIdeas() {
     const most = way => all.filter(m => m.eat >= 3000 && grew(m) * way >= 5).sort((a, b) => (grew(b) - grew(a)) * way).slice(0, 3).map(m => `${m.menu} ${Math.abs(grew(m))}%`).join(", ");
     const up = most(1), down = most(-1);
     $("menuWhen").textContent = `${dayText(MENUS.when)}에 조사했어요. 매주 월요일에 새로 해요.`
-      + (then.length ? ` 지난 조사(${dayText(MENUS.was.at)})보다 ${up || down ? [up && `늘어난 메뉴는 ${up}`, down && `줄어든 메뉴는 ${down}`].filter(Boolean).join(", ") + "예요." : "크게 달라진 메뉴는 없어요."}` : "");
+      + (then.length ? ` 지난 조사(${dayText(MENUS.was.at)})보다 ${up || down ? [up && `늘어난 메뉴는 ${up}예요.`, down && `줄어든 메뉴는 ${down}예요.`].filter(Boolean).join(" ") : "크게 달라진 메뉴는 없어요."}` : "");
     $("menuBox").hidden = !best.length;
     return;
   }
@@ -2365,13 +2365,13 @@ function renderThemes(got) {
     $(id).replaceChildren(...list.map(t => themeChip(t, kind, rate(t))));
     $(id).parentElement.hidden = !list.length;
   };
-  put("hotChips", hot, "hot", t => `${t.up}배`);
-  put("coolChips", cool, "", t => `${t.late}배`);
+  put("hotChips", hot, "hot", t => `${t.up.toFixed(1)}배`);
+  put("coolChips", cool, "", t => `${Math.round((1 - t.late) * 100)}% 줄었어요`);
   put("steadyChips", steady, "steady", t => `한 달 ${manCount(t.monthly)}번`);
   const from = new Date(Date.parse(got.until) - 6 * 864e5).toISOString();
   $("themeWhen").textContent = `${dayText(from)}부터 ${dayText(got.until)}까지를 그 전 7일과 견줬어요. 매일 밤 새로 재요.`;
   $("hotLabel").innerHTML = `부쩍 늘어난 말${hot.some(t => !(t.was >= UP_LINE)) ? `<span>‘새로’는 일주일 전(${dayText(got.before)})엔 없던 말</span>` : ""}`;
-  $("coolLabel").innerHTML = `이제 식은 말<span>얼마 전까지 뜨다가, 요 사흘은 지난주 같은 요일보다 줄어든 말</span>`;
+  $("coolLabel").innerHTML = `이제 식은 말<span>얼마 전까지 뜨다가 최근 사흘 사이 줄어든 말</span>`;
   $("themeBox").hidden = false;
   follow();
 }

@@ -356,14 +356,14 @@
         <div><b>통합검색과 블로그 탭 순위</b><span>API가 없어서, 로그인하지 않은 네이버 검색 화면을 열어 읽어요</span><span>매일 밤, 무료</span></div>
         <div><b>새 가게의 영업 여부, 메뉴, 인스타 계정</b><span>네이버에 등록된 가게 정보</span><span>매일 밤과 월요일, 무료</span></div>
         <div><b>블로그 방문자 수와 요즘 글</b><span>블로그가 공개한 방문자 수와 RSS</span><span>매주 월요일, 무료</span></div>
-        <div><b>메뉴와 가격, 사진 종류, 글의 짜임</b><span>하이퍼클로바X(네이버 클라우드의 AI)가 글을 읽고 적어요</span><span>12월 28일까지, 크레딧</span></div>
+        <div><b>메뉴와 가격, 사진 종류, 글의 짜임</b><span>하이퍼클로바X(네이버 클라우드의 AI)가 글을 읽고 적어요</span><span>12월 30일까지, 크레딧</span></div>
       </div>
       <p class="note" style="margin-top:12px">글 하나하나의 조회수는 네이버가 공개하지 않아요. 그래서 조회수 대신 검색 순위와 블로그 방문자 수를 봐요.</p>
     </section>
 
     <section id="credit" hidden>
       <h2>크레딧</h2>
-      <p class="say">20만 원 중 17만 원까지만 쓰고 멈춰요. 돈이 나가는 일은 없어요.</p>
+      <p class="say">20만 원 중 18만 3천 원까지만 쓰고 멈춰요. 돈이 나가는 일은 없어요.</p>
       <div id="creditBody"></div>
     </section>
     </main>
@@ -669,7 +669,7 @@ function renderCredit(logs) {
   $("credit").hidden = false;
   rows.sort((a, b) => b[1] - a[1]);
   $("creditBody").innerHTML = `<div class="cards"><div><div class="big">${Math.round(total).toLocaleString("ko-KR")}원</div><div class="bit">지금까지 쓴 돈(어림)</div></div>`
-    + `<div><div class="big">${Math.max(0, Math.round(170000 - total)).toLocaleString("ko-KR")}원</div><div class="bit">더 쓸 수 있는 돈. 12월 28일에 멈춰요</div></div></div>`
+    + `<div><div class="big">${Math.max(0, Math.round(183000 - total)).toLocaleString("ko-KR")}원</div><div class="bit">더 쓸 수 있는 돈. 12월 30일 밤이 마지막이에요</div></div></div>`
     + bars(rows.map(([k, v]) => [k, v, `${Math.round(v).toLocaleString("ko-KR")}원`]), rows[0][1], "116px");
 }
 
