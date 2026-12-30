@@ -151,6 +151,18 @@ jobs:
           fi
           python scripts/collect_keywords.py
 
+      - name: 요즘 뜨는 말
+        # 어제까지 7일을 그 전 7일과 견준다. 무료(데이터랩, 검색광고 키워드 도구). 못 재면 옛 파일을 둔다.
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_ACCESS_LICENSE: ${{ secrets.NAVER_AD_ACCESS_LICENSE }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY }}
+        run: python -u scripts/themes.py
+
       - name: 말투 예시 담기
         env:
           MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS || 'haranalice' }}

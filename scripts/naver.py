@@ -100,7 +100,7 @@ TREND_URL = "https://naverapihub.apigw.ntruss.com/search-trend/v1/search"
 
 
 def search_trend(keywords, start, end, time_unit="month", attempts=3,
-                 gender=None, ages=None, device=None):
+                 gender=None, ages=None, device=None, dates=False):
     """검색어별 관심도를 받는다. 한 번에 다섯 개까지.
 
     2026-09-05 실제 호출로 확인한 사양이다. POST에 JSON 본문을 싣는다.
@@ -113,6 +113,8 @@ def search_trend(keywords, start, end, time_unit="month", attempts=3,
     gender("f"·"m")·ages(["3","4"] = 19~29세, 데이터랩 연령 코드)·device("pc"·"mo")로
     그 사람들만의 흐름을 볼 수 있다(2026-12-14). 값은 그 안에서 다시 상대값이라
     '여성 비중'은 알 수 없고, '20대 여성 사이에서 오르는 중인가'만 알 수 있다.
+
+    dates=True면 값만 늘어놓지 않고 {날짜: 값}으로 준다(2026-12-30, 날마다 볼 때 빠진 날을 알려고).
     """
     req = {
         "startDate": start,
@@ -145,7 +147,8 @@ def search_trend(keywords, start, end, time_unit="month", attempts=3,
                 if not points:
                     continue
                 # 흐름을 통째로 준다. 마지막 값만 보면 '오르는 중'을 놓친다.
-                out[result.get("title")] = [p.get("ratio") for p in points]
+                out[result.get("title")] = ({p.get("period"): p.get("ratio") or 0 for p in points} if dates
+                                            else [p.get("ratio") for p in points])
             return out
         except urllib.error.HTTPError as exc:
             if exc.code in (400, 404) or attempt == attempts - 1:
