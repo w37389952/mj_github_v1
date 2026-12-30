@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/radar.css?v=20261227">
+<link rel="stylesheet" href="assets/radar.css?v=20261230">
 <style>
   .bench { margin-top: 28px; }
   h2 { font: 600 22px/1.35 var(--text); }
@@ -144,13 +144,40 @@
   .idea b { font-weight: 600; }
   .idea span { flex: none; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
+  /* 이용 참고사항 박스. '만들기' 전에도 쓸 수 있게 이 칸만 늘 보이고, 그때는 글감 아래로 간다. */
+  .out:not(.show) { display: block; margin-top: 32px; padding-top: 30px; border-top: 1px solid var(--rule); }
+  .out:not(.show) > :not(#boxSec) { display: none; }
+  .out:not(.show) > #boxSec { margin-top: 0; padding-top: 0; border-top: 0; }
+  .work:has(> .out:not(.show)) { display: flex; flex-direction: column; }
+  .work:has(> .out:not(.show)) > * { min-width: 0; }
+  .work:has(> .out:not(.show)) > .out { order: 1; }
+  .work:has(> .out:not(.show)) > #histBox { order: 2; }
+  #boxIn { margin-top: 12px; min-height: 120px; }
+  #boxEdit { margin-top: 14px; }
+  .nb-rows { margin-top: 12px; list-style: none; border-top: 1px solid var(--rule); }
+  .nb-rows li { display: flex; align-items: flex-start; gap: 9px; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+  .nb-rows li.sub { padding-left: 28px; }
+  .nb-rows input { flex: none; width: 19px; height: 19px; margin-top: 10px; }
+  .nb-rows textarea { flex: 1; min-width: 0; min-height: 0; padding: 6px 8px; border-color: transparent; background: none; font-size: 15px; line-height: 1.6; resize: none; overflow: hidden; }
+  .nb-rows textarea:hover, .nb-rows textarea:focus { border-color: var(--rule); background: var(--paper-2); }
+  .nb-rows li.sub textarea { font-size: 14px; }
+  .nb-rows li.off textarea { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .nb-rows .chip { flex: none; margin-top: 4px; font-size: 13px; }
+  .nb-paper { margin-top: 14px; padding: 18px; background: #fff; border: 1.5px solid var(--rule); border-radius: 14px; color: #000; line-height: 1.75; }
+  .nb-paper table { table-layout: fixed; }
+  .nb-paper td { white-space: normal; text-align: left; font-size: 15px; vertical-align: top; }
+  .nb-paper p { margin: 0; white-space: normal; overflow-wrap: anywhere; }
+  .nb-look { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .nb-look input { width: 100%; height: 36px; }
+  .nb-look input[type="color"] { padding: 3px; border: 1.5px solid var(--rule); border-radius: 9px; background: var(--paper-2); cursor: pointer; }
+
   @media (min-width: 1000px) {
     .bench { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 0 64px; align-items: start; }
     .form { grid-area: 1 / 1; position: sticky; top: min(18px, calc(100vh - var(--tall, 0px) - 24px)); }
     .jump, .work { grid-area: 1 / 2; }
     .jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 2px; margin: -8px -12px 0; padding: 8px 0 9px; background: var(--paper); }
-    .jump a[href="#form"], .bench:not(:has(#out.show)) .jump { display: none; }
-    .bench:has(#out.show) .work { padding-top: 58px; }
+    .jump a[href="#form"] { display: none; }
+    .work { padding-top: 58px; }
   }
   @media (max-width: 999px) {
     .bench { margin-top: 14px; }
@@ -167,10 +194,12 @@
     .dump { margin-left: -6px; margin-right: -6px; padding: 14px 14px 15px; }
     #menuIdeas, #chanceList { grid-template-columns: minmax(0, 1fr); }
     .cand { flex-direction: column; }
+    .nb-look { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nb-paper { padding: 12px; }
     .cand .title { font-size: 16.5px; }
   }
 </style>
-<script src="assets/radar.js?v=20261227"></script>
+<script src="assets/radar.js?v=20261230"></script>
 </head>
 <body>
 <div class="band">
@@ -196,7 +225,7 @@
 <div class="wrap">
   <main class="bench">
   <nav class="jump" id="jump" aria-label="이 쪽 안에서 옮겨 가기">
-    <a href="#form">가게 정보</a><a href="#aimBox">메뉴</a><a href="#titles">제목</a><a href="#words">검색어</a><a href="#rivals">경쟁도</a><a href="#brief">지시문</a><a href="#tagSec">태그</a><a href="#lastCheck">점검</a><a href="#ideas">글감</a><a href="#histBox">지난 결과</a>
+    <a href="#form">가게 정보</a><a href="#aimBox">메뉴</a><a href="#titles">제목</a><a href="#words">검색어</a><a href="#rivals">경쟁도</a><a href="#brief">지시문</a><a href="#boxSec">박스</a><a href="#tagSec">태그</a><a href="#lastCheck">점검</a><a href="#ideas">글감</a><a href="#histBox">지난 결과</a>
   </nav>
 
   <section class="form" id="form">
@@ -444,6 +473,50 @@
       </div>
     </section>
 
+    <section id="boxSec">
+      <h2>이용 참고사항 박스</h2>
+      <p class="sub">받은 글의 ‘이용 참고사항’을 붙여넣고 넣을 줄만 고르세요. 왼쪽에 선이 있는 박스로 복사해 드려요.</p>
+      <textarea id="fBox" hidden></textarea>
+      <details class="fold" id="boxPasteFold" open>
+        <summary hidden>다른 글로 바꾸기</summary>
+        <textarea id="boxIn" aria-label="이용 참고사항" placeholder="이용 참고사항
+🛋️ 좌석 : 2인석 3자리, 1인석 1개
+🚻 화장실 : 매장 안
+🚗 주차 불가"></textarea>
+        <div class="row"><button type="button" class="btn ghost" id="boxRead">줄로 나누기</button></div>
+      </details>
+      <p class="msg" id="boxMsg" role="status" style="margin-top:10px"></p>
+      <div id="boxEdit" hidden>
+        <label for="boxTitle">박스 제목</label>
+        <input id="boxTitle" autocomplete="off" style="margin-top:4px">
+        <ul class="nb-rows" id="boxRows"></ul>
+        <p class="chip-hint">Enter를 치면 아래에 줄이 생겨요. *로 시작하는 줄은 작은 글씨, ‘강조’한 줄은 굵은 색 글씨가 돼요.</p>
+      </div>
+      <div class="chip-group">
+        <div class="chip-label">더 넣을 수 있는 항목 <span>누르면 빈 줄이 생겨요. 안 적으면 박스에 안 나와요</span></div>
+        <div class="chips" id="boxMore"></div>
+      </div>
+      <div id="boxOut" hidden>
+        <div class="nb-paper" id="boxPaper"></div>
+        <div class="row">
+          <button type="button" class="btn" id="boxCopy">박스 복사</button>
+          <button type="button" class="btn ghost" id="boxCopy2" title="네이버에서 모양이 깨질 때 눌러 보세요">다른 방식으로 복사</button>
+          <span class="msg" id="boxCopyMsg" role="status">네이버 글에 Ctrl+V로 붙여넣으세요.</span>
+        </div>
+        <details class="fold">
+          <summary>선과 색 바꾸기</summary>
+          <div class="nb-look">
+            <div><label for="look_w">선 두께 <span class="hint" id="lookW"></span></label><input type="range" id="look_w" min="1" max="12"></div>
+            <div><label for="look_line">선 색</label><input type="color" id="look_line"></div>
+            <div><label for="look_bg">배경색</label><input type="color" id="look_bg"></div>
+            <div><label for="look_ink">강조 글자색</label><input type="color" id="look_ink"></div>
+          </div>
+          <div class="row"><button type="button" class="btn ghost" id="lookReset">처음 색으로</button></div>
+          <p class="chip-hint">색은 복사하기 전에 여기서 정하세요. 네이버에서 배경색을 바꾸면 글자 뒤에 원래 색이 남아요.</p>
+        </details>
+      </div>
+    </section>
+
     <section id="tagSec">
       <h2>네이버 태그</h2>
       <p class="sub">‘다음 태그 복사’를 누르고 태그란에 붙여넣은 뒤 스페이스를 치세요. 이걸 되풀이하면 돼요.</p>
@@ -471,7 +544,7 @@
         <li><label><input type="checkbox"><span><b>스티커 1~2개</b><span class="why">상위 글 69%가 써요. 근거는 약한 편이니 부담 없이.</span></span></label></li>
         <li><label><input type="checkbox"><span><b>이전 글 링크카드 1개</b><span class="why">상위 글 39%가 써요. 같은 동네 글로 이으면 좋아요.</span></span></label></li>
         <li><label><input type="checkbox"><span><b>지도 첨부</b><span class="why">상위 글 97%에 있어요.</span></span></label></li>
-        <li><label><input type="checkbox"><span><b>붙여넣기는 Ctrl+Shift+V</b><span class="why">그냥 붙이면 눈에 안 보이는 서식이 함께 들어가요.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>붙여넣기는 Ctrl+Shift+V</b><span class="why">그냥 붙이면 눈에 안 보이는 서식이 함께 들어가요. 이용 참고사항 박스만 Ctrl+V예요.</span></span></label></li>
       </ul>
       <p class="chip-hint">글 위쪽 <b>&lt;요약&gt; ✔</b> 블록은 1위 글 중 8%만 써요. 넣어도 빼도 괜찮아요.</p>
     </section>
@@ -529,7 +602,7 @@
 const KEY = "seoul-radar:write";
 const F = ["fDump","fPaste","fName","fArea","fStation","fNear","fType","fVisit","fMenu","fTrait",
            "fHours","fPark","fInsta","fSound",
-           "fTaste","fMood","fSeat","fWait","fPrice","fWho","fMemo"];
+           "fTaste","fMood","fSeat","fWait","fPrice","fWho","fMemo","fBox"];
 
 // 채운 칸만 지시문에 넣는다. 비운 칸은 아예 언급하지 않아야 지어내지 않는다.
 const NOTE_FIELDS = [
@@ -1734,6 +1807,47 @@ function titleKeywords(v) {
   return [...new Set(out)].slice(0, 7);
 }
 
+/* 이용 참고사항에 들어갈 만한 것. 지시문과 아래 '이용 참고사항 박스'가 같이 쓴다.
+   [묶음, 이모지, 이름, 이 항목인지 알아보는 말]. 앞에 있는 것부터 맞춰 본다. */
+const NOTE_GROUPS = ["찾아가기", "자리와 시설", "주문과 메뉴", "알아 둘 것"];
+const NOTE_ITEMS = [
+  [3, "🎀", "가오픈 안내", /가오픈|정식\s?오픈/],
+  [3, "🐾", "반려동물", /반려|애견|강아지|펫/],
+  [3, "👶", "아이 동반", /아이\s?(동반|랑|와)|키즈|아기/],
+  [0, "🚗", "주차", /주차|발렛/],
+  [0, "🚇", "가까운 역", /가까운\s?역|역에서|출구|지하철|버스|도보/],
+  [0, "🕐", "영업시간", /영업|운영\s?시간|오픈\s?시간|마감|라스트/],
+  [0, "📅", "휴무", /휴무|쉬는/],
+  [0, "📞", "예약", /예약|전화/],
+  [0, "📍", "위치", /위치|주소|찾아|가는\s?길/],
+  [1, "⏰", "웨이팅", /웨이팅|대기|붐|한적|혼잡|방문\s?시간/],
+  [1, "⏳", "이용 시간", /이용\s?시간|시간\s?제한/],
+  [1, "🪑", "추천 자리", /추천\s?(자리|좌석)|창가|명당/],
+  [1, "💻", "노트북·작업", /노트북|작업|카공|공부/],
+  [1, "🚻", "화장실", /화장실/],
+  [1, "🔌", "콘센트", /콘센트|충전/],
+  [1, "📶", "와이파이", /와이파이|wi-?fi/i],
+  [1, "🪜", "계단·엘리베이터", /계단|엘리베이터|엘베|휠체어|유모차/],
+  [1, "🛋️", "좌석", /좌석|자리|테이블|소파|단체/],
+  [1, "🌿", "테라스·야외", /테라스|야외|루프탑|정원/],
+  [1, "🏢", "층·구조", /층|구조|규모/],
+  [1, "🎵", "음악", /음악|노래|스피커|LP/],
+  [2, "🧾", "주문 방법", /주문|키오스크|선불|후불|1인/],
+  [2, "💳", "결제", /결제|카드|현금|페이/],
+  [2, "💰", "가격대", /가격/],
+  [2, "🥤", "음료 제공", /음료|컵|머그/],
+  [2, "🥡", "포장", /포장|테이크아웃|배달/],
+  [2, "🚰", "물·셀프바", /셀프|식기|담요|^물/],
+  [2, "🍰", "품절·한정 메뉴", /품절|소진|한정|인기|대표\s?메뉴/],
+  [2, "🛍️", "원두·굿즈 판매", /원두|굿즈|판매/],
+  [3, "🆕", "새 메뉴·이벤트", /예정|출시|새\s?메뉴|신메뉴|이벤트|할인/],
+  [3, "📷", "사진 촬영", /촬영|사진|카메라/],
+  [3, "📱", "공지 확인", /인스타|공지|sns/i],
+];
+const NOT_ALLOWED = /불가|금지|노\s?키즈|안\s?(돼|됨|된|되)/;
+const noteMenu = () => NOTE_GROUPS.map((g, i) => `     ${g}: ${NOTE_ITEMS.filter(x => x[0] === i && !(i === 3 && /반려|아이/.test(x[2])))
+  .map(x => `${x[1]} ${x[2]}`).join(", ")}`).join("\n");
+
 /* ChatGPT에 붙일 지시문(2026-11-27).
    전에는 메모를 칸 아홉 개로 나눈 뒤 칸마다 규칙을 겹겹이 붙였다. 나누는 동안 말이 새고
    (화장실이 글에서 사라짐), 금지 규칙이 쌓여 문장이 딱딱해졌다. 사용자가 GPT에 메모를
@@ -1804,9 +1918,22 @@ ${briefPrompt(v)}
    소제목은 통째로 빼라. 소제목 이름은 내용에 맞게 바꿔도 된다('외관 / 루프탑'처럼).
 6) 시킨 메뉴마다 따로 쓴다. 첫 줄은 '메뉴 이름(가격)', 그 아래 생김새 → 맛 → 그때 느낌.
    가격을 안 적었으면 괄호를 빼라.
-7) ${name} 이용 참고사항: · 로 시작하는 줄로, 메모에 있는 실용 정보를 전부 모은다.
-   화장실, 좌석 수, 층·구조, 주차, 예약, 웨이팅, 콘센트, 반려동물, 영업시간 같은 것.
-   본문에서 이미 말했어도 여기 한 번 더 적는다. 메모에 없는 항목은 만들지 마라.
+7) ${name} 이용 참고사항: 내가 보고 골라 쓸 것이니, [메모]와 [가게 정보]에 있는 실용 정보를 빠짐없이 다 적는다.
+   본문에서 이미 말했어도 여기 한 번 더 적는다. 두 곳에 없는 항목은 만들지 마라.
+   - 항목 하나에 한 줄. 맨 앞에 그 항목에 맞는 이모지를 하나 붙이고 '이모지 항목 : 내용' 꼴로 짧게 쓴다.
+   - 덧붙일 말은 괄호에 넣지 말고 바로 아랫줄에 '* '로 시작해 적는다.
+   - 두 가지를 한 줄에 합치지 마라. 주차와 반려동물도 따로 적는다.
+   - 아래 묶음 차례로 적고 묶음 사이는 한 줄 띄운다. '주차 불가'처럼 안 되는 것은 맨 아래에 모은다.
+   - 이모지와 항목은 여기서 고른다. 여기 없는 것도 메모에 있으면 어울리는 이모지를 붙여 넣는다.
+${noteMenu()}
+     되고 안 되고: 🐾 반려동물, 👶 아이 동반
+   보기(꼴만 따르고 내용은 옮기지 마라):
+     🛋️ 좌석 : 2인석 3자리, 1인석 1개
+     * 소파 자리가 많아 편안함
+     🚻 화장실 : 매장 안 남녀공용
+
+     🚗 주차 불가
+     🐾 반려동물 동반 불가
 8) 맺음 두세 문단(소제목 없이): #${name.replace(/\s+/g, "")}와 '${v.call} ${t}'를 넣고,
    어떤 사람이 어떤 때 가면 좋은지로 끝낸다. 상황은 메모에 있는 것에서만 고른다.
    상황은 사람들이 검색하는 말로 적는다(데이트, 혼자 작업하기, 아이랑, 모임, 조용히 책 읽기).
@@ -1833,7 +1960,8 @@ ${info}
 ${memo || "(아직 아무것도 안 적었다. 글을 억지로 쓰지 말고, 무엇을 알려주면 되는지만 물어라.)"}
 
 [다 쓰고 나서 확인]
-- 메모를 한 줄씩 다시 읽어라. 글에 안 들어간 줄이 있으면 넣어라. 실용 정보는 이용 참고사항에 있어야 한다.
+- 메모를 한 줄씩 다시 읽어라. 글에 안 들어간 줄이 있으면 넣어라. 실용 정보는 이용 참고사항에
+  이모지를 단 줄로 있어야 한다.
 - 방문 시각·햇살·웨이팅이 메모와 같은지 확인해라.
 - 메모에도 사진에도 없는 사실이 들어갔으면 지워라.`;
 }
@@ -2701,7 +2829,7 @@ function measureTitle(title, why, v) {
 const OWNER_STORE = "seoul-radar:writeOwner";
 const OWNED = [["fDump", "메모"], ["fMenu", "대표 메뉴"], ["fTrait", "특징"], ["fHours", "영업시간"],
                ["fPark", "주차·반려동물"], ["fInsta", "인스타"], ["fSound", "음악"], ["fTaste", "맛"], ["fMood", "분위기"],
-               ["fSeat", "좌석"], ["fWait", "웨이팅"], ["fPrice", "가격"], ["fWho", "누구에게"], ["fMemo", "그 밖에"]];
+               ["fSeat", "좌석"], ["fWait", "웨이팅"], ["fPrice", "가격"], ["fWho", "누구에게"], ["fMemo", "그 밖에"], ["fBox", "참고사항 박스"]];
 function setOwner(name, made) {
   const text = {};
   OWNED.forEach(([id]) => { text[id] = $(id).value.trim(); });
@@ -3739,6 +3867,7 @@ $("parse").addEventListener("click", () => {
 
 /** 이미 적은 특징은 단추도 눌린 채로 둔다. 저장할 때마다 부른다. */
 function follow() {
+  syncBox();
   const has = splitList($("fTrait").value);
   document.querySelectorAll("#themeBox .chip").forEach(b => b.setAttribute("aria-pressed", String(has.includes(b.dataset.word))));
 }
@@ -3758,6 +3887,255 @@ function arrive() {
   history.replaceState(null, "", location.pathname + location.hash);
   pickShop(q.get("name") || "", q.get("area") || "", q.get("type"), (q.get("at") || "").split(","));
 }
+
+/* ── 이용 참고사항 박스(2026-12-30) ─────────────────────────────────
+   제미나이나 ChatGPT가 쓴 '이용 참고사항'을 줄로 나눠 고르게 하고, 왼쪽에만 선이 있는 박스로 복사한다.
+   스마트에디터 ONE에는 HTML 칸이 없어 서식이 든 HTML을 클립보드에 담아 Ctrl+V로 붙인다.
+   border-left만 준 한 칸 표가 선과 배경색을 지킨다는 것은 사용자가 네이버에서 직접 확인했다.
+   글 규칙도 사용자가 정했다: 첫 줄은 제목, 강조 줄은 굵은 색 글씨, *로 시작하면 작은 글씨. */
+const BOX_BLANK = { title: "", rows: [] };
+const BOX_LOOK = { w: 4, line: "#b98a94", bg: "#faf5f5", ink: "#6e3540" };
+const BOX_LOOK_STORE = "seoul-radar:boxLook";
+let BOX = { title: "", rows: [] }, boxSeen = "", LOOK = { ...BOX_LOOK };
+try { LOOK = { ...LOOK, ...JSON.parse(localStorage.getItem(BOX_LOOK_STORE) || "{}") }; } catch (e) {}
+
+const LEAD_EMOJI = /^(?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\uFE0F\u200D\p{Extended_Pictographic}\p{Emoji_Modifier}]*\s*/u;
+const BULLET = /^(?:[·•‧∙▪◦–—✔✅☑]\uFE0F?|-)\s*/;
+const isSmall = t => t.trim().startsWith("*");
+const unfilled = t => !t.trim() || /[:：]\s*$/.test(t);
+/** 줄이 어느 항목 이야기인지. 항목 이름이 있으면 이름만 본다. */
+function noteItem(text) {
+  const t = text.trim().replace(LEAD_EMOJI, ""), head = t.match(/^([^:：]{1,16})[:：]/);
+  const s = head ? head[1].trim() : t;
+  return NOTE_ITEMS.find(x => x[3].test(s)) || null;
+}
+/** 줄 하나를 '이모지 항목 : 내용' 꼴로 다듬는다. 끝 괄호는 작은 글씨로 빼고, 주차와 반려동물이 붙어 있으면 가른다. */
+function tidyNote(line) {
+  let hot = /^!/.test(line);
+  const s = line.replace(/^!\s*/, "").replace(BULLET, "").trim();
+  const emoji = (s.match(LEAD_EMOJI) || [""])[0].trim(), rest = s.replace(LEAD_EMOJI, "").trim();
+  const m = rest.match(/^([^:：]{1,16}?)\s*[:：]\s*(\S.*)$/), named = m && !/\d$/.test(m[1]);
+  if (!named) return [{ t: `${emoji || (noteItem(rest) || ["", "📌"])[1]} ${rest}`, on: true, hot: hot || NOT_ALLOWED.test(rest) }];
+  const label = m[1].trim();
+  let body = m[2].trim();
+  const names = label.split(/\s+(?:및|와|과)\s+|\s*[·,/&]\s*/).filter(Boolean), parts = body.split(/\s*[,/]\s*/).filter(Boolean);
+  if (names.length === 2 && parts.length === 2) {
+    const a = names.map(noteItem), b = parts.map(noteItem);
+    if (a[0] && a[1] && a[0] !== a[1] && a[0] === b[0] && a[1] === b[1]) return parts.map(p => tidyNote(p)[0]);
+  }
+  const tail = body.match(/^(.*\S)\s*\(([^()]{5,})\)$/), out = [];
+  if (tail) body = tail[1];
+  hot = hot || NOT_ALLOWED.test(body);
+  const text = body.includes(label) ? body : hot && body.length <= 8 ? `${label} ${body}` : `${label} : ${body}`;
+  out.push({ t: `${emoji || (noteItem(label) || noteItem(body) || ["", "📌"])[1]} ${text}`, on: true, hot });
+  if (tail) out.push({ t: `* ${tail[2]}`, on: true });
+  return out;
+}
+/** 붙여넣은 글에서 참고사항만 읽는다. 글을 통째로 붙여도 '이용 참고사항' 아래만 고른다. */
+function readNotes(raw) {
+  const lines = raw.replace(/\r/g, "").replace(/\u200b/g, "").split("\n").map(s => s.replace(/\*\*/g, "").replace(/^(?:#+|>)\s+/, "").trim());
+  const at = lines.findIndex(s => s.length <= 40 && /참고\s*사항/.test(s));
+  const units = [];
+  for (const s of lines.slice(at + 1)) {
+    if (!s) continue;
+    if (isSmall(s)) {
+      if (units.length) units[units.length - 1].push({ t: s.replace(/^\*\s*/, "* "), on: true });
+      continue;
+    }
+    const item = /^!/.test(s) || BULLET.test(s) || LEAD_EMOJI.test(s) || (s.length <= 90 && /^[^:：]{1,16}[:：]\s*\S/.test(s));
+    if (at >= 0 && !item) { if (units.length) break; continue; }        // 맺음 글이 시작됐다
+    tidyNote(s).forEach(r => { if (isSmall(r.t)) units[units.length - 1].push(r); else units.push([r]); });
+  }
+  let last = 0;
+  const placed = units.map((u, i) => {
+    const it = noteItem(u[0].t);
+    if (it) last = it[0];
+    return [u[0].hot ? 9 : it ? it[0] : last, i, u];
+  });
+  placed.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return { title: at >= 0 ? lines[at].replace(BULLET, "").replace(LEAD_EMOJI, "").replace(/\s*[:：]$/, "") : "", rows: placed.flatMap(x => x[2]) };
+}
+
+/** 박스에 들어갈 줄. 빈 줄은 { t: "" }. 줄이 많으면 묶음마다 한 줄 띄운다. */
+function boxLines() {
+  const picked = [];
+  let parent = false;
+  BOX.rows.forEach(r => {
+    if (isSmall(r.t)) { if (parent && r.on && r.t.replace(/[*\s]/g, "")) picked.push({ t: r.t.trim(), small: true }); return; }
+    parent = r.on && !unfilled(r.t);
+    if (parent) picked.push({ t: r.t.trim(), hot: !!r.hot, group: (noteItem(r.t) || [null])[0] });
+  });
+  if (!picked.length) return [];
+  const many = picked.filter(x => !x.small).length >= 7, out = [{ t: BOX.title.trim() || "이용 참고사항", hot: true }, { t: "" }];
+  let before = null;
+  picked.forEach(x => {
+    if (!x.small) {
+      if (x.group === null && before) x.group = before.group;
+      if (before && (before.hot !== x.hot || (many && !x.hot && before.group !== x.group))) out.push({ t: "" });
+      before = x;
+    }
+    out.push(x);
+  });
+  return out;
+}
+function boxHtml(kind) {
+  const ps = boxLines().map(x => {
+    if (!x.t) return "<p>&nbsp;</p>";
+    const t = escHtml(x.t);
+    if (x.hot) return `<p><span style="font-size:15px;color:${LOOK.ink};"><b>${t}</b></span></p>`;
+    if (x.small) return `<p><span style="font-size:13px;color:#000000;">&nbsp;&nbsp;&nbsp;&nbsp;${t}</span></p>`;
+    return `<p><span style="font-size:15px;color:#000000;">${t}</span></p>`;
+  }).join("");
+  if (!ps) return "";
+  const st = `border-top:none;border-right:none;border-bottom:none;border-left:${LOOK.w}px solid ${LOOK.line};background-color:${LOOK.bg};padding:12px 16px;`;
+  return kind === "div" ? `<div style="${st}">${ps}</div>`
+    : `<table style="width:100%;border-collapse:collapse;border:none;"><tbody><tr><td style="${st}">${ps}</td></tr></tbody></table>`;
+}
+const boxPlain = () => boxLines().map(x => x.t).join("\n");
+
+function keepBox() {
+  boxSeen = BOX.rows.length || BOX.title ? JSON.stringify(BOX) : "";
+  $("fBox").value = boxSeen;
+  const o = owner();                       // 박스는 '만들기' 뒤에 짓는다. 어느 가게 것인지 같이 적어야 다음 가게에서 비워진다.
+  if (o && o.text && bare(o.name) === bare(koreanName($("fName").value.trim()))) {
+    o.text.fBox = boxSeen;
+    try { localStorage.setItem(OWNER_STORE, JSON.stringify(o)); } catch (e) {}
+  }
+  save();
+}
+function showBox() {
+  const html = boxHtml("table");
+  $("boxPaper").innerHTML = html;
+  $("boxOut").hidden = !BOX.rows.length;
+  $("boxCopy").disabled = $("boxCopy2").disabled = !html;
+}
+/** 저장된 것과 화면이 다르면(새로고침, 비우기, 되돌리기) 다시 그린다. save()가 부르는 follow()에서 온다. */
+function syncBox() {
+  const now = $("fBox").value;
+  if (now === boxSeen) return;
+  boxSeen = now;
+  try { BOX = { ...BOX_BLANK, ...JSON.parse(now || "{}") }; } catch (e) { BOX = { ...BOX_BLANK }; }
+  if (!Array.isArray(BOX.rows)) BOX.rows = [];
+  drawBox();
+}
+function drawBox(focusAt) {
+  const has = BOX.rows.length > 0;
+  $("boxPasteFold").open = !has;
+  $("boxPasteFold").querySelector("summary").hidden = !has;
+  $("boxEdit").hidden = !has;
+  $("boxTitle").value = BOX.title;
+  if (!has) $("boxMsg").textContent = "";
+  const ul = $("boxRows");
+  ul.innerHTML = "";
+  let parent = null;
+  BOX.rows.forEach((r, i) => {
+    const small = isSmall(r.t), li = document.createElement("li");
+    if (!small) parent = r;
+    li.className = (small ? "sub" : "") + (r.on && (!small || !parent || parent.on) ? "" : " off");
+    li.innerHTML = `<input type="checkbox" aria-label="이 줄 넣기"${r.on ? " checked" : ""}><textarea rows="1" aria-label="줄 내용"></textarea>`
+      + (small ? "" : `<button type="button" class="chip" aria-pressed="${!!r.hot}">강조</button>`);
+    const ta = li.querySelector("textarea");
+    ta.value = r.t;
+    li.querySelector("input").addEventListener("change", e => { r.on = e.target.checked; drawBox(); keepBox(); });
+    ta.addEventListener("input", () => {
+      const was = isSmall(r.t);
+      r.t = ta.value.replace(/\n+/g, " ");
+      if (/^!/.test(r.t)) { r.t = r.t.replace(/^!\s*/, ""); r.hot = true; }
+      if (r.t !== ta.value || was !== isSmall(r.t) || (r.hot && li.querySelector(".chip")?.getAttribute("aria-pressed") === "false")) drawBox(i);
+      else { fitRow(ta); showBox(); }
+      keepBox();
+    });
+    ta.addEventListener("keydown", e => {
+      if (e.isComposing) return;
+      if (e.key === "Enter") { e.preventDefault(); BOX.rows.splice(i + 1, 0, { t: "", on: true }); drawBox(i + 1); keepBox(); }
+      else if (e.key === "Backspace" && !ta.value && BOX.rows.length > 1) { e.preventDefault(); BOX.rows.splice(i, 1); drawBox(Math.max(0, i - 1)); keepBox(); }
+    });
+    const hot = li.querySelector(".chip");
+    if (hot) hot.addEventListener("click", () => { r.hot = !r.hot; drawBox(); keepBox(); });
+    ul.append(li);
+  });
+  ul.querySelectorAll("textarea").forEach(fitRow);
+  const used = new Set(BOX.rows.filter(r => !isSmall(r.t)).map(r => noteItem(r.t)).filter(Boolean));
+  const more = $("boxMore");
+  more.innerHTML = "";
+  NOTE_ITEMS.filter(x => !used.has(x)).sort((a, b) => a[0] - b[0]).forEach(x => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = `${x[1]} ${x[2]}`;
+    b.addEventListener("click", () => addNote(x));
+    more.append(b);
+  });
+  showBox();
+  if (focusAt != null) {
+    const ta = ul.querySelectorAll("textarea")[focusAt];
+    if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+  }
+}
+function fitRow(ta) { ta.style.height = "0"; ta.style.height = `${ta.scrollHeight + 3}px`; }
+/** 고른 항목을 같은 묶음 끝에 빈 줄로 넣고 바로 적게 한다. 내용을 안 적으면 박스에 안 들어간다. */
+function addNote(x) {
+  if (!BOX.title) BOX.title = boxTitleGuess();
+  let at = BOX.rows.length;
+  for (let i = 0; i < BOX.rows.length; i++) {
+    const r = BOX.rows[i];
+    if (isSmall(r.t)) continue;
+    const it = noteItem(r.t);
+    if (r.hot || (it && it[0] > x[0])) { at = i; break; }
+  }
+  BOX.rows.splice(at, 0, { t: `${x[1]} ${x[2]} : `, on: true });
+  drawBox(at);
+  keepBox();
+}
+const boxTitleGuess = () => `${koreanName($("fName").value.trim())} 이용 참고사항`.trim();
+
+function takeNotes() {
+  const raw = $("boxIn").value;
+  if (!raw.trim()) { $("boxMsg").textContent = "위 칸에 참고사항을 먼저 붙여넣어 주세요."; return; }
+  const got = readNotes(raw);
+  if (!got.rows.length) { $("boxMsg").textContent = "참고사항으로 읽을 줄이 없어요. ‘이용 참고사항’ 아래 줄까지 복사했는지 봐 주세요."; return; }
+  BOX = { title: got.title || boxTitleGuess(), rows: got.rows };
+  $("boxIn").value = "";
+  drawBox();
+  $("boxMsg").textContent = `${got.rows.filter(r => !isSmall(r.t)).length}가지를 읽었어요. 뺄 줄은 체크를 푸세요.`;
+  keepBox();
+}
+$("boxRead").addEventListener("click", takeNotes);
+$("boxIn").addEventListener("paste", () => setTimeout(takeNotes, 0));
+$("boxTitle").addEventListener("input", () => { BOX.title = $("boxTitle").value; showBox(); keepBox(); });
+
+/* 서식까지 담으려면 copy 이벤트에서 직접 넣어야 한다. navigator.clipboard.writeText는 글자만 담는다. */
+function copyBox(kind, btn) {
+  const html = boxHtml(kind), label = btn.textContent;
+  if (!html) return;
+  let ok = false;
+  const put = e => { e.preventDefault(); e.stopPropagation(); e.clipboardData.setData("text/html", html); e.clipboardData.setData("text/plain", boxPlain()); ok = true; };
+  document.addEventListener("copy", put, true);
+  try { document.execCommand("copy"); } catch (e) {}
+  document.removeEventListener("copy", put, true);
+  if (ok) {
+    btn.classList.add("done");
+    btn.textContent = "복사됨";
+    btn.disabled = true;
+    setTimeout(() => { btn.classList.remove("done"); btn.textContent = label; showBox(); }, 1600);
+    $("boxCopyMsg").textContent = "네이버 글에서 넣을 자리를 누르고 Ctrl+V로 붙여넣으세요.";
+  } else {
+    getSelection().selectAllChildren($("boxPaper"));
+    $("boxCopyMsg").textContent = "브라우저가 복사를 막았어요. 박스를 잡아 두었으니 Ctrl+C를 누른 뒤 네이버에 Ctrl+V 하세요.";
+  }
+}
+$("boxCopy").addEventListener("click", e => copyBox("table", e.currentTarget));
+$("boxCopy2").addEventListener("click", e => copyBox("div", e.currentTarget));
+
+function drawLook() { ["w", "line", "bg", "ink"].forEach(k => { $(`look_${k}`).value = LOOK[k]; }); $("lookW").textContent = `${LOOK.w}px`; showBox(); }
+["w", "line", "bg", "ink"].forEach(k => $(`look_${k}`).addEventListener("input", e => {
+  LOOK[k] = k === "w" ? Number(e.target.value) : e.target.value;
+  try { localStorage.setItem(BOX_LOOK_STORE, JSON.stringify(LOOK)); } catch (err) {}
+  drawLook();
+}));
+$("lookReset").addEventListener("click", () => { LOOK = { ...BOX_LOOK }; try { localStorage.removeItem(BOX_LOOK_STORE); } catch (e) {} drawLook(); });
+drawBox();
+drawLook();
 
 /* ── 작은 부품 ── */
 const bitLine = bits => `<div class="n bits">${bits.map(x => `<span>${x}</span>`).join("")}</div>`;

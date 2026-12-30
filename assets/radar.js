@@ -531,9 +531,10 @@ R.watch = function (nav) {
   const mark = () => {
     wait = false;
     const live = links.filter(a => { a.hidden = !(sec(a) && sec(a).getClientRects().length); return !a.hidden; });
-    let at = live[0];
-    live.forEach(a => { if (sec(a).getBoundingClientRect().top < 220) at = a; });
-    if (window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 4) at = live[live.length - 1];
+    // 메뉴 차례와 화면 차례가 다를 수 있어(글쓰기 쪽 '박스') 화면에서 가장 아래까지 지나온 칸을 고른다.
+    const end = window.innerHeight + window.scrollY > document.documentElement.scrollHeight - 4;
+    let at = live[0], low = -Infinity;
+    live.forEach(a => { const y = sec(a).getBoundingClientRect().top; if ((y < 220 || end) && y > low) { low = y; at = a; } });
     if (!at || at === now) return;
     if (now) now.removeAttribute("aria-current");
     now = at;

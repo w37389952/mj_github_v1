@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/radar.css?v=20261227">
+<link rel="stylesheet" href="assets/radar.css?v=20261230">
 <style>
   /* 카카오 로그인: 폰과 PC가 같은 기록을 본다 */
   .sync-bar { margin-left: auto; display: flex; align-items: center; gap: 12px; max-width: 390px; font-size: 13px; line-height: 1.45; color: var(--white); }
@@ -156,6 +156,7 @@
   .card .was { font-size: 14.5px; color: var(--ink-2); }
   .card.renamed .was { color: var(--blue); font-weight: 600; }
   .flag { margin-left: 5px; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: var(--ink-3); }
+  .card.seen .flag { padding: 1px 7px; border: 1px solid var(--rule); border-radius: 7px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); vertical-align: 2px; }
   .flag.new { padding: 1px 7px 2px; border-radius: 7px; background: var(--new); color: var(--on-new); font-size: 12.5px; vertical-align: 2px; }
   .badge { padding: 0 8px; border: 1px solid var(--rule); border-radius: 7px; font-size: 13.5px; line-height: 22px; color: var(--ink-2); }
   .badge.change { border-color: var(--sky-2); background: var(--sky-2); color: var(--ink); }
@@ -168,14 +169,9 @@
   .card .map-link:hover { border-color: var(--ink); background: var(--sky-2); }
   .card .insta-official { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-color: var(--sky); background: var(--sky-2); color: var(--ink); }
 
-  /* 전에 본 곳: 굵은 글씨를 풀고 색을 한 단계만 낮춘다. 더 연하게 했더니 읽기 어렵다고 했다(2026-12-26). */
-  .card.seen { background: none; }
+  /* 전에 본 곳: 굵은 글씨만 푼다. 색, 바탕, 그림은 안 본 곳과 똑같다.
+     색까지 낮췄더니 두 번이나 너무 연하다고 했다(2026-12-26, 12-30). 다시 연하게 하지 말 것. */
   .card.seen .name, .card.seen .lic, .card.seen .biz, .card.seen .addr b, .card.seen .map-link { font-weight: 400; }
-  .card.seen .name, .card.seen .addr, .card.seen .detail, .card.seen .biz, .card.seen .lic, .card.seen .was, .card.seen .map-link { color: var(--ink-2); }
-  .card.seen .mark { opacity: .75; }
-  .card.seen .lic.a { background: color-mix(in srgb, var(--lic-a) 72%, var(--paper)); }
-  .card.seen .lic.b { background: color-mix(in srgb, var(--lic-b) 72%, var(--paper)); }
-  .card.seen .lic.c { background: color-mix(in srgb, var(--lic-c) 72%, var(--paper)); }
 
   .blog-card .blog-title { color: inherit; text-decoration: none; }
   .blog-card .blog-title:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -268,7 +264,7 @@
 <!-- 기기끼리 본 기록을 맞추는 로그인. 일진일기와 같은 Supabase·카카오 로그인을 쓴다. -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="iljin/config.js"></script>
-<script src="assets/radar.js?v=20261227"></script>
+<script src="assets/radar.js?v=20261230"></script>
 </head>
 <body>
 <header class="hero">
@@ -1416,8 +1412,8 @@ function markAllSeen() {
 }
 
 /* ---------- 전에 본 곳 (2026-12-26) ----------
-   화면에 떴던 가게를 기억했다가 다음에 들를 때 연하게 보여 준다. 지도나 인스타를 열어 본 곳은 그 자리에서 바뀐다.
-   새로 든 곳(NEW)은 그날 하루 연해지지 않는다. 탭마다 따로 적고, 목록에서 빠진 가게는 지운다.
+   화면에 떴던 가게를 기억했다가 다음에 들를 때 굵은 글씨를 풀어 보여 준다. 지도나 인스타를 열어 본 곳은 그 자리에서 바뀐다.
+   새로 든 곳(NEW)은 그날 하루 굵은 글씨를 풀지 않는다. 탭마다 따로 적고, 목록에서 빠진 가게는 지운다.
    적는 꼴: "꼬리표,꼬리표*"(*는 열어 본 곳). 다른 기기의 기록과는 한쪽에만 있어도 본 것으로 합친다. */
 const shownKey = t => t.baselineKey.replace("baseline", "shown");
 const readShown = text => new Map((text || "").split(",").filter(Boolean).map(w => (w.endsWith("*") ? [w.slice(0, -1), 2] : [w, 1])));
@@ -2120,7 +2116,7 @@ function render() {
   $("empty").classList.toggle("show", filtered.length === 0 && !pinned.length && !late.length);
   list.querySelectorAll(".day-group").forEach(countDay);
   $("seenNote").hidden = !list.querySelector(".card.seen");
-  $("seenNote").textContent = `연한 칸은 전에 본 ${t.kind === "blog" ? "글이에요" : "곳이에요"}.`;
+  $("seenNote").textContent = `이름이 굵지 않은 칸은 전에 본 ${t.kind === "blog" ? "글이에요" : "곳이에요"}.`;
   drawCloth();
   drawSeoul();
   drawKinds();
