@@ -73,7 +73,12 @@ def main():
         r["word"] = word.get(r["menu"])
     rows = [r for r in rows if r["word"]][:N]
 
-    old = {r["menu"]: r.get("first") for r in load("analysis/plan/menu.json", {}).get("menus") or []}
+    last = load("analysis/plan/menu.json", {})
+    old = {r["menu"]: r.get("first") for r in last.get("menus") or []}
+    # 지난 조사 값을 같이 남겨 화면이 무엇이 달라졌는지 보여 준다. 같은 날 다시 돌리면 그 전 조사를 그대로 둔다.
+    today = datetime.now(KST).date().isoformat()
+    was = last.get("was") if (last.get("generatedAt") or "")[:10] == today else (
+        {"at": last["generatedAt"], "eat": {r["menu"]: r["eat"] for r in last["menus"]}} if last.get("menus") else None)
     blocked = False
     for r in rows:
         r["first"] = old.get(r["menu"])
@@ -89,7 +94,7 @@ def main():
             r["first"] = first_box(html)
         time.sleep(random.uniform(.9, 1.5))
     print("메뉴", len(rows), {k: sum(r["first"] == k for r in rows) for k in ("buy", "go", "read", None)})
-    OUT.write_text(json.dumps({"generatedAt": datetime.now(KST).isoformat(timespec="seconds"), "menus": rows},
+    OUT.write_text(json.dumps({"generatedAt": datetime.now(KST).isoformat(timespec="seconds"), "was": was, "menus": rows},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 

@@ -1,0 +1,46 @@
+name: 요즘 뜨는 말 다시 재기 (손으로, 무료)
+
+# 밤마다 하는 수집(collect.yml)이 같은 일을 한다. 낮에 바로 새로 재고 싶을 때나,
+# 합치기 전에 작업 브랜치에서 돌려 볼 때 쓴다(trigger/themes.txt). 크레딧을 쓰지 않는다.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: ["trigger/themes.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  themes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 뜨는 말
+        env:
+          NAVER_API_KEY_ID: ${{ secrets.NAVER_API_KEY_ID }}
+          NAVER_API_KEY: ${{ secrets.NAVER_API_KEY }}
+          NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+          NAVER_AD_ACCESS_LICENSE: ${{ secrets.NAVER_AD_ACCESS_LICENSE }}
+          NAVER_AD_SECRET_KEY: ${{ secrets.NAVER_AD_SECRET_KEY }}
+        run: python -u scripts/themes.py
+
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f data/themes.json ] && git add data/themes.json
+          git diff --staged --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "뜨는 말: $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort || true
+            sleep 5
+          done
+          exit 1

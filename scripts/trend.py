@@ -26,7 +26,7 @@ _env = lambda k, d: (os.environ.get(k) or "").strip() or d
 TOKEN_BUDGET = int(_env("TREND_TOKEN_BUDGET", "400000"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import clova  # noqa: E402
-TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(17만 원)을 넘지 않게
+TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(clova.py)을 넘지 않게
 BATCH = 30
 MODEL = "HCX-005"
 CLOVA_KEY = os.environ.get("CLOVA_STUDIO_KEY", "").strip()

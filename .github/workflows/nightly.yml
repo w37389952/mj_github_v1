@@ -3,11 +3,16 @@ name: 밤 크레딧 작업 — 신상 가게 카드·후기 칸 해부 (매일 0
 # 네이버 클라우드 무료 크레딧(2026-12-31 만료)으로 하이퍼클로바X를 부른다. 매일 밤 저절로 돈다.
 #   1) 신상 가게 카드: 밤 수집이 모은 신상 글을 읽고 가게마다 카드로 (scripts/shops.py)
 #   2) 후기 칸 해부: 통합검색 후기 칸에 든 글과 못 든 글을 읽고 차이를 쌓는다 (scripts/anatomy.py)
-# 돈 지키기는 scripts/clova.py: 지금까지 쓴 돈(analysis/*/usage.json)과 합쳐 17만 원에 닿으면 멈추고,
-# 12/28(한국 날짜)이 지나면 부르지 않는다. 오늘 밤 쓸 돈은 남은 돈을 남은 밤으로 나눈 값이다.
+# 돈 지키기는 scripts/clova.py: 지금까지 쓴 돈(analysis/*/usage.json)과 합쳐 18만 3천 원에 닿으면 멈추고,
+# 12/30(한국 날짜)이 지나면 부르지 않는다. 그 뒤로는 돈이 안 드는 화면 재기만 한다.
+# 마지막 회차(12/30 밤)는 작업 브랜치의 trigger/nightly.txt로 시작한다. 코드만 브랜치 것을 쓰고,
+# 자료는 밤마다 하던 대로 main의 analysis/shops, analysis/anatomy에만 쌓는다(코드는 main에 올리지 않는다).
 on:
   schedule:
     - cron: "0 18 * * *"        # 03:00 (한국 시각). 밤 수집(23:30 시작)이 끝난 뒤.
+  push:
+    branches: ["claude/**"]
+    paths: ["trigger/nightly.txt"]
   workflow_dispatch:
     inputs:
       night_budget:
@@ -31,6 +36,16 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 마지막 회차는 작업 브랜치의 코드로
+        if: github.event_name == 'push'
+        run: |
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q "$GITHUB_SHA" -- scripts
+          git reset -q -- scripts
+          grep -n "^STOP_AFTER\|^CAP_WON" scripts/clova.py
 
       - uses: actions/setup-python@v5
         with:
@@ -44,6 +59,7 @@ jobs:
         env:
           CLOVA_STUDIO_KEY: ${{ secrets.CLOVA_STUDIO_KEY }}
           MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
+          SHOPS_BUDGET: ${{ github.event_name == 'push' && '5000' || '' }}
         run: python -u scripts/shops.py
 
       - name: 후기 칸 해부
@@ -52,7 +68,7 @@ jobs:
           CLOVA_STUDIO_KEY: ${{ secrets.CLOVA_STUDIO_KEY }}
           MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS }}
           NIGHT_BUDGET: ${{ inputs.night_budget }}
-          KEYWORDS: ${{ inputs.keywords }}
+          KEYWORDS: ${{ github.event_name == 'push' && '140' || inputs.keywords }}
         run: python -u scripts/anatomy.py
 
       - name: 결과 커밋
@@ -60,6 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q HEAD -- scripts
           for d in analysis/shops analysis/anatomy; do [ -d "$d" ] && git add "$d"; done
           git diff --staged --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "밤 크레딧 작업: $(date -u +%Y-%m-%d)"

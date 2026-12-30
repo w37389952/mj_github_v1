@@ -46,7 +46,7 @@ POSTS_PER_BLOG = int(_env("POSTS_PER_BLOG", "3"))
 TOKEN_BUDGET = int(_env("TOKEN_BUDGET", "40000"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import clova  # noqa: E402
-TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(17만 원)을 넘지 않게
+TOKEN_BUDGET = min(TOKEN_BUDGET, clova.cap_tokens())    # 전체 상한(clova.py)을 넘지 않게
 USE_CLOVA = _env("USE_CLOVA", "1") == "1"
 # 끝에 하이퍼클로바X로 모아 정리하는 단계. 2026-12-01 시험에서 뻔한 말만 나와
 # 기본은 끈다. 모아 정리하는 것은 글마다 뽑은 결과를 보고 따로 한다.
