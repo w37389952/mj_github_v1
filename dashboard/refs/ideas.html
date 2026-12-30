@@ -9,8 +9,14 @@
 <link rel="stylesheet" href="office.css?v=2">
 <style>
 .t { display: block; font-family: var(--f-sign); font-size: 19px; line-height: 1.25; margin-bottom: 3px; }
-.w-t { width: 25%; } .links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.check { margin-top: 5px; }
+.w-t { width: 24%; } .w-d { white-space: nowrap; font-variant-numeric: tabular-nums; } .links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.check, .cat { margin-top: 5px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
+.tabs button { padding: 8px 14px 7px; border: 1px solid var(--edge); border-radius: 4px; background: var(--panel); color: var(--text); font: 400 16px/1.2 var(--f-sign); cursor: pointer; }
+.tabs button:hover { background: var(--hover); }
+.tabs button span { margin-left: 3px; font-family: var(--f-slab); font-size: 13px; color: var(--accent); }
+.tabs button[aria-pressed=true] { background: var(--green); border-color: var(--green); color: var(--cream); }
+.tabs button[aria-pressed=true] span { color: var(--mus); }
 @media (max-width: 720px) {
   table, tbody, tr, td { display: block; } thead { display: none; }
   tr + tr { border-top: 2px solid var(--edge); } tr { padding: 10px 0; }
@@ -21,31 +27,58 @@
 <body>
 <div class="wrap">
   <a class="back" href="../">← 오피스로</a>
-  <header class="mast"><div class="en">IDEA BANK</div><h1>아이디어 뱅크</h1><p>모아 둔 영상 아이디어와 프롬프트. 원본과 자료를 한 줄에서 바로 열어요</p></header>
+  <header class="mast"><div class="en">IDEA BANK</div><h1>아이디어 뱅크</h1><p>받아 둔 글과 아이디어를 주제별로 모았어요. 새로 올라온 글이 위에 있어요</p></header>
   <div class="btns"><a class="go" href="accounts.html" target="_blank" rel="noopener">배우는 계정</a><a class="go" href="higgsfield-prompts.html" target="_blank" rel="noopener">영상 프롬프트 규칙</a></div>
   <section>
+    <div class="tabs" id="tabs"></div>
     <table>
-      <thead><tr><th class="w-t">아이디어</th><th>설명</th><th>바로가기</th><th>해 봤나</th></tr></thead>
-      <tbody id="rows"><tr><td colspan="4">불러오는 중</td></tr></tbody>
+      <thead><tr><th>올라온 날</th><th class="w-t">제목</th><th>내용</th><th>바로가기</th><th>해 봤나</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5">불러오는 중</td></tr></tbody>
     </table>
   </section>
 </div>
 <script>
-// 내용은 ../ideas.json의 ideas에 있다. 새로 담은 것이 위로 온다.
+// 내용은 ../ideas.json의 ideas에 있다. 원본 글이 올라온 날이 최근인 것부터 보인다.
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const go = (url, label, main) => /^https:\/\//.test(url || "") ? `<a class="go${main ? " primary" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>` : "";
-// 자료 단추 이름은 주소를 보고 정한다. 어떤 사이트든 ideas.json에 주소만 넣으면 된다.
-const docName = u => /notion\./.test(u) ? "프롬프트 노션" : /pinterest\.|pin\.it/.test(u) ? "핀터레스트" : /youtu/.test(u) ? "유튜브" : "자료 열기";
-const md = d => (d || "").slice(5).split("-").map(Number).join("/");
+// 단추 이름은 주소를 보고 정한다. 어떤 사이트든 ideas.json에 주소만 넣으면 된다.
+const srcName = u => /instagram\./.test(u) ? "인스타 원본" : /threads\./.test(u) ? "스레드 원본" : /youtu/.test(u) ? "유튜브 원본" : "원본 보기";
+const docName = u => /notion\./.test(u) ? "노션 자료" : /pinterest\.|pin\.it/.test(u) ? "핀터레스트" : /youtu/.test(u) ? "유튜브" : "자료 열기";
+// 인스타·스레드 글 주소에는 올린 시각이 들어 있다. 그래서 날짜를 따로 적지 않아도 된다. 다른 사이트는 posted에 적는다.
+const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function postedOf(i) {
+  if (i.posted) return i.posted;
+  const m = /(?:instagram|threads)\.(?:com|net)\/.*?(?:p|reel|reels|tv|post)\/([\w-]{11})(?![\w-])/.exec(i.video || "");
+  if (!m) return "";
+  const id = [...m[1]].reduce((n, c) => n * 64n + BigInt(ABC.indexOf(c)), 0n);
+  return new Date(Number(id >> 23n) + 1314220021721 + 9 * 36e5).toISOString().slice(0, 10);
+}
+const CATS = ["영상 만들기", "디자인", "SNS 키우기", "커리어·지원금", "뷰티·시술"];
+const catOf = i => i.cat || "기타";
 const cls = { "안 해 봄": "todo", "해 보는 중": "mid", "해 봄": "on" };
-fetch("../ideas.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
-  const list = [...(d.ideas || [])].sort((a, b) => (b.added || "").localeCompare(a.added || ""));
-  document.getElementById("rows").innerHTML = list.map(i => `<tr>
-    <td class="w-t"><span class="t">${esc(i.title)}</span><span class="dim">${esc([i.kind, i.from, i.added && md(i.added) + " 담음"].filter(Boolean).join(" · "))}</span></td>
+const row = (i, all) => `<tr>
+    <td class="w-d">${i.on ? i.on.replaceAll("-", ".") : `<span class="dim">날짜 모름</span>`}</td>
+    <td class="w-t"><span class="t">${esc(i.title)}</span><span class="dim">${esc([i.kind, i.from].filter(Boolean).join(" · "))}</span>${all ? `<div class="cat"><span class="pill mid">${esc(catOf(i))}</span></div>` : ""}</td>
     <td>${esc(i.desc)}${i.check ? `<div class="check"><span class="pill todo">내용 확인 전</span></div>` : ""}</td>
-    <td><div class="links">${go(i.video, "원본 영상")}${go(i.doc, docName(i.doc), true)}</div></td>
-    <td><span class="pill ${cls[i.status] || "todo"}">${esc(i.status || "안 해 봄")}</span></td></tr>`).join("") || `<tr><td colspan="4">아직 담은 아이디어가 없어요</td></tr>`;
-}).catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="4">목록을 불러오지 못했어요. 새로고침해 주세요</td></tr>`; });
+    <td><div class="links">${go(i.video, srcName(i.video))}${go(i.doc, docName(i.doc), true)}</div></td>
+    <td><span class="pill ${cls[i.status] || ""}">${esc(i.status || "안 해 봄")}</span></td></tr>`;
+fetch("../ideas.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+  const list = (d.ideas || []).map(i => ({ ...i, on: postedOf(i) })).sort((a, b) => b.on.localeCompare(a.on) || (b.added || "").localeCompare(a.added || ""));
+  const names = [...new Set([...CATS, ...list.map(catOf)])].filter(c => list.some(i => catOf(i) === c));
+  let cur = decodeURIComponent(location.hash.slice(1));
+  if (!names.includes(cur)) cur = "";
+  const draw = () => {
+    const show = list.filter(i => !cur || catOf(i) === cur);
+    document.getElementById("tabs").innerHTML = ["", ...names].map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cur}">${esc(c || "전체")} <span>${c ? list.filter(i => catOf(i) === c).length : list.length}</span></button>`).join("");
+    document.getElementById("rows").innerHTML = show.map(i => row(i, !cur)).join("") || `<tr><td colspan="5">아직 담은 글이 없어요</td></tr>`;
+  };
+  document.getElementById("tabs").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    cur = b.dataset.c; history.replaceState(null, "", cur ? "#" + encodeURIComponent(cur) : location.pathname + location.search); draw();
+    [...document.querySelectorAll("#tabs button")].find(x => x.dataset.c === cur).focus();
+  };
+  draw();
+}).catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="5">목록을 불러오지 못했어요. 새로고침해 주세요</td></tr>`; });
 </script>
 </body>
 </html>
