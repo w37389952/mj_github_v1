@@ -5,7 +5,7 @@
   1) 글 나이, 블로그 크기처럼 자리를 크게 가르는 것부터 세고
   2) 나머지는 같은 검색어·같은 날 안에서, 글 나이와 블로그 크기를 맞춘 뒤 남는 차이만 본다.
 
-읽는 곳: analysis/anatomy/posts.jsonl, obs.jsonl · 쓰는 곳: analysis/report/serp.json (분석 탭과 글쓰기 탭이 읽는다)
+읽는 곳: analysis/anatomy/posts.jsonl, obs.jsonl · 쓰는 곳: analysis/report/serp.json, big.json (분석 탭과 글쓰기 탭이 읽는다)
 12월에 크레딧으로 한 번 읽어 둔 사진 줄(thumbs)과 메이트 글(mate)도 같은 파일에 요약한다.
 크레딧을 쓰지 않고 네이버도 부르지 않는다. 몇 초면 끝난다.
 """
@@ -29,10 +29,27 @@ BAR = "ㅣ|｜│"
 AGE_BINS = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 7), (8, 15), (16, 26), (27, 60), (61, 10 ** 6)]
 SIZES = [(0, 100), (100, 200), (200, 500), (500, 1000), (1000, 2000), (2000, 5000), (5000, 10 ** 9)]
 SMALL = 1000
+# 제목에서 찾는 말 (2027-01-01 MJ: "대표메뉴를 제목에 적는 건 유의미해?", "방송에 나온 곳이면 제목에 넣어야 하나?", "올해의 카페 같은 걸 해줘야 하나?")
+MENU_WORDS = ("소금빵 휘낭시에 크로플 케이크 푸딩 라떼 아인슈페너 말차 드립커피 핸드드립 샌드위치 베이글 스콘 쿠키 타르트 토스트 도넛 에스프레소 "
+              "파스타 피자 버거 돈까스 라멘 초밥 우동 국밥 스테이크 와인 칵테일 하이볼 삼겹살 갈비 곱창 전골").split()
+ON_TV = re.compile(r"생활의 ?달인|생생정보|생방송 ?투데이|방송 ?(?:맛집|에 ?나온|출연|나온)|흑백요리사|백종원|3대천왕|골목식당|줄 ?서는 ?식당|전참시|전지적|나혼산|나 ?혼자 ?산다|놀면 ?뭐|성시경|먹을텐데|또간집"
+                   r"|맛있는 ?녀석|수요미식회|허영만|백반기행|6시 ?내고향|TV ?맛집|최자로드|미우새|런닝맨|달인")
+ROUNDUP = re.compile(r"\d+ ?(?:곳|선|군데|집|개)|(?:BEST|best|베스트|TOP|top|탑) ?\d+|모음|총정리|결산|리스트")
 
 # 글쓰기 항목: (이름, 글에서 값을 꺼내는 법). 숫자는 로그로 눌러 한 표준편차만큼 커질 때를 본다.
-def writing(p, f):
-    t = p.get("title") or ""
+def menu_rule():
+    names = {m["menu"] for m in (anatomy.load_json(ROOT / "analysis/plan/menu.json", {}) or {}).get("menus") or []} | set(MENU_WORDS)
+    return re.compile("|".join(sorted((re.escape(n) for n in names if len(n) > 1), key=len, reverse=True)))
+
+
+MENU = menu_rule()
+
+
+def writing(p, f, kw=""):
+    t = html.unescape(p.get("title") or "")
+    rest = t
+    for w in kw.split():
+        rest = rest.replace(w, " ")             # '소금빵 맛집' 검색에 뜬 '소금빵'은 메뉴를 더 적은 게 아니다
     log = lambda v: None if v is None else math.log1p(v)
     return {
         "첫 사진이 가게 외관": f["firstOutside"], "첫 사진이 먹을 것": f["firstFood"], "앞 4장이 밝다": f["bright4"],
@@ -46,6 +63,8 @@ def writing(p, f):
         "제목이 길다": float(len(t)), "제목에 세로줄": any(c in t for c in BAR), "제목에 ‘추천’": "추천" in t,
         "제목에 ‘후기’": "후기" in t, "제목에 ‘내돈내산’": "내돈내산" in t, "제목에 역 이름": "역 " in t or t.endswith("역"),
         "제목에 숫자": any(c.isdigit() for c in t),
+        "제목에 메뉴 이름": bool(MENU.search(rest)), "제목에 방송 이름": bool(ON_TV.search(t)), "여러 곳을 묶은 글": bool(ROUNDUP.search(t)),
+        "다른 글 링크를 넣었다": (p.get("links") or 0) > 0,
     }
 
 
@@ -163,9 +182,36 @@ def mates():
     eat, asked = [p for p, _ in food], [q for _, q in food if q]
     mid = lambda g, k: st.median(p["shape"][k] for p in g)
     return {"read": len(theirs), "food": len(food), "mine": len(mine),
-            "info": [[k, share(eat, k), share(mine, k)] for k in ("메뉴", "영업시간", "주소", "주차", "가격", "좌석", "웨이팅", "예약", "휴무", "화장실")],
+            "info": [[k, share(eat, k), share(mine, k)] for k in ("메뉴", "영업시간", "주소", "주차", "가격", "좌석", "예약", "휴무", "화장실")],      # 웨이팅은 뺐다: '웨이팅·대기'라는 낱말만 세어서 '한산했다'를 놓쳤다
             "asked": [[k, round(sum(any(re.search(rx, x) for x in q) for q in asked) / len(asked) * 100)] for k, rx in ASKED],
             "shape": {k: [mid(eat, k), mid(mine, k)] for k in ("chars", "photos", "titleLen")}}
+
+
+def big_and_small(tops, posts):
+    """1~3위에 든 글을 하루 방문자 1,000명 위아래로 나눠 견준다 (2027-01-01 MJ: "하루 방문자수 1000명 넘는 사람들의 경향을 분석해줄 수 있나?")."""
+    once = {o["key"]: posts[o["key"]] for o in tops if o["key"] in posts}
+    sides = {"big": [p for p in once.values() if (p.get("visitors") or 0) >= SMALL],
+             "small": [p for p in once.values() if p.get("visitors") is not None and p["visitors"] < SMALL]}
+    title = lambda p: html.unescape(p.get("title") or "")
+    said = lambda k, *v: (lambda p: ((p.get("text") or {}).get(k) in v) if (p.get("text") or {}).get(k) else None)
+    first = lambda p: ((p.get("strip") or [None])[0] or {}).get("종류")
+    def pct(g, f):
+        v = [x for x in map(f, g) if x is not None]
+        return round(sum(v) / len(v) * 100) if v else None
+    mid = lambda g, k: round(st.median(v for p in g if (v := p.get(k)) is not None))
+    pair = lambda f: [f(sides["big"]), f(sides["small"])]
+    return {
+        "posts": [len(sides["big"]), len(sides["small"])],
+        "blogs": pair(lambda g: len({p["key"].split("/")[0] for p in g})),
+        "age": pair(lambda g: st.median(a for p in g if (a := p["_age"]) is not None)),
+        "chars": pair(lambda g: mid(g, "chars")), "photos": pair(lambda g: mid(g, "photos")),
+        "direct": pair(lambda g: pct(g, said("시작", "바로 가게·메뉴"))),
+        "firstFood": pair(lambda g: pct(g, lambda p: first(p) in EAT if first(p) else None)),
+        "mood": pair(lambda g: pct(g, lambda p: bool(re.search("감성|분위기", title(p))))),
+        "marks": pair(lambda g: pct(g, lambda p: any(c in title(p) for c in BAR + "["))),
+        "menu": pair(lambda g: pct(g, lambda p: bool(MENU.search(title(p))))),
+        "tv": pair(lambda g: pct(g, lambda p: bool(ON_TV.search(title(p))))),
+    }
 
 
 def main():
@@ -226,10 +272,10 @@ def main():
     rows = []
     for o in obs:
         p, a = posts.get(o["key"]), age(o)
-        if not p or not p.get("text") or p.get("visitors") is None or a is None or a < 0:
+        if not p or p.get("visitors") is None or a is None or a < 0:      # AI가 읽은 글(12월 30일까지)만 있는 칸은 effect가 알아서 뺀다
             continue
         rows.append({"g": (o["kw"], o["d"]), "y": 1.0 if o["side"] == "in" else 0.0, "vis": math.log10(p["visitors"] + 10),
-                     "bin": next(i for i, (x, y) in enumerate(AGE_BINS) if x <= a <= y), "f": writing(p, anatomy.feats(p, o))})
+                     "bin": next(i for i, (x, y) in enumerate(AGE_BINS) if x <= a <= y), "f": writing(p, anatomy.feats(p, o), o["kw"])})
     effects = [e for e in (effect(rows, k) for k in rows[0]["f"]) if e]
 
     # 검색어마다 가장 요즘 잰 날의 1~3위 글. 눌러서 바로 읽어 보라고 제목과 주소만 담는다.
@@ -255,6 +301,23 @@ def main():
         "photos": photos(), "mate": mates(), "board": board,
     }
     (OUT / "serp.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # 1~3위 글을 블로그 크기로 견준 것. week(한 주에 몇 편)는 blogs.py가 채우니 지우지 않는다.
+    tops = [o for o in ins if o["rank"] <= 3]
+    for o in tops:
+        if o["key"] in posts:
+            posts[o["key"]].setdefault("_age", age(o))
+    named = [o for o in ins if o["type"] == "메뉴" and o["key"] in posts]
+    ones = {}
+    for o in ins:
+        if o["rank"] == 1 and blog(o) in size:
+            ones[o["kw"]] = size[blog(o)]                 # 검색어마다 마지막으로 잰 1위
+    old = anatomy.load_json(OUT / "big.json", {}) or {}
+    new = {"generatedAt": out["generatedAt"], "from": days[0], "to": days[-1], **big_and_small(tops, posts), "week": old.get("week"),
+           "sizes": sizes, "first": {"n": len(ones), "big": round(sum(v >= SMALL for v in ones.values()) / len(ones) * 100)},
+           "menuNamed": round(sum(o["kw"].removesuffix(" 맛집") in html.unescape(posts[o["key"]]["title"]) for o in named) / len(named) * 100),
+           "title": [e for e in effects if e["label"] in ("제목에 메뉴 이름", "제목에 방송 이름", "여러 곳을 묶은 글", "다른 글 링크를 넣었다", "제목에 세로줄")]}
+    (OUT / "big.json").write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(json.dumps(new, ensure_ascii=False))
     print(f"글 {len(posts):,}편 · 검색어 {len(last)}개 · 견준 줄 {len(rows):,}")
     for e in out["effects"]:
         print(f"  {e['effect']:+5.1f} ±{e['se']:.1f}  {e['label']}  {e.get('in', '')} {e.get('out', '')}")
