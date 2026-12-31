@@ -136,6 +136,9 @@
   .pinned-why { font-size: 14px; color: var(--ink-2); max-width: 84ch; padding-bottom: 12px; }
   .pinned-news { padding: 4px 20px 6px; background: var(--sky-2); border-radius: 22px 28px 20px 26px / 24px 20px 26px 22px; }
   .pinned-news h2 { position: static; background: none; }
+  /* 날짜 칸 중간에 끼어든 곳은 맨 위 상자처럼 칸을 통째로 파랗게 감싼다(2027-01-01). 작은 딱지만으로는 안 보였다. */
+  .late-run { margin: 10px -12px; padding: 12px; background: var(--sky-2); border-radius: 22px 26px 20px 24px / 22px 20px 25px 21px; }
+  .late-run .card:first-child { margin-top: 0; }
   .late-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 0 12px; }
   .late-days { margin: 0 0 10px; font-size: 14px; }
   .late-undo { margin-top: 20px; font-size: 14px; color: var(--ink-2); }
@@ -264,6 +267,7 @@
     .card .name { font-size: 18px; }
     .card .map-link { padding: 6px 4px; font-size: 14px; }
     .pinned-news { margin-left: -8px; margin-right: -8px; padding: 2px 12px 4px; }
+    .late-run { margin-left: -8px; margin-right: -8px; padding: 8px; }
   }
 </style>
 <!-- 기기끼리 본 기록을 맞추는 로그인. 일진일기와 같은 Supabase·카카오 로그인을 쓴다. -->
@@ -2123,12 +2127,13 @@ function render() {
       list.appendChild(group);
       return;
     }
-    if (t.kind === "map") {
-      byDate[date].forEach(p => group.appendChild(mapCard(p)));
-      list.appendChild(group);
-      return;
-    }
-    byDate[date].forEach(p => group.appendChild(shopCard(p, t)));
+    let run = null;                                  // 끼어든 곳이 잇따르면 한 상자로 감싼다
+    byDate[date].forEach(p => {
+      const card = t.kind === "map" ? mapCard(p) : shopCard(p, t);
+      if (!lateKind(t, p)) { run = null; group.append(card); return; }
+      if (!run) { run = document.createElement("div"); run.className = "late-run"; group.append(run); }
+      run.append(card);
+    });
     list.appendChild(group);
   });
 
@@ -2505,8 +2510,9 @@ function isUnseenLate(p) {
 /* 카드의 '끼어듦' 표시. 처음엔 들어온 날짜(10/18)를 적었더니 '신고 3일 뒤면 정상인데
    왜 끼어들었냐'는 말을 들었다. 늦은 기준은 신고일이 아니라 같은 날짜 칸의 다른 가게다.
    그래서 그 차이를 적는다. 날짜는 수집이 도는 밤 기준이라 화면엔 다음 날 아침에 보인다. */
+const lateKind = (t, p) => raised(t, p) || (t.lateSeenKey && lateJoinedOn(t, p) && !lateChecked(t, p) ? "late" : "");
 function lateBadge(t, p, onTop) {
-  const kind = raised(t, p) || (t.lateSeenKey && lateJoinedOn(t, p) && !lateChecked(t, p) ? "late" : "");
+  const kind = lateKind(t, p);
   if (!kind) return "";
   const day = p[t.dateField], got = arrivedOn(t, p);
   let text = "아직 안 본 곳";
