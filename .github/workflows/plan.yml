@@ -4,7 +4,7 @@ name: 다음 글감 — 많이 찾는 말과 들어갈 자리 (매주 월요일,
 # 통합검색 화면(블로그 글 묶음 위 7곳의 크기와 글 나이)을 본다. 하이퍼클로바X를 부르지 않아 크레딧이 줄지 않는다.
 # 25일부터는 다음 달 글감을 잰다. 결과는 analysis/plan/ 과 analysis/report/ → 분석 탭과 글쓰기 탭.
 # 이어서 그 말로 갈 만한 새 가게(spots), 메뉴 검색이 주문인지 방문인지(menuwords), 다음 달에 갈 곳(month),
-# 통합검색에 뜨는 글의 공통점(report), 참고할 블로그(blogs)를 새로 고친다. 하나가 넘어져도 나머지는 남긴다.
+# 통합검색에 뜨는 글의 공통점과 한 달 새 달라진 자리(report), 이달의 메이트(mates), 참고할 블로그(blogs)를 새로 고친다. 하나가 넘어져도 나머지는 남긴다.
 on:
   schedule:
     - cron: "0 22 * * 0"        # 월요일 07:00 (한국 시각)
@@ -67,6 +67,7 @@ jobs:
           MY_BLOG_IDS: ${{ vars.MY_BLOG_IDS || 'haranalice' }}
         run: |
           python -u scripts/report.py
+          python -u scripts/mates.py || true
           python -u scripts/blogs.py
 
       - name: 결과 커밋

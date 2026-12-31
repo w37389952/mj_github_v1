@@ -275,6 +275,13 @@ def parse_post(key):
         except Exception:
             place_info = {}
     comments = attr("commentCount")
+    # 글에 걸어 둔 주소. 링크 카드와 글자에 건 링크를 함께 세고, 그중 자기 다른 글이 몇 개인지 나눈다.
+    urls = set()
+    for a in re.findall(r"<a\s[^>]*>", body):
+        u = re.search(r'href="(https?://[^"]+)"', a)
+        if u and re.search(r'class="[^"]*se-(?:oglink|link)', a):
+            urls.add(u.group(1).replace("&amp;", "&"))
+    own = sum(bool(re.search(rf"blog\.naver\.com/(?:PostView\.\w+\?blogId=)?{re.escape(blog)}(?![\w-])", u, re.I)) for u in urls)
     return {
         "title": title,
         "posted": posted,
@@ -284,6 +291,8 @@ def parse_post(key):
         "videos": comp.get("video", 0) + comp.get("oembed", 0),
         "map": int(comp.get("placesMap", 0) + comp.get("map", 0) > 0),
         "links": comp.get("oglink", 0),
+        "urls": len(urls),
+        "own": own,
         "quotes": comp.get("quotation", 0),
         "lines": comp.get("horizontalLine", 0),
         "stickers": comp.get("sticker", 0),
