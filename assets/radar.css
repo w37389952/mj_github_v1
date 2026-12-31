@@ -21,7 +21,7 @@
   /* 예전 이름. 스크립트와 문서 속 style이 아직 부르는 말이라 새 색에 이어 둔다. */
   --bg: var(--paper); --surface: var(--paper-2); --ink-soft: var(--ink-2); --ink-faint: var(--ink-3);
   --accent: var(--blue); --accent-soft: var(--sky-2); --line: var(--rule); --radius: 12px;
-  --ok: var(--green); --ok-bg: #dbe7d3; --warn: #8a5a00;
+  --ok: var(--green); --ok-bg: #dbe7d3; --todo: #e6efdc; --warn: #8a5a00;
   --up: var(--green); --up-bg: #dbe7d3; --down: var(--red); --down-bg: #f4ddcf;
 }
 @media (prefers-color-scheme: dark) {
@@ -31,7 +31,7 @@
     --ink: #eff3e6; --ink-2: #c3d0c5; --ink-3: #9db0a5;
     --lic-a: #35526f; --lic-b: #43775d; --lic-c: #74572f;
     --sky-2: #1d3b53; --blue: #9ac7f4; --red: #ff9b84;
-    --ok: #8fd3ad; --ok-bg: #1d3b2d; --up: #8fd3ad; --up-bg: #1d3b2d; --down-bg: #442a22; --warn: #e8b85a;
+    --ok: #8fd3ad; --ok-bg: #1d3b2d; --todo: #1d3b2d; --up: #8fd3ad; --up-bg: #1d3b2d; --down-bg: #442a22; --warn: #e8b85a;
   }
 }
 
