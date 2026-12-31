@@ -55,7 +55,7 @@ STRIP_N = int(_env("STRIP_N", "4"))                 # 사진 줄 앞 몇 장
 MAX_KEYWORDS = int(_env("KEYWORDS", "80"))          # 오늘 밤 검색어 상한
 TIME_LIMIT = float(_env("TIME_LIMIT_MIN", "210")) * 60
 WORKERS = int(_env("WORKERS", "3"))
-REMEASURE_DAYS = 7
+REMEASURE_DAYS = int(_env("REMEASURE_DAYS", "7"))
 RESERVE_PER_NIGHT = float(_env("RESERVE_PER_NIGHT", "1000"))   # 신상 가게 카드 몫(하루)
 NO_CLOVA = _env("NO_CLOVA", "0") == "1"
 SMALL = 1000

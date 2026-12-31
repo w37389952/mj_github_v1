@@ -496,7 +496,7 @@
         <p class="chip-hint">Enter를 치면 아래에 줄이 생겨요. *로 시작하는 줄은 작은 글씨, ‘강조’한 줄은 굵은 색 글씨가 돼요.</p>
       </div>
       <div class="chip-group">
-        <div class="chip-label">더 넣을 수 있는 항목 <span>누르면 빈 줄이 생겨요. 안 적으면 박스에 안 나와요</span></div>
+        <div class="chip-label">더 넣을 수 있는 항목 <span>누르면 줄이 생겨요. ‘:’ 뒤에 내용을 적으세요</span></div>
         <div class="chips" id="boxMore"></div>
       </div>
       <div id="boxOut" hidden>
@@ -556,7 +556,7 @@
   <div id="ideas">
     <section id="goBox" hidden>
       <h2 id="goName">이번 주에 갈 곳</h2>
-      <p class="sub">‘채우기’를 누르면 가게 이름과 동네가 위 칸에 들어가요. 고른 까닭과 다른 주는 <a href="analysis.html#plan">분석</a>에 있어요.</p>
+      <p class="sub">사람들이 많이 찾는 검색어를 고르고, 그 동네에 새로 생긴 가게를 붙였어요. ‘채우기’를 누르면 위 칸에 들어가요. 다른 주는 <a href="analysis.html#plan">분석</a>에 있어요.</p>
       <div id="goList"></div>
     </section>
 
@@ -2231,7 +2231,7 @@ function renderGo(month, spots) {
   $("goList").innerHTML = rows.map((s, i) => {
     const q = planRow(s.q), n = s.monthly || (q && q.monthly);
     return `<div class="kw"><div><div class="q"><a href="https://map.naver.com/p/entry/place/${escHtml(s.id)}" target="_blank" rel="noopener">${escHtml(s.name)}</a></div>`
-      + `<div class="n">${escHtml(s.q)}${n ? `, 한 달 ${manCount(n)}번` : ""}${s.blogs ? `. 이 가게 글은 아직 ${manCount(s.blogs)}편` : ". 이 가게 글은 아직 없어요"}</div></div>`
+      + `<div class="n">${escHtml(s.q)}${n ? ` 한 달 검색 ${manCount(n)}번` : ""}</div><div class="n">${s.when ? `${+s.when.slice(5, 7)}월에 찾은 새 가게, ` : ""}블로그 리뷰 ${manCount(s.blogs || 0)}개, 방문자 리뷰 ${manCount(s.reviews || 0)}개</div></div>`
       + `<button type="button" class="btn ghost" data-i="${i}">채우기</button></div>`;
   }).join("");
   $("goList").onclick = e => {
@@ -3949,13 +3949,14 @@ function readNotes(raw) {
   return { title: at >= 0 ? lines[at].replace(BULLET, "").replace(LEAD_EMOJI, "").replace(/\s*[:：]$/, "") : "", rows: placed.flatMap(x => x[2]) };
 }
 
-/** 박스에 들어갈 줄. 빈 줄은 { t: "" }. 줄이 많으면 묶음마다 한 줄 띄운다. */
+/** 박스에 들어갈 줄. 빈 줄은 { t: "" }. 줄이 많으면 묶음마다 한 줄 띄운다.
+    체크한 줄은 내용을 아직 안 적었어도 넣는다. 안 넣었더니 박스가 비고 복사 단추가 까닭 없이 꺼져 보였다(2026-12-31). */
 function boxLines() {
   const picked = [];
   let parent = false;
   BOX.rows.forEach(r => {
     if (isSmall(r.t)) { if (parent && r.on && r.t.replace(/[*\s]/g, "")) picked.push({ t: r.t.trim(), small: true }); return; }
-    parent = r.on && !unfilled(r.t);
+    parent = r.on && !!r.t.trim();
     if (parent) picked.push({ t: r.t.trim(), hot: !!r.hot, group: (noteItem(r.t) || [null])[0] });
   });
   if (!picked.length) return [];
@@ -4001,6 +4002,9 @@ function showBox() {
   $("boxPaper").innerHTML = html;
   $("boxOut").hidden = !BOX.rows.length;
   $("boxCopy").disabled = $("boxCopy2").disabled = !html;
+  const blank = BOX.rows.filter(r => r.on && !isSmall(r.t) && r.t.trim() && unfilled(r.t)).length;
+  $("boxCopyMsg").textContent = !html ? "넣을 줄에 체크하면 복사할 수 있어요."
+    : blank ? `아직 안 적은 줄이 ${blank}개 있어요. 여기서 적거나, 붙여넣은 뒤 네이버에서 적으세요.` : "네이버 글에 Ctrl+V로 붙여넣으세요.";
 }
 /** 저장된 것과 화면이 다르면(새로고침, 비우기, 되돌리기) 다시 그린다. save()가 부르는 follow()에서 온다. */
 function syncBox() {
@@ -4066,7 +4070,7 @@ function drawBox(focusAt) {
   }
 }
 function fitRow(ta) { ta.style.height = "0"; ta.style.height = `${ta.scrollHeight + 3}px`; }
-/** 고른 항목을 같은 묶음 끝에 빈 줄로 넣고 바로 적게 한다. 내용을 안 적으면 박스에 안 들어간다. */
+/** 고른 항목을 같은 묶음 끝에 빈 줄로 넣고 바로 적게 한다. */
 function addNote(x) {
   if (!BOX.title) BOX.title = boxTitleGuess();
   let at = BOX.rows.length;
@@ -4110,7 +4114,7 @@ function copyBox(kind, btn) {
     btn.classList.add("done");
     btn.textContent = "복사됨";
     btn.disabled = true;
-    setTimeout(() => { btn.classList.remove("done"); btn.textContent = label; showBox(); }, 1600);
+    setTimeout(() => { btn.classList.remove("done"); btn.textContent = label; btn.disabled = false; }, 1600);
     $("boxCopyMsg").textContent = "네이버 글에서 넣을 자리를 누르고 Ctrl+V로 붙여넣으세요.";
   } else {
     getSelection().selectAllChildren($("boxPaper"));

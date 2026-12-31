@@ -6,7 +6,7 @@ MJ: "내년 1월 글 주제 정해서 어디 갈지 미리 정해 놓고 활동�
   - 한 검색어에는 내 글이 한 편만 뜬다. 지금 떠 있는 글이 내려갈 무렵(올린 날 + 26일)보다 이른 주에는 그 동네를 넣지 않는다.
   - 가까운 동네끼리 한 주에 묶는다. 외진 동네부터 짝을 지어야 끝에 멀리 떨어진 곳만 남지 않는다.
 
-2027년 1월 것은 손으로 골랐다. 같은 달 계획이 이미 있으면 건드리지 않는다.
+2027년 1월 것은 손으로 골랐다. 같은 달 계획이 이미 있으면 가게는 그대로 두고, 남은 주의 리뷰 수만 월요일마다 새로 센다.
 spots.py 다음에 돌린다. 결과: analysis/plan/month.json (분석 탭과 글쓰기 탭이 읽는다)
 """
 
@@ -18,6 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import placeinfo  # noqa: E402
 from spots import km, load, my_posts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,6 +65,24 @@ def pitch(s):
     return " ".join(out)
 
 
+def recount(old, now):
+    """아직 안 지난 주의 가게만 리뷰 수를 다시 센다. 못 읽은 가게는 전에 센 수를 둔다."""
+    left = [s for w in old.get("weeks") or [] if w["to"] >= now.date().isoformat() for s in w["spots"]]
+    done = 0
+    for s in left:
+        try:
+            info = placeinfo.by_id(s["id"])
+        except Exception:
+            info = None
+        if info and info["reviews"] is not None:
+            s["reviews"], s["blogs"] = info["reviews"], info["blogs"] or 0
+            done += 1
+    if done:
+        old["countedAt"] = now.isoformat(timespec="seconds")
+        OUT.write_text(json.dumps(old, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"리뷰 수 다시 셈 {done}/{len(left)}")
+
+
 def main():
     now = datetime.now(KST)
     today = date.fromisoformat((os.environ.get("MONTH_TODAY") or "").strip() or now.date().isoformat())
@@ -71,6 +90,8 @@ def main():
     month = (os.environ.get("MONTH") or "").strip() or plan.get("month")
     if not month or not spots.get("spots") or old.get("month") == month:
         print("이미 짜 둔 달이거나 자료가 없어 그대로 둔다", month)
+        if old.get("month") == month:
+            recount(old, now)
         return
     first = date.fromisoformat(month + "-01")
     after = (first + timedelta(days=32)).replace(day=1)
@@ -120,7 +141,7 @@ def main():
         got.sort(key=lambda a: -a["monthly"])
         wide = max(km(*a["at"], *b["at"]) for a in got for b in got)
         renew = sorted((a for a in got if d <= a["until"] <= end), key=lambda a: a["until"])
-        why = (f"{renew[0]['area']}에 쓴 글이 {md(renew[0]['until'])}쯤 내려가요. 그때 새 글로 이어요." if renew
+        why = (f"{renew[0]['area']}에 쓴 글이 검색 화면에서 빠질 무렵이에요. 새 글로 자리를 이으세요." if renew
                else f"서로 {max(1, round(wide))}km 안에 있어 하루에 두 곳씩 다니기 좋아요." if wide <= 6 else "가까운 동네끼리 묶었어요.")
         weeks.append({"from": d.isoformat(), "to": end.isoformat(), "name": ", ".join(a["area"] for a in got), "why": why, "spots": [
             {**{k: a["spot"].get(k) for k in COPY}, "type": kind(a["spot"]), "monthly": a["monthly"], "small": a["small"], "known": a["known"],

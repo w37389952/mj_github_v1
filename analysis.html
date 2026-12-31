@@ -122,12 +122,9 @@
   .tbl .bar i { display: block; height: 15px; min-width: 3px; border-radius: 2px 6px 5px 2px; background: var(--sky); }
   .tbl .tops { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 14px; }
 
-  /* 작은 블로그가 차지한 자리 */
-  .dots { display: inline-flex; gap: 3px; padding-top: 5px; vertical-align: top; }
-  .dots i { width: 11px; height: 11px; border: 1.5px solid var(--ink-3); border-radius: 50%; }
-  .dots i.on { background: var(--sky); border-color: var(--sky); }
-  .key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 16px; font-size: 13.5px; color: var(--ink-2); }
-  .key .dots { padding: 0; margin-right: 6px; vertical-align: -1px; }
+  /* 내 글이 뜨기: 쉬움·보통·어려움 */
+  .pill.dim { border-color: transparent; padding-inline: 0; color: var(--ink-3); }
+  .key { max-width: 78ch; margin-top: 16px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
 
   .seat.one { grid-template-columns: minmax(0, 1fr); }
   .duo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 0 44px; }
@@ -145,13 +142,10 @@
   .week p.note { font-size: 14.5px; }
   .town { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; font-size: 14px; color: var(--ink-2); }
   .town h3 { font-size: 18px; color: var(--ink); }
-  .town .dots { padding: 0; margin-left: 6px; vertical-align: -1px; }
+  .town small { display: inline; margin-left: 6px; font-size: 13px; }
 
   /* 두 이름 견주기 */
-  .duel { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 0 40px; margin-top: 8px; }
-  .duel div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 6px 0; font-size: 14.5px; line-height: 1.5; }
-  .duel .lose { color: var(--ink-3); font-size: 13.5px; }
-  .duel .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tbl.duel { max-width: 640px; }
 
   .md { max-width: 78ch; }
   .md h2 { font-size: 17px; margin-top: 26px; }
@@ -223,11 +217,14 @@
     .tbl.rows .row { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 8px 0; }
     .tbl.rows .nm, .tbl.rows .bar, .tbl.rows .tops { flex: 1 1 100%; }
     .tbl.rows .row > :empty { display: none; }
-    .tbl.rows .dots { padding-top: 0; vertical-align: -1px; }
+    .tbl.rows .row small { display: inline; margin-left: 6px; }
+    .tbl.duel .row { display: grid; grid-template-columns: minmax(0, 1fr) auto 46px; gap: 0 14px; }
+    .tbl.duel .row > :last-child { grid-area: 1 / 3 / 3 / 4; align-self: center; text-align: right; }
+    .tbl.duel .n { text-align: right; }
+    .tbl.duel .n::before { content: none; }
     .go .row > :nth-child(n + 3) { grid-column: 2; margin-top: 3px; }
     .go .row small { display: inline; margin: 0 0 0 6px; }
     .go .row > :nth-child(2) small { display: block; margin: 3px 0 0; }
-    .go .dots { padding-top: 0; vertical-align: -1px; }
     .go .acts { margin-top: 10px !important; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); max-width: 300px; }
     .find input { max-width: none; flex-basis: 100%; }
     .src div { grid-template-columns: minmax(0, 1fr); }
@@ -676,8 +673,12 @@ function renderCredit(logs) {
 /* ── 다음 달에 갈 곳 ─────────────────────────────────────────
    month.json은 한 달에 한 번 고른 계획, spots.json은 매주 월요일에 새로 고르는 동네별 새 가게.
    둘 다 가게 한 곳을 같은 모양으로 그린다. */
-const dots = (on, all, say) => `<span class="dots" role="img" aria-label="${esc(say || `${all}편 중 ${on}편이 작은 블로그`)}">` + Array.from({ length: all }, (_, i) => `<i${i < on ? ' class="on"' : ""}></i>`).join("") + "</span>";
-const KEY = `<div class="key"><span>${dots(1, 1, "찬 동그라미")}작은 블로그가 차지한 자리</span><span>${dots(0, 1, "빈 동그라미")}큰 블로그 자리</span><span>많이 차 있을수록 내 글도 들어가기 쉬워요.</span></div>`;
+/* 동그라미로 그렸더니 칸 수도 채운 양도 제각각이라 읽기 어렵다고 했다(2026-12-31). 말로 먼저 적고 센 것은 아래에 작게 둔다. */
+const ease = (small, known) => {
+  const r = small / known, i = r >= .75 ? 0 : r >= .5 ? 1 : 2;
+  return `<span class="pill${[" on", "", " dim"][i]}">${["쉬움", "보통", "어려움"][i]}</span><small>${known}편 중 ${small}편이 작은 블로그</small>`;
+};
+const KEY = `<p class="key">‘내 글이 뜨기’는 지금 통합검색에 떠 있는 블로그 글을 보고 매겼어요. 하루 방문자가 1,000명이 안 되는 작은 블로그가 네 편 중 세 편 이상이면 쉬움, 절반이 안 되면 어려움, 그 사이는 보통이에요. 검색어마다 떠 있는 글 수가 달라서 편수도 달라요.</p>`;
 const FOUND = { "인허가": "신규 오픈", "지도": "지도 신상", "블로그": "블로그 탭" };
 const slot = n => (n === 1 ? "맨 위" : n ? `${n}번째 칸` : "");
 const offText = off => (off ? `${[...off].join("·")}요일 쉬어요` : "");
@@ -704,25 +705,49 @@ function shopRow(s, what, cells, done) {
     + `<div class="acts">${out(map, "지도보기", "btn ghost")}${s.insta ? out(`https://www.instagram.com/${s.insta}/`, "인스타", "btn ghost") : ""}<a class="btn ghost" href="${esc(go)}">글쓰기</a></div></div>`;
 }
 
-function renderPlan(month, done) {
+/** 이 동네 검색어에 지금 떠 있는 내 글. 계획을 짠 날의 짐작이 아니라 마지막으로 잰 순위로 본다. '합정 카페'와 '합정동 카페'는 한 자리로 친다. */
+function seatNow(q, ranks) {
+  if (!ranks || !ranks.queries) return null;
+  const [a, ...rest] = q.split(" "), tail = rest.join(" "), posts = { ...ranks.past, ...ranks.posts };
+  for (const n of [a, a.endsWith("동") && a.length > 2 ? a.slice(0, -1) : a + "동"]) {
+    const row = ranks.queries[`${n} ${tail}`], day = row && Object.keys(row.days).sort().pop();
+    const up = ((day && row.days[day].all) || []).filter(([, id]) => posts[id] && posts[id].date)
+      .map(([rank, id]) => ({ q: `${n} ${tail}`, rank, until: posts[id].date }));
+    if (!up.length) continue;
+    const top = up.sort((x, y) => (x.until < y.until ? 1 : -1))[0], out = d => new Date(Date.parse(d) + LIVES.all * 864e5).toISOString().slice(0, 10);
+    const newest = Object.values(posts).filter(p => (p.keywords || []).includes(top.q)).map(p => p.date).concat(top.until).sort().pop();   // 내려가면 더 늦게 쓴 글이 이어받기도 한다
+    return { ...top, until: out(top.until), last: out(newest) };
+  }
+  return null;
+}
+function weekWhy(w, ranks) {
+  const seat = w.spots.map(s => seatNow(s.q, ranks)).find(Boolean);
+  if (!seat) return w.why;
+  const say = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일쯤`;
+  return `‘${seat.q}’에 ${seat.rank}위로 떠 있는 내 글이 ${say(seat.until)} 검색 화면에서 빠져요. `
+    + (seat.last > seat.until ? `더 늦게 쓴 글이 이어받아도 ${say(seat.last)}까지예요. ` : "")
+    + (seat.last > w.to ? "아직 자리가 있으니 다른 동네부터 쓰세요." : "이 주에 새 글을 올리면 자리를 이을 수 있어요.");
+}
+
+function renderPlan(month, done, ranks) {
   if (!month || !month.weeks) return;
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
   const last = month.weeks[month.weeks.length - 1];
   if (last.to < today) return;                               // 지난달 계획은 보여 주지 않는다
   $("plan").hidden = false;
   $("planName").textContent = $("planLink").textContent = `${+month.month.slice(5)}월에 갈 곳`;
-  $("planSub").textContent = `한 주에 네다섯 곳이고, 노릴 검색어는 서로 달라요. 한 번 뜬 글은 ${LIVES.all}일쯤 뒤에 내려가서, 내 글이 떠 있는 검색어는 그 무렵에 넣었어요(${day(month.generatedAt)}에 고름).`;
+  $("planSub").textContent = `한 주에 네다섯 곳이고, 노릴 검색어는 서로 달라요. 통합검색에 뜬 글은 올린 지 ${LIVES.all}일쯤 지나면 빠져서, 내 글이 떠 있는 검색어는 그 무렵에 넣었어요(${day(month.generatedAt)}에 고름${month.countedAt ? `, 리뷰 수는 ${day(month.countedAt)}에 셈` : ""}).`;
   $("planBody").innerHTML = `<div class="find" id="weekFind"></div><div id="weekBody"></div>`;
   const span = w => { const [a, b] = [md2(w.from), md2(w.to)]; return a.split("/")[0] === b.split("/")[0] ? `${a}~${b.split("/")[1]}` : `${a}~${b}`; };
   const draw = from => {
     const w = month.weeks.find(x => x.from === from);
-    $("weekBody").innerHTML = `<div class="week"><h3>${esc(w.name)}</h3><p class="note">${esc(w.why)}</p></div>${KEY}
-      <div class="tbl go" style="--cols:52px minmax(0,1fr) 128px 92px 84px 88px;--small:52px minmax(0,1fr)">
-      <div class="row cap"><span></span><span>가게</span><span>노릴 검색어</span><span>위에 뜬 글</span><span>이 가게 글</span><span></span></div>`
+    $("weekBody").innerHTML = `<div class="week"><h3>${esc(w.name)}</h3><p class="note">${esc(weekWhy(w, ranks))}</p></div>${KEY}
+      <div class="tbl go" style="--cols:52px minmax(0,1fr) 118px 112px 96px 88px;--small:52px minmax(0,1fr)">
+      <div class="row cap"><span></span><span>가게</span><span>노릴 검색어</span><span>내 글이 뜨기</span><span>네이버 리뷰</span><span></span></div>`
       + w.spots.map(s => shopRow(s, { area: true, say: s.pitch + (s.why ? " " + s.why : "") }, [
         `<div class="q" data-l="검색어">${out(onNaver(s.q), s.q)}<small>한 달 ${num(s.monthly)}번</small></div>`,
-        `<div data-l="위에 뜬 글">${dots(s.small, s.known)}</div>`,
-        `<div data-l="이 가게 글">${s.blogs ? `${num(s.blogs)}편` : "아직 없어요"}<small>방문 후기 ${num(s.reviews || 0)}개</small></div>`], done)).join("") + "</div>";
+        `<div data-l="내 글이 뜨기">${ease(s.small, s.known)}</div>`,
+        `<div data-l="네이버 리뷰">블로그 ${num(s.blogs || 0)}개<small>방문자 ${num(s.reviews || 0)}개</small></div>`], done)).join("") + "</div>";
   };
   const now = (month.weeks.find(w => w.to >= today) || last).from;
   chips($("weekFind"), month.weeks.map(w => [w.from, span(w)]), now, draw);
@@ -736,19 +761,19 @@ function renderWords(plan) {
   const seen = ((plan && plan.queries) || []).filter(r => r.n && r.known >= 2);
   if (!seen.length) return;
   $("words").hidden = false;
-  $("wordsSub").textContent = `한 달 검색은 지난 한 달에 네이버에서 검색한 수예요. 작은 블로그는 하루 방문자 1,000명 아래를 말해요(${day(plan.generatedAt)} 조사, 매주 월요일에 다시 해요).`;
+  $("wordsSub").textContent = `한 달 검색은 지난 한 달에 네이버에서 검색한 수예요. ‘블로그 글 자리’는 검색 화면에서 블로그 글 묶음이 위에서 몇 번째 칸에 있는지예요(${day(plan.generatedAt)} 조사, 매주 월요일에 다시 해요).`;
   $("wordsBody").innerHTML = `<div class="find" id="planFind"></div>${KEY}<div id="planList"></div><div id="nameDuel"></div>`;
   const kinds = [["동네 카페", "카페"], ["동네 브런치", "브런치"], ["동네 디저트", "디저트"], ["동네 베이커리", "베이커리"], ["동네 술집", "술집"], ["동네 맛집", "맛집"], ["메뉴", "메뉴"], ["주제", "주제"]];
   let kind = "동네 카페", easy = true;
   const draw = () => {
     const rows = seen.filter(r => r.type === kind && (!easy || r.small / r.known >= .5)).sort((a, b) => b.monthly - a.monthly);
     if (!rows.length) { $("planList").innerHTML = '<p class="empty">여기는 큰 블로그가 자리를 잡고 있어요. ‘모두’를 누르면 볼 수 있어요.</p>'; return; }
-    list($("planList"), rows, 12, r => `<div class="row"><div class="q nm">${out(onNaver(r.q), r.q)}</div><div class="n" data-l="한 달">${num(r.monthly)}번</div><div data-l="위에 뜬 글">${dots(r.small, r.known)}</div>`
+    list($("planList"), rows, 12, r => `<div class="row"><div class="q nm">${out(onNaver(r.q), r.q)}</div><div class="n" data-l="한 달">${num(r.monthly)}번</div><div data-l="내 글이 뜨기">${ease(r.small, r.known)}</div>`
       + `<div data-l="블로그 글 자리">${slot(r.blogAt)}</div><div class="tops">${(r.blogs || []).slice(0, 3).map((k, i) => out(onBlog(k), `${i + 1}위 글`)).join("")}</div></div>`);
     const box = $("planList").firstElementChild;
     box.className = "tbl rows";
-    box.style.cssText = "--cols:minmax(0,1.3fr) 88px 110px 112px minmax(0,1.1fr)";
-    box.insertAdjacentHTML("afterbegin", '<div class="row cap"><span>검색어</span><span>한 달 검색</span><span>위에 뜬 글</span><span>블로그 글 자리</span><span>읽어 볼 글</span></div>');
+    box.style.cssText = "--cols:minmax(0,1.1fr) 82px 148px 104px minmax(0,1.1fr)";
+    box.insertAdjacentHTML("afterbegin", '<div class="row cap"><span>검색어</span><span>한 달 검색</span><span>내 글이 뜨기</span><span>블로그 글 자리</span><span>읽어 볼 글</span></div>');
   };
   const one = [[true, "작은 블로그도 뜨는 말"], [false, "모두"]];
   kinds.set = "kind"; one.set = "easy";
@@ -763,8 +788,10 @@ function renderWords(plan) {
     const b = a.slice(0, -1); return vol[a] > vol[b] ? [a, b] : [b, a];
   }).filter(([w, l]) => vol[w] >= vol[l] * 1.5 && vol[w] >= 1500).sort((a, b) => vol[b[0]] - vol[a[0]]);
   if (pairs.length < 4) return;
-  $("nameDuel").innerHTML = `<div class="fig"><h3>제목에 넣을 동네 이름</h3><p class="note">‘동’을 붙이느냐 떼느냐에 따라 찾는 수가 크게 달라요. 위에 적은 쪽으로 쓰세요.</p><div class="duel">`
-    + pairs.map(([w, l]) => `<div><span>${esc(w)} 카페</span><span class="n">${num(vol[w])}번</span><span class="lose">${esc(l)} 카페</span><span class="n lose">${num(vol[l])}번</span></div>`).join("") + "</div></div>";
+  const times = r => (r < 10 ? r.toFixed(1).replace(/\.0$/, "") : Math.round(r));
+  $("nameDuel").innerHTML = `<div class="fig"><h3>제목에 넣을 동네 이름</h3><p class="note">같은 동네라도 ‘동’을 붙이느냐 떼느냐에 따라 찾는 수가 크게 달라요.</p>
+    <div class="tbl rows duel" style="--cols:minmax(0,1fr) 92px minmax(0,1fr) 92px 92px"><div class="row cap"><span>제목에 이렇게 쓰세요</span><span>한 달 검색</span><span>이렇게는 덜 찾아요</span><span>한 달 검색</span><span>차이</span></div>`
+    + pairs.map(([w, l]) => `<div class="row"><div class="nm">${out(onNaver(`${w} 카페`), `${w} 카페`)}</div><div class="n" data-l="한 달">${num(vol[w])}번</div><div data-l="덜 찾는 말">${esc(l)} 카페</div><div class="n" data-l="한 달">${num(vol[l])}번</div><div>${times(vol[w] / vol[l])}배</div></div>`).join("") + "</div></div>";
 }
 
 /* ── 찾아갈 메뉴 ─────────────────────────────────────────────
@@ -808,10 +835,10 @@ function renderShops(data, done) {
   const towns = data.areas.filter(a => data.spots.some(s => s.area === a.area));
   const draw = name => {
     const a = towns.find(x => x.area === name);
-    $("townBody").innerHTML = `<div class="town"><h3>${esc(a.q)}</h3><span>한 달 ${num(a.monthly)}번</span><span>위에 뜬 글${dots(a.small, a.known)}</span>${a.blogAt ? `<span>블로그 글은 ${a.blogAt === 1 ? "화면 맨 위 칸" : `위에서 ${a.blogAt}번째 칸`}</span>` : ""}</div>
-      <div class="tbl go" style="--cols:52px minmax(0,1fr) 92px 92px 88px;--small:52px minmax(0,1fr)"><div class="row cap"><span></span><span>가게</span><span>이 가게 글</span><span>방문 후기</span><span></span></div>`
+    $("townBody").innerHTML = `<div class="town"><h3>${esc(a.q)}</h3><span>한 달 ${num(a.monthly)}번</span><span>내 글이 뜨기 ${ease(a.small, a.known)}</span>${a.blogAt ? `<span>블로그 글은 ${a.blogAt === 1 ? "화면 맨 위 칸" : `위에서 ${a.blogAt}번째 칸`}</span>` : ""}</div>
+      <div class="tbl go" style="--cols:52px minmax(0,1fr) 84px 92px 88px;--small:52px minmax(0,1fr)"><div class="row cap"><span></span><span>가게</span><span>블로그 리뷰</span><span>방문자 리뷰</span><span></span></div>`
       + data.spots.filter(s => s.area === name).map(s => shopRow(s, { say: s.feature && s.feature.length > 5 ? s.feature.replace(/^\[?'|'.*$/g, "") : s.category.replace(/,/g, "·") }, [
-        `<div data-l="이 가게 글">${s.blogs ? `${num(s.blogs)}편` : "아직 없어요"}</div>`, `<div data-l="방문 후기">${s.reviews ? `${num(s.reviews)}개` : "없음"}</div>`], done)).join("") + "</div>";
+        `<div data-l="블로그 리뷰">${num(s.blogs || 0)}개</div>`, `<div data-l="방문자 리뷰">${num(s.reviews || 0)}개</div>`], done)).join("") + "</div>";
   };
   chips($("townFind"), towns.map(a => [a.area, a.area]), towns[0].area, draw);
   draw(towns[0].area);
@@ -875,7 +902,7 @@ function renderTravel(t) {
   ]);
   const volume = Object.fromEntries(((plan && plan.queries) || []).map(r => [r.q, r.monthly]));
   const done = written(ranks);
-  renderPlan(month, done);
+  renderPlan(month, done, ranks);
   renderWords(plan);
   renderMenu(menu);
   renderShops(spots, done);
