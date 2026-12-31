@@ -274,6 +274,17 @@
       "doc": "https://app.notion.com/p/stoppedtype/429694353b208027afa0f0609c035f3f",
       "added": "2026-12-31",
       "status": "안 해 봄"
+    },
+    {
+      "title": "영화 같은 촬영 기법 프롬프트 모음 (Cinematique)",
+      "cat": "영상 만들기",
+      "desc": "카메라 각도, 렌즈, 조명, 필름 느낌, 구도 같은 영화 촬영 기법 150여 가지를 프롬프트로 정리한 무료 사이트. 기법마다 설명과 영화 예시가 있고, 문구를 복사해 [Subject] 자리만 내 장면으로 바꾸면 된다",
+      "kind": "AI 영상 · 프롬프트",
+      "from": "prompt_what",
+      "video": "https://www.threads.com/@prompt_what/post/DdBaiWqihwW",
+      "doc": "https://vvsvs.pro/cinematique",
+      "added": "2027-01-01",
+      "status": "안 해 봄"
     }
   ],
   "accounts": [
