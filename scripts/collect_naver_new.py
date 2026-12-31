@@ -27,7 +27,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -108,7 +108,7 @@ def load_store():
 
 
 def main():
-    today = date.today().isoformat()
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()    # 러너는 세계 표준시라 한국 날짜로 바꾼다
     places = load_store()
     queries = [f"{PREFIX}{area} {kind}".strip() for area in AREAS for kind in KINDS]
     asked = blind = 0

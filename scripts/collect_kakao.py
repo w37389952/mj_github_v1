@@ -25,7 +25,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -242,7 +242,6 @@ def main():
         print("KAKAO_REST_KEY가 없습니다 — 카카오맵 수집을 건너뜁니다.")
         return 0
 
-    today = date.today().isoformat()
     seen = load_seen()
     first_of = {pid: day for day, ids in seen["first"].items() for pid in ids}
     known_now = len(first_of) - len(seen["missing"])
@@ -262,6 +261,7 @@ def main():
               file=sys.stderr)
         return 0
 
+    today = datetime.now(timezone(timedelta(hours=9))).date().isoformat()    # 다 훑고 난 때의 한국 날짜
     baseline = not first_of
     new_ids = [pid for pid in found if pid not in first_of]
     # 칸을 더 잘게 나눈 첫날에는, 원래 있었는데 빽빽해서 못 보던 가게가 한꺼번에 보인다.
