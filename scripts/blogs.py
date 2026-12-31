@@ -29,6 +29,7 @@ from collect_blog import MY_BLOGS  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "report" / "blogs.json"
 PICKS = ["morningapple6", "ekdzhd7777", "yase90", "junglks"]        # MJ가 고른 메이트 가운데 참고할 만하다고 한 곳(2026-12-26)
+SMALL = 1000
 MIN_TOP = 3                                                        # 1~3위에 든 검색어가 이만큼은 돼야 '자주'다
 
 OFF = re.compile(r"레시피|만들기|만드는 ?법|끓이는|키즈카페|방탈출|만화카페|스터디카페|룸카페|보드게임카페|네이버 ?카페|호텔|펜션|숙소|리조트|에어비앤비|캠핑|글램핑|항공|공항"
@@ -57,6 +58,23 @@ def shares(titles):
     n = len(titles) or 1
     c = Counter(map(kind, titles))
     return {k: round(c[k] / n * 100) for k in ("카페", "빵·디저트", "맛집", "술집", "그 밖")}
+
+
+def per_week(recent):
+    """요즘 글 50편의 날짜로 어림한, 한 주에 올리는 글 수."""
+    days = sorted(date.fromisoformat(p["d"]) for p in recent if p.get("d"))
+    return round((len(days) - 1) / max((days[-1] - days[0]).days, 1) * 7, 1) if len(days) >= 10 else None
+
+
+def note_week(rows):
+    """큰 블로그와 작은 블로그가 한 주에 몇 편 쓰나. report.py가 만든 big.json에 채운다."""
+    path = OUT.with_name("big.json")
+    big = anatomy.load_json(path, None)
+    known = [r for r in rows if r["visitors"] is not None and r.get("perWeek") is not None]
+    sides = [[r["perWeek"] for r in known if (r["visitors"] >= SMALL) == yes] for yes in (True, False)]
+    if big and all(sides):
+        big["week"] = {"n": list(map(len, sides)), "posts": [round(st.median(s)) for s in sides]}
+        path.write_text(json.dumps(big, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 def main():
@@ -112,7 +130,7 @@ def main():
                 top.append((r, q, k))
         rows.append({
             "blog": b, "name": html.unescape(card.get("name") or b), "visitors": v, "groups": groups, "tops": len(seats[b]),
-            "cafe": near, "food": food, "seoul": seoul, "share": s,
+            "cafe": near, "food": food, "seoul": seoul, "share": s, "perWeek": per_week(card.get("recent") or []),
             # 1: 카페·빵이 넷 중 하나를 넘고 서울 위주 / 2: 먹고 마시는 글이 절반을 넘는다 / 3: 이것저것
             "near": 1 if near >= 25 and food >= 45 and seoul >= 40 else 2 if food >= 50 else 3,
             "posts": [{"q": q, "r": r, "key": k, "t": html.unescape(posts[k]["title"])[:70], "d": posts[k].get("posted")} for r, q, k in top],
@@ -124,6 +142,7 @@ def main():
            "halfCafe": {"메이트": mostly("메이트", 50), "1~3위": mostly("1~3위", 50)}}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    note_week(rows)
     print(f"블로그 {len(rows)}곳 · 방문자를 아는 곳 {sum(r['visitors'] is not None for r in rows)} · 같은 결 {sum(r['near'] == 1 for r in rows)}")
     print(json.dumps(out["topics"], ensure_ascii=False), out["halfCafe"])
 

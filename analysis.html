@@ -157,6 +157,34 @@
   .fold { margin-top: 18px; }
   .fold > summary { cursor: pointer; font-size: 15px; font-weight: 500; color: var(--blue); }
 
+  /* 이름과 풀이를 두 칸으로: 고른 기준, 새로 고치는 때 */
+  .how { margin-top: 14px; max-width: 78ch; }
+  .how div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 16px; padding: 5px 0; font-size: 14.5px; line-height: 1.6; }
+  .how dt { font-weight: 600; }
+  .how dd { color: var(--ink-2); }
+  .how dd b { color: var(--ink); font-weight: 500; }
+  .how .t { font-size: 15px; line-height: 1.75; }
+  .how .t a { color: var(--ink); text-decoration-color: var(--rule); }
+  .how .t span { white-space: nowrap; margin-right: 15px; font-variant-numeric: tabular-nums; }
+
+  /* 두 쪽 견주는 숫자 */
+  .vs { margin-top: 12px; }
+  .vs > div { display: grid; grid-template-columns: minmax(0, 1fr) 104px 104px; gap: 0 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--hair); font-size: 14.5px; }
+  .vs > div:first-child { border-top: 0; padding-top: 0; font-size: 13px; color: var(--ink-3); }
+  .vs b { font: 600 19px/1.3 var(--text); }
+  .vs b + b { color: var(--ink-2); font-weight: 400; }
+
+  /* 결론 네 칸 */
+  .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin-top: 18px; }
+  .four > div { padding: 15px 17px 17px; background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 16px 19px 15px 18px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  .four .mark { width: 50px; height: 50px; margin: 0 0 8px -4px; }
+  .four b { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .swap { display: grid; gap: 8px; margin-top: 12px; max-width: 560px; }
+  .swap div { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 10px 15px; border: 1.5px solid var(--rule); border-radius: 13px 16px 12px 15px; font-size: 15px; line-height: 1.5; }
+  .swap div:last-child { background: var(--paper-2); }
+  .swap span { color: var(--ink-3); font-size: 13px; line-height: 23px; }
+  .swap b { font-weight: 600; }
+
   .src { margin-top: 12px; }
   .src div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) 170px; gap: 2px 24px; padding: 9px 0; font-size: 14.5px; }
   .src b { font-weight: 500; }
@@ -227,6 +255,12 @@
     .go .row > :nth-child(2) small { display: block; margin: 3px 0 0; }
     .go .acts { margin-top: 10px !important; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); max-width: 300px; }
     .find input { max-width: none; flex-basis: 100%; }
+    .how div { grid-template-columns: 78px minmax(0, 1fr); gap: 0 12px; }
+    .vs > div { grid-template-columns: minmax(0, 1fr) 84px 84px; }
+    .vs b { font-size: 17px; }
+    .four { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .four > div { padding: 12px 13px 14px; font-size: 13.5px; }
+    .four b { font-size: 15px; }
     .src div { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
@@ -259,7 +293,7 @@
       <div><b>다음에 쓸 글</b>
         <a href="#plan" id="planLink">다음 달에 갈 곳</a><a href="#words">글감 검색어</a><a href="#menu">찾아갈 메뉴</a><a href="#shops">동네별 새 가게</a></div>
       <div><b>잘 뜨는 글</b>
-        <a href="#where">통합검색과 블로그 탭</a><a href="#board">1~3위 글</a><a href="#photos">사진</a><a href="#blogs">참고할 블로그</a></div>
+        <a href="#where">통합검색과 블로그 탭</a><a href="#board">1~3위 글</a><a href="#big">1,000명 넘는 블로그</a><a href="#photos">사진</a><a href="#blogs">참고할 블로그</a></div>
       <div><b>해외여행</b>
         <a href="#travel">여행 글</a></div>
       <div><b>참고</b>
@@ -290,7 +324,7 @@
 
     <section id="shops" hidden>
       <h2>동네별 새 가게</h2>
-      <p class="say">최근 석 달 안에 생긴 카페와 빵집이에요. 네이버에서 영업 중인 걸 하나씩 확인했어요.</p>
+      <p class="say">많이 찾고 작은 블로그도 뜨는 동네에서, 아직 블로그 글이 적은 새 카페와 빵집을 골랐어요.</p>
       <p class="sub" id="shopsSub"></p>
       <div id="shopsBody"></div>
     </section>
@@ -307,6 +341,13 @@
       <p class="say">쓰려는 검색어를 골라, 지금 위에 있는 글을 바로 읽어 보세요.</p>
       <p class="sub" id="boardSub"></p>
       <div id="boardBody"></div>
+    </section>
+
+    <section id="big" hidden>
+      <h2>하루 1,000명 넘는 블로그</h2>
+      <p class="say">더 자주 쓰고, 글이 위에 더 오래 떠 있어요. 제목은 꾸밈말 없이 담백해요.</p>
+      <p class="sub" id="bigSub"></p>
+      <div id="bigBody"></div>
     </section>
 
     <section id="photos" hidden>
@@ -332,20 +373,31 @@
 
     <section id="mate" hidden>
       <h2>메이트 글과 내 글</h2>
-      <p class="say">가격, 영업시간, 주차는 내 글이 더 꼼꼼해요. 빠진 건 웨이팅과 예약 한 줄이에요.</p>
+      <p class="say">가격, 영업시간, 주차는 내 글이 더 꼼꼼해요. 정보는 지금처럼만 적으면 충분해요.</p>
       <p class="sub" id="mateSub"></p>
       <div id="mateBody"></div>
     </section>
 
     <section id="notes" hidden>
       <h2>12월 초 결론</h2>
-      <p class="sub">12월 3일과 6일에 정리한 글이에요. 그때 쓰던 말로는 통합검색의 블로그 글 묶음을 ‘후기 칸’이라고 불렀어요.</p>
-      <details class="fold"><summary>펼쳐 보기</summary><div class="md" id="notesBody"></div></details>
+      <p class="say">가는 곳은 그대로 두고, 많이 찾는 메뉴와 식당 글을 조금 늘리자는 결론이에요.</p>
+      <p class="sub">12월 3일과 6일에 낸 결론이고, 검색 수와 블로그 크기는 12월 한 달치로 다시 셌어요. 지금 많이 찾는 메뉴는 <a href="#menu">찾아갈 메뉴</a>에 있어요.</p>
+      <div id="notesBody"></div>
     </section>
 
     <section id="sources">
       <h2>자료 출처</h2>
-      <p class="say">크레딧이 드는 건 AI가 글과 사진을 읽을 때뿐이에요. 나머지는 모두 무료예요.</p>
+      <p class="say">크레딧으로 하던 일은 12월 30일에 끝났어요. 나머지는 무료라 앞으로도 새로 고쳐져요.</p>
+      <div class="pair">
+        <div class="fig" style="margin-top:18px"><h3>계속 새로 고쳐지는 칸</h3><dl class="how">
+          <div><dt>매일 밤</dt><dd>신상 찾기, 내 글 순위</dd></div>
+          <div><dt>매주 월요일</dt><dd>글감 검색어, 찾아갈 메뉴, 동네별 새 가게, 통합검색과 블로그 탭, 1~3위 글, 1,000명 넘는 블로그, 참고할 블로그</dd></div>
+          <div><dt>한 달에 한 번</dt><dd>다음 달에 갈 곳</dd></div></dl></div>
+        <div class="fig" style="margin-top:18px"><h3>12월에서 멈춘 칸</h3><dl class="how">
+          <div><dt>글과 사진</dt><dd>사진, 해외여행 글, 메이트 글과 내 글, 12월 초 결론. AI가 글과 사진을 하나씩 읽어서 만든 칸이에요.</dd></div>
+          <div><dt>글쓰기 탭</dt><dd>‘다른 글에 적힌 가게 정보’도 12월까지 읽은 가게만 나와요.</dd></div></dl></div>
+      </div>
+      <h3 style="margin-top:28px">어디서 가져오나</h3>
       <div class="src">
         <div><b>한 달 검색 수</b><span>네이버 검색광고 ‘키워드 도구’ API</span><span>매주 월요일, 무료</span></div>
         <div><b>달마다 오르내림, 나이와 성별</b><span>네이버 ‘검색어트렌드(데이터랩)’ API</span><span>매일 밤과 월요일, 무료</span></div>
@@ -353,14 +405,14 @@
         <div><b>통합검색과 블로그 탭 순위</b><span>API가 없어서, 로그인하지 않은 네이버 검색 화면을 열어 읽어요</span><span>매일 밤, 무료</span></div>
         <div><b>새 가게의 영업 여부, 메뉴, 인스타 계정</b><span>네이버에 등록된 가게 정보</span><span>매일 밤과 월요일, 무료</span></div>
         <div><b>블로그 방문자 수와 요즘 글</b><span>블로그가 공개한 방문자 수와 RSS</span><span>매주 월요일, 무료</span></div>
-        <div><b>메뉴와 가격, 사진 종류, 글의 짜임</b><span>하이퍼클로바X(네이버 클라우드의 AI)가 글을 읽고 적어요</span><span>12월 30일까지, 크레딧</span></div>
+        <div><b>메뉴와 가격, 사진 종류, 글의 짜임</b><span>하이퍼클로바X(네이버 클라우드의 AI)가 글을 읽고 적어요</span><span>12월 30일에 멈췄어요</span></div>
       </div>
       <p class="note" style="margin-top:12px">글 하나하나의 조회수는 네이버가 공개하지 않아요. 그래서 조회수 대신 검색 순위와 블로그 방문자 수를 봐요.</p>
     </section>
 
     <section id="credit" hidden>
       <h2>크레딧</h2>
-      <p class="say">20만 원 중 18만 3천 원까지만 쓰고 멈춰요. 돈이 나가는 일은 없어요.</p>
+      <p class="say">12월 30일 밤에 마지막으로 쓰고 멈췄어요. 앞으로 나갈 돈은 없어요.</p>
       <div id="creditBody"></div>
     </section>
     </main>
@@ -489,13 +541,14 @@ function sizes(all, tab) {
 function renderWhere(s) {
   if (!s) return;
   $("where").hidden = false;
-  $("whereSub").textContent = `검색어 ${s.queries}개에서 ${day(s.from)}부터 ${day(s.to)}까지 밤마다 모은 글 ${s.posts.toLocaleString("ko-KR")}편을 세었어요. 매주 다시 세요.`;
+  $("whereSub").textContent = `검색어 하나가 아니라 ${s.queries}개를 합친 결과예요. ${day(s.from)}부터 ${day(s.to)}까지 밤마다 모은 글 ${s.posts.toLocaleString("ko-KR")}편을 셌고, 매주 다시 세요. 아래 ‘연희동 카페’는 보기로 든 거예요.`;
   const r = s.ranks, t = s.tab, kinds = s.types.filter(x => x.type !== "그 밖").sort((a, b) => b.small - a.small);
   const nice = { "동네 카페": "동네 + 카페", "동네 맛집": "동네 + 맛집", "동네 브런치": "동네 + 브런치", "동네 술집": "동네 + 술집", "동네 빵·디저트": "동네 + 빵·디저트", "메뉴": "메뉴 + 맛집", "신상": "신상카페" };
   // 매주 다시 세는 값이라 문장도 그 주 숫자에서 만든다
   const help = s.effects.filter(e => e.effect >= 2 && e.effect > 2 * e.se).slice(0, 2);
   const same = s.effects.filter(e => Math.abs(e.effect) < 2 * e.se && Math.abs(e.effect) < 3.2 && e.se < 2 && /영상|글자를|주차|여러 장|아쉬운/.test(e.label)).slice(0, 4);
   const q = x => `‘${esc(x)}’`, kind = k => nice[k.type] || k.type, hard = kinds[kinds.length - 1];
+  const fresh = s.types.find(x => x.type === "신상"), others = kinds.filter(x => x.type !== "신상").map(x => x.within26);
   const ways = (help.length ? `글 나이와 블로그 크기를 맞춰 견주면 ${help.map((e, i) => q(e.label) + (i < help.length - 1 ? `${ends(e.label, "과", "와")} ` : "")).join("")}만 조금 도움이 됐어요.` : "글 나이와 블로그 크기를 맞춰 견주면 뚜렷이 도움이 된 방식이 없었어요.")
     + (same.length ? ` ${same.map(e => q(e.label)).join(", ")}${ends(same[same.length - 1].label, "은", "는")} 있으나 없으나 같았어요.` : "");
   $("whereBody").innerHTML = `
@@ -513,6 +566,9 @@ function renderWhere(s) {
     <div class="pair">
       <div class="fig"><h3>통합검색에 뜬 글의 나이</h3><div id="ageAll"></div></div>
       <div class="fig"><h3>블로그 탭 위쪽 글의 나이</h3><div id="ageTab"></div></div>
+    </div>
+    ${fresh ? `<p class="note" style="margin-top:14px">카페, 맛집, 빵집, 브런치, 술집, 메뉴 검색 모두 통합검색에 뜬 글의 ${Math.min(...others)}% 넘게가 ${LIVES.all}일 안쪽 글이에요. ‘신상카페’가 든 검색만 ${fresh.within26}%라, 오래된 글도 섞여 있어요.</p>` : ""}
+    <div class="pair">
       <div class="fig"><h3>자리마다 블로그가 얼마나 큰가</h3><p class="note">하루 방문자의 가운데값</p><div id="sizeFig" style="margin-top:4px"></div></div>
       <div class="fig"><h3>작은 블로그가 1~3위에 든 비율</h3><p class="note">통합검색 기준. 작은 블로그는 하루 방문자 1,000명 아래</p>${bars(kinds.map(k => [nice[k.type] || k.type, k.small]), 75, "118px")}</div>
     </div>
@@ -529,7 +585,7 @@ function renderBoard(s, volume) {
   if (!s) return;
   $("board").hidden = false;
   const last = s.board.map(b => b.d).sort().pop();
-  $("boardSub").textContent = `통합검색 기준이에요. 밤마다 돌아가며 재서 ${s.board.length}개 검색어의 가장 최근 순위를 담았어요(${day(last)}까지).`;
+  $("boardSub").textContent = `통합검색 기준이에요. 밤마다 돌아가며 재서 ${s.board.length}개 검색어의 가장 최근 순위를 담았어요(${day(last)}까지). ‘하루 ○명’은 그 블로그의 하루 방문자 수예요. 방문자 수를 숨겨 둔 블로그는 ‘방문자 비공개’라고 적었어요.`;
   const kinds = ["카페", "맛집", "빵·디저트", "브런치", "술집", "메뉴", "신상"], kindOf = b => b.type.replace("동네 ", "");
   const rows = s.board.map(b => ({ ...b, k: kindOf(b), v: volume[b.q] || 0 })).sort((a, b) => b.v - a.v || a.q.localeCompare(b.q, "ko"));
   $("boardBody").innerHTML = `<div class="find" id="boardFind"><input type="search" id="boardQ" placeholder="동네나 메뉴" aria-label="검색어 찾기"></div><div class="seats" id="boardList"></div>`;
@@ -538,11 +594,46 @@ function renderBoard(s, volume) {
     const q = flat($("boardQ").value), hit = rows.filter(b => (q ? flat(b.q).includes(q) : b.k === kind));
     if (!hit.length) { $("boardList").innerHTML = '<p class="empty">아직 재지 않은 검색어예요. 동네나 메뉴 하나만 넣어 보세요.</p>'; return; }
     list($("boardList"), hit, 8, b => `<div class="seat"><div class="q">${out(onNaver(b.q), b.q)}${b.v ? `<div class="bit tnum">한 달 ${num(b.v)}번</div>` : ""}</div><ol>`
-      + b.top.map(([rank, key, title, age, v]) => `<li><span>${rank}위</span>${out(onBlog(key), title)}<span class="bit">${age == null ? "" : age ? `${age}일 전` : "오늘"}${v == null ? "" : `, 하루 ${num(v)}명`}</span></li>`).join("") + "</ol></div>");
+      + b.top.map(([rank, key, title, age, v]) => `<li><span>${rank}위</span>${out(onBlog(key), title)}<span class="bit">${age == null ? "" : age ? `${age}일 전` : "오늘"}${age == null ? "" : ", "}${v == null ? "방문자 비공개" : `하루 ${num(v)}명`}</span></li>`).join("") + "</ol></div>");
   };
   chips($("boardFind"), kinds.map(k => [k, k]), kind, k => { kind = k; $("boardQ").value = ""; draw(); });
   $("boardQ").addEventListener("input", draw);
   draw();
+}
+
+/* ── 하루 1,000명 넘는 블로그 ────────────────────────────── */
+/** 두 쪽의 %를 한 줄에 점 두 개로 찍는다. rows: [이름, 앞쪽, 뒤쪽] */
+function dots(box, rows, names, { name = 62, max = 100, second = "var(--ok)" } = {}) {
+  fig(box, w => {
+    const lh = 27, right = 8, X = v => name + 8 + v / max * (w - name - 8 - right), h = rows.length * lh + 20;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${rows.map(([k, a, b]) => `${esc(k)} ${names[0]} ${a}%, ${names[1]} ${b}%`).join(". ")}">`
+      + [0, max / 2, max].map(v => `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h - 18}"/><text x="${X(v)}" y="${h - 3}" text-anchor="${v === max ? "end" : "middle"}">${v}%</text>`).join("")
+      + rows.map(([k, a, b], i) => { const y = i * lh + 14; return `<text class="strong" x="0" y="${y + 4}">${esc(k)}</text><line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="4"/>`
+        + `<circle cx="${X(b)}" cy="${y}" r="6" fill="${second}" stroke="var(--paper)" stroke-width="1.5"/><circle cx="${X(a)}" cy="${y}" r="6" fill="var(--sky)" stroke="var(--paper)" stroke-width="1.5"/><rect x="0" y="${y - 13}" width="${w}" height="${lh}" fill="transparent" data-t="${esc(k)}|${names[0]} ${a}%|${names[1]} ${b}%"/>`; }).join("") + "</svg>";
+  }, el => el.querySelectorAll("[data-t]").forEach(x => Radar.tip(x, x.dataset.t.split("|"))));
+}
+const twoDots = (a, b, second = "var(--ok)") => `<div class="legend"><span><i style="background:var(--sky);border-radius:50%"></i>${a}</span><span><i style="background:${second};border-radius:50%"></i>${b}</span></div>`;
+
+function renderBig(b) {
+  if (!b || !b.posts) return;
+  $("big").hidden = false;
+  $("bigSub").textContent = `${day(b.from)}부터 ${day(b.to)}까지 통합검색 1~3위에 든 글을, 하루 방문자 1,000명이 넘는 블로그(${b.posts[0].toLocaleString("ko-KR")}편)와 그 아래(${b.posts[1].toLocaleString("ko-KR")}편)로 나눠 견줬어요. 큰 블로그의 공통점이지, 이렇게 써서 커졌다는 뜻은 아니에요.`;
+  const line = (k, v, unit) => (v && v[0] != null ? `<div><span>${k}</span><b>${v[0].toLocaleString("ko-KR")}${unit}</b><b>${v[1].toLocaleString("ko-KR")}${unit}</b></div>` : "");
+  const band = r => (r.from === 0 ? `${num(r.to)}명 아래` : r.to == null ? `${num(r.from)}명 넘게` : `${num(r.from)}~${num(r.to)}명`);
+  const A = "1,000명 넘는 곳", B = "그 아래", grey = "var(--ink-3)";
+  $("bigBody").innerHTML = `
+    <div class="pair">
+      <div class="fig"><h3>얼마나 자주, 얼마나 길게</h3><p class="note">가운데값</p><div class="vs"><div><span></span><span>${A}</span><span>${B}</span></div>
+        ${line("한 주에 올리는 글", b.week && b.week.posts, "편")}${line("위에 떠 있는 글의 나이", b.age, "일")}${line("글 길이", b.chars, "자")}${line("사진", b.photos, "장")}</div></div>
+      <div class="fig"><h3>제목과 첫머리</h3>${twoDots(A, B, grey)}<div id="bigFig" style="margin-top:8px"></div></div>
+      <div class="fig"><h3>블로그가 클수록 잘 떠요</h3><p class="note">하루 방문자별로, 모아 본 글 가운데 통합검색에 뜬 글의 비율</p>${bars(b.sizes.map(r => [band(r), r.in]), 100, "104px")}</div>
+      <div class="fig"><h3>1위 자리는 누가 차지했나</h3><p class="note">방문자 수를 아는 1위 ${b.first.n}개</p>${bars([[A, b.first.big], [B, 100 - b.first.big]], 100, "104px")}</div>
+    </div>
+    ${so([b.week ? "잘 쓴 한 편보다 꾸준히 올리는 게 먼저예요." : "", `큰 블로그는 한 주에 ${b.week ? b.week.posts[0] : ""}편, 하루 한 편 넘게 써요. 블로그가 클수록 통합검색에 잘 들어서, 순위가 글 솜씨만으로 갈리지는 않아요.`],
+      ["제목은 찾는 말로 담백하게 적어요.", "‘감성’, ‘분위기’ 같은 말과 ㅣ, 대괄호를 훨씬 덜 써요. 메뉴 이름을 적는 비율은 비슷해요."],
+      ["첫 문장부터 가게 이야기를 해요.", `큰 블로그 글은 ${b.direct[0]}%가 인사 없이 바로 시작해요. 순위 차이는 없으니 편한 대로 써도 돼요.`],
+      [`1위의 ${100 - b.first.big}%는 하루 1,000명이 안 되는 블로그예요.`, `그런 검색어는 <a href="#words">글감 검색어</a>에 모아 뒀어요.`])}`;
+  dots($("bigFig"), [["바로 가게 이야기", ...b.direct], ["첫 사진이 음식", ...b.firstFood], ["메뉴 이름", ...b.menu], ["ㅣ나 대괄호", ...b.marks], ["감성·분위기", ...b.mood], ["방송 이름", ...b.tv]], [A, B], { name: 108, second: grey });
 }
 
 /* ── 사진 ────────────────────────────────────────────────── */
@@ -566,13 +657,25 @@ function renderPhotos(p) {
 }
 
 /* ── 참고할 블로그 ───────────────────────────────────────── */
-function renderBlogs(s) {
+/** 내 글이 지금 통합검색 몇 위에 있나. 마지막으로 잰 날만 본다. */
+function mySeats(ranks) {
+  if (!ranks || !ranks.queries) return "";
+  const last = Object.values(ranks.queries).flatMap(r => Object.keys(r.days)).sort().pop();
+  const rows = Object.entries(ranks.queries).map(([q, r]) => { const d = r.days[last], top = d && d.all && d.all[0]; return top && { q, rank: top[0], key: top[1], v: r.monthly || 0 }; })
+    .filter(r => r && r.rank <= 10).sort((a, b) => b.v - a.v || a.rank - b.rank);
+  if (!rows.length) return "";
+  const line = (name, hit, tell) => (hit.length ? `<div><dt>${name}</dt><dd class="t">${hit.map(r => `<span>${out(onBlog(`${ranks.blogId}/${r.key}`), r.q)}${tell ? ` ${r.rank}위` : ""}${r.v ? ` <small class="bit">${num(r.v)}번</small>` : ""}</span>`).join(" ")}</dd></div>` : "");
+  return `<h3>내 블로그</h3><p class="note">${day(last)} 통합검색 자리예요. 숫자는 그 말을 한 달에 찾는 수이고, 많이 찾는 말부터 놓았어요.</p><dl class="how">`
+    + line("1위", rows.filter(r => r.rank === 1)) + line("2~3위", rows.filter(r => r.rank > 1 && r.rank < 4), true) + line("4~10위", rows.filter(r => r.rank > 3), true) + "</dl>";
+}
+
+function renderBlogs(s, ranks) {
   if (!s) return;
   $("blogs").hidden = false;
   const food = s.blogs.filter(b => b.near < 3).length;
   $("blogsSay").textContent = "카페만 쓰는 블로그는 드물어요. 잘 뜨는 블로그는 대부분 맛집을 함께 써요.";
   $("blogsSub").textContent = `통합검색 1~3위에 자주 든 블로그와 카페·맛집 메이트 ${s.blogs.length}곳. 최근 글 50편의 제목으로 무엇을 쓰는지 나눴어요(${day(s.generatedAt)} 기준).`;
-  $("blogsBody").innerHTML = `<div class="find" id="blogFind"></div>
+  $("blogsBody").innerHTML = `${mySeats(ranks)}<div class="find" id="blogFind" style="margin-top:30px"></div>
     <div class="legend"><span><i class="a1"></i>카페·빵</span><span><i class="a2"></i>맛집·술집</span><span><i class="a3"></i>그 밖</span></div><div id="blogList"></div>`;
   const groups = [[1, "나와 가장 비슷한 블로그", "카페와 빵을 자주, 서울 위주로 써요."], [2, "먹고 마시는 글 위주", "절반 넘게 카페·맛집·술집 글이에요."], [3, "여러 가지를 쓰는 블로그", "생활 정보나 여행을 섞어 써요."]];
   let sort = "tops", only = "";
@@ -591,7 +694,8 @@ function renderBlogs(s) {
     groups.forEach(([k, name, about]) => {
       const rows = pool.filter(b => b.near === k).sort(by);
       if (!rows.length) return;
-      box.insertAdjacentHTML("beforeend", `<h3>${name}</h3><p class="note">${about}</p><div></div>`);
+      const seen = rows.map(b => b.visitors).filter(v => v != null).sort((a, b) => a - b);
+      box.insertAdjacentHTML("beforeend", `<h3>${name}</h3><p class="note">${about}${seen.length > 4 ? ` 하루 방문자는 보통 ${num(seen[seen.length >> 1])}명이에요.` : ""}</p><div></div>`);
       list(box.lastChild, rows, k === 1 ? 12 : 8, row);
     });
   };
@@ -604,26 +708,52 @@ function renderBlogs(s) {
 }
 
 /* ── 메이트 글과 내 글 ───────────────────────────────────── */
-function renderMate(m) {
+function renderMate(m, big) {
   if (!m || !m.info) return;
   $("mate").hidden = false;
   $("mateSub").textContent = `메이트 글 ${m.read}편을 모두 읽고, 그중 카페·맛집 글 ${m.food}편을 내 글 ${m.mine}편과 견줬어요(12월 초).`;
-  const rows = [...m.info].sort((a, b) => (a[2] - a[1]) - (b[2] - b[1]));
+  // '웨이팅'은 낱말로만 세어 '한산했다', '만석이었다'를 놓쳤다. 내 글 50편 가운데 34편에 붐빔이 적혀 있었다(2027-01-01).
+  const rows = m.info.filter(r => r[0] !== "웨이팅").sort((a, b) => (a[2] - a[1]) - (b[2] - b[1]));
+  const bar = big && (big.title || []).find(e => e.label === "제목에 세로줄");
   $("mateBody").innerHTML = `
     <div class="pair">
-      <div class="fig"><h3>글에 적은 정보</h3><div class="legend"><span><i style="background:var(--sky);border-radius:50%"></i>메이트</span><span><i style="background:var(--ok);border-radius:50%"></i>내 글</span></div><div id="mateFig" style="margin-top:8px"></div></div>
+      <div class="fig"><h3>글에 적은 정보</h3>${twoDots("메이트", "내 글")}<div id="mateFig" style="margin-top:8px"></div></div>
       <div class="fig"><h3>메이트 글이 답하는 질문</h3><p class="note">글마다 AI가 뽑은 질문 3~5개를 묶었어요.</p>${bars(m.asked.map(([k, v]) => [k, v]), 100, "112px")}</div>
     </div>
-    ${so(["웨이팅과 예약을 한 줄씩 적어요.", "메이트 글은 넷 중 하나가 적는데 내 글엔 거의 없어요. ‘평일 3시엔 바로 앉았어요’, ‘예약은 안 받아요’ 한 줄이면 돼요."],
-      ["제목의 ㅣ는 넣어도 빼도 같아요.", "메이트는 거의 안 쓰고, 1~3위 글도 열에 한둘만 써요. 그 자리에 대표 메뉴를 하나 더 적는 편이 나아요."],
+    ${so(["제목의 ㅣ는 빼는 편이 나아요.", bar ? `통합검색에 뜬 글은 ${bar.in}%, 못 뜬 글은 ${bar.out}%가 썼어요.` : "메이트도 거의 안 써요."],
+      ["대표 메뉴는 많이 찾는 이름 하나만 제목에 적어요.", `‘소금빵 맛집’처럼 메뉴로 찾는 검색에 뜬 글은 ${big ? big.menuNamed + "%" : "열에 아홉"}가 제목에 그 메뉴를 적었어요. ‘연희동 카페’로 찾을 때의 순위는 메뉴를 적어도 오르지 않아요.`],
+      ["붐볐는지 한산했는지는 지금처럼 한 줄이면 돼요.", "예약은 식당과 와인바만 네이버 지도에 ‘예약’이 있는지 보고 적으면 되고, 카페는 안 찾아봐도 돼요. 둘 다 순위와는 상관없었어요."],
       ["제목 앞쪽엔 동네와 업종, 그다음에 가게 이름과 메뉴를 둬요.", "사람들이 가장 많이 묻는 건 ‘어디 갈까’라서, 그 말이 제목 앞에 있어야 걸려요."])}`;
-  fig($("mateFig"), w => {
-    const lh = 27, name = 62, right = 8, X = v => name + 8 + v / 100 * (w - name - 8 - right), h = rows.length * lh + 20;
-    return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${rows.map(([k, a, b]) => `${k} 메이트 ${a}%, 내 글 ${b}%`).join(". ")}">`
-      + [0, 50, 100].map(v => `<line class="grid" x1="${X(v)}" x2="${X(v)}" y1="0" y2="${h - 18}"/><text x="${X(v)}" y="${h - 3}" text-anchor="${v === 100 ? "end" : "middle"}">${v}%</text>`).join("")
-      + rows.map(([k, a, b], i) => { const y = i * lh + 14; return `<text class="strong" x="0" y="${y + 4}">${k}</text><line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="var(--rule)" stroke-width="4"/>`
-        + `<circle cx="${X(a)}" cy="${y}" r="6" fill="var(--sky)"/><circle cx="${X(b)}" cy="${y}" r="6" fill="var(--ok)" stroke="var(--paper)" stroke-width="1.5"/><rect x="0" y="${y - 13}" width="${w}" height="${lh}" fill="transparent" data-t="${k}|메이트 ${a}%|내 글 ${b}%"/>`; }).join("") + "</svg>";
-  }, el => el.querySelectorAll("[data-t]").forEach(x => Radar.tip(x, x.dataset.t.split("|"))));
+  dots($("mateFig"), rows, ["메이트", "내 글"]);
+}
+
+/* ── 12월 초 결론 ────────────────────────────────────────────
+   12월 3일·6일·30일에 쓴 글(analysis/notes.md)의 결론만 그림으로. 검색 수와 작은 블로그 비율은 12월 9~30일에 뜬 글로 다시 셌다. */
+function renderNotes(text, s) {
+  if (!text) return;
+  $("notes").hidden = false;
+  const card = (icon, b, t) => `<div>${Radar.icon(icon)}<b>${b}</b>${t}</div>`;
+  const easy = [["파스타", 32750], ["돈까스", 24140], ["샤브샤브", 10630], ["딸기 케이크", 4640], ["휘낭시에", 2560]], hard = [["라멘", 15010], ["떡볶이", 9460], ["피자", 9010], ["우동", 8810], ["베이글", 2200]];
+  const menus = rows => bars(rows.map(([k, v]) => [k, v, num(v) + "번"]), 32750, "84px");
+  const old = s && s.within ? 100 - s.within["7"] : 45;
+  $("notesBody").innerHTML = `
+    <div class="four">
+      ${card("noodle", "메뉴로 찾는 글을 써요", "‘돈까스 맛집’은 한 달 2.4만 번, ‘성수동 카페’의 2.5배예요.")}
+      ${card("bowl", "식당 글을 조금 늘려요", "메이트 글은 셋 중 하나가 식당, 내 글은 열에 하나예요.")}
+      ${card("loaf", "딸기는 3월까지 써요", "‘딸기 케이크 맛집’에 뜬 글은 열 편 중 일곱 편이 작은 블로그예요.")}
+      ${card("sign", "신메뉴와 편의점은 피해요", "프랜차이즈 신메뉴, 편의점 검색엔 작은 블로그가 한 곳도 없었어요.")}
+    </div>
+    <div class="pair">
+      <div class="fig"><h3>작은 블로그도 뜨는 메뉴</h3><p class="note">‘맛집’을 붙여 한 달에 찾은 수. 뜬 글의 60% 넘게가 작은 블로그</p>${menus(easy)}</div>
+      <div class="fig"><h3>큰 블로그가 차지한 메뉴</h3><p class="note">뜬 글의 60% 넘게가 하루 1,000명 넘는 블로그</p>${menus(hard)}</div>
+      <div class="fig"><h3>메이트와 나는 무엇을 쓰나</h3>${twoDots("메이트 35곳", "내 글 30편")}<div id="topicFig" style="margin-top:8px"></div></div>
+      <div class="fig"><h3>제목은 이렇게 바꿔요</h3><p class="note">가는 곳은 그대로 두고, 많이 찾는 메뉴일 때만 메뉴를 앞에 둬요.</p>
+        <div class="swap"><div><span>전</span><p>○○역 카페 △△ 통창 뷰가 멋진 소금빵 맛집</p></div><div><span>후</span><p>○○역 <b>소금빵 맛집</b> △△ 통창 뷰 베이커리</p></div></div></div>
+    </div>
+    ${so(["한 검색어에 내 글은 두 편까지 떠요.", "같은 동네를 또 쓸 때는 ‘연희동 LP카페’처럼 다른 검색어를 제목 앞에 두세요."],
+      ["새 글이 며칠 안 보여도 바로 고치지 마세요.", `통합검색에 뜬 글의 ${old}%는 올린 지 일주일이 넘은 글이에요.`])}
+    <details class="fold"><summary>그때 쓴 글 전체 보기</summary><p class="note" style="margin-top:10px">크리스마스 이야기는 철이 지났어요. 그때는 통합검색의 블로그 글 묶음을 ‘후기 칸’이라고 불렀어요.</p><div class="md">${md(text.replace(/^# .*\n/, ""))}</div></details>`;
+  dots($("topicFig"), [["카페", 7, 57], ["빵·디저트", 9, 17], ["맛집·식당", 31, 10], ["술집", 2, 10], ["나들이", 3, 7], ["생활·물건", 11, 0], ["편의점·마트", 6, 0], ["프랜차이즈", 6, 0], ["백화점·팝업", 6, 0], ["겨울·연말", 5, 0]], ["메이트", "내 글"], { name: 84, max: 60 });
 }
 
 /* 아주 작은 마크다운 읽개: 제목, 목록, 표, 굵게 */
@@ -665,8 +795,7 @@ function renderCredit(logs) {
   if (!rows.length) return;
   $("credit").hidden = false;
   rows.sort((a, b) => b[1] - a[1]);
-  $("creditBody").innerHTML = `<div class="cards"><div><div class="big">${Math.round(total).toLocaleString("ko-KR")}원</div><div class="bit">지금까지 쓴 돈(어림)</div></div>`
-    + `<div><div class="big">${Math.max(0, Math.round(183000 - total)).toLocaleString("ko-KR")}원</div><div class="bit">더 쓸 수 있는 돈. 12월 30일 밤이 마지막이에요</div></div></div>`
+  $("creditBody").innerHTML = `<div class="cards"><div><div class="big">${Math.round(total).toLocaleString("ko-KR")}원</div><div class="bit">크레딧 20만 원 가운데 쓴 돈(어림)</div></div></div>`
     + bars(rows.map(([k, v]) => [k, v, `${Math.round(v).toLocaleString("ko-KR")}원`]), rows[0][1], "116px");
 }
 
@@ -830,8 +959,11 @@ function renderMenu(menu) {
 function renderShops(data, done) {
   if (!data || !data.spots || !data.spots.length) return;
   $("shops").hidden = false;
-  $("shopsSub").textContent = `신규 오픈, 지도 신상, 블로그 탭에서 모아 블로그 글이 적은 곳부터 놓았어요. 체인과 이미 쓴 곳은 뺐어요(${day(data.generatedAt)} 확인, 매주 월요일에 다시 해요).`;
-  $("shopsBody").innerHTML = `<div class="find" id="townFind"></div><div id="townBody"></div>`;
+  $("shopsSub").textContent = `${day(data.generatedAt)}에 네이버에서 영업 중인 걸 확인했어요. 매주 월요일에 새로 골라요.`;
+  $("shopsBody").innerHTML = `<dl class="how"><div><dt>고른 동네</dt><dd>‘동네 + 카페’를 한 달 <b>1,500번 넘게</b> 찾고, 통합검색에 뜬 글 열 편 중 <b>네 편 이상</b>이 작은 블로그인 곳</dd></div>
+      <div><dt>고른 가게</dt><dd>최근 <b>석 달</b> 안에 생긴 곳. 체인, 이미 쓴 곳, 블로그 글이 150개 넘는 곳은 뺐어요. 가게 이름의 검색 순위는 보지 않았어요.</dd></div>
+      <div><dt>보는 법</dt><dd>‘내 글이 뜨기’가 <b>쉬움</b>인 동네를 먼저 고르고, 그 안에서 <b>블로그 리뷰가 적은</b> 가게부터 보세요.</dd></div></dl>
+    <div class="find" id="townFind"></div><div id="townBody"></div>`;
   const towns = data.areas.filter(a => data.spots.some(s => s.area === a.area));
   const draw = name => {
     const a = towns.find(x => x.area === name);
@@ -858,7 +990,7 @@ function renderTravel(t) {
         + `<div data-l="블로그 글 자리">${x.slot === 1 && !(x.ai >= 50) ? '<span class="pill on">맨 위</span>' : where(x)}</div><div data-l="1~3위의 작은 블로그">${x.small[1] >= 6 ? `10곳 중 ${Math.round(x.small[0] / x.small[1] * 10)}곳` : ""}</div></div>`).join("") + `</div></div>
     <div class="fig"><h3>도시 골라 보기</h3><div class="find" id="cityFind"><input type="search" id="cityQ" placeholder="도시 이름" aria-label="도시 찾기"></div><div id="cityBody"></div></div>
     ${so(["카페는 평소처럼 한 곳씩 쓰세요.", `여행지 카페 검색에서 1~3위에 든 글은 다섯 편 중 네 편이 한 곳만 쓴 글이었어요. 그 블로그들의 하루 방문자는 보통 ${Math.round(t.how.cafeSmall / 50) * 50}명쯤이에요.`],
-      ["숙소, 호텔, 가볼만한곳은 여러 곳을 묶어 쓰세요.", `제목에 ‘N곳’이나 ‘BEST’를 넣은 글이 1~3위에선 절반 가까이였고, 거기 못 든 글에선 훨씬 적었어요(숙소 ${t.how.many["숙소 추천"].join("% 대 ")}%, 호텔 ${t.how.many["호텔 추천"].join("% 대 ")}%).`],
+      ["숙소, 호텔, 가볼만한곳은 여러 곳을 묶어 쓰세요.", `제목에 ‘N곳’이나 ‘BEST’를 넣은 글이 1~3위에선 절반 가까이였고, 거기 못 든 글에선 훨씬 적었어요(숙소 ${t.how.many["숙소 추천"].join("% 대 ")}%, 호텔 ${t.how.many["호텔 추천"].join("% 대 ")}%). 묵어 보지 않은 곳은 ‘예약 전에 비교한 후보’라고 밝히고 위치, 가격, 후기를 정리하면 돼요. 남의 사진과 ‘내돈내산’은 쓰지 않아요.`],
       ["가기 전엔 날씨와 준비물, 다녀와선 맛집과 쇼핑 글을 쓰세요.", "날씨, 이심, 준비물은 떠나기 전 사람들이 찾는 말이라 다녀오지 않고도 쓸 수 있어요."],
       ["다녀와서 몰아 올리지 말고 한 달에 걸쳐 나눠 올리세요.", `1~3위에 든 글 열 편 중 아홉 편이 올린 지 29일 안쪽이었어요.`])}
     <div class="fig blogs"><h3>참고할 블로그</h3><div class="find" id="tripFind"></div><div id="tripBody"></div></div>`;
@@ -895,8 +1027,8 @@ function renderTravel(t) {
 
 (async () => {
   const USED = [["글 해부", "anatomy"], ["신상 가게 읽기", "shops"], ["해외여행 글", "travel"], ["주제 지도", "topics"], ["사진", "thumbs"], ["이번 주 할 일", "weekly"], ["메이트 글", "mate"], ["신상 글 말", "trend"]];
-  const [serp, blogs, notes, plan, month, spots, menu, travel, ranks, ...used] = await Promise.all([
-    load("analysis/report/serp.json"), load("analysis/report/blogs.json"), load("analysis/notes.md", "text"), load("analysis/plan/latest.json"),
+  const [serp, big, blogs, notes, plan, month, spots, menu, travel, ranks, ...used] = await Promise.all([
+    load("analysis/report/serp.json"), load("analysis/report/big.json"), load("analysis/report/blogs.json"), load("analysis/notes.md", "text"), load("analysis/plan/latest.json"),
     load("analysis/plan/month.json"), load("analysis/plan/spots.json"), load("analysis/plan/menu.json"), load("analysis/travel/report.json"), load("data/ranks-by-query.json"),
     ...USED.map(([, d]) => load(`analysis/${d}/usage.json`)),
   ]);
@@ -909,10 +1041,11 @@ function renderTravel(t) {
   renderWhere(serp);
   renderBoard(serp, volume);
   renderPhotos(serp && serp.photos);
-  renderBlogs(blogs);
+  renderBlogs(blogs, ranks);
+  renderBig(big);
   renderTravel(travel);
-  renderMate(serp && serp.mate);
-  if (notes) { $("notes").hidden = false; $("notesBody").innerHTML = md(notes.replace(/^# .*\n/, "")); }
+  renderMate(serp && serp.mate, big);
+  renderNotes(notes, serp);
   renderCredit(USED.map(([name], i) => [name, used[i]]));
   // 아직 채울 자료가 없는 칸은 메뉴에서도 뺀다
   $("jump").querySelectorAll("a").forEach(a => { if ($(a.hash.slice(1)).hidden) a.remove(); });
