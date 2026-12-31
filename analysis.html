@@ -705,7 +705,31 @@ function shopRow(s, what, cells, done) {
     + `<div class="acts">${out(map, "지도보기", "btn ghost")}${s.insta ? out(`https://www.instagram.com/${s.insta}/`, "인스타", "btn ghost") : ""}<a class="btn ghost" href="${esc(go)}">글쓰기</a></div></div>`;
 }
 
-function renderPlan(month, done) {
+/** 이 동네 검색어에 지금 떠 있는 내 글. 계획을 짠 날의 짐작이 아니라 마지막으로 잰 순위로 본다. '합정 카페'와 '합정동 카페'는 한 자리로 친다. */
+function seatNow(q, ranks) {
+  if (!ranks || !ranks.queries) return null;
+  const [a, ...rest] = q.split(" "), tail = rest.join(" "), posts = { ...ranks.past, ...ranks.posts };
+  for (const n of [a, a.endsWith("동") && a.length > 2 ? a.slice(0, -1) : a + "동"]) {
+    const row = ranks.queries[`${n} ${tail}`], day = row && Object.keys(row.days).sort().pop();
+    const up = ((day && row.days[day].all) || []).filter(([, id]) => posts[id] && posts[id].date)
+      .map(([rank, id]) => ({ q: `${n} ${tail}`, rank, until: posts[id].date }));
+    if (!up.length) continue;
+    const top = up.sort((x, y) => (x.until < y.until ? 1 : -1))[0], out = d => new Date(Date.parse(d) + LIVES.all * 864e5).toISOString().slice(0, 10);
+    const newest = Object.values(posts).filter(p => (p.keywords || []).includes(top.q)).map(p => p.date).concat(top.until).sort().pop();   // 내려가면 더 늦게 쓴 글이 이어받기도 한다
+    return { ...top, until: out(top.until), last: out(newest) };
+  }
+  return null;
+}
+function weekWhy(w, ranks) {
+  const seat = w.spots.map(s => seatNow(s.q, ranks)).find(Boolean);
+  if (!seat) return w.why;
+  const say = d => `${+d.slice(5, 7)}월 ${+d.slice(8)}일쯤`;
+  return `‘${seat.q}’에 ${seat.rank}위로 떠 있는 내 글이 ${say(seat.until)} 검색 화면에서 빠져요. `
+    + (seat.last > seat.until ? `더 늦게 쓴 글이 이어받아도 ${say(seat.last)}까지예요. ` : "")
+    + (seat.last > w.to ? "아직 자리가 있으니 다른 동네부터 쓰세요." : "이 주에 새 글을 올리면 자리를 이을 수 있어요.");
+}
+
+function renderPlan(month, done, ranks) {
   if (!month || !month.weeks) return;
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
   const last = month.weeks[month.weeks.length - 1];
@@ -717,7 +741,7 @@ function renderPlan(month, done) {
   const span = w => { const [a, b] = [md2(w.from), md2(w.to)]; return a.split("/")[0] === b.split("/")[0] ? `${a}~${b.split("/")[1]}` : `${a}~${b}`; };
   const draw = from => {
     const w = month.weeks.find(x => x.from === from);
-    $("weekBody").innerHTML = `<div class="week"><h3>${esc(w.name)}</h3><p class="note">${esc(w.why)}</p></div>${KEY}
+    $("weekBody").innerHTML = `<div class="week"><h3>${esc(w.name)}</h3><p class="note">${esc(weekWhy(w, ranks))}</p></div>${KEY}
       <div class="tbl go" style="--cols:52px minmax(0,1fr) 118px 112px 96px 88px;--small:52px minmax(0,1fr)">
       <div class="row cap"><span></span><span>가게</span><span>노릴 검색어</span><span>내 글이 뜨기</span><span>네이버 리뷰</span><span></span></div>`
       + w.spots.map(s => shopRow(s, { area: true, say: s.pitch + (s.why ? " " + s.why : "") }, [
@@ -878,7 +902,7 @@ function renderTravel(t) {
   ]);
   const volume = Object.fromEntries(((plan && plan.queries) || []).map(r => [r.q, r.monthly]));
   const done = written(ranks);
-  renderPlan(month, done);
+  renderPlan(month, done, ranks);
   renderWords(plan);
   renderMenu(menu);
   renderShops(spots, done);

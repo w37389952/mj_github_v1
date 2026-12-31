@@ -141,7 +141,7 @@ def main():
         got.sort(key=lambda a: -a["monthly"])
         wide = max(km(*a["at"], *b["at"]) for a in got for b in got)
         renew = sorted((a for a in got if d <= a["until"] <= end), key=lambda a: a["until"])
-        why = (f"{renew[0]['area']}에 쓴 글이 {md(renew[0]['until'])}쯤 검색 화면에서 빠져요. 이때 새 글을 올리면 그 검색어로 오는 방문자가 끊기지 않아요." if renew
+        why = (f"{renew[0]['area']}에 쓴 글이 검색 화면에서 빠질 무렵이에요. 새 글로 자리를 이으세요." if renew
                else f"서로 {max(1, round(wide))}km 안에 있어 하루에 두 곳씩 다니기 좋아요." if wide <= 6 else "가까운 동네끼리 묶었어요.")
         weeks.append({"from": d.isoformat(), "to": end.isoformat(), "name": ", ".join(a["area"] for a in got), "why": why, "spots": [
             {**{k: a["spot"].get(k) for k in COPY}, "type": kind(a["spot"]), "monthly": a["monthly"], "small": a["small"], "known": a["known"],
