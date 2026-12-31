@@ -27,7 +27,7 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 24,
+     "reviews": 27,
      "blogs": 1,
      "insta": "hwasaek_seoul",
      "hours": "12:00~23:00",
@@ -82,7 +82,7 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 70,
+     "reviews": 72,
      "blogs": 12,
      "insta": "",
      "hours": "12:30~21:00",
@@ -138,8 +138,8 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 70,
-     "blogs": 2,
+     "reviews": 78,
+     "blogs": 3,
      "insta": "cafe_u.rang",
      "hours": "08:00~21:00",
      "off": "일",
@@ -194,8 +194,8 @@
       "블로그"
      ],
      "fresh": false,
-     "reviews": 10,
-     "blogs": 13,
+     "reviews": 11,
+     "blogs": 24,
      "insta": "beol.kr",
      "hours": "08:00~19:00",
      "off": "월",
@@ -257,8 +257,8 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 301,
-     "blogs": 15,
+     "reviews": 313,
+     "blogs": 16,
      "insta": "",
      "hours": "10:00~01:00",
      "off": "",
@@ -311,7 +311,7 @@
       "지도"
      ],
      "fresh": false,
-     "reviews": 24,
+     "reviews": 26,
      "blogs": 2,
      "insta": "",
      "hours": "08:30~18:00",
@@ -353,7 +353,7 @@
      ],
      "fresh": true,
      "reviews": 10,
-     "blogs": 6,
+     "blogs": 7,
      "insta": "undoredo.co",
      "hours": "11:00~19:00",
      "off": "월",
@@ -408,7 +408,7 @@
      ],
      "fresh": true,
      "reviews": 15,
-     "blogs": 7,
+     "blogs": 8,
      "insta": "dog_n_pig_cafe",
      "hours": "09:00~17:00",
      "off": "",
@@ -449,7 +449,7 @@
    "from": "2027-01-11",
    "to": "2027-01-17",
    "name": "망원, 마곡, 문래, 사당",
-   "why": "12월에 쓴 망원동 글이 1월 13일쯤 내려가요. 그때 새 글로 이어요.",
+   "why": "12월에 쓴 망원동 글이 1월 13일쯤 검색 화면에서 빠져요. 이때 새 글을 올리면 그 검색어로 오는 방문자가 끊기지 않아요.",
    "spots": [
     {
      "id": "3735130709",
@@ -470,8 +470,8 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 158,
-     "blogs": 0,
+     "reviews": 218,
+     "blogs": 1,
      "insta": "",
      "hours": "11:00~19:00",
      "off": "월화",
@@ -525,8 +525,8 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 8,
-     "blogs": 0,
+     "reviews": 14,
+     "blogs": 1,
      "insta": "yusoha_tea",
      "hours": "11:00~19:00",
      "off": "월",
@@ -580,8 +580,8 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 24,
-     "blogs": 36,
+     "reviews": 50,
+     "blogs": 44,
      "insta": "napdog.seoul",
      "hours": "13:00~24:00",
      "off": "",
@@ -635,8 +635,8 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 44,
-     "blogs": 9,
+     "reviews": 46,
+     "blogs": 10,
      "insta": "ovne_bakery",
      "hours": "08:00~19:00",
      "off": "월",
@@ -677,7 +677,7 @@
    "from": "2027-01-18",
    "to": "2027-01-24",
    "name": "연희동, 용산, 군자",
-   "why": "12월에 쓴 연희동 글이 1월 20일쯤 내려가요. 그때 새 글로 이어요.",
+   "why": "12월에 쓴 연희동 글이 1월 20일쯤 검색 화면에서 빠져요. 이때 새 글을 올리면 그 검색어로 오는 방문자가 끊기지 않아요.",
    "spots": [
     {
      "id": "2062050348",
@@ -697,7 +697,7 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 26,
+     "reviews": 27,
      "blogs": 2,
      "insta": "doya_gallery_cafe",
      "hours": "10:00~22:00",
@@ -739,8 +739,8 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 43,
-     "blogs": 3,
+     "reviews": 55,
+     "blogs": 4,
      "insta": "audrey_habit",
      "hours": "09:00~18:00",
      "off": "일",
@@ -794,7 +794,7 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 15,
+     "reviews": 16,
      "blogs": 8,
      "insta": "laboitebleue_bakery",
      "hours": "08:00~18:00",
@@ -833,8 +833,8 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 93,
-     "blogs": 9,
+     "reviews": 103,
+     "blogs": 14,
      "insta": "berrive_",
      "hours": "11:00~22:00",
      "off": "",
@@ -875,7 +875,7 @@
    "from": "2027-01-25",
    "to": "2027-01-31",
    "name": "송파, 강남, 성수, 합정",
-   "why": "2호선으로 이어져요. 첫 주에 쓴 합정 글이 내려갈 때라 한 곳을 더 넣었어요.",
+   "why": "2호선으로 이어져요. 첫 주에 쓴 합정 글이 검색 화면에서 빠질 때라 한 곳을 더 넣었어요.",
    "spots": [
     {
      "id": "3104238892",
@@ -897,8 +897,8 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 6,
-     "blogs": 0,
+     "reviews": 11,
+     "blogs": 3,
      "insta": "",
      "hours": "11:00~21:00",
      "off": "",
@@ -937,7 +937,7 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 52,
+     "reviews": 70,
      "blogs": 4,
      "insta": "pittcoffeebar",
      "hours": "08:00~20:00",
@@ -992,8 +992,8 @@
       "지도"
      ],
      "fresh": true,
-     "reviews": 142,
-     "blogs": 32,
+     "reviews": 144,
+     "blogs": 33,
      "insta": "umme_cafebar",
      "hours": "10:00~22:00",
      "off": "",
@@ -1048,7 +1048,7 @@
       "블로그"
      ],
      "fresh": true,
-     "reviews": 101,
+     "reviews": 102,
      "blogs": 17,
      "insta": "larose_cafebar",
      "hours": "10:00~22:00",
@@ -1105,7 +1105,7 @@
      ],
      "fresh": true,
      "reviews": 21,
-     "blogs": 21,
+     "blogs": 31,
      "insta": "blacksea002",
      "hours": "11:00~23:00",
      "off": "",
@@ -1142,5 +1142,6 @@
     }
    ]
   }
- ]
+ ],
+ "countedAt": "2026-12-31T21:52:29+09:00"
 }
