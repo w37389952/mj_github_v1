@@ -33,7 +33,7 @@ import time
 import urllib.request
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -836,8 +836,15 @@ def main():
     seen_opened = load_seen(DATA_DIR / "seen.json")
     seen_changed = load_seen(DATA_DIR / "seen-changed.json")
     old = load_seen(DATA_DIR / "seen-old.json")
-    stamp_history(opened, seen_opened, today.isoformat(), mark_recovered=True, old=old)
-    stamp_history(changed, seen_changed, today.isoformat(), mark_recovered=True,
+    # '들어온 날'은 한국 날짜로 찍는다. 러너는 세계 표준시라, 아침 9시 전에 모은 것이 전날로 찍혀
+    # 전날 낮에 모은 것과 가려지지 않았다(2026-12-31 아침의 아티초크 라보). kstFrom은 이렇게 찍기 시작한 날이다.
+    seen_day = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+    try:
+        kst_from = json.loads((DATA_DIR / "latest.json").read_text(encoding="utf-8")).get("kstFrom") or seen_day
+    except (OSError, ValueError):
+        kst_from = seen_day
+    stamp_history(opened, seen_opened, seen_day, mark_recovered=True, old=old)
+    stamp_history(changed, seen_changed, seen_day, mark_recovered=True,
                   recover_by="modifiedDate", known=seen_opened, old=old)
 
     # 네이버 지역 검색으로 공식 링크를 채운다. 목록이 최신순이라 앞쪽부터
@@ -863,6 +870,7 @@ def main():
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "period": {"from": cutoff.isoformat(), "to": today.isoformat()},
         "source": "sample" if API_KEY == "sample" else "seoul-opendata",
+        "kstFrom": kst_from,
     }
 
     # '간판 교체' 목록은 탭을 눌렀을 때만 받아가도록 파일을 나눈다.
@@ -892,7 +900,7 @@ def main():
     print(f"  간판 교체: {len(changed):,}곳")
     print(f"  체인 제외: {excluded:,}곳")
     print(f"  버린 까닭: {dropped}")
-    recovered_now = sum(1 for p in opened if (p.get("recovered") or {}).get("on") == today.isoformat())
+    recovered_now = sum(1 for p in opened if (p.get("recovered") or {}).get("on") == seen_day)
     if recovered_now:
         print(f"  오늘 되찾은 곳(열흘 넘게 늦게 처음 보인 곳): {recovered_now:,}곳")
 
