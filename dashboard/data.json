@@ -299,6 +299,13 @@
             "url": "https://yuyongtip.tistory.com/92"
           },
           {
+            "title": "알바 두 개 고용보험",
+            "date": "2026-12-31",
+            "time": "18:13",
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/95"
+          },
+          {
             "title": "떡국 떡 보관",
             "date": "2027-01-01",
             "time": "07:30",
@@ -307,6 +314,12 @@
           {
             "title": "연차 수당",
             "date": "2027-01-03",
+            "time": "07:30",
+            "reserved": true
+          },
+          {
+            "title": "SH 행복주택 청약",
+            "date": "2027-01-05",
             "time": "07:30",
             "reserved": true
           }
@@ -1924,6 +1937,12 @@
     }
   ],
   "log": [
+    {
+      "date": "2026-12-31",
+      "project": "tistory",
+      "short": "청약 항목 시작",
+      "text": "티스토리에 청약정보 카테고리를 만들고 매주 화요일 1편씩 올리기로 했다. 첫 글(SH 행복주택)은 1/5 07:30 예약, 알바 두 개 고용보험 글은 오늘 공개했다."
+    },
     {
       "date": "2026-12-31",
       "project": "tools",
