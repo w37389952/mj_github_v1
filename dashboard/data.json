@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T01:55+09:00",
+  "updated": "2027-01-02T02:25+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -1982,6 +1982,12 @@
     }
   ],
   "log": [
+    {
+      "date": "2027-01-02",
+      "project": "tools",
+      "text": "SNS에 돌던 디자인 스킬 목록을 악성코드 기준으로 검사했다. 안전 판정인 theme-factory, canvas-design, algorithmic-art, design-motion-principles를 설치했다. 유료·출처 불명인 nano-banana는 피하고, 실행 파일을 따로 받는 impeccable은 되돌렸다.",
+      "short": "디자인 스킬 4개 검사 후 설치"
+    },
     {
       "date": "2027-01-02",
       "project": "shorts",
