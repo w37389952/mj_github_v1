@@ -285,6 +285,17 @@
       "doc": "https://vvsvs.pro/cinematique",
       "added": "2027-01-01",
       "status": "안 해 봄"
+    },
+    {
+      "title": "클로드 디자인 스킬 50개",
+      "cat": "디자인",
+      "desc": "화면, 이미지, 영상을 만들 때 클로드에 더해 쓰는 스킬 목록. 하는 일과 설치했는지, 안전한지를 표로 정리했다. 뒤쪽 30개는 챗봇이나 AI 앱을 만들 때 쓴다",
+      "kind": "클로드 스킬",
+      "from": "gj.buffet",
+      "doc": "https://w37389952.github.io/mj_github_v1/dashboard/refs/design-skills.html",
+      "posted": "2026-12-06",
+      "added": "2027-01-02",
+      "status": "해 보는 중"
     }
   ],
   "accounts": [

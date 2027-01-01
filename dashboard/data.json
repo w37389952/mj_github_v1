@@ -674,6 +674,12 @@
           "url": "https://claude.ai/artifact/NhDxkxw6sfZZDWSHUYu8sa"
         },
         {
+          "kind": "가이드",
+          "title": "클로드 디자인 스킬 50개",
+          "note": "하는 일, 설치했는지, 안전한지",
+          "url": "refs/design-skills.html"
+        },
+        {
           "kind": "도구",
           "title": "영상 연구소",
           "note": "영상 리서치·소리 검사 부탁서",
