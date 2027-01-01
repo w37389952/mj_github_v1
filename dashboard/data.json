@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T02:24+09:00",
+  "updated": "2027-01-02T02:33+09:00",
   "refs": [
     {
       "title": "영상 프롬프트 규칙",
@@ -38,6 +38,11 @@
       "label": "📚 크리에이터 공부 노트",
       "note": "매일 아침 잘 된 쇼츠·릴스 분석 브리핑",
       "url": "https://claude.ai/artifact/E3FJJMyAqwfQiEWf6J1Ag1"
+    },
+    {
+      "label": "📦 파일함",
+      "note": "폰에서 올리고 PC에서 원본 그대로 받기",
+      "url": "https://claude.ai/artifact/DZjx8tBqhLSdKTYnuskoEi"
     }
   ],
   "projects": [
@@ -1994,6 +1999,12 @@
     }
   ],
   "log": [
+    {
+      "date": "2027-01-02",
+      "project": "현황판",
+      "short": "공용 도구에 파일함 추가",
+      "text": "폰에서 사진·영상·PDF를 올리고 PC에서 원본 그대로 받는 파일함을 만들어 공용 도구에 바로가기를 놓았다. 30MB가 넘는 파일은 나눠 올렸다가 받을 때 다시 합친다."
+    },
     {
       "date": "2027-01-02",
       "project": "shorts",
