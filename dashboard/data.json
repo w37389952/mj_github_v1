@@ -309,7 +309,8 @@
             "title": "떡국 떡 보관",
             "date": "2027-01-01",
             "time": "07:30",
-            "reserved": true
+            "posted": true,
+            "url": "https://yuyongtip.tistory.com/93"
           },
           {
             "title": "연차 수당",
