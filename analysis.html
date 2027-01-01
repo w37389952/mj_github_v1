@@ -396,6 +396,7 @@
           <div><dt>한 달에 한 번</dt><dd>다음 달에 갈 곳</dd></div></dl></div>
         <div class="fig" style="margin-top:18px"><h3>12월에서 멈춘 칸</h3><dl class="how">
           <div><dt>글과 사진</dt><dd>사진, 그리고 접어 둔 ‘메이트 글과 내 글’과 ‘12월 초 결론’. AI가 글과 사진을 하나씩 읽어서 만든 칸이에요.</dd></div>
+          <div><dt>칸 안의 일부</dt><dd>‘통합검색과 블로그 탭’의 글 쓰는 법 비교, ‘1,000명 넘는 블로그’의 ‘바로 가게 이야기’와 ‘첫 사진이 음식’, ‘동네별 새 가게’의 가게 소개 한 줄은 12월까지 읽은 글로 만든 값이에요.</dd></div>
           <div><dt>글쓰기 탭</dt><dd>‘다른 글에 적힌 가게 정보’도 12월까지 읽은 가게만 나와요.</dd></div></dl></div>
       </div>
       <h3 style="margin-top:28px">어디서 가져오나</h3>
@@ -636,10 +637,10 @@ function renderBig(b, link) {
       <h3 style="margin-top:22px">링크를 넣은 글 보기</h3><p class="note">통합검색에 뜬 글만, 방문자 많은 블로그부터 한 편씩이에요. 링크는 대부분 글 뒤쪽에 있어요.</p><div id="linkList"></div></div>` : ""}
     ${so([b.week ? "잘 쓴 한 편보다 꾸준히 올리는 게 먼저예요." : "", `큰 블로그는 한 주에 ${b.week ? b.week.posts[0] : ""}편, 하루 한 편 넘게 써요. 블로그가 클수록 통합검색에 잘 들어서, 순위가 글 솜씨만으로 갈리지는 않아요.`],
       ["제목은 찾는 말로 담백하게 적어요.", "‘감성’, ‘분위기’ 같은 말과 ㅣ, 대괄호를 훨씬 덜 써요. 메뉴 이름을 적는 비율은 비슷해요."],
-      ["첫 문장부터 가게 이야기를 해요.", `큰 블로그 글은 ${b.direct[0]}%가 인사 없이 바로 시작해요. 순위 차이는 없으니 편한 대로 써도 돼요.`],
+      b.direct[0] != null && ["첫 문장부터 가게 이야기를 해요.", `큰 블로그 글은 ${b.direct[0]}%가 인사 없이 바로 시작해요. 순위 차이는 없으니 편한 대로 써도 돼요.`],
       link && link.show && ["링크는 같은 동네나 비슷한 메뉴 글을 한두 개만, 글 끝에 붙여요.", "순위를 올리지는 않지만, 읽던 사람이 다음 글로 넘어가요."],
       [`1위의 ${100 - b.first.big}%는 하루 1,000명이 안 되는 블로그예요.`, `그런 검색어는 <a href="#words">글감 검색어</a>에 모아 뒀어요.`])}`;
-  dots($("bigFig"), [["바로 가게 이야기", ...b.direct], ["첫 사진이 음식", ...b.firstFood], ["메뉴 이름", ...b.menu], ["ㅣ나 대괄호", ...b.marks], ["감성·분위기", ...b.mood], ["방송 이름", ...b.tv]], [A, B], { name: 108, second: grey });
+  dots($("bigFig"), [["바로 가게 이야기", ...b.direct], ["첫 사진이 음식", ...b.firstFood], ["메뉴 이름", ...b.menu], ["ㅣ나 대괄호", ...b.marks], ["감성·분위기", ...b.mood], ["방송 이름", ...b.tv]].filter(r => r[1] != null && r[2] != null), [A, B], { name: 108, second: grey });
   if (!$("linkList")) return;
   list($("linkList"), link.show, 6, ([key, title, v, n]) => `<div class="row"><div class="nm" style="font-weight:400">${out(onBlog(key), title)}</div><div class="n" data-l="하루 방문자">${num(v)}명</div><div class="n" data-l="자기 글 링크">${n}개</div></div>`);
   const box = $("linkList").querySelector(".rows");
