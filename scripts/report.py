@@ -5,7 +5,7 @@
   1) 글 나이, 블로그 크기처럼 자리를 크게 가르는 것부터 세고
   2) 나머지는 같은 검색어·같은 날 안에서, 글 나이와 블로그 크기를 맞춘 뒤 남는 차이만 본다.
 
-읽는 곳: analysis/anatomy/posts.jsonl, obs.jsonl · 쓰는 곳: analysis/report/serp.json, big.json (분석 탭과 글쓰기 탭이 읽는다)
+읽는 곳: analysis/anatomy/posts.jsonl, obs.jsonl · 쓰는 곳: analysis/report/serp.json, big.json, turn.json, links.json (분석 탭과 글쓰기 탭이 읽는다)
 12월에 크레딧으로 한 번 읽어 둔 사진 줄(thumbs)과 메이트 글(mate)도 같은 파일에 요약한다.
 크레딧을 쓰지 않고 네이버도 부르지 않는다. 몇 초면 끝난다.
 """
@@ -17,7 +17,7 @@ import re
 import statistics as st
 import sys
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -29,6 +29,7 @@ BAR = "ㅣ|｜│"
 AGE_BINS = [(0, 0), (1, 1), (2, 2), (3, 3), (4, 7), (8, 15), (16, 26), (27, 60), (61, 10 ** 6)]
 SIZES = [(0, 100), (100, 200), (200, 500), (500, 1000), (1000, 2000), (2000, 5000), (5000, 10 ** 9)]
 SMALL = 1000
+POWER = 3000                 # 글 속 링크를 세는 큰 블로그 (2027-01-01 MJ: "3000명 이상의 블로거들 글에도 링크가 있는지 보고싶네")
 # 제목에서 찾는 말 (2027-01-01 MJ: "대표메뉴를 제목에 적는 건 유의미해?", "방송에 나온 곳이면 제목에 넣어야 하나?", "올해의 카페 같은 걸 해줘야 하나?")
 MENU_WORDS = ("소금빵 휘낭시에 크로플 케이크 푸딩 라떼 아인슈페너 말차 드립커피 핸드드립 샌드위치 베이글 스콘 쿠키 타르트 토스트 도넛 에스프레소 "
               "파스타 피자 버거 돈까스 라멘 초밥 우동 국밥 스테이크 와인 칵테일 하이볼 삼겹살 갈비 곱창 전골").split()
@@ -214,6 +215,74 @@ def big_and_small(tops, posts):
     }
 
 
+def link_habit(posts, ins):
+    """하루 3,000명 넘는 블로그가 글 안에 링크를 넣나. [걸어 둔 주소 수, 그중 자기 다른 글 수]를 센다.
+    밤 작업이 새로 읽는 글에는 urls, own이 있고, 그 전에 읽은 글은 한 번 다시 열어 세어 links.json의 past에 두었다."""
+    path = OUT / "links.json"
+    past = (anatomy.load_json(path, {}) or {}).get("past") or {}
+    count = lambda k: [posts[k]["urls"], posts[k]["own"]] if posts[k].get("own") is not None else past.get(k)
+    rows = [(k, c) for k, p in posts.items() if (p.get("visitors") or 0) >= POWER and (c := count(k))]
+    if len(rows) < 100:
+        return
+    blogs = defaultdict(list)
+    for k, c in rows:
+        blogs[k.split("/")[0]].append(c)
+    pct = lambda some, total: round(100 * some / total)
+    own = sorted(c[1] for _, c in rows if c[1])
+    sides = [[c for k, c in rows if (k in ins) == yes] for yes in (True, False)]
+    show, used = [], set()
+    for k, c in sorted(rows, key=lambda x: (posts[x[0]].get("posted") or "", posts[x[0]]["visitors"]), reverse=True):
+        b = k.split("/")[0]
+        if c[1] and k in ins and b not in used:              # 블로그마다 가장 요즘 글 하나
+            used.add(b)
+            show.append([k, html.unescape(posts[k]["title"])[:70], posts[k]["visitors"], c[1]])
+    now = {"generatedAt": anatomy.now_iso(), "posts": len(rows), "blogs": len(blogs), "any": pct(sum(any(c[0] for c in v) for v in blogs.values()), len(blogs)), "ownBlogs": sum(any(c[1] for c in v) for v in blogs.values()),
+            "own": pct(sum(any(c[1] for c in v) for v in blogs.values()), len(blogs)), "ownPosts": pct(sum(bool(c[1]) for _, c in rows), len(rows)), "each": st.median(own),
+            "sides": [pct(sum(bool(c[1]) for c in g), len(g)) if g else None for g in sides], "show": sorted(show, key=lambda x: -x[2])[:40]}
+    path.write_text(json.dumps({**now, "past": past}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print({k: v for k, v in now.items() if k != "show"})
+
+
+def turns(ins, size):
+    """한 달 새 작은 블로그가 들어가기 쉬워진 검색어와 어려워진 검색어. 최근 열흘과 그 전 달을 견준다.
+    검색어마다 뜬 글이 몇 편 안 되니, 우연으로 보기 어려운 만큼 달라진 것만 남긴다."""
+    end = date.fromisoformat(max(o["d"] for o in ins))
+    cut = lambda n: (end - timedelta(days=n)).isoformat()
+    seen, kinds, of = defaultdict(lambda: [[], []]), defaultdict(lambda: [[], []]), {}
+    for o in ins:
+        v = size.get(o["key"].split("/")[0])
+        side = 1 if o["d"] > cut(10) else 0 if cut(35) < o["d"] <= cut(12) else None
+        if v is None or side is None:
+            continue
+        of[o["kw"]] = o["type"]
+        seen[o["kw"]][side].append(v < SMALL)
+        kinds[o["type"]][side].append(v < SMALL)
+    volume = {r["q"]: r["monthly"] for r in (anatomy.load_json(ROOT / "analysis/plan/latest.json", {}) or {}).get("queries") or []}
+    volume.update({m["menu"] + " 맛집": m["eat"] for m in (anatomy.load_json(ROOT / "analysis/plan/menu.json", {}) or {}).get("menus") or [] if m.get("eat")})
+    demand = (anatomy.load_json(ROOT / "data/keywords.json", {}) or {}).get("demand") or {}
+    want = lambda q: volume.get(q) or round((demand.get(q) or 0) * 91)
+    share = lambda v: round(100 * sum(v) / len(v))
+    easy, hard, same = [], [], []
+    for q, (a, b) in seen.items():
+        if len(a) < 4 or len(b) < 4:
+            continue
+        both = (sum(a) + sum(b)) / (len(a) + len(b))
+        z = (sum(b) / len(b) - sum(a) / len(a)) / math.sqrt(max(both * (1 - both), 0.01) * (1 / len(a) + 1 / len(b)))
+        row = [q, share(a), share(b), want(q), of[q]]
+        if z >= 1.6 and row[2] >= 60:
+            easy.append(row)
+        elif z <= -1.6 and row[2] < 50:
+            hard.append(row)
+        elif row[1] >= 70 and row[2] >= 70:
+            same.append(row)
+    top = lambda v, n: sorted((r for r in v if r[3] >= 300), key=lambda r: -r[3])[:n]
+    was = sorted({o["d"] for o in ins if cut(35) < o["d"] <= cut(12)})
+    if not was:
+        return None
+    return {"was": [was[0], was[-1]], "now": [min(o["d"] for o in ins if o["d"] > cut(10)), end.isoformat()], "easy": top(easy, 10), "hard": top(hard, 10), "same": top(same, 14),
+            "kinds": [[t, share(a), share(b)] for t, (a, b) in kinds.items() if len(a) >= 40 and len(b) >= 40]}
+
+
 def main():
     posts = {p["key"]: p for p in anatomy.load_jsonl(ROOT / "analysis/anatomy/posts.jsonl")}
     obs = anatomy.load_jsonl(ROOT / "analysis/anatomy/obs.jsonl")
@@ -317,6 +386,11 @@ def main():
            "menuNamed": round(sum(o["kw"].removesuffix(" 맛집") in html.unescape(posts[o["key"]]["title"]) for o in named) / len(named) * 100),
            "title": [e for e in effects if e["label"] in ("제목에 메뉴 이름", "제목에 방송 이름", "여러 곳을 묶은 글", "다른 글 링크를 넣었다", "제목에 세로줄")]}
     (OUT / "big.json").write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    link_habit(posts, {o["key"] for o in ins})
+    turn = turns(ins, size)
+    if turn:
+        (OUT / "turn.json").write_text(json.dumps({"generatedAt": out["generatedAt"], **turn}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(json.dumps(turn, ensure_ascii=False))
     print(json.dumps(new, ensure_ascii=False))
     print(f"글 {len(posts):,}편 · 검색어 {len(last)}개 · 견준 줄 {len(rows):,}")
     for e in out["effects"]:

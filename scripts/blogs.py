@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import anatomy  # noqa: E402
 import collect_keywords as ck  # noqa: E402
 import hotmenu  # noqa: E402
+import mates as badges  # noqa: E402
 import plan  # noqa: E402
 import travel  # noqa: E402
 from collect_blog import MY_BLOGS  # noqa: E402
@@ -104,7 +105,9 @@ def main():
             posts.setdefault(key, {"title": p["title"], "posted": p["date"]})
             seats[p["blog"]].add(p["넓은검색어"])
 
-    names = sorted((set(mates) | set(PICKS) | {b for b, v in seats.items() if len(v) >= MIN_TOP}) - mine)
+    # 메이트는 달마다 바뀐다. 이달 배지가 달린 곳(mates.py)만 메이트로 적고, 1~3위에 두 번 넘게 든 푸드 메이트는 목록에 더한다.
+    now = {r["blog"]: r for r in (anatomy.load_json(OUT.with_name("mates.json"), {}) or {}).get("rows") or []}
+    names = sorted((set(mates) | set(PICKS) | {b for b, v in seats.items() if len(v) >= MIN_TOP} | {b for b, r in now.items() if r["topic"] == "푸드" and r["tops"] >= 2}) - mine)
     rows, pools = [], defaultdict(list)
     for b in names + sorted(mine):
         card = travel.blog_card(b)
@@ -115,7 +118,7 @@ def main():
         if len(titles) < 10:
             continue
         s = shares(titles)
-        groups = [g for g, ok in (("메이트", b in mates), ("내가 고른 메이트", b in PICKS), ("1~3위", len(seats[b]) >= MIN_TOP)) if ok]
+        groups = [g for g, ok in (("메이트", b in now or bool(badges.badge(b))), ("내가 고른 메이트", b in PICKS), ("1~3위", len(seats[b]) >= MIN_TOP)) if ok]
         for g in groups if b not in mine else ["내 글"]:
             pools[g] += titles
         if b in mine:
