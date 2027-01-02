@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T12:19:18+09:00",
+ "generatedAt": "2027-01-02T08:50:19+09:00",
  "until": "2026-12-31",
  "before": "2026-12-24",
  "words": [
@@ -8,154 +8,154 @@
    "up": 10.46,
    "was": 2.4,
    "late": 13.13,
-   "monthly": 1600
+   "monthly": 2060
   },
   {
    "word": "떡국 맛집",
    "up": 7.13,
    "was": 1.36,
    "late": 10.5,
-   "monthly": 2040
+   "monthly": 5220
   },
   {
    "word": "신년회 장소",
    "up": 2.75,
    "was": 2.4,
    "late": 1.25,
-   "monthly": 180
+   "monthly": 190
   },
   {
    "word": "눈 오는 날",
    "up": 2.71,
    "was": 1.19,
    "late": 2.65,
-   "monthly": 4180
+   "monthly": 4360
   },
   {
    "word": "실내 데이트",
    "up": 1.84,
    "was": 1.47,
    "late": 1.23,
-   "monthly": 18650
+   "monthly": 20010
   },
   {
    "word": "대형카페",
    "up": 1.6,
    "was": 1.11,
    "late": 1.1,
-   "monthly": 40760
+   "monthly": 45180
   },
   {
    "word": "뷰맛집",
    "up": 1.41,
    "was": 0.93,
    "late": 1.45,
-   "monthly": 470
+   "monthly": 480
   },
   {
    "word": "뱅쇼",
    "up": 1.36,
    "was": 1.22,
    "late": 0.96,
-   "monthly": 76780
+   "monthly": 77560
   },
   {
    "word": "하이볼",
    "up": 1.35,
    "was": 1.06,
    "late": 1.48,
-   "monthly": 17170
+   "monthly": 18650
   },
   {
    "word": "신상카페",
    "up": 1.33,
    "was": 1.02,
    "late": 1.7,
-   "monthly": 2500
+   "monthly": 2610
   },
   {
    "word": "LP카페",
    "up": 1.31,
    "was": 1.39,
    "late": 0.91,
-   "monthly": 6970
+   "monthly": 7240
   },
   {
    "word": "감성카페",
    "up": 1.31,
    "was": 1.11,
    "late": 1.0,
-   "monthly": 2480
+   "monthly": 2580
   },
   {
    "word": "한강뷰",
    "up": 1.29,
    "was": 0.8,
    "late": 1.79,
-   "monthly": 630
+   "monthly": 650
   },
   {
    "word": "북카페",
    "up": 1.28,
    "was": 1.04,
    "late": 1.13,
-   "monthly": 11770
+   "monthly": 12450
   },
   {
    "word": "빵지순례",
    "up": 1.27,
    "was": 0.96,
    "late": 1.44,
-   "monthly": 3200
+   "monthly": 3270
   },
   {
    "word": "가볼만한곳",
    "up": 1.27,
    "was": 1.0,
    "late": 0.96,
-   "monthly": 12230
+   "monthly": 13240
   },
   {
    "word": "만두전골",
    "up": 1.25,
    "was": 0.91,
    "late": 1.2,
-   "monthly": 34070
+   "monthly": 35310
   },
   {
    "word": "족욕 카페",
    "up": 1.25,
    "was": 1.1,
    "late": 1.1,
-   "monthly": 6360
+   "monthly": 6720
   },
   {
    "word": "겨울 데이트",
    "up": 1.23,
    "was": 1.08,
    "late": 1.55,
-   "monthly": 5360
+   "monthly": 5670
   },
   {
    "word": "칵테일바",
    "up": 1.16,
    "was": 1.41,
    "late": 0.98,
-   "monthly": 11820
+   "monthly": 12320
   },
   {
    "word": "노포",
    "up": 1.15,
    "was": 0.9,
    "late": 1.42,
-   "monthly": 6420
+   "monthly": 6450
   },
   {
    "word": "쌍화차",
    "up": 1.15,
    "was": 0.96,
    "late": 1.17,
-   "monthly": 30230
+   "monthly": 29960
   },
   {
    "word": "통창",
@@ -169,84 +169,84 @@
    "up": 1.11,
    "was": 0.96,
    "late": 1.11,
-   "monthly": 60350
+   "monthly": 60610
   },
   {
    "word": "우동",
    "up": 1.11,
    "was": 1.01,
    "late": 1.08,
-   "monthly": 31590
+   "monthly": 32010
   },
   {
    "word": "노키즈",
    "up": 1.11,
    "was": 1.29,
    "late": null,
-   "monthly": 100
+   "monthly": 95
   },
   {
    "word": "무인카페",
    "up": 1.1,
    "was": 0.87,
    "late": 1.35,
-   "monthly": 24760
+   "monthly": 25230
   },
   {
    "word": "돈까스",
    "up": 1.1,
    "was": 0.95,
    "late": 1.13,
-   "monthly": 119400
+   "monthly": 119700
   },
   {
    "word": "스페셜티 커피",
    "up": 1.08,
    "was": 0.86,
    "late": 1.1,
-   "monthly": 1540
+   "monthly": 1550
   },
   {
    "word": "파스타",
    "up": 1.08,
    "was": 1.12,
    "late": 0.74,
-   "monthly": 91430
+   "monthly": 91990
   },
   {
    "word": "위스키바",
    "up": 1.08,
    "was": 1.07,
    "late": 1.03,
-   "monthly": 4880
+   "monthly": 4900
   },
   {
    "word": "전집",
    "up": 1.08,
    "was": 0.61,
    "late": 1.18,
-   "monthly": 15100
+   "monthly": 15280
   },
   {
    "word": "브런치",
    "up": 1.07,
    "was": 0.98,
    "late": 1.0,
-   "monthly": 54620
+   "monthly": 55270
   },
   {
    "word": "핸드드립",
    "up": 1.07,
    "was": 0.94,
    "late": 1.04,
-   "monthly": 3670
+   "monthly": 3690
   },
   {
    "word": "디저트 맛집",
    "up": 1.05,
    "was": 1.03,
    "late": 1.03,
-   "monthly": 8270
+   "monthly": 8450
   },
   {
    "word": "카눌레",
@@ -260,217 +260,217 @@
    "up": 1.04,
    "was": 0.98,
    "late": 1.15,
-   "monthly": 15710
+   "monthly": 15450
   },
   {
    "word": "한옥카페",
    "up": 1.04,
    "was": 1.25,
    "late": 1.23,
-   "monthly": 7170
+   "monthly": 7620
   },
   {
    "word": "야장",
    "up": 1.03,
    "was": 0.87,
    "late": 1.0,
-   "monthly": 2560
+   "monthly": 2540
   },
   {
    "word": "말차",
    "up": 1.03,
    "was": 0.92,
    "late": 1.12,
-   "monthly": 11410
+   "monthly": 11470
   },
   {
    "word": "야경",
    "up": 1.03,
    "was": 0.91,
    "late": 0.97,
-   "monthly": 2720
+   "monthly": 2780
   },
   {
    "word": "한남동",
    "up": 1.03,
    "was": 0.96,
    "late": 0.98,
-   "monthly": 17060
+   "monthly": 17160
   },
   {
    "word": "기념일",
    "up": 1.03,
    "was": 0.96,
    "late": 1.02,
-   "monthly": 4940
+   "monthly": 4910
   },
   {
    "word": "데이트 코스",
    "up": 1.01,
    "was": 1.0,
    "late": 0.9,
-   "monthly": 11050
+   "monthly": 11330
   },
   {
    "word": "스콘",
    "up": 1.01,
    "was": 0.89,
    "late": 0.92,
-   "monthly": 14140
+   "monthly": 14080
   },
   {
    "word": "루프탑",
    "up": 1.0,
    "was": 0.94,
    "late": 0.98,
-   "monthly": 3450
+   "monthly": 3490
   },
   {
    "word": "도넛",
    "up": 1.0,
    "was": 1.01,
    "late": 1.05,
-   "monthly": 16240
+   "monthly": 16300
   },
   {
    "word": "군고구마",
    "up": 1.0,
    "was": 0.91,
    "late": 0.95,
-   "monthly": 9380
+   "monthly": 9280
   },
   {
    "word": "소금빵",
    "up": 0.99,
    "was": 0.99,
    "late": 1.01,
-   "monthly": 21320
+   "monthly": 21540
   },
   {
    "word": "크로플",
    "up": 0.98,
    "was": 0.98,
    "late": 0.99,
-   "monthly": 6060
+   "monthly": 6100
   },
   {
    "word": "팝업스토어",
    "up": 0.98,
    "was": 1.07,
    "late": 0.86,
-   "monthly": 13130
+   "monthly": 13140
   },
   {
    "word": "딸기 뷔페",
    "up": 0.98,
    "was": 0.96,
    "late": 0.86,
-   "monthly": 29350
+   "monthly": 29310
   },
   {
    "word": "딸기라떼",
    "up": 0.98,
    "was": 0.95,
    "late": 0.91,
-   "monthly": 6040
+   "monthly": 6070
   },
   {
    "word": "전통찻집",
    "up": 0.98,
    "was": 1.03,
    "late": 0.94,
-   "monthly": 4670
+   "monthly": 4950
   },
   {
    "word": "로스터리",
    "up": 0.97,
    "was": 0.97,
    "late": 0.87,
-   "monthly": 1950
+   "monthly": 1980
   },
   {
    "word": "리조또",
    "up": 0.97,
    "was": 1.15,
    "late": 0.72,
-   "monthly": 10030
+   "monthly": 10080
   },
   {
    "word": "막걸리",
    "up": 0.97,
    "was": 0.83,
    "late": 1.02,
-   "monthly": 24910
+   "monthly": 24860
   },
   {
    "word": "혼술",
    "up": 0.96,
    "was": 0.97,
    "late": 1.02,
-   "monthly": 4070
+   "monthly": 4080
   },
   {
    "word": "호박죽",
    "up": 0.96,
    "was": 1.07,
    "late": 0.88,
-   "monthly": 12790
+   "monthly": 12970
   },
   {
    "word": "베이글",
    "up": 0.94,
    "was": 0.9,
    "late": 0.98,
-   "monthly": 24060
+   "monthly": 24080
   },
   {
    "word": "에그타르트",
    "up": 0.94,
    "was": 1.04,
    "late": 1.01,
-   "monthly": 27870
+   "monthly": 27860
   },
   {
    "word": "성수동",
    "up": 0.93,
    "was": 1.07,
    "late": 0.83,
-   "monthly": 35460
+   "monthly": 35620
   },
   {
    "word": "익선동",
    "up": 0.91,
    "was": 1.04,
    "late": 0.79,
-   "monthly": 19850
+   "monthly": 19750
   },
   {
    "word": "루프탑 카페",
    "up": 0.9,
    "was": 1.13,
    "late": 1.0,
-   "monthly": 670
+   "monthly": 660
   },
   {
    "word": "휘낭시에",
    "up": 0.9,
    "was": 1.05,
    "late": 0.89,
-   "monthly": 41320
+   "monthly": 41100
   },
   {
    "word": "딸기 모찌",
    "up": 0.9,
    "was": 0.94,
    "late": 0.89,
-   "monthly": 16710
+   "monthly": 16630
   },
   {
    "word": "오마카세",
    "up": 0.89,
    "was": 1.01,
    "late": 0.81,
-   "monthly": 46480
+   "monthly": 46400
   },
   {
    "word": "딸기 디저트",
@@ -484,63 +484,63 @@
    "up": 0.89,
    "was": 1.04,
    "late": 0.85,
-   "monthly": 34540
+   "monthly": 34700
   },
   {
    "word": "와인바",
    "up": 0.87,
    "was": 1.43,
    "late": 0.69,
-   "monthly": 12810
+   "monthly": 12890
   },
   {
    "word": "샌드위치",
    "up": 0.86,
    "was": 0.9,
    "late": 0.98,
-   "monthly": 51530
+   "monthly": 50750
   },
   {
    "word": "조용한",
    "up": 0.86,
    "was": 1.1,
    "late": 0.82,
-   "monthly": 860
+   "monthly": 850
   },
   {
    "word": "을지로",
    "up": 0.85,
    "was": 1.01,
    "late": 0.78,
-   "monthly": 17160
+   "monthly": 17020
   },
   {
    "word": "망원동",
    "up": 0.84,
    "was": 1.12,
    "late": 0.76,
-   "monthly": 12530
+   "monthly": 12450
   },
   {
    "word": "포토존",
    "up": 0.83,
    "was": 0.95,
    "late": 0.81,
-   "monthly": 6010
+   "monthly": 5860
   },
   {
    "word": "연남동",
    "up": 0.83,
    "was": 1.1,
    "late": 0.67,
-   "monthly": 20380
+   "monthly": 20290
   },
   {
    "word": "티라미수",
    "up": 0.83,
    "was": 1.15,
    "late": 0.71,
-   "monthly": 9640
+   "monthly": 9700
   },
   {
    "word": "웨이팅 맛집",
@@ -561,70 +561,70 @@
    "up": 0.8,
    "was": 0.99,
    "late": 0.82,
-   "monthly": 6990
+   "monthly": 6820
   },
   {
    "word": "서촌",
    "up": 0.78,
    "was": 1.11,
    "late": 0.68,
-   "monthly": 30830
+   "monthly": 30550
   },
   {
    "word": "가오픈",
    "up": 0.78,
    "was": 0.8,
    "late": 0.86,
-   "monthly": 960
+   "monthly": 950
   },
   {
    "word": "붕어빵",
    "up": 0.78,
    "was": 1.03,
    "late": 0.67,
-   "monthly": 66470
+   "monthly": 65530
   },
   {
    "word": "반려동물 동반",
    "up": 0.74,
    "was": 0.84,
    "late": 0.52,
-   "monthly": 340
+   "monthly": 360
   },
   {
    "word": "방어 맛집",
    "up": 0.72,
    "was": 0.88,
    "late": 0.76,
-   "monthly": 20270
+   "monthly": 19930
   },
   {
    "word": "회식장소",
    "up": 0.69,
    "was": 0.77,
    "late": 0.7,
-   "monthly": 1560
+   "monthly": 1490
   },
   {
    "word": "딸기 케이크",
    "up": 0.68,
    "was": 1.63,
    "late": 0.4,
-   "monthly": 50250
+   "monthly": 50430
   },
   {
    "word": "모임장소",
    "up": 0.58,
    "was": 0.73,
    "late": 0.4,
-   "monthly": 350
+   "monthly": 340
   },
   {
    "word": "단팥죽",
    "up": 0.16,
    "was": 4.52,
    "late": 0.09,
-   "monthly": 12340
+   "monthly": 12450
   },
   {
    "word": "단체석",
@@ -638,7 +638,7 @@
    "up": 0.0,
    "was": 0.83,
    "late": 0.0,
-   "monthly": 80
+   "monthly": 90
   }
  ]
 }
